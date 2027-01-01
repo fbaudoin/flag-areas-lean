@@ -925,3 +925,7 @@ import FlagAreas
 #print axioms FlagAreas.Metric.Problem.diffusion
 #print axioms FlagAreas.Metric.iff
 #print axioms FlagAreas.Metric.Problem.law
+#print axioms FlagAreas.Spherical.section_spec
+#print axioms FlagAreas.Spherical.section_meas
+#print axioms FlagAreas.Spherical.start
+#print axioms FlagAreas.Spherical.metric_start

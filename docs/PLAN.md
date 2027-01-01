@@ -1398,6 +1398,14 @@ martingale versions of both components using compact bounds, then combines
 them and stops at deterministic levels. The equivalence and uniqueness
 hold for nonzero speed and positive complex dimension.
 
+## Global sphere starts
+
+`Spherical.sectionFrame` is a measurable rank-one completion of the
+starting column, with a separate value off the sphere. Multiplication by
+an independent unitary solution realizes the desired law in
+`Spherical.start`. `Spherical.metric_start` gives the corresponding weak
+metric problem without a coordinate regularity assumption.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

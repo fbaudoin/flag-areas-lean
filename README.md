@@ -369,6 +369,11 @@ Laplacian martingale problem and the complex ambient Berger problem.
 For nonzero speed, [Metric.Problem.law](FlagAreas/Metric/Converse.lean)
 gives path-law uniqueness from the initial distribution.
 
+[Spherical.start](FlagAreas/Spherical/Start.lean) constructs the Berger
+process from any initial sphere distribution, including starts with zero
+coordinates, at all speeds. For nonzero speed this also gives existence
+for the real weak problem.
+
 **Exponential clock.** [The clock](FlagAreas/Clock/Adapted.lean)
 is the inverse of the integral of the squared geometric Brownian radius.
 It is a stopping time in the radial filtration. For drift $a>0$ the

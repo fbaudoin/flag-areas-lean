@@ -122,3 +122,4 @@ public import FlagAreas.Doob.Conditional
 public import FlagAreas.Metric.Symbol
 public import FlagAreas.Metric.Weak
 public import FlagAreas.Metric.Converse
+public import FlagAreas.Spherical.Start
