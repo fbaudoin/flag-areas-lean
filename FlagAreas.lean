@@ -36,3 +36,4 @@ public import FlagAreas.Berger.RotationLaw
 public import FlagAreas.Berger.LiftLaw
 public import FlagAreas.SkewProduct.Stage
 public import FlagAreas.SkewProduct.Representation
+public import FlagAreas.Joint.Tests

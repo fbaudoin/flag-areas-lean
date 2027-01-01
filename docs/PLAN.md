@@ -229,9 +229,8 @@ these steps for a manifold.
    removes the cutoff. The same proof covers symmetric sums by allowing
    any fixed linear combination of endpoint evaluations with weights
    summing to one. [Mesh.lean](../FlagAreas/Area/Mesh.lean) allows
-   arbitrary deterministic partitions with vanishing mesh. The next steps are to construct
-   the horizontal lift from flag Brownian motion and identify the noises
-   with those in step 3.
+   arbitrary deterministic partitions with vanishing mesh. The explicit identification
+   of the driving noises in step 3 remains open.
 
 10. **Full unitary comparison and fixed-time existence complete.**
     [Unitary.lean](../FlagAreas/Area/Unitary.lean) proves that the
@@ -245,6 +244,18 @@ these steps for a manifold.
     identification to all vanishing deterministic meshes and all
     fixed choices of endpoint weights, including symmetric sums. The
     continuous modification follows from equality of projected laws below.
+
+11. **Horizontal reconstruction and joint generator complete.**
+    [Lift](../FlagAreas/SkewProduct/Lift.lean) starts the horizontal
+    process in the positive-pivot section. The areas recover all phases,
+    so the flag and area determine the horizontal lift simultaneously
+    in time. [Mixed](../FlagAreas/Joint/Mixed.lean) computes the covariance
+    of affine and angular increments. [Generator](../FlagAreas/Joint/Generator.lean)
+    contracts it against the real Hessian. [After](../FlagAreas/Patching/After.lean)
+    patches increments on arbitrary past events. A past-measurable version
+    of the drift integral then gives a local martingale on the original
+    filtration. [Tests](../FlagAreas/Joint/Tests.lean) applies this to
+    local logarithms and the joint generator.
 
 **Exit test passed.** [flag_area_existence](../FlagAreas/Existence.lean)
 constructs the processes and proves the scaled joint limit from dimension,

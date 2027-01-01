@@ -365,3 +365,11 @@ import FlagAreas
 #print axioms FlagAreas.SkewProduct.flag_rotation
 #print axioms FlagAreas.SkewProduct.match_frame
 #print axioms FlagAreas.SkewProduct.representation
+#print axioms FlagAreas.SkewProduct.horizontal_lift
+#print axioms FlagAreas.Joint.cross_sum
+#print axioms FlagAreas.Joint.generator_eq
+#print axioms FlagAreas.Joint.mixed_wirtinger
+#print axioms FlagAreas.Patching.chart_event
+#print axioms FlagAreas.Patching.chart_test
+#print axioms FlagAreas.Joint.horizontal_problem
+#print axioms FlagAreas.Joint.flag_area

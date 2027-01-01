@@ -132,10 +132,22 @@ constructs the continuous adapted angle increments from the entries of
 an adapted frame and proves their phase identity. [MatrixTransfer.lean](FlagAreas/MatrixTransfer.lean)
 derives the lifted expectation equations from global matrix tests.
 
+**Horizontal lift and joint generator (§4.2).** [`Joint.flag_area`](FlagAreas/Joint/Tests.lean)
+constructs a horizontal matrix diffusion from any interior flag. Almost surely,
+at every nonnegative time, multiplying the positive-pivot section by the
+diagonal phases of the area recovers the matrix. The same flag and area
+solve the joint martingale problem for compactly supported $C^2$ tests.
+[`Joint.generator_eq`](FlagAreas/Joint/Generator.lean) splits the operator
+into the affine generator, the angular half-trace and the mixed derivatives.
+[`Joint.mixed_wirtinger`](FlagAreas/Joint/Generator.lean) expresses the latter
+in complex coordinates.
+
 **Passing between charts.** [`chart_dynkin`](FlagAreas/Patching/Glue.lean)
 proves the differential expectation identity for a bounded test that
 agrees locally, including its drift, with global martingale tests. The
 state selecting each chart must be continuous and adapted.
+[`chart_test`](FlagAreas/Patching/Version.lean) gives the martingale
+statement when both the test and drift are adapted.
 
 **Pairwise drivers.** [`area_limit_of_edges`](FlagAreas/EdgeProblem.lean)
 starts from the Itô martingale problem for the two real noises on each
