@@ -217,6 +217,11 @@ This holds almost surely for each fixed time and frequency. The horizontal
 case has $B=0$ and the full unitary case has $B=I$. Evaluating at a prescribed
 interior endpoint still requires a continuous density version.
 
+**Dirichlet reference laws.** [The simplex construction](FlagAreas/Simplex/Reference.lean)
+uses beta integrals and stick breaking to evaluate all nonnegative real
+monomial moments. The Dirichlet probabilities with parameters $1+|u_j|$
+satisfy the stationary Jacobi moment equations.
+
 ## Build and check
 
 Install [elan](https://github.com/leanprover/elan). Lean and mathlib are pinned to v4.37.1.

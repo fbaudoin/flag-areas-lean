@@ -25,3 +25,4 @@ public import FlagAreas.FlagArea
 public import FlagAreas.Endpoint.Comparison
 public import FlagAreas.Endpoint.Probability
 public import FlagAreas.Endpoint.Law
+public import FlagAreas.Simplex.Raise

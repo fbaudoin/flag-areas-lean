@@ -288,11 +288,20 @@ as the Radon–Nikodym derivative. Pull the radial weight out of conditional
 expectation and cancel it using non-exit. This proves the almost-everywhere
 version for the matrix model (`Endpoint.matrix_conditional`).
 
+**Checked reference measures.** `Dirichlet.reference_exists` constructs
+a finite measure on the simplex by splitting off one coordinate at a time.
+The factor for a split into one coordinate and a tail of length $m$ is
+$(1-s)^{m-1}$ against Lebesgue measure on $(0,1)$. The beta integral
+evaluates all real monomials with nonnegative exponents. Weighting by
+the normalized product of powers with exponents $|u_j|$ gives the Dirichlet
+probability of §2.2. The gamma recurrence proves stationarity on the full
+monomial family (`Dirichlet.invariant`).
+
 **Further tasks.** Prove conditional
 Gaussianity given the radial path, justifying the independent driving noise.
 Establish the bounded density martingale and the drift shift
-$\kappa_j=1/2+|u_j|$ under change of measure. Develop the Jacobi transition
-kernel and its Dirichlet reference measure. Prove the integrated identity
+$\kappa_j=1/2+|u_j|$ under change of measure. Develop the continuous Jacobi transition
+kernel relative to the constructed Dirichlet reference measure. Prove the integrated identity
 against bounded endpoint tests before taking a density ratio. Check the
 time $2t$, both reference densities and the ordered cross terms.
 Prove positivity and continuity for the claimed interior version of the

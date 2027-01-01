@@ -273,3 +273,12 @@ import FlagAreas
 #print axioms FlagAreas.Endpoint.exists_law
 #print axioms FlagAreas.Endpoint.JacobiLaw.conditional
 #print axioms FlagAreas.Endpoint.matrix_conditional
+#print axioms FlagAreas.Dirichlet.beta_real
+#print axioms FlagAreas.Dirichlet.segment_integral
+#print axioms FlagAreas.Dirichlet.reference_exists
+#print axioms FlagAreas.Dirichlet.Reference.probability
+#print axioms FlagAreas.Dirichlet.Reference.moment
+#print axioms FlagAreas.Dirichlet.mass_raise
+#print axioms FlagAreas.Dirichlet.balance
+#print axioms FlagAreas.Dirichlet.stationary
+#print axioms FlagAreas.Dirichlet.invariant
