@@ -496,3 +496,15 @@ import FlagAreas
 #print axioms FlagAreas.Loop.returns_basis
 #print axioms FlagAreas.Loop.return_limit
 #print axioms FlagAreas.Loop.sphere
+#print axioms FlagAreas.Pinned.lifted_law
+#print axioms FlagAreas.Pinned.sheet_law
+#print axioms FlagAreas.Pinned.project_law
+#print axioms FlagAreas.Pinned.conditional_sheet
+#print axioms FlagAreas.Pinned.difference_mass
+#print axioms FlagAreas.Pinned.midpoint_prob
+#print axioms FlagAreas.Pinned.join_ae
+#print axioms FlagAreas.Pinned.winding_law
+#print axioms FlagAreas.Pinned.source_exists
+#print axioms FlagAreas.Pinned.loop_wind
+#print axioms FlagAreas.Pinned.Source.loop_law
+#print axioms FlagAreas.Pinned.sphere

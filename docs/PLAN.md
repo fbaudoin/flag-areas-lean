@@ -653,8 +653,25 @@ event has positive probability for all sufficiently small positive radii.
 The conditional probabilities converge to the loop weights for every
 nonvanishing start, nonzero speed and positive duration.
 
-**Further extensions.** Construct a pinned path law by joining the halves
-at a common midpoint. Track the Euclidean time change separately.
+**Midpoint bridge constructed.** [Path](../FlagAreas/Pinned/Path.lean)
+puts the diffusion and its lift on a continuous path space.
+[Sheets](../FlagAreas/Pinned/Sheets.lean) pushes each winding class
+to the product of the uniform simplex and the torus, with density given
+by that lift. [Condition](../FlagAreas/Pinned/Condition.lean) disintegrates
+the entire path at the wrapped endpoint. [Midpoint](../FlagAreas/Pinned/Midpoint.lean)
+proves that the square of the half-time density integrates to the full-time
+return density. [Join](../FlagAreas/Pinned/Join.lean) takes the product
+of two conditional laws at a midpoint sampled with that normalized square.
+[Composition](../FlagAreas/Pinned/Composition.lean) sums over all pairs
+of indices with difference $k$ and unfolds the result to the lifted semigroup.
+[Glue](../FlagAreas/Pinned/Glue.lean) checks continuity and the winding
+of the joined path using the logarithm lift. [Pinned.sphere](../FlagAreas/Pinned/Main.lean)
+gives the exact loop probability under this construction. Its agreement
+with the near-return limit is at the level of winding probabilities.
+Convergence of the full conditional path measures remains separate.
+
+**Further extensions.** Identify the polar reference law with normalized
+sphere volume and prove the Euclidean time change.
 
 ## Construction of a frame law
 

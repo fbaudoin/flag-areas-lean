@@ -203,6 +203,15 @@ limit of the probability of that winding class given a near return of
 the Berger diffusion. The conditioning sets form a
 [neighborhood basis](FlagAreas/Loop/Polar.lean) at the initial sphere point.
 
+**Continuous loops.** [Pinned.sphere](FlagAreas/Pinned/Main.lean)
+constructs the midpoint bridge for $n\ge2$, $b\ne0$, a unit starting
+point with all coordinates nonzero and any duration $T>0$.
+Two conditionally independent paths from the starting point meet at a
+random midpoint. Reversing the second gives a continuous sphere loop.
+Almost surely each coordinate stays nonzero and the winding, computed
+from the joined path, belongs to $2\pi\mathbb Z^n$. For every $k$,
+the probability of $2\pi k$ equals the corresponding loop weight.
+
 **Winding extension.** [`angular_limit`](FlagAreas/Winding.lean) allows
 arbitrary deterministic starting angles and a fixed matrix of corrections
 to the angular second derivatives. [`winding_limit`](FlagAreas/Winding.lean)
