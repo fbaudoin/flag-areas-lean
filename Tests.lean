@@ -71,3 +71,11 @@ example : (∑ a, ∑ b, direction a b (0 : Fin 2) 1 * direction a b 0 1) = 0 :=
 example : (∑ a, ∑ b, direction a b (0 : Fin 2) 1 * direction a b 1 0) = -2 := by
   rw [basis_cov]
   simp
+
+-- In the non-pivot slot the move 1 → i contributes -1/2.
+example : Area.leftStep (0 : Fin 2) 0 (fun _ _ => 1) (fun _ _ => Complex.I) = -1 / 2 := by
+  norm_num [Area.leftStep, show Finset.univ.erase (0 : Fin 2) = {1} by decide]
+
+example (r j : Fin n) (U V : Frame n) (h : flag U = flag V) (W : Mat n) :
+    Area.leftStep r j (chart U r) W = Area.leftStep r j (chart V r) W := by
+  rw [← flag_chart, h, flag_chart]

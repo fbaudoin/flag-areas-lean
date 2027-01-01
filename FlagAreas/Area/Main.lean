@@ -1,0 +1,104 @@
+module
+
+public import FlagAreas.Area.Sums
+public import FlagAreas.Area.Transfer
+public import FlagAreas.Geometry.Flags
+
+/-! Stochastic area as a limit in probability of affine sums, and its Cauchy law. -/
+
+open Filter Topology MeasureTheory Set Matrix FlagAreas.Geometry FlagAreas.Patching
+open scoped NNReal Matrix.Norms.Operator
+
+@[expose] public noncomputable section
+
+namespace FlagAreas
+
+namespace Geometry
+
+variable {n : ℕ}
+
+def FullFlag.chart (W : FullFlag n) (r : Fin n) : Mat n :=
+  Quotient.lift (fun U => Geometry.chart U r)
+    (fun _ _ h => SamePhases.chart_eq h r) ((quotientEquiv n).symm W)
+
+@[simp] theorem flag_chart (U : Frame n) (r : Fin n) :
+    (flag U).chart r = chart U r := by
+  change ((quotientEquiv n) (Quotient.mk _ U)).chart r = _
+  rw [FullFlag.chart, Equiv.symm_apply_apply]
+  rfl
+
+end Geometry
+
+namespace Area
+
+variable {n : ℕ} {Ω : Type*} [m : MeasurableSpace Ω] {P : Measure Ω}
+    {ℱ : Filtration ℝ≥0 m} {U : ℝ → Ω → Frame n} {V : Frame n} {r : Fin n}
+
+/-- Coordinatewise Itô sums at every fixed time on the uniform partitions. -/
+def IsArea (P : Measure Ω) (r : Fin n) (Z : ℝ → Ω → Mat n) (A : ℝ → Ω → State n) : Prop :=
+  ∀ T, 0 ≤ T → ∀ j, TendstoInMeasure P (chartSum r j Z T) atTop (fun ω => A T ω j)
+
+theorem IsArea.unique {Z : ℝ → Ω → Mat n} {A B : ℝ → Ω → State n}
+    (h : IsArea P r Z A) (h' : IsArea P r Z B) {t : ℝ} (ht : 0 ≤ t) :
+    A t =ᵐ[P] B t := by
+  have he := ae_all_iff.mpr (fun j => tendstoInMeasure_ae_unique (h t ht j) (h' t ht j))
+  filter_upwards [he] with ω hω
+  ext j
+  exact hω j
+
+theorem meshSum_measurable (p : ContinuousFrame P ℱ U) {T : ℝ} (ht : 0 ≤ T)
+    {f : Mat n × Mat n → ℝ} (hf : Continuous f) (N : ℕ) :
+    Measurable (meshSum (view f) U T N) := by
+  have h (k : ℕ) : StronglyMeasurable (U (sample T N k)) :=
+    (frame_observed p _ (by unfold sample grid; positivity)).mono (ℱ.le _)
+  have hc : Continuous (Function.uncurry (view f)) :=
+    hf.comp ((continuous_subtypeVal.comp continuous_fst).prodMk
+      (continuous_subtypeVal.comp continuous_snd))
+  exact Finset.measurable_fun_sum _ fun k _ =>
+    (hc.comp_stronglyMeasurable ((h k).prodMk (h (k+1)))).measurable
+
+theorem horizontal_area [IsProbabilityMeasure P] (hn : 2 ≤ n) (hv : InChart V r)
+    (p : ContinuousFrame P ℱ U) (init : ∀ᵐ ω ∂P, U 0 ω = V)
+    (problem : MatrixProblem horizontalDir P ℱ U) :
+    IsArea P r (affine U r) (wind (rowPath U r)) := by
+  have H := problem.nonexit (fun X => horizontal_data X r) hn hv p.paths init
+  have hm (t : ℝ) (i j : Fin n) : Measurable fun ω => U t ω i j := by
+    rcases lt_or_ge t 0 with ht | ht
+    · exact p.negative t ht i j
+    · exact (p.entry ⟨t, ht⟩ i j).mono (ℱ.le _) le_rfl
+  intro T ht j
+  refine tendsto_of_agree ?_ (fun k => error_vanish p problem r j (scale_pos k) ht) ?_
+  · intro k N
+    have hw := wind_measurable (Z := rowPath U r) T (fun s _ i => hm s r i)
+    have hw' := (PiLp.continuous_apply 2 (fun _ : Fin n => ℝ) j).measurable.comp hw
+    exact measurableSet_eq_fun
+      (meshSum_measurable p ht (error_smooth r j (scale_pos k)).continuous N)
+      (hw'.sub (chartSum_measurable r j (fun s i l => (hm s i l).div (hm s r l)) T N))
+  · filter_upwards [p.paths,H] with ω hp hω
+    exact mesh_agree r j ω ht hp hω
+
+def flagCoordinates (W : ℝ → Ω → FullFlag n) (r : Fin n) (t : ℝ) (ω : Ω) : Mat n :=
+  (W t ω).chart r
+
+omit m in
+@[simp] theorem flagCoordinates_eq (U : ℝ → Ω → Frame n) (r : Fin n) :
+    flagCoordinates (fun t ω => flag (U t ω)) r = affine U r := by
+  funext t ω
+  exact flag_chart _ _
+
+theorem flag_area_limit (hn : 2 ≤ n) (hv : InChart V r)
+    (P : ProbabilityMeasure Ω) (p : ContinuousFrame P ℱ U)
+    (init : ∀ᵐ ω ∂(P : Measure Ω), U 0 ω = V) (problem : MatrixProblem horizontalDir P ℱ U)
+    {A : ℝ → Ω → State n}
+    (area : IsArea P r (flagCoordinates (fun t ω => flag (U t ω)) r) A) :
+    Tendsto (fun t => P.map (fun ω => t⁻¹ • A t ω)) atTop (𝓝 (limitLaw n)) := by
+  have ha : IsArea P r (affine U r) A := by
+    simpa using area
+  have hw := horizontal_area hn hv p init problem
+  refine (horizontal_matrix_limit hn hv P p init problem).congr' ?_
+  filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht
+  apply Subtype.ext
+  exact Measure.map_congr ((hw.unique ha ht).mono fun ω h => congrArg (t⁻¹ • ·) h)
+
+end Area
+end FlagAreas

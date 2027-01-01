@@ -149,3 +149,10 @@ import FlagAreas
 #print axioms FlagAreas.Geometry.matrix_limit
 #print axioms FlagAreas.Geometry.horizontal_matrix_limit
 #print axioms FlagAreas.Geometry.unitary_matrix_limit
+#print axioms FlagAreas.Area.Flat.vanish
+#print axioms FlagAreas.Area.leftStep_eq
+#print axioms FlagAreas.Area.error_vanish
+#print axioms FlagAreas.Area.mesh_agree
+#print axioms FlagAreas.Area.horizontal_area
+#print axioms FlagAreas.Area.IsArea.unique
+#print axioms FlagAreas.Area.flag_area_limit

@@ -16,7 +16,25 @@ $$
 
 ## What Lean proves so far
 
-**Main result.** [MatrixLimit.lean](FlagAreas/MatrixLimit.lean) proves
+**Stochastic area.** [Area/Main.lean](FlagAreas/Area/Main.lean) proves
+`horizontal_area` and `flag_area_limit`. Assume a continuous adapted
+unitary frame solves the horizontal matrix martingale problem and starts
+at a fixed frame with no zeros in row $r$. Project it to a full flag.
+At each fixed $T\ge0$, the left-endpoint sums in §4.1 converge in
+probability, coordinate by coordinate, to the continuous changes in
+argument of the entries in row $r$. Thus an area process exists and
+every version defined by these sums satisfies the joint Cauchy limit.
+The sums use the uniform partitions of $[0,T]$ and depend only on the flags.
+
+[Area/Sums.lean](FlagAreas/Area/Sums.lean) rewrites a single step using
+the inner product of successive unit columns. After a smooth cutoff, the
+difference between that step and the angle increment has zero first
+derivative along horizontal directions and zero total generator on the
+diagonal. [Area/Vanishing.lean](FlagAreas/Area/Vanishing.lean) controls
+the second moment of the stopped cumulative error. Almost sure non-exit
+allows removal of the cutoff.
+
+**Frame windings.** [MatrixLimit.lean](FlagAreas/MatrixLimit.lean) proves
 `horizontal_matrix_limit` and `unitary_matrix_limit`. Let $U$ be a
 continuous adapted unitary frame starting at a deterministic frame with
 no zero entries in row $r$. Assume the global matrix martingale problem
@@ -29,8 +47,8 @@ or a polar Itô formula.
 The [matrix martingale problem](FlagAreas/MatrixProblem.lean) tests
 globally $C^2$ complex functions of matrix entries with generator
 $\frac12\sum_H \frac{d^2}{ds^2}\big|_{s=0} F(U\exp(sH))$.
-The construction of a solution and identification of the horizontal
-winding with the chart stochastic integral remain open.
+Constructing a solution and identifying its projection with the
+intrinsic flag diffusion remain open.
 
 **From unitary frames.** [`MatrixProblem.nonexit`](FlagAreas/MatrixProblem.lean)
 proves that a continuous frame satisfying the horizontal or full matrix

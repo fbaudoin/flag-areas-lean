@@ -214,9 +214,15 @@ these steps for a manifold.
    proves the Dynkin equation for each bounded admissible test.
    [MatrixLimit.lean](../FlagAreas/MatrixLimit.lean) establishes weak
    convergence from only the global matrix problem and frame path assumptions.
-9. Define areas with the manuscript's sign (`def-theta`). Prove the
-   horizontal lift and joint generator (`skew product unitary`,
-   `horizontal Laplace`). Identify the noises with those in step 3.
+9. **Left-endpoint identification complete for horizontal solutions.**
+   [Area/Main.lean](../FlagAreas/Area/Main.lean) descends the chart to
+   full flags. It constructs a continuous version of the fixed-time
+   probability limits of uniform left sums with the sign in `def-theta`.
+   [Area/Horizontal.lean](../FlagAreas/Area/Horizontal.lean) proves
+   the local cancellation and [Area/Transfer.lean](../FlagAreas/Area/Transfer.lean)
+   removes the cutoff. Prove the symmetric-sum identification, construct
+   the horizontal lift from flag Brownian motion and identify the noises
+   with those in step 3.
 
 **Exit test.** Apply step 3 to the constructed process with only the
 paper's starting hypotheses. This is the first full area theorem.
