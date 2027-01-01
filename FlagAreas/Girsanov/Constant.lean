@@ -22,8 +22,6 @@ variable {B : Noise n Ω} {c : Rates n} [IsProbabilityMeasure P]
 
 variable {r : Fin n} {φ : Mat n → ℝ} {K : Coefficients n} {δ : ℝ}
 
-
-
 variable {F : Family n} {d : Rates n} {Y : Noise n Ω}
 
 variable {w : Frame n → Fin n → Fin n → ℝ}

@@ -22,8 +22,6 @@ variable {B : Noise n Ω} {c : Rates n} [IsProbabilityMeasure P]
 
 variable {r : Fin n} {φ : Mat n → ℝ} {K : Coefficients n} {δ : ℝ}
 
-
-
 variable {F : Family n} {d : Rates n} {Y : Noise n Ω}
 
 variable (r k : Fin n)
@@ -89,7 +87,6 @@ theorem logField_smooth (i j : Fin n) : Smooth r (logField r k i j) := by
     (eval_smooth r k).comp (contDiff_id.mul (contDiff_const (c := direction i j)))
   exact Complex.reCLM.contDiff.contDiffAt.comp V
     (div_smooth H.contDiffAt (eval_smooth r k).contDiffAt ((pivotProduct_ne r V).mp h k))
-
 
 def edgeLog : Coefficients n := fun i j V =>
   if i < j then (if j = k then ‖V r i‖ / ‖V r j‖ else 0) -

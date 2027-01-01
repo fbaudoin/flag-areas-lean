@@ -512,8 +512,16 @@ formula for all Borel sets and every horizon covering the observation times.
 with constant drift. [Log](../FlagAreas/Girsanov/Log.lean) proves
 the logarithmic radius equation in the rotated basis. [Tilt](../FlagAreas/Girsanov/Tilt.lean)
 computes the squared length of the upper triangular shift and identifies
-the likelihood as the corresponding stochastic exponential. Identification
-of the shifted Brownian law remains open.
+the likelihood as the corresponding stochastic exponential. [Exponential](../FlagAreas/Girsanov/Exponential.lean)
+computes the exact joint Fourier and likelihood identity on finite
+meshes, allowing unbounded predictable coefficients by Gaussian
+integration. [Limit](../FlagAreas/Girsanov/Limit.lean) passes to a
+subsequence and applies a complex version of Scheffé’s lemma using
+conservation of the likelihood on past events.
+[Brownian](../FlagAreas/Girsanov/Brownian.lean) identifies the resulting
+shifted drivers up to the chosen horizon by uniqueness of characteristic
+functions. The integrated shifts have adapted versions on the original
+filtration via limits of past sums.
 
 ## 6. Transfer to windings (§5)
 

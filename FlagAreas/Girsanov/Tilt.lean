@@ -23,8 +23,6 @@ variable {B : Noise n Ω} {c : Rates n} [IsProbabilityMeasure P]
 
 variable {r : Fin n} {φ : Mat n → ℝ} {K : Coefficients n} {δ : ℝ}
 
-
-
 variable {F : Family n} {d : Rates n} {Y : Noise n Ω}
 
 open Change
@@ -77,7 +75,6 @@ theorem variance (V : Frame n) (hv : InChart V r) :
   apply Finset.sum_congr rfl
   intro j _
   simp only [g,Finset.sum_sub_distrib,← Finset.sum_mul,← Finset.sum_div,simplex_erase (weights_sum V r)]
-
 
 def logWeight (V : Frame n) := ∑ k, |u k| * logRadius r k V
 
@@ -135,7 +132,6 @@ theorem shift_paths (h : Equations P ℱ r U Y (Driver.off n)) (p : ContinuousFr
   intro i t ht
   exact ((theta_smooth r u i.1 i.2 _ ((pivotProduct_ne r _).mpr (hx t ht))).continuousAt
     ).comp_continuousWithinAt (f := fun s => (U s x : Mat n)) ((continuous_subtypeVal.comp_continuousOn hc) t ht)
-
 
 def compensator (c : Rates n) (R : ℝ → Ω → Rotate.Vector n) (t : ℝ) (x : Ω) :=
   ∫ s in (0:ℝ)..t, Rotate.rate c (R s x)

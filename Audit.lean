@@ -644,3 +644,10 @@ import FlagAreas
 #print axioms FlagAreas.Girsanov.variance
 #print axioms FlagAreas.Girsanov.mart_limit
 #print axioms FlagAreas.Girsanov.likelihood_exp
+#print axioms FlagAreas.Girsanov.factor_integral
+#print axioms FlagAreas.Girsanov.mean
+#print axioms FlagAreas.Girsanov.scheffe
+#print axioms FlagAreas.Girsanov.limit
+#print axioms FlagAreas.Girsanov.mart_interval
+#print axioms FlagAreas.Girsanov.characteristic
+#print axioms FlagAreas.Girsanov.brownian

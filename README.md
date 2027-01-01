@@ -122,6 +122,11 @@ proves the stochastic integral equation for $\log |U_{rj}|$ with drift
 $-(n-1)$ in the horizontal model. [Tilt](FlagAreas/Girsanov/Tilt.lean)
 identifies the likelihood as the exponential of the weighted sum of
 these compensated increments minus half the integrated squared shift.
+[Girsanov.brownian](FlagAreas/Girsanov/Brownian.lean) proves that
+subtracting the time integral of this shift from the upper triangular
+drivers gives Brownian motion under the tilted law through any fixed
+horizon. The lower triangular drivers are unchanged. The joint
+increment law holds on every event in the original past filtration.
 
 **Horizontal area.** [Area/Partitions.lean](FlagAreas/Area/Partitions.lean)
 specializes the result to horizontal frames in `horizontal_partition_limit`.
