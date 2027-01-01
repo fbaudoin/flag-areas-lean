@@ -113,3 +113,4 @@ public import FlagAreas.Projective.Column
 public import FlagAreas.Projective.Support
 public import FlagAreas.Doob.Markov
 public import FlagAreas.Doob.Composition
+public import FlagAreas.Doob.Half

@@ -1314,6 +1314,14 @@ the lifted law and uses the radial Fourier composition theorem. This gives
 the identity even for coincident endpoints, where an equality of measures
 alone would leave the density unspecified.
 
+## Pinned histories through the midpoint
+
+`Doob.first` disintegrates the squared midpoint density against the two
+conditionally independent halves. One factor recovers the original path
+measure and the other is the heat density of the remaining return. By
+`Doob.backward`, the identity holds for any measurable position history
+up to a time in the first half, including the midpoint (`Doob.early`).
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

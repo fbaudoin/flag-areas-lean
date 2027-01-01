@@ -875,3 +875,6 @@ import FlagAreas
 #print axioms FlagAreas.Doob.symmetric
 #print axioms FlagAreas.Doob.convolution
 #print axioms FlagAreas.Doob.backward
+#print axioms FlagAreas.Doob.disintegrate
+#print axioms FlagAreas.Doob.first
+#print axioms FlagAreas.Doob.early

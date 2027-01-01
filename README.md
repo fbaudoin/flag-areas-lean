@@ -585,6 +585,10 @@ The Berger transition law is a measurable Markov kernel on the regular sphere.
 regular endpoints for unequal positive times. `Doob.backward` propagates a
 fixed terminal heat density on every event in the observed past.
 
+For any observation time through the midpoint, `Doob.early` proves that
+the pinned loop history has the ordinary Berger path law weighted by the
+remaining return density divided by the full diagonal density.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |
