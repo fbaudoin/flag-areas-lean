@@ -336,6 +336,11 @@ This includes observations on both sides of the joining time.
 probabilities to any realization with these histories and the prescribed
 return point.
 
+[Positive.sector](FlagAreas/Positive/Main.lean) proves that every integer
+winding vector has strictly positive loop probability. The lifted winding
+density is strictly positive at every displacement for all regular radial
+endpoints, positive times and nonzero Berger speeds.
+
 **Spherical volume.** [Surface.sphere](FlagAreas/Surface/Main.lean)
 expresses the winding probabilities as the ratio in §5, using the
 diagonal value of a transition density against normalized spherical

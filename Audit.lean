@@ -893,3 +893,11 @@ import FlagAreas
 #print axioms FlagAreas.Doob.unique
 #print axioms FlagAreas.Doob.read_eq
 #print axioms FlagAreas.Doob.winding
+#print axioms FlagAreas.Positive.entire
+#print axioms FlagAreas.Positive.analytic
+#print axioms FlagAreas.Positive.frequent
+#print axioms FlagAreas.Positive.product_pos
+#print axioms FlagAreas.Positive.turns_pos
+#print axioms FlagAreas.Positive.sector
+#print axioms FlagAreas.Positive.heat_pos
+#print axioms FlagAreas.Positive.pdf_pos

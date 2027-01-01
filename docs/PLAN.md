@@ -1349,6 +1349,17 @@ replace every observation at or after the horizon with the fixed endpoint.
 mesh formula. Thus `Doob.winding` does not assume that the given realization
 was sampled by conditional halves.
 
+## Strict positivity of all winding sectors
+
+`Positive.entire` extends the Fourier integral along any line through zero
+to an entire function of one complex variable. Gaussian decay supplies an
+integrable bound for the derivative on each disk. Its real part on the real
+line is analytic and positive at zero, so every neighborhood of a target
+displacement contains a positive value. The covering semigroup then
+integrates a product positive on an open set. `Positive.pdf_pos`,
+`Positive.heat_pos` and `Positive.sector` give strict positivity for the
+lift, the wrapped kernel and each winding probability.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
