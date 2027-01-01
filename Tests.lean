@@ -29,3 +29,12 @@ example : rate ![(1 : ℝ), 1] = 4 := by
 
 example : rate ![(1 : ℝ), -1] = 2 := by
   norm_num [rate, crossTerm, Fin.sum_univ_two, Finset.univ_fin2]
+
+-- In the round case a common frequency cancels the angular correction.
+example : quadratic (berger 1) ![(1 : ℝ), 1] = 0 := by
+  rw [quadratic_berger]
+  norm_num [Fin.sum_univ_two]
+
+example : quadratic (berger 1) ![(1 : ℝ), -1] = 2 := by
+  rw [quadratic_berger]
+  norm_num [Fin.sum_univ_two]

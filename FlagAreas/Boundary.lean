@@ -82,22 +82,30 @@ theorem deficit_tendsto {P : Measure Ω} [IsProbabilityMeasure P]
       simp
     _ < ε := (add_lt_add hprob hcut).trans_eq (add_halves ε)
 
-/-- The area limit for any pair of processes satisfying the integrated
-identity and boundary control. X is already divided by time. -/
-theorem tendsto_limitLaw_of_boundary (hn : 2 ≤ n) {x : Fin n → ℝ} (hx : ∀ j, 0 < x j)
+/-- Transfer a limit of weighted transforms to weak convergence. -/
+theorem tendsto_limitLaw_of_weighted_tendsto (hn : 2 ≤ n)
     (P : ProbabilityMeasure Ω) (X : ℝ → Ω → State n) (Y : ℝ → Ω → Fin n → ℝ)
     (hX : ∀ t, Measurable (X t)) (hY : ∀ t j, Measurable fun ω => Y t ω j)
     (box : ∀ t, 0 < t → ∀ᵐ ω ∂(P : Measure Ω), ∀ j, Y t ω j ∈ Icc (0 : ℝ) 1)
     (avoid : AvoidsBoundary P Y)
-    (identity : ∀ (u : State n) (t : ℝ), 0 < t →
-      (∫ ω, (terminalWeight u t (Y t ω) : ℂ) *
-        Complex.exp (↑(inner ℝ (X t ω) u) * Complex.I) ∂(P : Measure Ω)) = (weightedRhs x u t : ℂ)) :
+    (lim : ∀ u : State n, Tendsto (fun t =>
+      ∫ ω, (terminalWeight u t (Y t ω) : ℂ) *
+        Complex.exp (↑(inner ℝ (X t ω) u) * Complex.I) ∂P)
+      atTop (𝓝 (limitValue u : ℂ))) :
     Tendsto (fun t => P.map (X t)) atTop (𝓝 (limitLaw n)) := by
-  refine tendsto_limitLaw_of_weighted hn hx _ fun u =>
-    ⟨_, ?_, deficit_tendsto hY box avoid u⟩
-  filter_upwards [eventually_gt_atTop (0 : ℝ)] with t ht
-  rw [← identity u t ht, charFun_apply, ProbabilityMeasure.toMeasure_map,
-    integral_map (hX t).aemeasurable (by fun_prop)]
+  refine tendsto_iff_seq_tendsto.mpr fun times ht => ?_
+  refine ProbabilityMeasure.tendsto_iff_tendsto_charFun.mpr fun u => ?_
+  rw [charFun_limitLaw hn]
+  apply ((lim u).comp ht).congr_dist
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
+    ((deficit_tendsto hY box avoid u).comp ht) (Eventually.of_forall fun _ => dist_nonneg)
+  filter_upwards [ht.eventually (eventually_gt_atTop 0)] with i hi
+  let t := times i
+  have ht : 0 < t := hi
+  simp only [Function.comp_apply, charFun_apply, ProbabilityMeasure.toMeasure_map,
+    integral_map (hX (times i)).aemeasurable (by fun_prop :
+      AEStronglyMeasurable (fun x : State n => Complex.exp (↑(inner ℝ x u) * Complex.I))
+        ((P : Measure Ω).map (X (times i))))]
   let w (ω : Ω) := terminalWeight u t (Y t ω)
   let z (ω : Ω) := Complex.exp (↑(inner ℝ (X t ω) u) * Complex.I)
   have hz : Measurable z := by unfold z; fun_prop
@@ -117,5 +125,22 @@ theorem tendsto_limitLaw_of_boundary (hn : 2 ≤ n) {x : Fin n → ℝ} (hx : �
   filter_upwards [hw01] with ω h
   rw [norm_mul, hu, mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg h.1]
   exact h.2
+
+/-- The area limit for any pair of processes satisfying the integrated
+identity and boundary control. X is already divided by time. -/
+theorem tendsto_limitLaw_of_boundary (hn : 2 ≤ n) {x : Fin n → ℝ} (hx : ∀ j, 0 < x j)
+    (P : ProbabilityMeasure Ω) (X : ℝ → Ω → State n) (Y : ℝ → Ω → Fin n → ℝ)
+    (hX : ∀ t, Measurable (X t)) (hY : ∀ t j, Measurable fun ω => Y t ω j)
+    (box : ∀ t, 0 < t → ∀ᵐ ω ∂(P : Measure Ω), ∀ j, Y t ω j ∈ Icc (0 : ℝ) 1)
+    (avoid : AvoidsBoundary P Y)
+    (identity : ∀ (u : State n) (t : ℝ), 0 < t →
+      (∫ ω, (terminalWeight u t (Y t ω) : ℂ) *
+        Complex.exp (↑(inner ℝ (X t ω) u) * Complex.I) ∂(P : Measure Ω)) = (weightedRhs x u t : ℂ)) :
+    Tendsto (fun t => P.map (X t)) atTop (𝓝 (limitLaw n)) := by
+  refine tendsto_limitLaw_of_weighted_tendsto hn P X Y hX hY box avoid fun u => ?_
+  apply (Complex.continuous_ofReal.continuousAt.tendsto.comp
+    (weightedRhs_tendsto hx u)).congr'
+  filter_upwards [eventually_gt_atTop (0 : ℝ)] with t ht
+  exact (identity u t ht).symm
 
 end FlagAreas

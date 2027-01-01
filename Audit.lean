@@ -43,3 +43,10 @@ import FlagAreas
 #print axioms FlagAreas.radial_nonexit
 #print axioms FlagAreas.JointProblem.interior
 #print axioms FlagAreas.area_limit_of_closed_paths
+#print axioms FlagAreas.eigen_expectation
+#print axioms FlagAreas.tendsto_limitLaw_of_weighted_tendsto
+#print axioms FlagAreas.angular_mode
+#print axioms FlagAreas.quadratic_berger
+#print axioms FlagAreas.AngularProblem.weighted
+#print axioms FlagAreas.angular_limit
+#print axioms FlagAreas.winding_limit

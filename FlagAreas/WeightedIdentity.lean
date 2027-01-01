@@ -37,32 +37,46 @@ def ModeEquation (P : Measure Ω) (Y : ℝ → Ω → Coord n) (A : ℝ → Ω �
     HasDerivWithinAt (fun r => ∫ ω, mode v (Y r ω) (A r ω) ∂P)
       (∫ ω, jointGenerator (mode v) (Y s ω) (A s ω) ∂P) (Ici 0) s
 
+/-- Expectation of an eigenmode with deterministic starting angle. -/
+theorem eigen_expectation {P : Measure Ω} [IsProbabilityMeasure P]
+    {Y : ℝ → Ω → Coord n} {A : ℝ → Ω → State n} {x : Coord n} {a : State n}
+    (init : ∀ᵐ ω ∂P, Y 0 ω = x ∧ A 0 ω = a)
+    (pos : ∀ s, 0 ≤ s → ∀ᵐ ω ∂P, ∀ j, 0 < Y s ω j)
+    (v : Coord n) (G : Coord n → Coord n → ℂ) (b : ℝ)
+    (eig : ∀ y z, (∀ j, 0 < y j) → G y z = mode v y z * ↑(-b))
+    (eqn : ∀ s : ℝ, 0 ≤ s →
+      HasDerivWithinAt (fun r => ∫ ω, mode v (Y r ω) (A r ω) ∂P)
+        (∫ ω, G (Y s ω) (A s ω) ∂P) (Ici 0) s)
+    (t : ℝ) (ht : 0 < t) :
+    (∫ ω, mode v (Y t ω) (A t ω) ∂P) = mode v x a * ↑(Real.exp (-b * t)) := by
+  let f (s : ℝ) := ∫ ω, mode v (Y s ω) (A s ω) ∂P
+  have D (s : ℝ) (hs : s ∈ Ici (0 : ℝ)) :
+      HasDerivWithinAt f (f s * ↑(-b)) (Ici 0) s := by
+    have h := eqn s hs
+    have he : (∫ ω, G (Y s ω) (A s ω) ∂P) = f s * ↑(-b) := by
+      unfold f
+      rw [← integral_mul_const]
+      exact integral_congr_ae ((pos s hs).mono fun ω hω => eig _ _ hω)
+    rwa [he] at h
+  have H : f 0 = mode v x a := by
+    unfold f
+    calc
+      _ = ∫ _ω, mode v x a ∂P := by
+        apply integral_congr_ae
+        filter_upwards [init] with ω h
+        simp [h.1, h.2]
+      _ = _ := by simp
+  exact (solve_decay f (b) D t ht).trans (by rw [H])
+
 theorem mode_expectation {P : Measure Ω} [IsProbabilityMeasure P]
     {Y : ℝ → Ω → Coord n} {A : ℝ → Ω → State n} {x : Coord n}
     (init : ∀ᵐ ω ∂P, Y 0 ω = x ∧ A 0 ω = 0)
     (pos : ∀ s, 0 ≤ s → ∀ᵐ ω ∂P, ∀ j, 0 < Y s ω j)
     (eqn : ModeEquation P Y A) (v : Coord n) (t : ℝ) (ht : 0 < t) :
     (∫ ω, mode v (Y t ω) (A t ω) ∂P) = mode v x 0 * ↑(Real.exp (-rate v * t)) := by
-  let f (s : ℝ) := ∫ ω, mode v (Y s ω) (A s ω) ∂P
-  have D (s : ℝ) (hs : s ∈ Ici (0 : ℝ)) :
-      HasDerivWithinAt f (f s * ↑(-rate v)) (Ici 0) s := by
-    have h := eqn v s hs
-    have he : (∫ ω, jointGenerator (mode v) (Y s ω) (A s ω) ∂P) = f s * ↑(-rate v) := by
-      unfold f
-      rw [← integral_mul_const]
-      exact integral_congr_ae ((pos s hs).mono fun ω hω => jointGenerator_mode v _ _ hω)
-    rwa [he] at h
-  have H : f 0 = mode v x 0 := by
-    unfold f
-    calc
-      _ = ∫ _ω, mode v x 0 ∂P := by
-        apply integral_congr_ae
-        filter_upwards [init] with ω h
-        simp [h.1, h.2]
-      _ = _ := by simp
-  exact (solve_decay f (rate v) D t ht).trans (by rw [H])
+  exact eigen_expectation init pos v _ _ (jointGenerator_mode v) (eqn v) t ht
 
-private theorem scaling (u : Coord n) {t : ℝ} (ht : 0 < t) :
+theorem scaling (u : Coord n) {t : ℝ} (ht : 0 < t) :
     -rate (fun j => u j / t) * t =
       -((n : ℝ) - 1) * (∑ j, |u j|) - crossTerm u / 2 / t := by
   have h : crossTerm (fun j => u j / t) = crossTerm u / (t * t) := by
@@ -73,7 +87,7 @@ private theorem scaling (u : Coord n) {t : ℝ} (ht : 0 < t) :
   field_simp
   ring
 
-private theorem mode_scaled (u a : State n) (x : Coord n) (hx : ∀ j, 0 < x j)
+theorem mode_scaled (u a : State n) (x : Coord n) (hx : ∀ j, 0 < x j)
     {t : ℝ} (ht : 0 < t) :
     mode (fun j => u j / t) x a = (terminalWeight u t x : ℂ) *
       cexp (↑(inner ℝ (t⁻¹ • a) u) * I) := by

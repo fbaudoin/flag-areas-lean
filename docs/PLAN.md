@@ -156,12 +156,21 @@ alone cannot justify evaluation at a fixed endpoint.
 
 ## 6. Transfer to windings (§5)
 
-Prove the last-row projection at Berger parameter $\sqrt2$ and the
-independent common rotation (`Representation BM sphere`, `common-rotation`).
-Derive `winding-transform`, integrate out the endpoint and specialize to
-$u/t$. Use `winding_tendsto` for increments, remove the fixed initial phase
-and conclude `limit simul wind` for every $\mu>0$, including the round
-sphere. Track the Euclidean time change and the loop winding formula as
+**Generator-level limit complete.** [Angular.lean](../FlagAreas/Angular.lean)
+adds $\sum_{j,k}B_{jk}\partial_{a_j a_k}$ to the joint generator.
+The eigenvalue changes by $-Q_B(v)$, where $Q_B(v)=\sum_{j,k}B_{jk}v_jv_k$.
+[Winding.lean](../FlagAreas/Winding.lean) solves the resulting expectation
+equation. After rescaling, the new factor $\exp(-Q_B(u)/t)$ and the phase
+from a fixed starting angle both converge to one. In particular, for
+$B_{jk}=\mathbf{1}_{j=k}+(\mu^2-2)/2$ this gives the Berger correction in
+`winding-transform`. This argument does not require independence of the
+angular and radial coordinates or existence for arbitrary $B$.
+
+**Geometry still open.** Prove the last-row projection at Berger parameter
+$\sqrt2$ and the independent common rotation (`Representation BM sphere`,
+`common-rotation`). Check the generator of the lifted arguments and identify
+the process in `winding_limit`. The finite-time conditional transform given
+a radial endpoint still needs a proof. Track the Euclidean time change and the loop winding formula as
 separate extensions. The bridge formula needs a fixed-endpoint lift argument.
 
 ## Review standard

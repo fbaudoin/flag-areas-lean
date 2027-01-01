@@ -31,6 +31,14 @@ proves the differential expectation equations, weighted identity and
 large-time boundary estimate. The construction of the flag process
 and the proof that it satisfies these hypotheses remain open.
 
+**Winding extension.** [`angular_limit`](FlagAreas/Winding.lean) allows
+arbitrary deterministic starting angles and a fixed matrix of corrections
+to the angular second derivatives. [`winding_limit`](FlagAreas/Winding.lean)
+specializes this theorem to the Berger coefficients, including the round
+case. It assumes that the angular and radial processes solve the indicated
+martingale problem. Identifying that problem with sphere Brownian motion
+is still required.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |
@@ -48,6 +56,8 @@ and the proof that it satisfies these hypotheses remain open.
 | [JointProblem](FlagAreas/JointProblem.lean) | Obtains both test families from one martingale problem. | Used for the interior limit. |
 | [Maximal](FlagAreas/Maximal.lean) | Proves a maximal inequality for localized martingale tests on a finite horizon. | Applied to a logarithmic barrier. |
 | [NonExit](FlagAreas/NonExit.lean) | Rules out boundary hits and gives the limit from closed-box paths. | Establish the joint problem for the constructed process. |
+| [Angular](FlagAreas/Angular.lean) | Computes the perturbed eigenvalue and the Berger correction. | Complete. |
+| [Winding](FlagAreas/Winding.lean) | Transfers the Cauchy limit to the angular generator family. | Derive the generator for geometric windings. |
 
 ## Build and check
 

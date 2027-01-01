@@ -64,9 +64,12 @@ theorem mode_norm_le (v y a : Coord n) (hy : ∀ j, y j ∈ Ioc (0 : ℝ) 1) :
   exact (Finset.prod_le_prod₀ (fun j _ => hn j) (g := fun _ => (1 : ℝ))
     (fun j _ => Real.rpow_le_one (hy j).1.le (hy j).2 (by positivity))).trans_eq (by simp)
 
-theorem InteriorPaths.mode_test (p : InteriorPaths P Y A) (v : Coord n) :
+/-- The eigenvalue need only be finite for a fixed frequency. -/
+theorem InteriorPaths.eigen_test (p : InteriorPaths P Y A) (v : Coord n)
+    (G : Coord n → Coord n → ℂ) (b : ℝ)
+    (eig : ∀ x a, (∀ j, 0 < x j) → G x a = mode v x a * ↑(-b)) :
     BoundedTest P (fun t ω => mode v (Y t ω) (A t ω))
-      (fun t ω => jointGenerator (mode v) (Y t ω) (A t ω)) := by
+      (fun t ω => G (Y t ω) (A t ω)) := by
   have hm (t : ℝ) : Measurable fun ω => mode v (Y t ω) (A t ω) := by
     have hr := p.radial t
     have ha := p.angle t
@@ -74,9 +77,9 @@ theorem InteriorPaths.mode_test (p : InteriorPaths P Y A) (v : Coord n) :
     fun_prop
   refine ⟨fun t _ => (hm t).aestronglyMeasurable, ?_, ?_, ?_⟩
   · intro t ht
-    apply ((hm t).mul (measurable_const (a := ((-rate v : ℝ) : ℂ)))).aestronglyMeasurable.congr
+    apply ((hm t).mul (measurable_const (a := ((-b : ℝ) : ℂ)))).aestronglyMeasurable.congr
     filter_upwards [p.paths] with ω h
-    exact (jointGenerator_mode v _ _ (fun j => (h.2.2 t ht j).1)).symm
+    exact (eig _ _ (fun j => (h.2.2 t ht j).1)).symm
   · filter_upwards [p.paths] with ω h
     have hc : ContinuousOn (fun t => mode v (Y t ω) (A t ω)) (Ici 0) := by
       have hl (j : Fin n) := (h.1 j).log (fun t ht => (h.2.2 t ht j).1.ne')
@@ -84,14 +87,19 @@ theorem InteriorPaths.mode_test (p : InteriorPaths P Y A) (v : Coord n) :
       unfold mode
       fun_prop
     exact (hc.mul continuousOn_const).congr fun t ht =>
-      jointGenerator_mode v _ _ (fun j => (h.2.2 t ht j).1)
-  · refine ⟨max 1 ‖(-rate v : ℝ)‖, le_trans zero_le_one (le_max_left _ _), ?_⟩
+      eig _ _ (fun j => (h.2.2 t ht j).1)
+  · refine ⟨max 1 ‖(-b : ℝ)‖, le_trans zero_le_one (le_max_left _ _), ?_⟩
     filter_upwards [p.paths] with ω h
     intro t ht
     have H := mode_norm_le v _ (A t ω) (h.2.2 t ht)
     refine ⟨H.trans (le_max_left _ _), ?_⟩
-    rw [jointGenerator_mode _ _ _ (fun j => (h.2.2 t ht j).1), norm_mul, Complex.norm_real]
+    rw [eig _ _ (fun j => (h.2.2 t ht j).1), norm_mul, Complex.norm_real]
     exact (mul_le_of_le_one_left (norm_nonneg _) H).trans (le_max_right _ _)
+
+theorem InteriorPaths.mode_test (p : InteriorPaths P Y A) (v : Coord n) :
+    BoundedTest P (fun t ω => mode v (Y t ω) (A t ω))
+      (fun t ω => jointGenerator (mode v) (Y t ω) (A t ω)) := by
+  exact p.eigen_test v _ _ (jointGenerator_mode v)
 
 theorem AreaTests.modeEquation [IsProbabilityMeasure P] (tests : AreaTests P ℱ Y A)
     (p : InteriorPaths P Y A) : ModeEquation P Y A :=
