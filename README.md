@@ -536,6 +536,11 @@ increment transform only through the starting weights.
 Cauchy limit for future increments under conditioning on any event of
 positive probability in the starting filtration.
 
+**Connection form.** [Bundle](FlagAreas/Bundle/Vertical.lean) proves
+the covering property and period lattice of the cylindrical coordinates,
+the three connection identities of §4.1, the vertical metric and the
+decomposition of the connection in an affine chart.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

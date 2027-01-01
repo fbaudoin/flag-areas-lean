@@ -779,3 +779,16 @@ import FlagAreas
 #print axioms FlagAreas.TwoPoint.past
 #print axioms FlagAreas.TwoPoint.area_limit
 #print axioms FlagAreas.TwoPoint.limit_given_past
+#print axioms FlagAreas.Bundle.covering
+#print axioms FlagAreas.Bundle.cover_eq
+#print axioms FlagAreas.Bundle.form
+#print axioms FlagAreas.Bundle.invariant
+#print axioms FlagAreas.Bundle.angular
+#print axioms FlagAreas.Bundle.kernel
+#print axioms FlagAreas.Bundle.left_step
+#print axioms FlagAreas.Bundle.decomposition
+#print axioms FlagAreas.Bundle.chart_deriv
+#print axioms FlagAreas.Bundle.angle_deriv
+#print axioms FlagAreas.Bundle.axes_metric
+#print axioms FlagAreas.Bundle.angle_metric
+#print axioms FlagAreas.Bundle.vertical

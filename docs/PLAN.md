@@ -1216,6 +1216,17 @@ join of two σ-fields. [Past](../FlagAreas/TwoPoint/Past.lean) applies
 this to the past and final radial vector. [Stable](../FlagAreas/TwoPoint/Stable.lean)
 applies the random-start limit under each conditional law.
 
+[Cover](../FlagAreas/Bundle/Cover.lean) obtains the covering map from
+the product of the angle coverings and identifies every fiber.
+[Connection](../FlagAreas/Bundle/Connection.lean) defines the one-form
+on ambient matrices, checks torus invariance and computes its value on
+each vertical generator and its kernel on skew directions.
+[Pullback](../FlagAreas/Bundle/Pullback.lean) differentiates the chart
+and pivot angle along curves, proving that the area step evaluates the
+negative of the base form on the chord. [Vertical](../FlagAreas/Bundle/Vertical.lean)
+identifies the kernel of the chart differential and the metric of the
+angular directions.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
