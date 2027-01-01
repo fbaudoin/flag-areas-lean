@@ -217,12 +217,13 @@ these steps for a manifold.
 9. **Area identification complete for horizontal solutions.**
    [Area/Main.lean](../FlagAreas/Area/Main.lean) descends the chart to
    full flags. It constructs a continuous version of the fixed-time
-   probability limits of uniform left sums with the sign in `def-theta`.
+   probability limits of left sums with the sign in `def-theta`.
    [Area/Horizontal.lean](../FlagAreas/Area/Horizontal.lean) proves
    the local cancellation and [Area/Transfer.lean](../FlagAreas/Area/Transfer.lean)
    removes the cutoff. The same proof covers symmetric sums by allowing
    any fixed linear combination of endpoint evaluations with weights
-   summing to one. The next steps are to construct
+   summing to one. [Mesh.lean](../FlagAreas/Area/Mesh.lean) allows
+   arbitrary deterministic partitions with vanishing mesh. The next steps are to construct
    the horizontal lift from flag Brownian motion and identify the noises
    with those in step 3.
 

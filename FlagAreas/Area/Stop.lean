@@ -80,25 +80,25 @@ theorem stop_square (u : ℕ → ℝ) (N : ℕ) :
 variable {Ω S : Type*} [m : MeasurableSpace Ω] {ℱ : Filtration ℝ≥0 m}
     {U : ℝ → Ω → S} {T : ℝ} {F : S → S → ℝ}
 
-def increments (F : S → S → ℝ) (U : ℝ → Ω → S) (T : ℝ) (N : ℕ) (ω : Ω) (j : ℕ) :=
-  F (U (sample T N j) ω) (U (sample T N (j+1)) ω)
+def increments (F : S → S → ℝ) (U : ℝ → Ω → S) {T : ℝ} (M : Mesh T) (N : ℕ) (ω : Ω) (j : ℕ) :=
+  F (U (M.time N j) ω) (U (M.time N (j+1)) ω)
 
-def stopped (F : S → S → ℝ) (U : ℝ → Ω → S) (T : ℝ) (N j : ℕ) (ω : Ω) :=
-  stop (increments F U T N ω) j
+def stopped (F : S → S → ℝ) (U : ℝ → Ω → S) {T : ℝ} (M : Mesh T) (N j : ℕ) (ω : Ω) :=
+  stop (increments F U M N ω) j
 
-theorem stopped_measurable [MetricSpace S] (ht : 0 ≤ T)
+theorem stopped_measurable [MetricSpace S] (M : Mesh T) (ht : 0 ≤ T)
     (hu : ∀ t, 0 ≤ t → StronglyMeasurable[ℱ t.toNNReal] (U t))
     (hf : Continuous (Function.uncurry F)) (N j : ℕ) :
-    Measurable[ℱ (sample T N j).toNNReal] (stopped F U T N j) := by
+    Measurable[ℱ (M.time N j).toNNReal] (stopped F U M N j) := by
   induction j with
   | zero => exact measurable_const
   | succ j ih =>
-    have hst := ℱ.mono (Real.toNNReal_mono (sample_mono ht N j))
-    have h0 (k : ℕ) : 0 ≤ sample T N k := by unfold sample grid; positivity
+    have hst := ℱ.mono (Real.toNNReal_mono (M.step ht N j))
+    have h0 (k : ℕ) : 0 ≤ M.time N k := M.nonneg ht _ _
     have hs := (hu _ (h0 j)).mono hst
     have he := hu _ (h0 (j+1))
     have hm := ih.mono hst le_rfl
-    let _ := ℱ (sample T N (j+1)).toNNReal
+    let _ := ℱ (M.time N (j+1)).toNNReal
     exact hm.add (Measurable.ite (measurableSet_le (continuous_abs.measurable.comp hm) measurable_const)
       (hf.comp_stronglyMeasurable (hs.prodMk he)).measurable measurable_const)
 

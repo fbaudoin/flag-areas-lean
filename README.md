@@ -24,7 +24,11 @@ At each fixed $T\ge0$, the left-endpoint sums in §4.1 converge in
 probability, coordinate by coordinate, to the continuous changes in
 argument of the entries in row $r$. Thus an area process exists and
 every version defined by these sums satisfies the joint Cauchy limit.
-The sums use the uniform partitions of $[0,T]$ and depend only on the flags.
+The sums depend only on the flags.
+[`horizontal_partition_area`](FlagAreas/Area/Main.lean) works along
+any deterministic sequence of partitions of $[0,T]$ whose mesh tends
+to zero. They need not be nested. Uniform partitions alone suffice for
+the uniqueness and limit theorem.
 
 **Itô and Stratonovich sums.** `horizontal_endpoint_area` allows any
 fixed real weight $a$ on the right endpoint and $1-a$ on the left.

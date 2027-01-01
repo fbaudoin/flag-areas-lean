@@ -42,10 +42,10 @@ theorem error_drift (r j : Fin n) {δ : ℝ} (hd : 0 < δ) (V : Frame n) (c : Co
 theorem error_vanish {Ω : Type*} [m : MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {ℱ : Filtration ℝ≥0 m} {U : ℝ → Ω → Frame n}
     (p : ContinuousFrame P ℱ U) (problem : MatrixProblem horizontalDir P ℱ U)
-    (r j : Fin n) {δ : ℝ} (hd : 0 < δ) {T : ℝ} (ht : 0 ≤ T) :
-    TendstoInMeasure P (meshSum (view (error a r j δ hd)) U T) atTop (fun _ => 0) := by
+    (r j : Fin n) {δ : ℝ} (hd : 0 < δ) {T : ℝ} (M : Mesh T) (ht : 0 ≤ T) :
+    TendstoInMeasure P (meshSum (view (error a r j δ hd)) U M) atTop (fun _ => 0) := by
   have h := matrix_flat (error_smooth a r j hd) (error_self a r j hd) (error_drift a r j hd) p problem
   have hc : CompactSpace (Frame n) := inferInstance
-  exact @Flat.vanish (Frame n) Ω _ hc _ P _ ℱ U T _ _ h ht
+  exact @Flat.vanish (Frame n) Ω _ hc _ P _ ℱ U T _ _ h M ht
 
 end FlagAreas.Area

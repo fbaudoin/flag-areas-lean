@@ -159,3 +159,5 @@ import FlagAreas
 #print axioms FlagAreas.Area.endpointStep_eq
 #print axioms FlagAreas.Area.horizontal_endpoint_area
 #print axioms FlagAreas.Area.ito_iff_symmetric
+#print axioms FlagAreas.Area.horizontal_partition_area
+#print axioms FlagAreas.Area.Mesh.angle_eventually

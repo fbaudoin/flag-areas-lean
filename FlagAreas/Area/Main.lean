@@ -51,36 +51,44 @@ theorem IsArea.unique {Z : ℝ → Ω → Mat n} {A B : ℝ → Ω → State n}
   ext j
   exact hω j
 
-theorem meshSum_measurable (p : ContinuousFrame P ℱ U) {T : ℝ} (ht : 0 ≤ T)
+theorem meshSum_measurable (p : ContinuousFrame P ℱ U) {T : ℝ} (M : Mesh T) (ht : 0 ≤ T)
     {f : Mat n × Mat n → ℝ} (hf : Continuous f) (N : ℕ) :
-    Measurable (meshSum (view f) U T N) := by
-  have h (k : ℕ) : StronglyMeasurable (U (sample T N k)) :=
-    (frame_observed p _ (by unfold sample grid; positivity)).mono (ℱ.le _)
+    Measurable (meshSum (view f) U M N) := by
+  have h (k : ℕ) : StronglyMeasurable (U (M.time N k)) :=
+    (frame_observed p _ (M.nonneg ht N k)).mono (ℱ.le _)
   have hc : Continuous (Function.uncurry (view f)) :=
     hf.comp ((continuous_subtypeVal.comp continuous_fst).prodMk
       (continuous_subtypeVal.comp continuous_snd))
   exact Finset.measurable_fun_sum _ fun k _ =>
     (hc.comp_stronglyMeasurable ((h k).prodMk (h (k+1)))).measurable
 
-theorem horizontal_endpoint_area (a : ℝ) [IsProbabilityMeasure P] (hn : 2 ≤ n) (hv : InChart V r)
+theorem horizontal_partition_area (a : ℝ) [IsProbabilityMeasure P] (hn : 2 ≤ n) (hv : InChart V r)
     (p : ContinuousFrame P ℱ U) (init : ∀ᵐ ω ∂P, U 0 ω = V)
     (problem : MatrixProblem horizontalDir P ℱ U) :
-    IsEndpointArea a P r (affine U r) (wind (rowPath U r)) := by
+    ∀ T, 0 ≤ T → ∀ (M : Mesh T) j,
+      TendstoInMeasure P (partitionSum a r j (affine U r) M) atTop
+        (fun ω => wind (rowPath U r) T ω j) := by
   have H := problem.nonexit (fun X => horizontal_data X r) hn hv p.paths init
   have hm (t : ℝ) (i j : Fin n) : Measurable fun ω => U t ω i j := by
     rcases lt_or_ge t 0 with ht | ht
     · exact p.negative t ht i j
     · exact (p.entry ⟨t, ht⟩ i j).mono (ℱ.le _) le_rfl
-  intro T ht j
-  refine tendsto_of_agree ?_ (fun k => error_vanish a p problem r j (scale_pos k) ht) ?_
+  intro T ht M j
+  refine tendsto_of_agree ?_ (fun k => error_vanish a p problem r j (scale_pos k) M ht) ?_
   · intro k N
     have hw := wind_measurable (Z := rowPath U r) T (fun s _ i => hm s r i)
     have hw' := (PiLp.continuous_apply 2 (fun _ : Fin n => ℝ) j).measurable.comp hw
     exact measurableSet_eq_fun
-      (meshSum_measurable p ht (error_smooth a r j (scale_pos k)).continuous N)
-      (hw'.sub (endpointSum_measurable a r j (fun s i l => (hm s i l).div (hm s r l)) T N))
+      (meshSum_measurable p M ht (error_smooth a r j (scale_pos k)).continuous N)
+      (hw'.sub (partitionSum_measurable a r j (fun s i l => (hm s i l).div (hm s r l)) M N))
   · filter_upwards [p.paths,H] with ω hp hω
-    exact mesh_agree a r j ω ht hp hω
+    exact mesh_agree a r j ω M ht hp hω
+
+theorem horizontal_endpoint_area (a : ℝ) [IsProbabilityMeasure P] (hn : 2 ≤ n) (hv : InChart V r)
+    (p : ContinuousFrame P ℱ U) (init : ∀ᵐ ω ∂P, U 0 ω = V)
+    (problem : MatrixProblem horizontalDir P ℱ U) :
+    IsEndpointArea a P r (affine U r) (wind (rowPath U r)) :=
+  fun T ht => horizontal_partition_area a hn hv p init problem T ht (Mesh.uniform T)
 
 theorem horizontal_area [IsProbabilityMeasure P] (hn : 2 ≤ n) (hv : InChart V r)
     (p : ContinuousFrame P ℱ U) (init : ∀ᵐ ω ∂P, U 0 ω = V)

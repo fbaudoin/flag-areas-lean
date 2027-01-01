@@ -60,33 +60,36 @@ theorem endpointStep_eq (V W : Frame n) (r j : Fin n) (hv : InChart V r) (hw : I
   dsimp
   ring
 
-def endpointSum (r j : Fin n) (Z : ℝ → Ω → Mat n) (T : ℝ) (N : ℕ) (ω : Ω) : ℝ :=
-  ∑ k ∈ Finset.range N, endpointStep a r j (Z (grid T N k) ω) (Z (grid T N (k+1)) ω)
+def partitionSum (r j : Fin n) (Z : ℝ → Ω → Mat n) {T : ℝ} (M : Mesh T) (N : ℕ) (ω : Ω) : ℝ :=
+  ∑ k ∈ Finset.range (M.size N), endpointStep a r j (Z (M.time N k) ω) (Z (M.time N (k+1)) ω)
+
+def endpointSum (r j : Fin n) (Z : ℝ → Ω → Mat n) (T : ℝ) :=
+  partitionSum a r j Z (Mesh.uniform T)
 
 def chartSum (r j : Fin n) (Z : ℝ → Ω → Mat n) := endpointSum 0 r j Z
 
 def affine (U : ℝ → Ω → Frame n) (r : Fin n) (t : ℝ) (ω : Ω) : Mat n :=
   chart (U t ω) r
 
-theorem endpointSum_measurable [MeasurableSpace Ω] (r j : Fin n) {Z : ℝ → Ω → Mat n}
-    (hm : ∀ t i l, Measurable fun ω => Z t ω i l) (T : ℝ) (N : ℕ) :
-    Measurable (endpointSum a r j Z T N) := by
-  unfold endpointSum endpointStep leftStep
+theorem partitionSum_measurable [MeasurableSpace Ω] (r j : Fin n) {Z : ℝ → Ω → Mat n}
+    (hm : ∀ t i l, Measurable fun ω => Z t ω i l) {T : ℝ} (M : Mesh T) (N : ℕ) :
+    Measurable (partitionSum a r j Z M N) := by
+  unfold partitionSum endpointStep leftStep
   fun_prop
 
-theorem endpointSum_congr {Z W : ℝ → Ω → Mat n} {T : ℝ} (ht : 0 ≤ T) (r j : Fin n)
+theorem partitionSum_congr {Z W : ℝ → Ω → Mat n} {T : ℝ} (M : Mesh T) (ht : 0 ≤ T) (r j : Fin n)
     (N : ℕ) (ω : Ω) (h : ∀ t ∈ Icc 0 T, Z t ω = W t ω) :
-    endpointSum a r j Z T N ω = endpointSum a r j W T N ω := by
+    partitionSum a r j Z M N ω = partitionSum a r j W M N ω := by
   refine Finset.sum_congr rfl fun k hk => ?_
   have h' := Finset.mem_range.mp hk
-  rw [h _ (grid_mem ht h'.le), h _ (grid_mem ht (Nat.succ_le_of_lt h'))]
+  rw [h _ (M.mem ht h'.le), h _ (M.mem ht (Nat.succ_le_of_lt h'))]
 
-theorem mesh_kernel {U : ℝ → Ω → Frame n} (r j : Fin n) (ω : Ω) {T : ℝ} (ht : 0 ≤ T)
+theorem mesh_kernel {U : ℝ → Ω → Frame n} (r j : Fin n) (ω : Ω) {T : ℝ} (M : Mesh T) (ht : 0 ≤ T)
     (hp : ContinuousOn (fun s => U s ω) (Icc 0 T))
     (hn : ∀ t ∈ Icc 0 T, InChart (U t ω) r) :
-    ∀ᶠ N in atTop, ∀ k, k < N →
-      let V := U (grid T N k) ω
-      let W := U (grid T N (k+1)) ω
+    ∀ᶠ N in atTop, ∀ k, k < M.size N →
+      let V := U (M.time N k) ω
+      let W := U (M.time N (k+1)) ω
       kernel a (overlap V W j, W r j / V r j) = raw a (overlap V W j, W r j / V r j) := by
   let f (z : ℝ × ℝ) : ℂ × ℂ :=
     (overlap (U z.1 ω) (U z.2 ω) j, U z.2 ω r j / U z.1 ω r j)
@@ -101,16 +104,14 @@ theorem mesh_kernel {U : ℝ → Ω → Frame n} (r j : Fin n) (ω : Ω) {T : �
   obtain ⟨ε, hε, h⟩ := Metric.eventually_nhds_iff.mp (kernel_local a)
   obtain ⟨δ, hd, hu⟩ := Metric.uniformContinuousOn_iff.mp
     ((isCompact_Icc.prod isCompact_Icc).uniformContinuousOn_of_continuous hc) ε hε
-  have H : Tendsto (fun N : ℕ => T / N) atTop (𝓝 0) :=
-    tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
-  filter_upwards [H.eventually (gt_mem_nhds hd)] with N hN
+  filter_upwards [M.fine ht δ hd] with N hN
   intro k hk
-  have h₀ := grid_mem ht hk.le
-  have h₁ := grid_mem ht (Nat.succ_le_of_lt hk)
-  have hd' := hu _ (show (grid T N k,grid T N (k+1)) ∈ K ×ˢ K from ⟨h₀,h₁⟩)
-    _ (show (grid T N k,grid T N k) ∈ K ×ˢ K from ⟨h₀,h₀⟩)
-    (by simpa [Prod.dist_eq, grid_dist ht, div_nonneg ht (Nat.cast_nonneg N)] using hN)
-  have hf : f (grid T N k,grid T N k) = (1,1) := by
+  have h₀ := M.mem ht hk.le
+  have h₁ := M.mem ht (Nat.succ_le_of_lt hk)
+  have hd' := hu _ (show (M.time N k,M.time N (k+1)) ∈ K ×ˢ K from ⟨h₀,h₁⟩)
+    _ (show (M.time N k,M.time N k) ∈ K ×ˢ K from ⟨h₀,h₀⟩)
+    (by simpa [Prod.dist_eq] using hN k hk)
+  have hf : f (M.time N k,M.time N k) = (1,1) := by
     simp [f, div_self (hn _ h₀ j)]
   rw [hf] at hd'
   exact h hd'
@@ -119,12 +120,12 @@ def scale (k : ℕ) : ℝ := 1 / (↑(k+1 : ℕ) : ℝ)
 
 theorem scale_pos (k : ℕ) : 0 < scale k := by unfold scale; positivity
 
-theorem mesh_agree {U : ℝ → Ω → Frame n} (r j : Fin n) (ω : Ω) {T : ℝ} (ht : 0 ≤ T)
+theorem mesh_agree {U : ℝ → Ω → Frame n} (r j : Fin n) (ω : Ω) {T : ℝ} (M : Mesh T) (ht : 0 ≤ T)
     (hp : ContinuousOn (fun s => U s ω) (Ici 0))
     (hn : ∀ t, 0 ≤ t → InChart (U t ω) r) :
     ∀ᶠ k in atTop, ∀ᶠ N in atTop,
-      meshSum (view (error a r j (scale k) (scale_pos k))) U T N ω =
-        wind (rowPath U r) T ω j - endpointSum a r j (affine U r) T N ω := by
+      meshSum (view (error a r j (scale k) (scale_pos k))) U M N ω =
+        wind (rowPath U r) T ω j - partitionSum a r j (affine U r) M N ω := by
   let z (s : ℝ) := U s ω r j
   have hc : ContinuousOn z (Ici 0) :=
     (show Continuous (fun M : Mat n => M r j) by fun_prop).comp_continuousOn
@@ -136,21 +137,21 @@ theorem mesh_agree {U : ℝ → Ω → Frame n} (r j : Fin n) (ω : Ω) {T : ℝ
   have hs : Tendsto scale atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop (tendsto_natCast_atTop_atTop.comp (tendsto_add_atTop_nat 1))
   filter_upwards [hs.eventually (gt_mem_nhds (norm_pos_iff.mpr (hn t ht'.1 j)))] with k hk
-  filter_upwards [mesh_kernel a r j ω ht (hp.mono Icc_subset_Ici_self) (fun s h => hn s h.1),
-    meshAngle_eventually ht hL.continuousOn he'] with N hN hA
+  filter_upwards [mesh_kernel a r j ω M ht (hp.mono Icc_subset_Ici_self) (fun s h => hn s h.1),
+    M.angle_eventually ht hL.continuousOn he'] with N hN hA
   change _ = increment z (max T 0) - _
-  rw [max_eq_left ht, increment_eq ht hL.continuousOn he', ← hA, meshAngle, endpointSum,
+  rw [max_eq_left ht, increment_eq ht hL.continuousOn he', ← hA, Mesh.angle, partitionSum,
     ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun i hi => ?_
   have hi' := Finset.mem_range.mp hi
-  have h₀ := grid_mem ht hi'.le
-  have h₁ := grid_mem ht (Nat.succ_le_of_lt hi')
-  have hz : cutoff (scale k) (scale_pos k) (z (grid T N i)) = 0 := by
+  have h₀ := M.mem ht hi'.le
+  have h₁ := M.mem ht (Nat.succ_le_of_lt hi')
+  have hz : cutoff (scale k) (scale_pos k) (z (M.time N i)) = 0 := by
     by_contra h
-    change z (grid T N i) ∈ Function.support (cutoff (scale k) (scale_pos k)) at h
+    change z (M.time N i) ∈ Function.support (cutoff (scale k) (scale_pos k)) at h
     rw [ContDiffBump.support_eq, Metric.mem_ball, dist_zero_right] at h
     exact (not_lt.mpr (le_trans (le_of_lt hk) (hmin h₀))) h
-  simp only [increments, sample, view, error, affine]
+  simp only [increments, view, error, affine]
   dsimp [z] at hz ⊢
   rw [hz, sub_zero, one_mul, hN i hi', endpointStep_eq _ _ _ _ _ (hn _ h₀.1) (hn _ h₁.1)]
 
