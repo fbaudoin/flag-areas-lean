@@ -547,6 +547,11 @@ of its flag area and $\sqrt{2}$ times the diagonal Brownian driver,
 almost surely at all nonnegative times. The connection integral of a
 horizontal solution vanishes.
 
+**Independence of the vertical Brownian motion.** [Bundle/Rotate.lean](FlagAreas/Bundle/Rotate.lean)
+proves that the whole diagonal driver process is independent of the
+whole flag path for any full unitary solution when $n\ge2$. The
+initial distribution is unrestricted.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

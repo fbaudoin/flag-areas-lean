@@ -1236,6 +1236,16 @@ and zero total drift, including the vertical directions.
 minimum pivot modulus on compact time intervals, then identifies any
 continuous area version by indistinguishability.
 
+[Extract](../FlagAreas/Bundle/Extract.lean) reads the diagonal signal
+by subtracting a measurable area version from the winding in a pivot chart.
+[Independence](../FlagAreas/Bundle/Independence.lean) applies that same
+functional to the skew product, where it returns the independent input.
+[Random](../FlagAreas/Bundle/Random.lean) integrates the path-law comparison
+over random starts. [Rotate](../FlagAreas/Bundle/Rotate.lean) uses Haar
+averaging and Fubini to choose a single left translation placing almost
+every starting frame in the chart. The reconstructed noise is unchanged
+and the flag action is invertible.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

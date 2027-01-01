@@ -798,3 +798,10 @@ import FlagAreas
 #print axioms FlagAreas.Bundle.vanish
 #print axioms FlagAreas.Bundle.corrected_sums
 #print axioms FlagAreas.Bundle.winding_split
+#print axioms FlagAreas.Bundle.extract_trace
+#print axioms FlagAreas.Bundle.of_stage
+#print axioms FlagAreas.Bundle.mixed_stage
+#print axioms FlagAreas.Bundle.product_law
+#print axioms FlagAreas.Bundle.generic
+#print axioms FlagAreas.Bundle.translate_solution
+#print axioms FlagAreas.Bundle.independence
