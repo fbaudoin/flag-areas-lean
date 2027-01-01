@@ -334,6 +334,10 @@ constructs a continuous strictly positive kernel on the closed simplex
 relative to the Dirichlet law at positive times. Its product with the
 Dirichlet weight gives the density relative to the common simplex measure.
 The construction uses finite polynomial kernels and a uniform error bound.
+[The spectral expansion](FlagAreas/Spectral/Expansion.lean) groups the
+Jacobi kernel by degree. Lean proves absolute convergence, joint continuity
+in both endpoints, frequency and positive time, and uniform exponential
+convergence to equilibrium.
 
 ## Build and check
 

@@ -41,3 +41,4 @@ public import FlagAreas.Gaussian.Evolution
 public import FlagAreas.GaussianArea
 public import FlagAreas.Winding.Sphere
 public import FlagAreas.Winding.Main
+public import FlagAreas.Spectral.Continuity

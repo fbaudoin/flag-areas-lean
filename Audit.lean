@@ -406,3 +406,12 @@ import FlagAreas
 #print axioms FlagAreas.Winding.Estimate.density
 #print axioms FlagAreas.Winding.Estimate.nonneg
 #print axioms FlagAreas.Winding.sphere_density
+#print axioms FlagAreas.Spectral.factor_step
+#print axioms FlagAreas.Spectral.recover
+#print axioms FlagAreas.Spectral.block_bound
+#print axioms FlagAreas.Spectral.finite_eq
+#print axioms FlagAreas.Spectral.term_bound
+#print axioms FlagAreas.Spectral.expansion
+#print axioms FlagAreas.Spectral.transition_symm
+#print axioms FlagAreas.Spectral.transition_limit
+#print axioms FlagAreas.Spectral.equilibration

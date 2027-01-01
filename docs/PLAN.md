@@ -363,6 +363,30 @@ Multiplying by the reference weight supplies the common-measure density.
 `Dirichlet.density_ratio` identifies the Radon–Nikodym derivative with
 the quotient of these continuous positive densities on the interior.
 
+**Checked degree expansion (§2.2).** Put $a=n+\sum_j|u_j|$. The finite
+multinomial kernels $K_d$ determine symmetric blocks $B_i$ by
+
+$$
+K_d(x,y)=\sum_{i=0}^d\left(\prod_{j=0}^{i-1}\frac{d-j}{d+a+j}\right)B_i(x,y).
+$$
+
+The diagonal multiplier is positive. Triangular inversion gives
+$B_0=1$ and $|B_i|\le(a+2i)^{3i+1}$. Each multiplier solves the
+finite cascade with rate $\lambda_i=2i(i+a-1)$ and tends to one as
+$d\to\infty$ at fixed $i$. Thus [Spectral.expansion](../FlagAreas/Spectral/Expansion.lean)
+identifies the density relative to the shifted Dirichlet probability with
+
+$$
+q_t(x,y)=\sum_{i=0}^\infty e^{-\lambda_i t} B_i(x,y).
+$$
+
+The bound is summable after damping, uniformly for $a$ bounded and
+$t$ bounded away from zero. [Spectral.transition_limit](../FlagAreas/Spectral/Continuity.lean)
+proves joint continuity including boundary points of the simplex.
+For $t\ge1$, the error from the constant density is bounded by an
+explicit constant depending only on $a$ times $e^{-2a(t-1)}$.
+Time here is matrix time, corresponding to Jacobi time $2t$ in the paper.
+
 **Checked continuous formula.** [ConditionalArea](../FlagAreas/ConditionalArea.lean)
 constructs one continuous adapted area process that satisfies both the
 finite-time and asymptotic results. At every positive time and frequency,
