@@ -946,6 +946,29 @@ Itô equation applies to observables with zero generator in the chart.
 [Ratios](../FlagAreas/Driver/Ratios.lean) specializes it to affine
 coordinates using the vanishing sum of accelerations in §3.2.
 
+### Quadratic covariation and the Stratonovich equation (§3.1)
+
+[Signs](../FlagAreas/Stratonovich/Signs.lean) proves second and fourth
+moment bounds for a finite sum with random signs. [Randomize](../FlagAreas/Stratonovich/Randomize.lean)
+uses the resulting lower bound on its tail to deduce vanishing energy
+from convergence in probability for every deterministic array of signs.
+[Mask](../FlagAreas/Stratonovich/Mask.lean) marks selected coarse cells
+in a common refinement and applies the stopped comparison estimate twice.
+[Energy](../FlagAreas/Stratonovich/Energy.lean) passes to the stochastic
+increment on each coarse cell. The sum of squares of all cell errors
+converges to zero in probability.
+
+[Cauchy](../FlagAreas/Stratonovich/Cauchy.lean) then allows both factors
+of a bracket sum to be replaced by smooth local approximations.
+[Bracket](../FlagAreas/Stratonovich/Bracket.lean) identifies the limit
+from the product of the first directional derivatives.
+[Correction](../FlagAreas/Stratonovich/Correction.lean) uses expansion in
+the trace basis to compute the sum of the matrix brackets.
+[Matrix](../FlagAreas/Stratonovich/Matrix.lean) proves that the symmetric
+sum equals the left sum plus half the bracket, whose limit cancels the
+Itô drift in either model. This yields the projected theorem starting
+from the matrix Stratonovich equation and its Itô realization.
+
 ### Rotation into radial coordinates (§3.3)
 
 [Freeze](../FlagAreas/Rotate/Freeze.lean) splits the joint law of a

@@ -80,6 +80,15 @@ gives the joint area limit for the full equation. `gaussian_flag_sde`
 gives the horizontal equation, reconstruction of its frame from the
 flag and areas, and the conditional laws on the same probability space.
 
+**Matrix Stratonovich equation (§3.1).** [Stratonovich/Matrix.lean](FlagAreas/Stratonovich/Matrix.lean)
+proves $dU=U\circ dA$ via symmetric endpoint sums on every deterministic
+mesh sequence, for both full and horizontal solutions. The theorem
+`Stratonovich.projected` constructs the full unitary motion satisfying
+both equations and proves the joint area limit for its projection.
+[Bracket](FlagAreas/Stratonovich/Bracket.lean) gives quadratic covariation
+for smooth two-point integrals and identifies the standard Brownian
+brackets of the full family.
+
 **Affine SDE (§3.2).** [Driver/Ratios.lean](FlagAreas/Driver/Ratios.lean)
 proves `Solution.affine` for both matrix models from a deterministic
 interior frame with $n\ge2$. The Itô coefficient of driver $(i,l)$ in
@@ -405,8 +414,8 @@ nested full flags with unitary frames modulo diagonal phases as sets.
 frame chart with its affine image times the torus. [Metric.lean](FlagAreas/Geometry/Metric.lean)
 proves orthonormality and expansion for the trace metric, its invariance
 under conjugation, the column norm and horizontality identities, and
-the algebraic Itô correction $-nU$. Smooth quotient geometry and the
-stochastic differential equation still require further work.
+the algebraic Itô correction $-nU$. The matrix stochastic equations are proved above.
+Smooth quotient geometry still requires further work.
 
 | File | Result | Remaining input |
 | --- | --- | --- |

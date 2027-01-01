@@ -657,3 +657,14 @@ import FlagAreas
 #print axioms FlagAreas.Girsanov.unchanged
 #print axioms FlagAreas.Girsanov.system
 #print axioms FlagAreas.tilted_flag_sde
+#print axioms FlagAreas.Stratonovich.randomize
+#print axioms FlagAreas.Stratonovich.accuracy
+#print axioms FlagAreas.Stratonovich.bracket_close
+#print axioms FlagAreas.Stratonovich.covariation
+#print axioms FlagAreas.Stratonovich.standard_bracket
+#print axioms FlagAreas.Stratonovich.correction_close
+#print axioms FlagAreas.Stratonovich.cross_limit
+#print axioms FlagAreas.Stratonovich.equation
+#print axioms FlagAreas.Stratonovich.full
+#print axioms FlagAreas.Stratonovich.horizontal
+#print axioms FlagAreas.Stratonovich.projected
