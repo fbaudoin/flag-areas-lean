@@ -1322,6 +1322,16 @@ measure and the other is the heat density of the remaining return. By
 `Doob.backward`, the identity holds for any measurable position history
 up to a time in the first half, including the midpoint (`Doob.early`).
 
+## Reversing the second half
+
+The midpoint density restricted to a first-half event is `Doob.part`.
+`Doob.pair_events` integrates it along the other half. Symmetry gives
+self-adjointness of the transition operator on nonnegative measurable
+functions. `Doob.Dual` relates the restricted forward density to a
+conditional weight on the reverse path. The identity survives both
+advancing the time and intersecting with an observation event. At a positive
+remaining time, `Doob.Dual.finish` evaluates the return factor.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

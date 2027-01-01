@@ -878,3 +878,10 @@ import FlagAreas
 #print axioms FlagAreas.Doob.disintegrate
 #print axioms FlagAreas.Doob.first
 #print axioms FlagAreas.Doob.early
+#print axioms FlagAreas.Doob.restricted
+#print axioms FlagAreas.Doob.pair_events
+#print axioms FlagAreas.Doob.advance_event
+#print axioms FlagAreas.Doob.adjoint
+#print axioms FlagAreas.Doob.Dual.move
+#print axioms FlagAreas.Doob.Dual.observe
+#print axioms FlagAreas.Doob.Dual.finish

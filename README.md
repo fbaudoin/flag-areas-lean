@@ -589,6 +589,10 @@ For any observation time through the midpoint, `Doob.early` proves that
 the pinned loop history has the ordinary Berger path law weighted by the
 remaining return density divided by the full diagonal density.
 
+`Doob.pair_events` gives the joint law of events on both sampled halves.
+`Doob.Dual.move` and `Doob.Dual.observe` propagate a common density for
+forward and reversed observations.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |
