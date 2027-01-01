@@ -3,8 +3,8 @@
 The joint area limit in §4.4 now has both a theorem for every solution of
 the specified matrix problem and an existence theorem constructing such
 solutions. The construction section below records the route through finite
-walks and compactness. Uniqueness and the exact conditional law are separate
-questions.
+walks and compactness. Matrix path uniqueness and the continuous conditional
+formula of §4.3 have also been proved.
 
 Use $n\ge2$, real time, $u\in\mathbb R^n$ and $x_j=\lambda_j(0)>0$ with
 $\sum_j x_j=1$. Index coordinates by `Fin n` and use `State n` for the
@@ -322,16 +322,16 @@ Multiplying by the reference weight supplies the common-measure density.
 `Dirichlet.density_ratio` identifies the Radon–Nikodym derivative with
 the quotient of these continuous positive densities on the interior.
 
-**Further tasks.** Prove conditional
-Gaussianity given the radial path, justifying the independent driving noise.
-Establish the bounded density martingale and the drift shift
-$\kappa_j=1/2+|u_j|$ under change of measure. Develop the continuous Jacobi transition
-kernel relative to the constructed Dirichlet reference measure. Prove the integrated identity
-against bounded endpoint tests before taking a density ratio. Check the
-time $2t$, both reference densities and the ordered cross terms.
-Prove positivity and continuity for the claimed interior version of the
-conditional transform (`carac area flag`). An almost-everywhere statement
-alone cannot justify evaluation at a fixed endpoint.
+**Checked continuous formula.** [ConditionalArea](../FlagAreas/ConditionalArea.lean)
+constructs one continuous adapted area process that satisfies both the
+finite-time and asymptotic results. At every positive time and frequency,
+`Dirichlet.formula` gives the conditional transform as a function of the
+endpoint. Lean proves continuity and strict positivity on the entire
+relative interior and equality to conditional expectation almost surely.
+The shifted and unshifted Jacobi laws and both reference weights enter
+the formula. The proof uses the moment hierarchy instead of the paper's
+conditional Gaussian and Girsanov proofs. These pathwise results and the
+specific Koornwinder expansion remain open.
 
 ## 6. Transfer to windings (§5)
 
@@ -349,7 +349,8 @@ angular and radial coordinates or existence for arbitrary $B$.
 $\sqrt2$ and the independent common rotation (`Representation BM sphere`,
 `common-rotation`). Check the generator of the lifted arguments and identify
 the process in `winding_limit`. The finite-time conditional transform given
-a radial endpoint still needs a proof. Track the Euclidean time change and the loop winding formula as
+a radial endpoint holds for the full unitary and horizontal models. Extend
+it to all Berger parameters. Track the Euclidean time change and the loop winding formula as
 separate extensions. The bridge formula needs a fixed-endpoint lift argument.
 
 ## Construction of a frame law

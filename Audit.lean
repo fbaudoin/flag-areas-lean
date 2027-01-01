@@ -308,3 +308,10 @@ import FlagAreas
 #print axioms FlagAreas.Dirichlet.pdf_cont
 #print axioms FlagAreas.Dirichlet.pdf_pos
 #print axioms FlagAreas.Dirichlet.density_ratio
+#print axioms FlagAreas.Dirichlet.formula_cont
+#print axioms FlagAreas.Dirichlet.formula_pos
+#print axioms FlagAreas.Dirichlet.transform_eq
+#print axioms FlagAreas.Dirichlet.radial_law
+#print axioms FlagAreas.Dirichlet.matrix_formula
+#print axioms FlagAreas.horizontal_conditional
+#print axioms FlagAreas.conditional_flag_area

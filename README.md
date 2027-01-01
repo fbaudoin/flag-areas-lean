@@ -16,7 +16,7 @@ $$
 
 ## What Lean proves so far
 
-**Main theorem.** [`continuous_flag_area`](FlagAreas/FlagArea.lean) starts
+**Main theorem.** [`conditional_flag_area`](FlagAreas/ConditionalArea.lean) starts
 from $n\ge2$ and a nested flag whose pivot weights are all positive.
 Lean constructs the probability law, filtration, flag diffusion and
 adapted area process with almost surely continuous trajectories.
@@ -26,7 +26,10 @@ adapted area process with almost surely continuous trajectories.
 2. The area sums in §4.1 converge in probability at each fixed time to a
    measurable random vector, for every deterministic sequence of partitions
    with vanishing mesh and every fixed choice of endpoint weights.
-3. The joint law of this vector divided by time converges to the product
+3. At every positive time and frequency the conditional characteristic
+   function of the area given the radial endpoint has the continuous,
+   strictly positive version in §4.3.
+4. The joint law of this vector divided by time converges to the product
    of independent centered Cauchy laws of scale $n-1$.
 
 **Affine generator.** [AffineNoise.lean](FlagAreas/Geometry/AffineNoise.lean)
@@ -214,7 +217,18 @@ $$
 $$
 
 This holds almost surely for each fixed time and frequency. The horizontal
-case has $B=0$ and the full unitary case has $B=I$. The density ratio has a continuous version on the relative interior.
+case has $B=0$ and the full unitary case has $B=I$.
+[The continuous version](FlagAreas/Simplex/Formula.lean) uses the ratio
+
+$$
+\frac{q^u_{2t}(x,y)}{q^0_{2t}(x,y)}
+\frac{W^u(y)}{W^0(y)}
+$$
+
+at each interior endpoint $y$. Here $u$ labels the Dirichlet parameters
+$1+|u_j|$. The construction uses the Jacobi moment problem and polynomial
+approximation. The paper's specific orthogonal-polynomial expansion and
+its pathwise Gaussian argument remain separate questions.
 
 **Dirichlet reference laws.** [The simplex construction](FlagAreas/Simplex/Reference.lean)
 uses beta integrals and stick breaking to evaluate all nonnegative real
