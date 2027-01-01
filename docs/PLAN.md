@@ -253,7 +253,23 @@ starting frame in the chart and choice of full or horizontal directions.
 
 ## 5. Recover the exact conditional law (§§2.2, 4.2–4.3)
 
-This branch can proceed in parallel with step 4. Prove conditional
+**Checked for monomials.** Write $M_k$ for the expectation of the mode
+times $Y^k$ and put $b=\mathrm{rate}(u)+u^T B u$. In
+`Endpoint.angular_mixed` and `Endpoint.system_of_matrix`, the diagonal
+terms lower one exponent and the ordered pairs combine into the loss
+
+$$
+M'_k=2\sum_i k_i(|u_i|+k_i)M_{k-e_i}
+-\left(b+2|k|(|k|+n-1+\sum_i|u_i|)\right)M_k.
+$$
+
+A zero exponent contributes zero. The bounded generator permits localization
+on the whole time interval. After removing the scalar decay,
+`Endpoint.System.unique` identifies the result by induction on total degree.
+This gives a route to the endpoint identity through the shifted Jacobi
+moments without requiring a conditional Gaussian representation.
+
+**Further tasks.** Prove conditional
 Gaussianity given the radial path, justifying the independent driving noise.
 Establish the bounded density martingale and the drift shift
 $\kappa_j=1/2+|u_j|$ under change of measure. Develop the Jacobi transition

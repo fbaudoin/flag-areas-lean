@@ -43,7 +43,7 @@ private theorem sum_update_deriv (g : Fin n → ℝ → ℝ) (x : Coord n) (j : 
     · simp [hi, update_of_ne, hasDerivAt_const]
   simpa using HasDerivAt.fun_sum H
 
-private theorem radialD (u x a : Coord n) (j : Fin n) (hj : 0 < x j) :
+theorem radialD (u x a : Coord n) (j : Fin n) (hj : 0 < x j) :
     HasDerivAt (fun t => mode u (update x j t) a)
       (mode u x a * ↑(|u j| / 2 / x j)) (x j) := by
   have H := sum_update_deriv (fun i y => Real.log y * (|u i| / 2)) x j _

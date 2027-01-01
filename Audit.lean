@@ -241,3 +241,16 @@ import FlagAreas
 #print axioms FlagAreas.PathArea.common_area
 #print axioms FlagAreas.PathArea.continuous_area_limit
 #print axioms FlagAreas.continuous_flag_area
+#print axioms FlagAreas.Endpoint.mixed_eq
+#print axioms FlagAreas.Endpoint.mixedD
+#print axioms FlagAreas.Endpoint.mixedDD
+#print axioms FlagAreas.Endpoint.joint_mixed
+#print axioms FlagAreas.Endpoint.angular_mixed
+#print axioms FlagAreas.Endpoint.bounded
+#print axioms FlagAreas.Endpoint.integral_generator
+#print axioms FlagAreas.Endpoint.system_of_angular
+#print axioms FlagAreas.Endpoint.System.shift
+#print axioms FlagAreas.Endpoint.System.unique
+#print axioms FlagAreas.Endpoint.system_of_matrix
+#print axioms FlagAreas.Endpoint.compare
+#print axioms FlagAreas.Endpoint.initial

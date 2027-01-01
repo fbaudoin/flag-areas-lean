@@ -190,6 +190,12 @@ test for complex observables. [FrameControl](FlagAreas/Construction/FrameControl
 verifies the estimates for symmetric exponential jumps using a smooth
 squared distance that dominates squared operator distance.
 
+**Finite-time transforms.** [The endpoint equations](FlagAreas/Endpoint/Comparison.lean)
+apply to every radial monomial multiplied by the weighted Fourier mode.
+They determine these expectations uniquely for the matrix and angular
+problems. Changing the constant angular coefficients from $B$ to $C$
+multiplies each expectation by $\exp(t u^T(B-C)u)$ at fixed initial data.
+
 ## Build and check
 
 Install [elan](https://github.com/leanprover/elan). Lean and mathlib are pinned to v4.37.1.
