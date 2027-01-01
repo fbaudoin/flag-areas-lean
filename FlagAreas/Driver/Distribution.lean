@@ -102,16 +102,23 @@ theorem Developed.law (h : Developed P ℱ U B) (p : ContinuousFrame P ℱ U)
   exact (WithLp.measurable_toLp _ _).aemeasurable
 
 
-theorem IncrementLaw.coordinate (h : IncrementLaw P ℱ B c)
-    (b : Developed P ℱ U B) (hs : 0 ≤ s) (ht : s ≤ t) (i j : Fin n) :
+theorem IncrementLaw.coordinate_of_meas (h : IncrementLaw P ℱ B c)
+    (hm : ∀ ⦃t⦄, 0 ≤ t → ∀ i j, Measurable (B i j t)) (hs : 0 ≤ s) (ht : s ≤ t) (i j : Fin n) :
     HasLaw (fun x => B i j t x - B i j s x)
       (gaussianReal 0 (c (i,j) * (t-s).toNNReal)) P := by
   have hu : MeasurableSet[ℱ s.toNNReal] univ := by let _ := ℱ s.toNNReal; exact .univ
   have H := h hs ht hu
   rw [Measure.restrict_univ,measure_univ,one_smul] at H
-  refine ⟨((b.meas (hs.trans ht) i j).sub (b.meas hs i j)).aemeasurable,?_⟩
+  refine ⟨((hm (hs.trans ht) i j).sub (hm hs i j)).aemeasurable,?_⟩
   change P.map (Function.eval (i,j) ∘ delta B s t) = _
-  rw [← Measure.map_map (measurable_pi_apply _) (b.delta_meas hs ht),H,gaussian,Measure.pi_map_eval]
+  rw [← Measure.map_map (measurable_pi_apply _) (show Measurable (delta B s t) from
+    Measurable.of_eval fun i => (hm (hs.trans ht) i.1 i.2).sub (hm hs _ _)),H,gaussian,Measure.pi_map_eval]
   simp
+
+theorem IncrementLaw.coordinate (h : IncrementLaw P ℱ B c)
+    (b : Developed P ℱ U B) (hs : 0 ≤ s) (ht : s ≤ t) (i j : Fin n) :
+    HasLaw (fun x => B i j t x - B i j s x)
+      (gaussianReal 0 (c (i,j) * (t-s).toNNReal)) P :=
+  h.coordinate_of_meas (fun _ ht => b.meas ht) hs ht i j
 
 end FlagAreas.Driver

@@ -623,3 +623,8 @@ import FlagAreas
 #print axioms FlagAreas.Rotate.composition
 #print axioms FlagAreas.Rotate.Regular.interval
 #print axioms FlagAreas.Rotate.Regular.characteristic
+#print axioms FlagAreas.Rotate.Transform.char
+#print axioms FlagAreas.Rotate.Transform.law
+#print axioms FlagAreas.Rotate.Rotation.exists
+#print axioms FlagAreas.Rotate.Transform.approximate
+#print axioms FlagAreas.Rotate.Transform.transfer

@@ -94,6 +94,12 @@ against the matrix drivers. If the variance rate is constant in the
 chart, each increment has the corresponding centered Gaussian law
 independently of the past, as expressed by `Regular.characteristic`.
 
+[Rotate/Family.lean](FlagAreas/Rotate/Family.lean) treats all rows
+jointly. A rotation preserving the prescribed variance form gives a
+continuous adapted Brownian family with the target rates, including
+degenerate rates. [Rotate/Transfer.lean](FlagAreas/Rotate/Transfer.lean)
+transfers stochastic integral identities to the rotated drivers.
+
 **Horizontal area.** [Area/Partitions.lean](FlagAreas/Area/Partitions.lean)
 specializes the result to horizontal frames in `horizontal_partition_limit`.
 At each fixed $T\ge0$, the left-endpoint sums in §4.1 converge in

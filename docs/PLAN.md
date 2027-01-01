@@ -935,6 +935,12 @@ to multiplying the two-point integrand on the left. [Rows](../FlagAreas/Rotate/R
 passes the Fourier identity to locally smooth stochastic integrals
 of constant variance rate on the chart.
 
+[Family](../FlagAreas/Rotate/Family.lean) applies this formula to all
+linear combinations of rows. The resulting product increment law gives
+fourth moments and continuous adapted versions for the rotated family.
+[Transfer](../FlagAreas/Rotate/Transfer.lean) proves the substitution
+rule by comparison with the same two-point sums in both bases.
+
 ## Uniqueness of the matrix law
 
 **Complete for fixed skew directions.** [Event](../FlagAreas/Uniqueness/Event.lean)
