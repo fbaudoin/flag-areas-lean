@@ -593,3 +593,11 @@ import FlagAreas
 #print axioms FlagAreas.Driver.IncrementLaw.coordinate
 #print axioms FlagAreas.Driver.IncrementLaw.fourth
 #print axioms FlagAreas.Driver.brownian_exists
+#print axioms FlagAreas.Driver.Integral.cell
+#print axioms FlagAreas.Driver.weight_close
+#print axioms FlagAreas.Driver.Integral.ito_close
+#print axioms FlagAreas.Driver.Integral.ito_limit
+#print axioms FlagAreas.Driver.riemann
+#print axioms FlagAreas.Driver.centered_of_jets
+#print axioms FlagAreas.Driver.Centered.identify
+#print axioms FlagAreas.Driver.Centered.converges

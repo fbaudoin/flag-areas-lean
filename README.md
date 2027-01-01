@@ -62,6 +62,12 @@ event equals the probability of the event times a product of centered
 Gaussian laws. Each active coordinate has variance $t-s$. Diagonal
 coordinates in the horizontal model are identically zero almost surely.
 
+[Driver/Weight.lean](FlagAreas/Driver/Weight.lean) proves convergence
+of Itô sums with smooth matrix coefficients against these drivers.
+[Driver/FiniteVariation.lean](FlagAreas/Driver/FiniteVariation.lean)
+identifies sums of smooth increments with zero first derivatives in
+the noise directions as ordinary integrals of their second-order drift.
+
 **Horizontal area.** [Area/Partitions.lean](FlagAreas/Area/Partitions.lean)
 specializes the result to horizontal frames in `horizontal_partition_limit`.
 At each fixed $T\ge0$, the left-endpoint sums in §4.1 converge in

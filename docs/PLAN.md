@@ -888,6 +888,21 @@ in the latter. [Continuity](../FlagAreas/Driver/Continuity.lean)
 uses Gaussian fourth moments and limits of dyadic samples from the
 left to retain adaptedness to the original filtration.
 
+[Clip](../FlagAreas/Driver/Clip.lean) approximates each increment on
+a fixed partition by finer sums inside that interval, then selects a
+diagonal sequence. [Weight](../FlagAreas/Driver/Weight.lean) controls
+the error of replacing a coarse left coefficient by the refined left
+coefficient using stopped second moments. Consequently Itô integration
+of a smooth matrix coefficient against a two-point limit amounts to
+multiplying the increment by that coefficient before taking the limit.
+
+[Riemann](../FlagAreas/Driver/Riemann.lean) approximates ordinary time
+integrals on arbitrary meshes. For zero first derivatives, the plane
+wave calculation gives a compensated limit with characteristic function
+identically one. [FiniteVariation](../FlagAreas/Driver/FiniteVariation.lean)
+deduces equality almost surely at each fixed time with the integral of
+half the sum of directional second derivatives.
+
 ## Uniqueness of the matrix law
 
 **Complete for fixed skew directions.** [Event](../FlagAreas/Uniqueness/Event.lean)
