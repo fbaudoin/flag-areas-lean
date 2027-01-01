@@ -831,3 +831,10 @@ import FlagAreas
 #print axioms FlagAreas.Strong.strong
 #print axioms FlagAreas.Strong.full
 #print axioms FlagAreas.Strong.horizontal
+#print axioms FlagAreas.Strong.later
+#print axioms FlagAreas.Strong.split
+#print axioms FlagAreas.Strong.match_event
+#print axioms FlagAreas.Strong.transfer_problem
+#print axioms FlagAreas.Strong.identify
+#print axioms FlagAreas.Strong.converse
+#print axioms FlagAreas.Strong.iff_ito

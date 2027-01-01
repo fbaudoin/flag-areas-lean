@@ -564,6 +564,8 @@ left and symmetric sums for the Itô and Stratonovich equations.
 
 `Strong.full` and `Strong.horizontal` give strong existence and pathwise uniqueness in positive dimension on a prescribed filtered probability space. Supply Brownian drivers with the indicated rates and any initial frame measurable at time zero. The resulting solution recovers those same drivers by the two-point sums.
 
+`Strong.iff_ito` proves the converse characterization on the original filtration. A continuous adapted frame solves the matrix martingale problem exactly when it satisfies the Itô equation for some Brownian drivers with the specified rates. `Strong.converse` also recovers the given drivers.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

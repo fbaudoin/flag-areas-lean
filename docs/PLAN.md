@@ -1268,6 +1268,10 @@ from real-linear probes to operator norm convergence of matrix integrals.
 
 `Strong.matching` proves that the initial distribution and rates determine the joint input law. The proof compares restricted laws on initial events, propagates them by convolution with the Gaussian increment law, and inducts on finite time cylinders. `Strong.realize` transports a weak solution to a space with matching inputs. A measurable dyadic regularity criterion preserves continuity, and transfer of finite sums preserves both the Itô equation and the recovery formula. `Strong.strong` starts with a weak solution from the walk construction, mixed over initial frames, and realizes it on the prescribed space. The full and horizontal cases are `Strong.full` and `Strong.horizontal`. Uniqueness compares the result with any continuous adapted frame satisfying just the Itô equation and initial condition.
 
+## Equivalence of the §3.1 equations
+
+The converse direction must preserve tests on every past event in the supplied filtration. `Strong.split` factors the input law on such an event as the restricted law of the stopped input times the unchanged future increment law. `Strong.match_event` uses the Radon–Nikodym derivative of that restricted law to weight the reference space at the same time. This transfers the entire input distribution, so `Strong.transfer_problem` gives the martingale identities on the new filtration. Pathwise uniqueness identifies this realization with any supplied continuous adapted Itô solution. Consequently `Strong.iff_ito` needs no assumption of driver recovery, and `Strong.converse` proves recovery as well as the matrix problem.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
