@@ -29,3 +29,4 @@ public import FlagAreas.Simplex.Raise
 public import FlagAreas.Simplex.Evolution
 public import FlagAreas.Simplex.Density
 public import FlagAreas.ConditionalArea
+public import FlagAreas.Berger.Existence

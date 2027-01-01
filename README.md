@@ -148,8 +148,13 @@ arbitrary deterministic starting angles and a fixed matrix of corrections
 to the angular second derivatives. [`winding_limit`](FlagAreas/Winding.lean)
 specializes this theorem to the Berger coefficients, including the round
 case. It assumes that the angular and radial processes solve the indicated
-martingale problem. Identifying that problem with sphere Brownian motion
-is still required.
+martingale problem. [`Berger.sphere_winding`](FlagAreas/Berger/Existence.lean)
+constructs a process for each speed $b$ and every unit complex vector
+with nonzero coordinates. A transposed frame with diagonal speed $b$
+gives a sphere-valued path. The row stays away from every coordinate
+hyperplane and has continuous lifted arguments. Lean proves the continuous
+conditional formula with scalar correction
+$\sum_j u_j^2 + (b^2-2)(\sum_j u_j)^2/2$ and the joint Cauchy limit.
 
 **Flag geometry.** [Flags.lean](FlagAreas/Geometry/Flags.lean) identifies
 nested full flags with unitary frames modulo diagonal phases as sets.

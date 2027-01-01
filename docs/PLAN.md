@@ -345,13 +345,20 @@ $B_{jk}=\mathbf{1}_{j=k}+(\mu^2-2)/2$ this gives the Berger correction in
 `winding-transform`. This argument does not require independence of the
 angular and radial coordinates or existence for arbitrary $B$.
 
-**Geometry still open.** Prove the last-row projection at Berger parameter
-$\sqrt2$ and the independent common rotation (`Representation BM sphere`,
-`common-rotation`). Check the generator of the lifted arguments and identify
-the process in `winding_limit`. The finite-time conditional transform given
-a radial endpoint holds for the full unitary and horizontal models. Extend
-it to all Berger parameters. Track the Euclidean time change and the loop winding formula as
-separate extensions. The bridge formula needs a fixed-endpoint lift argument.
+**Frame construction checked.** Complete a given unit row to a unitary
+matrix by a rank-one correction. Use the transposed frame and the usual
+horizontal directions, with diagonal speed $b$. The row noise now has
+the specified Berger coefficients for every speed. A barrier argument
+and local logarithm charts give non-exit and the Dynkin equations.
+[`Berger.sphere_winding`](../FlagAreas/Berger/Existence.lean) gives the
+continuous conditional transform and joint limit. The construction also
+proves existence for the shifted Jacobi moment problem at any interior
+starting point.
+
+**Remaining geometry.** Identify the ambient sphere generator and prove
+the independent common rotation and process-level representation.
+Track the Euclidean time change and the loop winding formula as separate
+extensions. The bridge formula needs a fixed-endpoint lift argument.
 
 ## Construction of a frame law
 
