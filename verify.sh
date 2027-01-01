@@ -8,6 +8,7 @@ lake exe cache get \
   Mathlib.Probability.Distributions.Beta \
   Mathlib.Probability.Distributions.Gaussian.CharFun Mathlib.Probability.Kernel.CondDistrib \
   Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion \
+  Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap \
   Mathlib.Probability.BrownianMotion.Basic Mathlib.Probability.Independence.Integration \
   Mathlib.MeasureTheory.Constructions.KolmogorovExtension \
   Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut \

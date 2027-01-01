@@ -178,6 +178,15 @@ identifies a centered Gaussian conditional law given the radial path, and
 the endpoint transform by $\exp(-t\min(1,b^2)\|u\|^2/2)$ throughout
 the relative interior.
 
+**Winding density.** [`Winding.sphere_density`](FlagAreas/Winding/Main.lean)
+starts at any sphere point with nonzero coordinates and any nonzero speed.
+For each positive time the inverse Fourier integral is nonnegative and
+jointly continuous in the interior radial endpoint and the winding vector.
+Almost surely in the endpoint it gives the Lebesgue density of the regular
+conditional law. [Inversion](FlagAreas/Inversion/Test.lean) proves the
+underlying Fourier inversion theorem for probability measures by Gaussian
+smoothing.
+
 **Winding extension.** [`angular_limit`](FlagAreas/Winding.lean) allows
 arbitrary deterministic starting angles and a fixed matrix of corrections
 to the angular second derivatives. [`winding_limit`](FlagAreas/Winding.lean)

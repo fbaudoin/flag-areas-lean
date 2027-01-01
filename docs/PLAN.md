@@ -464,6 +464,18 @@ measurability in frequency and endpoint on the relative interior.
 the radial history and the endpoint bound for every interior point.
 The bound is integrable in frequency for nonzero speed at positive times.
 
+**Fourier inversion complete.** [Inversion/Test](../FlagAreas/Inversion/Test.lean)
+identifies a probability measure with an integrable characteristic
+function by testing Gaussian approximations against continuous functions
+of compact support. The integral uses frequencies $-2\pi u$ to absorb
+the Fourier normalization. [Winding/Density](../FlagAreas/Winding/Density.lean)
+uses joint measurability and Fubini to obtain the characteristic identity
+at almost every frequency for almost every endpoint. Dominated convergence
+proves continuity of the inverse integral in both variables. Full support
+extends nonnegativity to every interior point.
+[Main](../FlagAreas/Winding/Main.lean) constructs the diffusion and
+both conditional results at any nonzero speed.
+
 **Further extensions.** Track the Euclidean time change and the loop winding formula as separate
 extensions. The bridge formula needs a fixed-endpoint lift argument.
 

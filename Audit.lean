@@ -399,3 +399,10 @@ import FlagAreas
 #print axioms FlagAreas.Winding.Transform.meas
 #print axioms FlagAreas.Winding.conditional
 #print axioms FlagAreas.Winding.estimate
+#print axioms FlagAreas.Inversion.heat_integral
+#print axioms FlagAreas.Inversion.test_eq
+#print axioms FlagAreas.Inversion.density
+#print axioms FlagAreas.Winding.Estimate.continuous
+#print axioms FlagAreas.Winding.Estimate.density
+#print axioms FlagAreas.Winding.Estimate.nonneg
+#print axioms FlagAreas.Winding.sphere_density
