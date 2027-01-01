@@ -932,3 +932,8 @@ import FlagAreas
 #print axioms FlagAreas.Spherical.safe_event
 #print axioms FlagAreas.Spherical.horizontal
 #print axioms FlagAreas.Spherical.entrance
+#print axioms FlagAreas.Spherical.past_law
+#print axioms FlagAreas.Spherical.past_null
+#print axioms FlagAreas.Spherical.null_iff
+#print axioms FlagAreas.Spherical.volume_open
+#print axioms FlagAreas.Spherical.irreducible

@@ -1414,6 +1414,14 @@ coordinate zero sets and recovers every Berger speed in law. A countable
 family of delayed continuous-path events transfers this property to
 any solution, including a random start on coordinate hyperplanes.
 
+## Positive-time support for every initial distribution
+
+At any strictly positive observation time, `Spherical.past_law` identifies
+the later transition. With nonzero speed and complex dimension at least two,
+`Spherical.past_null` gives equivalence to volume on positive-mass past
+events. Inserting an intermediate observation allows the past event in
+`Spherical.irreducible` to be taken at time zero as well.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

@@ -379,6 +379,11 @@ Berger diffusion, at any speed and with any initial distribution, has
 all coordinates nonzero simultaneously at all strictly positive times
 almost surely.
 
+For nonzero speed and complex dimension at least two,
+[Spherical.irreducible](FlagAreas/Spherical/Support.lean) gives positive
+probability of every open sphere neighborhood at a later time on any
+positive-probability past event, even from a singular start.
+
 **Exponential clock.** [The clock](FlagAreas/Clock/Adapted.lean)
 is the inverse of the integral of the squared geometric Brownian radius.
 It is a stopping time in the radial filtration. For drift $a>0$ the
