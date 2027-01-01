@@ -68,3 +68,4 @@ public import FlagAreas.Driver.Noise
 public import FlagAreas.Driver.Continuity
 public import FlagAreas.Driver.Weight
 public import FlagAreas.Driver.FiniteVariation
+public import FlagAreas.Driver.Existence

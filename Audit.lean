@@ -601,3 +601,12 @@ import FlagAreas
 #print axioms FlagAreas.Driver.centered_of_jets
 #print axioms FlagAreas.Driver.Centered.identify
 #print axioms FlagAreas.Driver.Centered.converges
+#print axioms FlagAreas.Driver.Developed.decompose
+#print axioms FlagAreas.Driver.Developed.equation
+#print axioms FlagAreas.Driver.Developed.ito
+#print axioms FlagAreas.Driver.solve
+#print axioms FlagAreas.Driver.full
+#print axioms FlagAreas.Driver.horizontal
+#print axioms FlagAreas.Driver.exists_solution
+#print axioms FlagAreas.Driver.projected
+#print axioms FlagAreas.gaussian_flag_sde

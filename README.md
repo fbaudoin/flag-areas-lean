@@ -16,7 +16,7 @@ $$
 
 ## What Lean proves so far
 
-**Main theorem.** [`gaussian_flag_increments`](FlagAreas/GaussianArea.lean) starts
+**Main theorem.** [`gaussian_flag_sde`](FlagAreas/GaussianArea.lean) starts
 from $n\ge2$ and a nested flag whose pivot weights are all positive.
 Lean constructs the probability law, filtration, flag diffusion and
 adapted area process with almost surely continuous trajectories.
@@ -67,6 +67,18 @@ of Itô sums with smooth matrix coefficients against these drivers.
 [Driver/FiniteVariation.lean](FlagAreas/Driver/FiniteVariation.lean)
 identifies sums of smooth increments with zero first derivatives in
 the noise directions as ordinary integrals of their second-order drift.
+
+**Matrix Itô equations (§3.1).** [Driver/Matrix.lean](FlagAreas/Driver/Matrix.lean)
+recovers the equation $dU=U\,dA-aU\,dt$ for every solution of either
+matrix problem. Here $A$ is the sum of the basis directions times
+the reconstructed drivers and $a=n$ for the full basis or $n-1$ for
+the horizontal basis. The equation holds after every real linear test
+of the matrix, with convergence in probability of left sums at each
+fixed time. [Driver/Existence.lean](FlagAreas/Driver/Existence.lean)
+constructs weak solutions from deterministic frames. `Driver.projected`
+gives the joint area limit for the full equation. `gaussian_flag_sde`
+gives the horizontal equation, reconstruction of its frame from the
+flag and areas, and the conditional laws on the same probability space.
 
 **Horizontal area.** [Area/Partitions.lean](FlagAreas/Area/Partitions.lean)
 specializes the result to horizontal frames in `horizontal_partition_limit`.

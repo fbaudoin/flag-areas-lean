@@ -903,6 +903,17 @@ identically one. [FiniteVariation](../FlagAreas/Driver/FiniteVariation.lean)
 deduces equality almost surely at each fixed time with the integral of
 half the sum of directional second derivatives.
 
+[Remainder](../FlagAreas/Driver/Remainder.lean) subtracts the
+first-order terms of a smooth increment and uses the finite variation
+calculation on the resulting error. For differences of observables this
+gives an Itô equation by telescoping. [Matrix](../FlagAreas/Driver/Matrix.lean)
+applies this to all real linear forms, using the trace basis expansion
+for the velocity and the sum of squares for the correction. The resulting
+drivers are recovered on the original filtered space.
+[Existence](../FlagAreas/Driver/Existence.lean) combines the construction
+with `projected_flag_theorem`. [GaussianArea](../FlagAreas/GaussianArea.lean)
+retains the horizontal equation and the lift in `gaussian_flag_sde`.
+
 ## Uniqueness of the matrix law
 
 **Complete for fixed skew directions.** [Event](../FlagAreas/Uniqueness/Event.lean)
