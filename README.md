@@ -342,6 +342,8 @@ include orthogonal projection by degree, mass one, strict positivity and
 the Chapman–Kolmogorov equation at every pair of endpoints.
 [Polynomial reproduction](FlagAreas/Spectral/Polynomial.lean) identifies
 the degree filtration of these projections.
+[Shifted Jacobi polynomials](FlagAreas/Jacobi/Normalize.lean) satisfy
+the endpoint normalization and beta orthogonality formula in one variable.
 
 ## Build and check
 

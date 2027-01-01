@@ -429,3 +429,11 @@ import FlagAreas
 #print axioms FlagAreas.Spectral.Poly.project_zero
 #print axioms FlagAreas.Spectral.Poly.recover_poly
 #print axioms FlagAreas.Spectral.block_poly
+#print axioms FlagAreas.Jacobi.moment_high
+#print axioms FlagAreas.Jacobi.moment_low
+#print axioms FlagAreas.Jacobi.reduction
+#print axioms FlagAreas.Jacobi.orthogonal
+#print axioms FlagAreas.Jacobi.recover_mixed
+#print axioms FlagAreas.Jacobi.shifted_one
+#print axioms FlagAreas.Jacobi.shifted_orthogonal
+#print axioms FlagAreas.Jacobi.scaled_lead

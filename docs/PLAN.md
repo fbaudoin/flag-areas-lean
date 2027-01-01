@@ -414,6 +414,23 @@ finite multiplier formula recovers a degree-$d$ monomial using only
 blocks $0,\ldots,d$. The same result for polynomial functions follows
 by linearity in [Polynomial](../FlagAreas/Spectral/Polynomial.lean).
 
+**Checked shifted Jacobi polynomials.** For positive $a,b$, use the
+unnormalized beta weight $z^{a-1}(1-z)^{b-1}$ on $(0,1)$.
+[Rodrigues](../FlagAreas/Jacobi/Rodrigues.lean) starts at $J_0=1/B(a,b)$
+and uses the recursion
+$J_{m+1}^{a,b}=zJ_m^{a+1,b}-(1-z)J_m^{a,b+1}$.
+Taking differences of beta moments gives orthogonality to every power
+below degree $m$. [Normalize](../FlagAreas/Jacobi/Normalize.lean) rescales
+this polynomial to $P_m^{(b-1,a-1)}(2z-1)$ by its value $(b)_m/m!$ at $z=1$.
+Lean verifies that its squared norm is
+
+$$
+B(a,b)\frac{(a+b+m-1)_m(a)_m(b)_m}{m!(a+b)_{2m}}.
+$$
+
+The finite expansion recovers every mixed power $z^j(1-z)^k$ of total
+degree at most the cutoff.
+
 **Checked continuous formula.** [ConditionalArea](../FlagAreas/ConditionalArea.lean)
 constructs one continuous adapted area process that satisfies both the
 finite-time and asymptotic results. At every positive time and frequency,
