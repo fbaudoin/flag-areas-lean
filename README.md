@@ -513,6 +513,13 @@ increments given the weight history for every such global diffusion.
 Any measurable, almost surely continuous version of the left endpoint
 area limit has these laws.
 
+**Simultaneous realization.** [Immersion/System.lean](FlagAreas/Immersion/System.lean)
+constructs the horizontal lift, Brownian drivers, Itô and Stratonovich
+equations, joint generator, Gaussian laws and Cauchy limit on the given
+filtered probability space. Use `realize` from a random start in the
+chart or `realize_after` from an arbitrary initial distribution with
+a fixed positive delay before accumulating area.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

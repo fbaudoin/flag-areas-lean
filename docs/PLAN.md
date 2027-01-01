@@ -1186,6 +1186,13 @@ paths. [Gaussian](../FlagAreas/Immersion/Gaussian.lean) applies both arguments
 to obtain the Gaussian law and the joint product law of increments for
 any continuous area version, allowing a random initial flag in the chart.
 
+[Joint](../FlagAreas/Immersion/Joint.lean) transfers local test identities
+to the given flag and its area on one event of probability one.
+[System](../FlagAreas/Immersion/System.lean) combines this with the
+Itô and Stratonovich equations on the original filtration. The result
+after a positive delay uses instantaneous entrance into the chart and
+the restarted filtration.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

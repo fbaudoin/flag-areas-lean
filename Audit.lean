@@ -760,3 +760,7 @@ import FlagAreas
 #print axioms FlagAreas.Immersion.Reconstruction.model
 #print axioms FlagAreas.Immersion.Reconstruction.identify
 #print axioms FlagAreas.Immersion.gaussian_area
+#print axioms FlagAreas.Immersion.Reconstruction.joint
+#print axioms FlagAreas.Immersion.system
+#print axioms FlagAreas.Immersion.realize
+#print axioms FlagAreas.Immersion.realize_after
