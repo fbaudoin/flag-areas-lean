@@ -59,3 +59,4 @@ public import FlagAreas.Lamperti.Bound
 public import FlagAreas.Lamperti.Fourier
 public import FlagAreas.Lamperti.Brownian
 public import FlagAreas.Lamperti.Spitzer
+public import FlagAreas.Surface.Main

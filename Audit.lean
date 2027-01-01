@@ -548,3 +548,11 @@ import FlagAreas
 #print axioms FlagAreas.Lamperti.Brownian.windings
 #print axioms FlagAreas.Lamperti.Brownian.coordinate
 #print axioms FlagAreas.Lamperti.Brownian.spitzer
+#print axioms FlagAreas.Surface.sphere_integral
+#print axioms FlagAreas.Surface.uniform
+#print axioms FlagAreas.Surface.invariant
+#print axioms FlagAreas.Surface.normalized_polar
+#print axioms FlagAreas.Surface.normalized_vector
+#print axioms FlagAreas.Surface.transition
+#print axioms FlagAreas.Surface.sector_density
+#print axioms FlagAreas.Surface.sphere

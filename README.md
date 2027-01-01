@@ -212,6 +212,13 @@ Almost surely each coordinate stays nonzero and the winding, computed
 from the joined path, belongs to $2\pi\mathbb Z^n$. For every $k$,
 the probability of $2\pi k$ equals the corresponding loop weight.
 
+**Spherical volume.** [Surface.sphere](FlagAreas/Surface/Main.lean)
+expresses the winding probabilities as the ratio in §5, using the
+diagonal value of a transition density against normalized spherical
+volume. [The polar decomposition](FlagAreas/Surface/Polar.lean)
+identifies that volume with the product of uniform simplex probability
+and Haar probability on the torus of phases.
+
 **Exponential clock.** [The clock](FlagAreas/Clock/Adapted.lean)
 is the inverse of the integral of the squared geometric Brownian radius.
 It is a stopping time in the radial filtration. For drift $a>0$ the

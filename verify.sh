@@ -2,6 +2,8 @@
 set -euo pipefail
 
 lake exe cache get \
+  Mathlib.LinearAlgebra.Complex.FiniteDimensional Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace \
+  Mathlib.MeasureTheory.Constructions.HaarToSphere Mathlib.MeasureTheory.Integral.Gamma \
   Mathlib.Analysis.Complex.Circle Mathlib.Analysis.Fourier.AddCircleMulti Mathlib.Analysis.Normed.Group.Tannery \
   Mathlib.Analysis.RCLike.Extend \
   Mathlib.Analysis.SpecialFunctions.Bernstein \

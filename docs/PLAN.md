@@ -751,7 +751,23 @@ the marginal $2/\log t$ limit by projecting a two-coordinate process
 and using one-coordinate path uniqueness. This includes the case $n=1$
 where the joint clock argument does not apply.
 
-**Further extensions.** Identify the polar reference law with normalized sphere volume.
+**Normalized spherical volume proved.**
+[Gauss](../FlagAreas/Surface/Gauss.lean) integrates products of powers
+of squared coordinate moduli against a Gaussian weight.
+[Radial](../FlagAreas/Surface/Radial.lean) computes the same integrals
+using mathlib's radial disintegration of Euclidean volume. Their ratio
+with the zero-power integral gives the moments on the unit sphere.
+[Uniform](../FlagAreas/Surface/Uniform.lean) identifies the squared
+moduli with the uniform Dirichlet law.
+[Rotations](../FlagAreas/Surface/Rotations.lean) proves coordinate phase
+invariance using the cone formula for `Measure.toSphere`.
+[Polar](../FlagAreas/Surface/Polar.lean) averages over torus translations
+to obtain independent uniform phases.
+[Transition](../FlagAreas/Surface/Transition.lean) gives the endpoint
+density and the density for each winding class relative to this volume.
+[Main](../FlagAreas/Surface/Main.lean) proves continuity and positivity
+of the transition density at the initial point and states the pinned
+loop ratio with that diagonal denominator.
 
 ## Construction of a frame law
 
