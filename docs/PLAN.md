@@ -1148,6 +1148,14 @@ identity multiplied on the left by an independent frame solves the same
 matrix problem on the enlarged filtration. This applies to horizontal
 noise as well as full unitary noise.
 
+[Limit](../FlagAreas/Mixture/Limit.lean) integrates convergence in
+probability and weak convergence over the independent starting frame.
+[Horizontal](../FlagAreas/Mixture/Horizontal.lean) obtains a single measurable
+area functional for that initial distribution. [Area](../FlagAreas/Mixture/Area.lean)
+uses uniqueness of the global flag law to transfer this functional and its
+joint Cauchy limit to any affine solution. This also applies after a fixed
+positive delay to every global solution.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

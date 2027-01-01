@@ -733,3 +733,10 @@ import FlagAreas
 #print axioms FlagAreas.Mixture.shifted_problem
 #print axioms FlagAreas.Mixture.motion_problem
 #print axioms FlagAreas.Mixture.motion_initial
+#print axioms FlagAreas.Mixture.in_measure
+#print axioms FlagAreas.Mixture.weak
+#print axioms FlagAreas.Mixture.horizontal_sums
+#print axioms FlagAreas.Mixture.horizontal_limit
+#print axioms FlagAreas.Mixture.horizontal_reference
+#print axioms FlagAreas.Mixture.area_limit
+#print axioms FlagAreas.Mixture.delayed_area

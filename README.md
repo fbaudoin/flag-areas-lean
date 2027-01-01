@@ -490,6 +490,12 @@ a singular starting flag.
 with any independent random frame by left multiplication, preserving
 the martingale problem for the same family of directions.
 
+**Random-start area limit.** [Mixture/Area.lean](FlagAreas/Mixture/Area.lean)
+proves the same simultaneous partition limits and joint Cauchy limit for
+every affine solution, with any initial distribution in the chart. For an
+arbitrary global solution, `Mixture.delayed_area` starts the area at any
+fixed positive time, including when the original flag lies on the boundary.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

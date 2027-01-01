@@ -89,3 +89,4 @@ public import FlagAreas.Normal.Reversal
 public import FlagAreas.Normal.Typical
 public import FlagAreas.Normal.Entrance
 public import FlagAreas.Mixture.Frame
+public import FlagAreas.Mixture.Area
