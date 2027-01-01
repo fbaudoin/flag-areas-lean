@@ -817,3 +817,8 @@ import FlagAreas
 #print axioms FlagAreas.Strong.vanish
 #print axioms FlagAreas.Strong.probe_unique
 #print axioms FlagAreas.Strong.pathwise
+#print axioms FlagAreas.Strong.approximate
+#print axioms FlagAreas.Strong.probe_version
+#print axioms FlagAreas.Strong.factor
+#print axioms FlagAreas.Strong.scalar_map
+#print axioms FlagAreas.Strong.solution_map

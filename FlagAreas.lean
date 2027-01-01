@@ -102,3 +102,4 @@ public import FlagAreas.Bundle.Split
 public import FlagAreas.Bundle.Rotate
 public import FlagAreas.Algebra.Matrix
 public import FlagAreas.Strong.Unique
+public import FlagAreas.Strong.Input

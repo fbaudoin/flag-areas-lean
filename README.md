@@ -560,6 +560,8 @@ left and symmetric sums for the Itô and Stratonovich equations.
 
 `Strong.pathwise` proves pathwise uniqueness for the matrix Itô equation. Two continuous adapted frames with the same initial value and the same Brownian drivers agree almost surely at every nonnegative time. The proof allows zero variance on any axis and needs no driver recovery hypothesis.
 
+`Strong.solution_map` recovers the frame at every time from the initial frame and stopped driving path via measurable functions. The equality holds simultaneously for all nonnegative times on one event of probability one.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |
