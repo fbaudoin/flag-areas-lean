@@ -107,3 +107,4 @@ public import FlagAreas.Strong.Main
 public import FlagAreas.Strong.Converse
 public import FlagAreas.Strong.Increments
 public import FlagAreas.Strong.Grid
+public import FlagAreas.Projective.Tangent

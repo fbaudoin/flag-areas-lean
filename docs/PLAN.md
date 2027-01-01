@@ -1280,6 +1280,12 @@ The converse direction must preserve tests on every past event in the supplied f
 
 `Strong.stopped_law` passes the deterministic conditional law to an arbitrary finite stopping time by rounding up and testing bounded continuous functions. `Strong.stopping` applies this result to a countable array of dyadic observations of the relative matrix and driving increments. A measurable extension recovers both entire continuous future paths at once. The result also proves almost-everywhere measurability of the stopped path and permits unbounded finite stopping times.
 
+## The product Fubini–Study metric in §3.2
+
+`Projective.fs` is the affine squared speed with numerator given by the Hermitian Gram determinant. `Projective.pullback` evaluates it on the chart differential, subtracting the component along the unit column. `Projective.metric_split` splits the trace metric into half the sum of those speeds and the vertical contribution. In particular `Projective.isometry` applies to every horizontal generator.
+
+`Projective.Tangent` fixes the pivot and linearizes the off-diagonal entries of the column Gram matrix. Removing the diagonal part of the body velocity gives an explicit inverse to the horizontal differential. `Projective.velocities` proves that every such velocity is realized by a curve and conversely. This identifies the metric on the affine locus directly, without a separate abstract smooth-manifold instance.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

@@ -846,3 +846,11 @@ import FlagAreas
 #print axioms FlagAreas.Strong.stopped_law
 #print axioms FlagAreas.Strong.shifted_cont
 #print axioms FlagAreas.Strong.stopping
+#print axioms FlagAreas.Projective.pullback
+#print axioms FlagAreas.Projective.column_speed
+#print axioms FlagAreas.Projective.metric_split
+#print axioms FlagAreas.Projective.isometry
+#print axioms FlagAreas.Projective.tangent_iff
+#print axioms FlagAreas.Projective.positive
+#print axioms FlagAreas.Projective.realize
+#print axioms FlagAreas.Projective.velocities

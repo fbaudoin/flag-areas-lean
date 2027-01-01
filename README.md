@@ -570,6 +570,8 @@ left and symmetric sums for the Itô and Stratonovich equations.
 
 `Strong.stopping` extends the joint increment law to any finite stopping time. It covers the whole subsequent path of the matrix increment and the driving noise, conditionally on every event known at the stopping time.
 
+`Projective.velocities` characterizes actual velocities of curves in the affine flag locus by the linearized orthogonality relations. `Projective.tangent_iff` gives their unique horizontal lifts. `Projective.isometry` identifies the trace metric with half the product Fubini–Study metric, including the normalization in the second remark after §3.2.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |
