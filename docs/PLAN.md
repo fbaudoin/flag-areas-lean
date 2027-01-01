@@ -636,8 +636,25 @@ At zero displacement the zero-index summand is strictly positive.
 Consequently the loop weights $\widetilde p_t(x,x,k)/p_t(x,x,0)$ define
 a probability mass function.
 
-**Further extensions.** Track the Euclidean time change and the loop winding formula as separate
-extensions. The remaining bridge step is to identify these weights as conditional probabilities.
+**Conditioning on a near return.** [Rectangle](../FlagAreas/Loop/Rectangle.lean)
+disintegrates the endpoint and changes angles to turns.
+[Cells](../FlagAreas/Loop/Cells.lean) splits a near return into disjoint
+angular balls around the integer vectors. The ball around $k$ selects
+precisely the paths whose lifted displacement rounds to $k$ with the
+half-open convention $(-1/2,1/2]$. [Polar](../FlagAreas/Loop/Polar.lean)
+expresses the union using the sphere endpoint alone. Squared moduli
+and principal arguments relative to the starting point give a
+neighborhood basis as the common radius tends to zero.
+[Continuity](../FlagAreas/Loop/Continuity.lean) and
+[Average](../FlagAreas/Loop/Average.lean) give the two local limits after
+division by the same reference volume.
+[Loop.sphere](../FlagAreas/Loop/Main.lean) proves that the conditioning
+event has positive probability for all sufficiently small positive radii.
+The conditional probabilities converge to the loop weights for every
+nonvanishing start, nonzero speed and positive duration.
+
+**Further extensions.** Construct a pinned path law by joining the halves
+at a common midpoint. Track the Euclidean time change separately.
 
 ## Construction of a frame law
 

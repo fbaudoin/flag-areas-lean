@@ -488,3 +488,11 @@ import FlagAreas
 #print axioms FlagAreas.Period.pointwise
 #print axioms FlagAreas.Period.kernel_pos
 #print axioms FlagAreas.Period.loop_probability
+#print axioms FlagAreas.Loop.rectangle
+#print axioms FlagAreas.Loop.kernel_cont
+#print axioms FlagAreas.Loop.all_integral
+#print axioms FlagAreas.Loop.average_limit
+#print axioms FlagAreas.Loop.ratio_limit
+#print axioms FlagAreas.Loop.returns_basis
+#print axioms FlagAreas.Loop.return_limit
+#print axioms FlagAreas.Loop.sphere

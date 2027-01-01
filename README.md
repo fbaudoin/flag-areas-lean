@@ -198,6 +198,10 @@ representative for the density with angles taken modulo one turn.
 [The midpoint argument](FlagAreas/Period/Pointwise.lean) gives pointwise
 equality of this representative with the sum over lifts, including at the
 return point. The resulting loop weights are nonnegative and sum to one.
+[Loop.sphere](FlagAreas/Loop/Main.lean) identifies each weight as the
+limit of the probability of that winding class given a near return of
+the Berger diffusion. The conditioning sets form a
+[neighborhood basis](FlagAreas/Loop/Polar.lean) at the initial sphere point.
 
 **Winding extension.** [`angular_limit`](FlagAreas/Winding.lean) allows
 arbitrary deterministic starting angles and a fixed matrix of corrections

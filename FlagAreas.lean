@@ -51,3 +51,4 @@ public import FlagAreas.Bridge.Density
 public import FlagAreas.Bridge.Turns
 public import FlagAreas.Period.Series
 public import FlagAreas.Period.Pointwise
+public import FlagAreas.Loop.Main
