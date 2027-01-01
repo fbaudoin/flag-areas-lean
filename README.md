@@ -358,6 +358,12 @@ for twice the Berger generator against normalized spherical volume,
 including the horizontal case. The proof computes the covariance of
 column velocities and uses the Haar law of a unitary column.
 
+For nonzero speeds [Metric.inverse_metric](FlagAreas/Metric/Tensor.lean)
+identifies that covariance with the inverse of the positive Berger metric.
+[Metric.weak and Metric.unique](FlagAreas/Metric/Weak.lean) show that
+twice the real generator satisfies the weak Laplace–Beltrami identity
+and that this identity determines its values throughout the sphere.
+
 **Exponential clock.** [The clock](FlagAreas/Clock/Adapted.lean)
 is the inverse of the integral of the squared geometric Brownian radius.
 It is a stopping time in the radial filtration. For drift $a>0$ the

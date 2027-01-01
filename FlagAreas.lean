@@ -120,3 +120,4 @@ public import FlagAreas.Doob.Unique
 public import FlagAreas.Positive.Main
 public import FlagAreas.Doob.Conditional
 public import FlagAreas.Metric.Symbol
+public import FlagAreas.Metric.Weak

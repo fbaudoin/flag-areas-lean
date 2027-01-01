@@ -1379,6 +1379,16 @@ pair of real-linear complex forms. Lifting a test to a matrix column
 identifies both its Laplacian and the product of first derivatives.
 `Metric.green` descends the Haar Green identity for all speeds.
 
+## Berger gradient and weak Laplacian
+
+The metric scales squared length along the Hopf field by the inverse
+squared speed and leaves horizontal lengths unchanged. For nonzero speed,
+`Metric.positive`, `Metric.gradient_eval` and `Metric.inverse_metric`
+verify positivity, gradient duality and the inverse tensor identity.
+`Metric.weak` identifies twice the real generator by integration by parts.
+`Metric.unique` uses smooth bump tests and Haar support to prove uniqueness
+on the sphere among continuous ambient representatives.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

@@ -912,3 +912,10 @@ import FlagAreas
 #print axioms FlagAreas.Metric.lap_lift
 #print axioms FlagAreas.Metric.pairing_lift
 #print axioms FlagAreas.Metric.green
+#print axioms FlagAreas.Metric.sharp_tangent
+#print axioms FlagAreas.Metric.duality
+#print axioms FlagAreas.Metric.positive
+#print axioms FlagAreas.Metric.inverse_metric
+#print axioms FlagAreas.Metric.gradient_eval
+#print axioms FlagAreas.Metric.weak
+#print axioms FlagAreas.Metric.unique
