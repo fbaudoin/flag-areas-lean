@@ -3,6 +3,7 @@ set -euo pipefail
 
 lake exe cache get \
   Mathlib.Analysis.Complex.Circle \
+  Mathlib.Analysis.Calculus.FDeriv.Symmetric \
   Mathlib.Analysis.Normed.Algebra.MatrixExponential Mathlib.MeasureTheory.Function.ConvergenceInDistribution \
   Mathlib.Probability.Martingale.Basic Mathlib.Analysis.Calculus.ParametricIntegral \
   Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus \

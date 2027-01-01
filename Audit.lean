@@ -178,3 +178,14 @@ import FlagAreas
 #print axioms FlagAreas.Area.unitary_all_sums
 #print axioms FlagAreas.Area.unitary_partition_limit
 #print axioms FlagAreas.Area.horizontal_partition_limit
+#print axioms FlagAreas.Geometry.affine_drift
+#print axioms FlagAreas.Geometry.affine_mul
+#print axioms FlagAreas.Geometry.affine_mul_conj
+#print axioms FlagAreas.Geometry.affine_conj_mul_conj
+#print axioms FlagAreas.Geometry.Wirtinger.contract
+#print axioms FlagAreas.Geometry.unitary_affine_generator
+#print axioms FlagAreas.Geometry.horizontal_affine_generator
+#print axioms FlagAreas.Geometry.affine_extension
+#print axioms FlagAreas.Geometry.unitary_projection
+#print axioms FlagAreas.Geometry.horizontal_projection
+#print axioms FlagAreas.projected_flag_theorem

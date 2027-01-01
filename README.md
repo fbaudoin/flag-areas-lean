@@ -16,11 +16,29 @@ $$
 
 ## What Lean proves so far
 
-**Stochastic area.** Start with [Area/Partitions.lean](FlagAreas/Area/Partitions.lean).
-The main theorems are `horizontal_partition_limit` and `unitary_partition_limit`.
-Assume a continuous adapted
-unitary frame solves the horizontal matrix martingale problem and starts
-at a fixed frame with no zeros in row $r$. Project it to a full flag.
+**Main theorem.** [`projected_flag_theorem`](FlagAreas/Projection.lean)
+starts with a continuous adapted frame solving either the full unitary
+or the horizontal matrix martingale problem, with a fixed starting frame
+and no zero entries in row $r$. For $n\ge2$ Lean proves three conclusions.
+
+1. The projected nested flags stay in the chart almost surely and solve
+   the affine martingale problem of §3 for compactly supported $C^2$ tests.
+2. The area sums in §4.1 converge in probability at each fixed time to a
+   measurable random vector, for every deterministic sequence of partitions
+   with vanishing mesh and every fixed choice of endpoint weights.
+3. The joint law of this vector divided by time converges to the product
+   of independent centered Cauchy laws of scale $n-1$.
+
+**Affine generator.** [AffineNoise.lean](FlagAreas/Geometry/AffineNoise.lean)
+computes the zero coordinate drift and the three complex bracket coefficients.
+[AffineGenerator.lean](FlagAreas/Geometry/AffineGenerator.lean) contracts
+these with the real Hessian in Wirtinger coordinates and obtains the paper's
+$\Delta/2$ for both bases. [AffineExtension.lean](FlagAreas/Geometry/AffineExtension.lean)
+extends compactly supported tests using a cutoff on the product of pivot
+entries. This connects the local formula to the global matrix problem.
+
+**Horizontal area.** [Area/Partitions.lean](FlagAreas/Area/Partitions.lean)
+specializes the result to horizontal frames in `horizontal_partition_limit`.
 At each fixed $T\ge0$, the left-endpoint sums in §4.1 converge in
 probability, coordinate by coordinate, to the continuous changes in
 argument of the entries in row $r$. Thus an area process exists and
@@ -43,7 +61,7 @@ identity for the full unitary projection by cancelling vertical rotations.
 the inner product of successive unit columns. After a smooth cutoff, the
 difference between that step and the angle increment has zero first
 derivative along horizontal directions and zero total generator on the
-diagonal. [Area/Vanishing.lean](FlagAreas/Area/Vanishing.lean) controls
+diagonal. [Area/Tagged.lean](FlagAreas/Area/Tagged.lean) controls
 the second moment of the stopped cumulative error. Almost sure non-exit
 allows removal of the cutoff.
 
@@ -73,8 +91,12 @@ or a polar Itô formula.
 The [matrix martingale problem](FlagAreas/MatrixProblem.lean) tests
 globally $C^2$ complex functions of matrix entries with generator
 $\frac12\sum_H \frac{d^2}{ds^2}\big|_{s=0} F(U\exp(sH))$.
-Constructing a solution and identifying its projection with the
-intrinsic flag diffusion remain open.
+The matrix process is an input. Constructing a solution, proving
+uniqueness in law for the affine problem and deriving the intrinsic
+Laplace–Beltrami description from the quotient metric remain open.
+The full unitary construction gives fixed-time measurable area variables.
+Continuity of that version is still open. The horizontal area has a
+continuous version given by the lifted angles.
 
 **From unitary frames.** [`MatrixProblem.nonexit`](FlagAreas/MatrixProblem.lean)
 proves that a continuous frame satisfying the horizontal or full matrix

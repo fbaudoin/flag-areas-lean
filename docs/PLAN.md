@@ -148,10 +148,15 @@ these steps for a manifold.
    `column_isometry`, `horizontal_iff` and `hopf_iff` verify the metric
    and horizontal-space calculations of §2.1 on matrices $UA$.
    `unitary_correction` evaluates the half-sum of $UA_\alpha^2$ as $-nU$.
-   Use these identities to construct the unitary diffusion
-   and its projection. Verify the chart SDE and quadratic variations
-   (`lemma:expression_wt`, `lemma-qv-dw`, `Laplacian full flag`).
-   Prove almost sure nonvanishing from an interior start.
+   [AffineNoise.lean](../FlagAreas/Geometry/AffineNoise.lean) verifies
+   the affine drift and all the bracket coefficients of `lemma-qv-dw`.
+   [AffineGenerator.lean](../FlagAreas/Geometry/AffineGenerator.lean)
+   proves the operator identity in `Laplacian full flag`.
+   [Projection.lean](../FlagAreas/Projection.lean) projects both matrix
+   problems to the same chart martingale problem on full flags.
+   The remaining steps include constructing a unitary solution, verifying
+   the driving stochastic differential equation in `lemma:expression_wt`
+   and identifying the operator intrinsically from the quotient metric.
 3. **Pairwise covariance and operator reduction complete.**
    [Edges.lean](../FlagAreas/Edges.lean) sums over $i<j$. On each pair
    the radial noise has coefficients $\pm2\sqrt{x_ix_j}$ and the angular

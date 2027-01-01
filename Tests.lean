@@ -84,3 +84,18 @@ example (r j : Fin n) (U V : Frame n) (h : flag U = flag V) (W : Mat n) :
 example : Area.endpointStep (1/2) (0 : Fin 2) 0 (fun _ _ => 1) (fun _ _ => Complex.I) =
     -1 / 2 := by
   norm_num [Area.endpointStep, Area.leftStep, show Finset.univ.erase (0 : Fin 2) = {1} by decide]
+
+-- At a column's own index the unconjugated quadratic variation is zero.
+example (U : Frame n) (r k j : Fin n) (h : InChart U r) :
+    ∑ i, ∑ l, affineNoise U r k j i l * affineNoise U r k j i l = 0 := by
+  simp [affine_mul U r h]
+
+-- In the same column the diagonal conjugate bracket is positive.
+example (U : Frame n) (r k j : Fin n) (h : InChart U r) (hk : k ≠ r) :
+    (∑ i, ∑ l, affineNoise U r k j i l * star (affineNoise U r k j i l)).re =
+      2 * ((1 + radiusSq U r j) * (1 + ‖chart U r k j‖^2)) := by
+  simp only [Complex.star_def]
+  rw [affine_mul_conj U r h hk hk]
+  simp [Complex.mul_conj, Complex.normSq_eq_norm_sq]
+  left
+  rw [← Complex.ofReal_pow, Complex.ofReal_re]
