@@ -129,3 +129,11 @@ import FlagAreas
 #print axioms FlagAreas.Geometry.increment_phase
 #print axioms FlagAreas.Geometry.wind_adapted
 #print axioms FlagAreas.Geometry.MatrixProblem.lift
+#print axioms FlagAreas.Patching.mean_zero
+#print axioms FlagAreas.Patching.Fair.gain_mean
+#print axioms FlagAreas.Patching.gain_exact
+#print axioms FlagAreas.Patching.local_mean
+#print axioms FlagAreas.Patching.local_step
+#print axioms FlagAreas.Patching.ChartTest.patch
+#print axioms FlagAreas.Patching.chart_mean
+#print axioms FlagAreas.Patching.chart_dynkin

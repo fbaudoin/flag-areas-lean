@@ -195,7 +195,18 @@ these steps for a manifold.
    logarithm. The limsup formula is measurable even on exceptional paths.
    [LiftProcess.lean](../FlagAreas/LiftProcess.lean) gives adaptedness,
    continuity almost surely and reconstruction of the pivot phases.
-7. Define areas with the manuscript's sign (`def-theta`). Prove the
+7. **Local-to-global expectation identity complete.**
+   [Glue.lean](../FlagAreas/Patching/Glue.lean) covers a continuous state
+   path by open sets carrying global tests. On a time grid the state at
+   the left endpoint selects a martingale increment. Stop taking increments
+   after the running sum exceeds the deterministic bound for the centered
+   target. For each fixed finite cover the overshoot vanishes with the
+   mesh. Every path on a compact interval lies in some finite subcover of
+   a countable cover. [Limits.lean](../FlagAreas/Patching/Limits.lean)
+   justifies both limits even though the bounds on the individual global
+   tests need not be uniform in the number of charts. The result gives
+   Dynkin's expectation identity without assuming optional sampling.
+8. Define areas with the manuscript's sign (`def-theta`). Prove the
    horizontal lift and joint generator (`skew product unitary`,
    `horizontal Laplace`). Identify the noises with those in step 3.
 

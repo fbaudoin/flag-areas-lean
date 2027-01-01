@@ -45,6 +45,11 @@ constructs the continuous adapted angle increments from the entries of
 an adapted frame and proves their phase identity. Transferring martingale
 tests to that lift and constructing the Brownian frame remain open.
 
+**Passing between charts.** [`chart_dynkin`](FlagAreas/Patching/Glue.lean)
+proves the differential expectation identity for a bounded test that
+agrees locally, including its drift, with global martingale tests. The
+state selecting each chart must be continuous and adapted.
+
 **Pairwise drivers.** [`area_limit_of_edges`](FlagAreas/EdgeProblem.lean)
 starts from the Itô martingale problem for the two real noises on each
 unordered pair and assumes unit radial mass. Lean computes the covariance

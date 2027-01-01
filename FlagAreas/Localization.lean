@@ -99,7 +99,9 @@ theorem LocalTest.mean (loc : LocalTest P ℱ F G) (b : BoundedTest P F G)
     integral_congr_ae (eq k t)] at he
   simpa [M, compensated, accumulated] using he
 
-theorem LocalTest.dynkin (loc : LocalTest P ℱ F G) (b : BoundedTest P F G)
+theorem BoundedTest.dynkin_of_mean (b : BoundedTest P F G)
+    (mean : ∀ t : ℝ≥0, Integrable (compensated F G t) P ∧
+      (∫ ω, compensated F G t ω ∂P) = ∫ ω, F 0 ω ∂P)
     (t : ℝ) (ht : 0 ≤ t) :
     HasDerivWithinAt (fun r => ∫ ω, F r ω ∂P) (∫ ω, G t ω ∂P) (Ici 0) t := by
   obtain ⟨C, _, hb⟩ := b.bounded
@@ -107,7 +109,7 @@ theorem LocalTest.dynkin (loc : LocalTest P ℱ F G) (b : BoundedTest P F G)
     (integrable_const C).mono' (b.obs s hs) (hb.mono fun ω h => (h s hs).1)
   have hi (s : ℝ) : Integrable (accumulated G s) P := by
     by_cases hs : 0 ≤ s
-    · have hcomp : Integrable (compensated F G s) P := (loc.mean b ⟨s, hs⟩).1
+    · have hcomp : Integrable (compensated F G s) P := (mean ⟨s, hs⟩).1
       refine ((hf s hs).sub hcomp).congr (ae_of_all _ fun ω => ?_)
       simp [compensated]
     · have H : accumulated G s = fun ω => (s - 0) • G 0 ω := by
@@ -136,12 +138,17 @@ theorem LocalTest.dynkin (loc : LocalTest P ℱ F G) (b : BoundedTest P F G)
   have eq (s : ℝ) (hs : 0 ≤ s) :
       (∫ ω, F s ω ∂P) = (∫ ω, accumulated G s ω ∂P) + ∫ ω, F 0 ω ∂P := by
     have Hs : (∫ ω, F s ω - accumulated G s ω ∂P) = ∫ ω, F 0 ω ∂P :=
-      (loc.mean b ⟨s, hs⟩).2
+      (mean ⟨s, hs⟩).2
     rw [integral_sub (hf s hs) (hi s)] at Hs
     rw [add_comm]
     exact sub_eq_iff_eq_add.mp Hs
   have D := H.2
   rw [max_eq_left ht] at D
   exact (D.add_const _).hasDerivWithinAt.congr eq (eq t ht)
+
+theorem LocalTest.dynkin (loc : LocalTest P ℱ F G) (b : BoundedTest P F G)
+    (t : ℝ) (ht : 0 ≤ t) :
+    HasDerivWithinAt (fun r => ∫ ω, F r ω ∂P) (∫ ω, G t ω ∂P) (Ici 0) t :=
+  b.dynkin_of_mean (loc.mean b) t ht
 
 end FlagAreas
