@@ -520,6 +520,11 @@ filtered probability space. Use `realize` from a random start in the
 chart or `realize_after` from an arbitrary initial distribution with
 a fixed positive delay before accumulating area.
 
+**Two random endpoints.** [TwoPoint/Flag.lean](FlagAreas/TwoPoint/Flag.lean)
+gives the conditional characteristic function of the area given both
+the initial and final weights. The ratio in §4.3 is jointly measurable
+and bounded by one throughout the interior.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

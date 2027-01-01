@@ -764,3 +764,9 @@ import FlagAreas
 #print axioms FlagAreas.Immersion.system
 #print axioms FlagAreas.Immersion.realize
 #print axioms FlagAreas.Immersion.realize_after
+#print axioms FlagAreas.TwoPoint.value_meas
+#print axioms FlagAreas.TwoPoint.value_bound
+#print axioms FlagAreas.TwoPoint.mixture
+#print axioms FlagAreas.TwoPoint.data_law
+#print axioms FlagAreas.TwoPoint.matrix_formula
+#print axioms FlagAreas.TwoPoint.flag_formula

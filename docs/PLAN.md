@@ -1193,6 +1193,16 @@ Itô and Stratonovich equations on the original filtration. The result
 after a positive delay uses instantaneous entrance into the chart and
 the restarted filtration.
 
+[Ratio](../FlagAreas/TwoPoint/Ratio.lean) rewrites the fixed-start
+answer of §4.3 using the symmetric spectral kernels and extends its
+absolute bound by full support. [Test](../FlagAreas/TwoPoint/Test.lean)
+tests the conditional identity on Borel sets of endpoint pairs.
+[Mixture](../FlagAreas/TwoPoint/Mixture.lean) integrates these identities
+over an independent initial frame. [Transfer](../FlagAreas/TwoPoint/Transfer.lean)
+uses uniqueness of the matrix path law for the joint observation of
+initial and final weights and winding. [Flag](../FlagAreas/TwoPoint/Flag.lean)
+transfers the identity to any continuous area version of the given diffusion.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

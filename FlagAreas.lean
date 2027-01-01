@@ -94,3 +94,4 @@ public import FlagAreas.Immersion.Transport
 public import FlagAreas.Immersion.Reconstruct
 public import FlagAreas.Immersion.Gaussian
 public import FlagAreas.Immersion.System
+public import FlagAreas.TwoPoint.Flag
