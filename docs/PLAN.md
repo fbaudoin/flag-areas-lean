@@ -737,8 +737,21 @@ each increment restricted to an arbitrary past event, proving independence.
 The theorem `skew_brownian` packages the construction and both joint
 winding limits for $n\ge 2$ and nonzero initial coordinates.
 
-**Further extensions.** Transfer the winding laws to arbitrary Euclidean
-Brownian motions and identify the polar reference law with normalized sphere volume.
+**Transfer to every Euclidean Brownian motion.**
+[Law](../FlagAreas/Lamperti/Law.lean) determines finite-dimensional
+distributions by induction on the latest observation time.
+[Path](../FlagAreas/Lamperti/Path.lean) identifies measurable continuous
+path versions. [Canonical](../FlagAreas/Lamperti/Canonical.lean) expresses
+avoidance of the coordinate hyperplanes and the clock asymptotic as Borel
+path events. The clock limit is tested first on rational times and extended
+by continuity. [Windings](../FlagAreas/Lamperti/Windings.lean) transfers
+the two limits from the constructed process. The winding is the continuous
+argument increment. [Spitzer](../FlagAreas/Lamperti/Spitzer.lean) proves
+the marginal $2/\log t$ limit by projecting a two-coordinate process
+and using one-coordinate path uniqueness. This includes the case $n=1$
+where the joint clock argument does not apply.
+
+**Further extensions.** Identify the polar reference law with normalized sphere volume.
 
 ## Construction of a frame law
 

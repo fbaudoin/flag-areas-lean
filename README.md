@@ -229,6 +229,11 @@ these identities to plane waves by stopping at a radius threshold.
 skew product is Euclidean Brownian motion. Each increment is independent
 of the entire past. Its real and imaginary coordinates are independent
 centered Gaussians of variance equal to the elapsed time.
+[Brownian.windings](FlagAreas/Lamperti/Windings.lean) transfers the clock
+asymptotic, nonvanishing and both winding limits to every such Brownian
+motion. [Brownian.spitzer](FlagAreas/Lamperti/Spitzer.lean) also gives the
+one-coordinate limit, including planar Brownian motion. Only the chosen
+coordinate has to start away from zero in that theorem.
 
 **Winding extension.** [`angular_limit`](FlagAreas/Winding.lean) allows
 arbitrary deterministic starting angles and a fixed matrix of corrections

@@ -542,3 +542,9 @@ import FlagAreas
 #print axioms FlagAreas.Lamperti.normal_char
 #print axioms FlagAreas.Lamperti.Heat.brownian
 #print axioms FlagAreas.Lamperti.skew_brownian
+#print axioms FlagAreas.Lamperti.Brownian.trace_law
+#print axioms FlagAreas.Lamperti.Brownian.path_law
+#print axioms FlagAreas.Lamperti.Brownian.transfer
+#print axioms FlagAreas.Lamperti.Brownian.windings
+#print axioms FlagAreas.Lamperti.Brownian.coordinate
+#print axioms FlagAreas.Lamperti.Brownian.spitzer
