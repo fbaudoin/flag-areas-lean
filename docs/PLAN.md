@@ -297,6 +297,20 @@ the normalized product of powers with exponents $|u_j|$ gives the Dirichlet
 probability of §2.2. The gamma recurrence proves stationarity on the full
 monomial family (`Dirichlet.invariant`).
 
+**Checked finite kernels.** For a word of $d$ independent draws with
+probabilities $y$, let $k$ count the letters and $D(k)$ be the corresponding
+Dirichlet moment. Average $z^k/D(k)$ over the words to obtain a symmetric
+nonnegative polynomial kernel of mass one. By `Dirichlet.smooth_limit`,
+smoothing a simplex probability recovers every monomial moment as
+$d$ tends to infinity. For a shifted Jacobi law, its smoothed density
+$F_d$ satisfies the pure-death equations
+
+$$
+F'_d=2d(d-1+n+\sum_i|u_i|)(F_{d-1}-F_d),\qquad F_0=1.
+$$
+
+See `Dirichlet.approx_deriv` for the reduction from the full hierarchy.
+
 **Further tasks.** Prove conditional
 Gaussianity given the radial path, justifying the independent driving noise.
 Establish the bounded density martingale and the drift shift

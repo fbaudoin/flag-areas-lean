@@ -282,3 +282,14 @@ import FlagAreas
 #print axioms FlagAreas.Dirichlet.balance
 #print axioms FlagAreas.Dirichlet.stationary
 #print axioms FlagAreas.Dirichlet.invariant
+#print axioms FlagAreas.Dirichlet.draw_count
+#print axioms FlagAreas.Dirichlet.draw_lower
+#print axioms FlagAreas.Dirichlet.average_raise
+#print axioms FlagAreas.Dirichlet.average_limit
+#print axioms FlagAreas.Dirichlet.kernel_symm
+#print axioms FlagAreas.Dirichlet.kernel_nonneg
+#print axioms FlagAreas.Dirichlet.Reference.kernel_mass
+#print axioms FlagAreas.Dirichlet.smooth_limit
+#print axioms FlagAreas.Dirichlet.coeff_deriv
+#print axioms FlagAreas.Dirichlet.draw_velocity
+#print axioms FlagAreas.Dirichlet.approx_deriv

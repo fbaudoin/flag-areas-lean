@@ -222,6 +222,10 @@ uses beta integrals and stick breaking to evaluate all nonnegative real
 monomial moments. The Dirichlet probabilities with parameters $1+|u_j|$
 satisfy the stationary Jacobi moment equations.
 
+[Finite polynomial kernels](FlagAreas/Simplex/Kernel.lean) recover
+all simplex moments in the limit. The smoothed Jacobi densities satisfy
+a scalar recurrence in the degree of the kernel.
+
 ## Build and check
 
 Install [elan](https://github.com/leanprover/elan). Lean and mathlib are pinned to v4.37.1.
