@@ -311,8 +311,16 @@ therefore equals the expected generator against the same past test.
 continuous version, the fundamental theorem of calculus and Fubini to
 prove the zero-mean identity for compensated increments.
 
-Next extend the test class to past events and verify consistency and
-the one-step bounds for the matrix exponential walks.
+**Past events and martingales proved.** [Past](../FlagAreas/Construction/Past.lean)
+generates a filtration using events with almost sure bounded continuous
+indicator approximations. This includes all observations of the continuous
+version by approximation of closed sets. A π-system argument extends the
+integral equality to this filtration. [Martingale](../FlagAreas/Construction/Martingale.lean)
+proves adaptedness of the accumulated drift and the martingale property.
+[Complex](../FlagAreas/Construction/Complex.lean) combines real and imaginary
+parts and yields the local test used by the matrix problem.
+
+Next verify consistency and the one-step bounds for the matrix exponential walks.
 
 ## Review standard
 

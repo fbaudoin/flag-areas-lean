@@ -17,3 +17,4 @@ public import FlagAreas.Projection
 public import FlagAreas.Construction.Modification
 public import FlagAreas.Construction.Limit
 public import FlagAreas.Construction.Compensation
+public import FlagAreas.Construction.Complex

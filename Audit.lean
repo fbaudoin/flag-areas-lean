@@ -204,3 +204,9 @@ import FlagAreas
 #print axioms FlagAreas.Construction.Limit.version
 #print axioms FlagAreas.Construction.Limit.integrated
 #print axioms FlagAreas.Construction.Limit.zero
+#print axioms FlagAreas.Construction.Version.adapted
+#print axioms FlagAreas.Construction.zero_history
+#print axioms FlagAreas.Construction.Fair.martingale
+#print axioms FlagAreas.Construction.Fair.localTest
+#print axioms FlagAreas.Construction.Limit.fair
+#print axioms FlagAreas.Construction.Limit.complex_test

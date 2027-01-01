@@ -167,8 +167,9 @@ $\mathbb E[d(X_s,X_t)^4]\le C(t-s)^2$ in a complete separable metric space.
 walks on a compact metric space. Lean proves the prescribed initial value and
 the fourth-moment bound from two uniform one-step estimates. [Compensation](FlagAreas/Construction/Compensation.lean) proves that the
 compensated increments have mean zero against continuous tests of the past
-when the rescaled one-step generator converges uniformly. Extension to
-measurable events and verification for the matrix jumps remain open.
+when the rescaled one-step generator converges uniformly. [Limit.complex_test](FlagAreas/Construction/Complex.lean) extends this
+identity to the filtration of past events and gives the localized martingale
+test for complex observables. The matrix jump estimates remain open.
 
 ## Build and check
 
