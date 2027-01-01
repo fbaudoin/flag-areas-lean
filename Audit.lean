@@ -573,3 +573,9 @@ import FlagAreas
 #print axioms FlagAreas.Gaussian.MeshFormula.conditional
 #print axioms FlagAreas.Winding.increments
 #print axioms FlagAreas.gaussian_flag_increments
+#print axioms FlagAreas.Affine.problem
+#print axioms FlagAreas.Affine.evolution
+#print axioms FlagAreas.Affine.Same.propagate
+#print axioms FlagAreas.Affine.law
+#print axioms FlagAreas.Affine.flag_law
+#print axioms FlagAreas.Affine.area_limit

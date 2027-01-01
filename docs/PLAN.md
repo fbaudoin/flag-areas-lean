@@ -900,7 +900,29 @@ uniform independent phase makes the initial comparison depend only on
 the initial flag distribution. [FlagLaw](../FlagAreas/Symmetry/FlagLaw.lean)
 proves equality of the path laws, allowing arbitrary initial flag laws
 and no chart restriction. This comparison covers projections of matrix
-solutions. It leaves uniqueness for the standalone affine problem open.
+solutions.
+
+## Uniqueness for the standalone affine equation
+
+**Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
+the positive-pivot section smoothly to the ambient affine space.
+[Lift](../FlagAreas/Affine/Lift.lean) supplies a measurable frame representative
+along any affine solution. [Local](../FlagAreas/Affine/Local.lean) uses local
+cutoffs and patching to recover the full generator on phase-invariant tests.
+Left translation preserves this class. [Move](../FlagAreas/Affine/Move.lean)
+uses right equivariance of the generator and uniform consistency on pairs of
+frames to derive the comparison equation for these translates.
+
+[Compare](../FlagAreas/Affine/Compare.lean) identifies the laws of a column
+of each rank-one projector using characteristic functions.
+[Marginal](../FlagAreas/Affine/Marginal.lean) recovers the affine coordinates
+by division at the pivot, which is positive on the lifted path.
+[Law](../FlagAreas/Affine/Law.lean) proves uniqueness over all nonnegative
+times for the affine coordinates and the original nested flags. The flag
+process has a measurable version even when only chart measurability is given.
+[Area](../FlagAreas/Affine/Area.lean) applies this uniqueness to the area
+functional constructed below and transfers its limit to any affine solution
+from a deterministic initial flag.
 
 ## Continuous area from the flag path
 

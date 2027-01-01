@@ -113,9 +113,16 @@ on the product σ-algebra over nonnegative times.
 allows either choice of directions for each solution. Equality of the initial
 flag distributions implies equality of the entire projected path laws.
 The proof uses the quotient σ-algebra on nested flags and allows initial
-frames outside the affine chart. Uniqueness for arbitrary solutions of
-the affine problem and the intrinsic
-Laplace–Beltrami description from the quotient metric remain open.
+frames outside the affine chart.
+
+**Uniqueness for the affine equation.** [Affine.flag_law](FlagAreas/Affine/Law.lean)
+proves that any two solutions of the affine martingale problem with the same
+initial chart distribution have identical path laws on nested flags.
+The definition requires the path to stay in the chart almost surely.
+[Affine.area_limit](FlagAreas/Affine/Area.lean) gives a continuous adapted
+area, all partition limits and the joint Cauchy limit for any such solution
+starting from a fixed flag when $n\ge 2$. The intrinsic Laplace–Beltrami
+description from the quotient metric remains open.
 
 **Continuous area from either lift.** [PathArea/Continuous](FlagAreas/PathArea/Continuous.lean)
 proves `continuous_area_limit` for every full or horizontal matrix solution
