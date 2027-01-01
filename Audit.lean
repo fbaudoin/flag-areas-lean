@@ -668,3 +668,14 @@ import FlagAreas
 #print axioms FlagAreas.Stratonovich.full
 #print axioms FlagAreas.Stratonovich.horizontal
 #print axioms FlagAreas.Stratonovich.projected
+#print axioms FlagAreas.Normal.green
+#print axioms FlagAreas.Normal.lap_full
+#print axioms FlagAreas.Normal.pairing_flag
+#print axioms FlagAreas.Normal.Smooth.integration_by_parts
+#print axioms FlagAreas.Normal.Smooth.symmetric
+#print axioms FlagAreas.Normal.Weak.unique
+#print axioms FlagAreas.Normal.exists_unique
+#print axioms FlagAreas.Normal.horizontal
+#print axioms FlagAreas.Normal.gradient_derivative
+#print axioms FlagAreas.Normal.gradient_unique
+#print axioms FlagAreas.Normal.energy_metric

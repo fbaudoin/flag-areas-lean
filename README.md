@@ -217,8 +217,8 @@ initial chart distribution have identical path laws on nested flags.
 The definition requires the path to stay in the chart almost surely.
 [Affine.area_limit](FlagAreas/Affine/Area.lean) gives a continuous adapted
 area, all partition limits and the joint Cauchy limit for any such solution
-starting from a fixed flag when $n\ge 2$. The intrinsic Laplace–Beltrami
-description from the quotient metric remains open.
+starting from a fixed flag when $n\ge 2$. The quotient metric and the weak Laplace
+operator are described below.
 
 **Continuous area from either lift.** [PathArea/Continuous](FlagAreas/PathArea/Continuous.lean)
 proves `continuous_area_limit` for every full or horizontal matrix solution
@@ -415,7 +415,22 @@ frame chart with its affine image times the torus. [Metric.lean](FlagAreas/Geome
 proves orthonormality and expansion for the trace metric, its invariance
 under conjugation, the column norm and horizontality identities, and
 the algebraic Itô correction $-nU$. The matrix stochastic equations are proved above.
-Smooth quotient geometry still requires further work.
+
+**Normal homogeneous Laplacian (§§2.1, 3.2).** [Normal/Gradient.lean](FlagAreas/Normal/Gradient.lean)
+constructs the unique horizontal gradient dual to the derivatives along
+projected exponential curves in the trace metric. The integral of the
+gradient pairing uses the pushforward of normalized unitary Haar measure.
+[Normal/Unique.lean](FlagAreas/Normal/Unique.lean) proves that for each
+test $f$ there is exactly one continuous $L$ satisfying
+$$
+\int g L = -\int \langle\nabla g,\nabla f\rangle
+$$
+for all tests $g$. Here the tests are functions on nested flags whose
+pullback to frames admits a $C^2$ ambient extension, and the pairing is
+extended complex bilinearly. $L$ pulls back to twice the horizontal or
+full matrix generator. This is a weak characterization using quotient
+volume. A comparison with a separate smooth manifold construction and
+its Riemannian volume is outside this result.
 
 | File | Result | Remaining input |
 | --- | --- | --- |

@@ -78,3 +78,5 @@ public import FlagAreas.Girsanov.Tilt
 public import FlagAreas.Girsanov.Brownian
 public import FlagAreas.Girsanov.Flag
 public import FlagAreas.Stratonovich.Matrix
+public import FlagAreas.Normal.Unique
+public import FlagAreas.Normal.Gradient

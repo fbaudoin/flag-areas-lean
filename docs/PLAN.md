@@ -1044,6 +1044,26 @@ proves equality of the path laws, allowing arbitrary initial flag laws
 and no chart restriction. This comparison covers projections of matrix
 solutions.
 
+## Normal homogeneous Laplacian on flags (§§2.1, 3.2)
+
+[Haar](../FlagAreas/Normal/Haar.lean) constructs bi-invariant unitary
+probability measure. [Green](../FlagAreas/Normal/Green.lean)
+differentiates right invariance along one-parameter subgroups, then
+integrates the sum of squares by parts.
+[Descent](../FlagAreas/Normal/Descent.lean) removes vertical fields
+and proves independence of column phases and ambient extensions.
+[Volume](../FlagAreas/Normal/Volume.lean) uses the quotient σ-algebra
+and pushforward probability. [Gradient](../FlagAreas/Normal/Gradient.lean)
+identifies the horizontal dual vector for every real test, and shows
+that the pairing equals the trace metric on these gradients.
+
+[Weak](../FlagAreas/Normal/Weak.lean) proves the weak Laplace equation
+and symmetry on the quotient. [Separate](../FlagAreas/Normal/Separate.lean)
+uses the squared differences of ordered line projectors to separate
+distinct flags. [Unique](../FlagAreas/Normal/Unique.lean) applies a smooth
+bump in that distance and positivity of Haar measure on open sets to
+prove pointwise uniqueness among functions continuous on the quotient.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
