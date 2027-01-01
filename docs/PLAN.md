@@ -280,6 +280,19 @@ the process in `winding_limit`. The finite-time conditional transform given
 a radial endpoint still needs a proof. Track the Euclidean time change and the loop winding formula as
 separate extensions. The bridge formula needs a fixed-endpoint lift argument.
 
+## Construction of a frame law
+
+**Continuity criterion proved.** [Dyadic](../FlagAreas/Construction/Dyadic.lean)
+controls the distance between successive floor approximations by a summable
+geometric sequence on each integer horizon. [Modification](../FlagAreas/Construction/Modification.lean)
+bounds the probability of a bad edge by Markov's inequality. Summing over
+the grid and applying Borel–Cantelli gives continuous paths. Convergence in
+probability at each fixed time identifies the modification.
+
+Next take a weak cluster point of discrete walk laws on a compact product.
+Prove the fourth moment estimate and the generator identities against past
+observations, then transfer them to the continuous version.
+
 ## Review standard
 
 Every milestone should build via `./verify.sh`, add its main declaration to

@@ -189,3 +189,6 @@ import FlagAreas
 #print axioms FlagAreas.Geometry.unitary_projection
 #print axioms FlagAreas.Geometry.horizontal_projection
 #print axioms FlagAreas.projected_flag_theorem
+#print axioms FlagAreas.Construction.Dyadic.Good.continuous
+#print axioms FlagAreas.Construction.Fourth.good
+#print axioms FlagAreas.Construction.Fourth.modification

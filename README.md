@@ -160,6 +160,11 @@ stochastic differential equation still require further work.
 | [Angular](FlagAreas/Angular.lean) | Computes the perturbed eigenvalue and the Berger correction. | Complete. |
 | [Winding](FlagAreas/Winding.lean) | Transfers the Cauchy limit to the angular generator family. | The full unitary case is verified. |
 
+**Towards existence.** [Fourth.modification](FlagAreas/Construction/Modification.lean)
+constructs a version continuous on the nonnegative half-line from the bound
+$\mathbb E[d(X_s,X_t)^4]\le C(t-s)^2$ in a complete separable metric space.
+Applying it to a frame law still requires constructing that law and proving the bound.
+
 ## Build and check
 
 Install [elan](https://github.com/leanprover/elan). Lean and mathlib are pinned to v4.37.1.
