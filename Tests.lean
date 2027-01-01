@@ -79,3 +79,8 @@ example : Area.leftStep (0 : Fin 2) 0 (fun _ _ => 1) (fun _ _ => Complex.I) = -1
 example (r j : Fin n) (U V : Frame n) (h : flag U = flag V) (W : Mat n) :
     Area.leftStep r j (chart U r) W = Area.leftStep r j (chart V r) W := by
   rw [← flag_chart, h, flag_chart]
+
+-- Both endpoints have modulus one, so their average has the same sign.
+example : Area.endpointStep (1/2) (0 : Fin 2) 0 (fun _ _ => 1) (fun _ _ => Complex.I) =
+    -1 / 2 := by
+  norm_num [Area.endpointStep, Area.leftStep, show Finset.univ.erase (0 : Fin 2) = {1} by decide]

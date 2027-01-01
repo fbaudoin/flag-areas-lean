@@ -156,3 +156,6 @@ import FlagAreas
 #print axioms FlagAreas.Area.horizontal_area
 #print axioms FlagAreas.Area.IsArea.unique
 #print axioms FlagAreas.Area.flag_area_limit
+#print axioms FlagAreas.Area.endpointStep_eq
+#print axioms FlagAreas.Area.horizontal_endpoint_area
+#print axioms FlagAreas.Area.ito_iff_symmetric

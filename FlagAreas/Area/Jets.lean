@@ -77,4 +77,25 @@ theorem Jet.quotient {f g : ℝ → ℂ} {w b c : ℂ} (h : Jet f 1 0 w) (k : Je
       (H.mono fun t ht => (ht.1.1.hasDerivAt.div ht.1.2.hasDerivAt ht.2).deriv) using 1
     ring
 
+theorem Jet.conjugate {f : ℝ → ℂ} {x v w : ℂ} (h : Jet f x v w) :
+    Jet (fun s => conj (f s)) (conj x) (conj v) (conj w) := by
+  have H {g : ℝ → ℂ} {a : ℂ} {t : ℝ} (hg : HasDerivAt g a t) :
+      HasDerivAt (fun s => conj (g s)) (conj a) t :=
+    Complex.conjCLE.hasFDerivAt.comp_hasDerivAt t hg
+  refine ⟨by rw [h.value], h.regular.mono fun t ht => (H ht.hasDerivAt).differentiableAt,
+    H h.velocity, ?_⟩
+  exact (H h.acceleration).congr_of_eventuallyEq
+    (h.regular.mono fun t ht => (H ht.hasDerivAt).deriv)
+
+theorem Jet.product {f g : ℝ → ℂ} {w b c : ℂ} (h : Jet f 1 0 w) (k : Jet g 1 b c) :
+    Jet (fun s => f s * g s) 1 b (w + c) := by
+  refine ⟨by simp [h.value, k.value], (h.regular.and k.regular).mono fun t ht =>
+    ht.1.mul ht.2, ?_, ?_⟩
+  · simpa [h.value, k.value] using! h.velocity.mul k.velocity
+  · have H := (h.acceleration.mul k.velocity).add (h.velocity.mul k.acceleration)
+    simp only [h.value, k.value, h.velocity.deriv, k.velocity.deriv, zero_mul,
+      mul_one, one_mul, add_zero, zero_add] at H
+    exact H.congr_of_eventuallyEq ((h.regular.and k.regular).mono fun t ht =>
+      (ht.1.hasDerivAt.mul ht.2.hasDerivAt).deriv)
+
 end FlagAreas.Geometry

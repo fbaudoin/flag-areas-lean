@@ -2,7 +2,7 @@ module
 
 public import FlagAreas.Area.Jets
 
-/-! A smooth cutoff of the angle increment minus the affine Itô sum. -/
+/-! A smooth cutoff of the angle increment minus the weighted endpoint sum. -/
 
 open Filter Topology MeasureTheory Set Matrix Complex FlagAreas.Geometry
 open scoped NNReal Matrix.Norms.Operator ComplexConjugate
@@ -11,8 +11,11 @@ open scoped NNReal Matrix.Norms.Operator ComplexConjugate
 
 namespace FlagAreas.Area
 
+variable (a : ℝ)
+
 /-- The first coordinate is the column overlap, the second is the pivot ratio. -/
-def raw (p : ℂ × ℂ) : ℝ := (Complex.log p.2).im + (p.1 / p.2).im
+def raw (p : ℂ × ℂ) : ℝ := (Complex.log p.2).im +
+  ((1-a) * (p.1 / p.2).im + (-a) * (conj p.1 * p.2).im)
 
 private theorem divide {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {x : E}
     {f g : E → ℂ} (hf : ContDiffAt ℝ 2 f x) (hg : ContDiffAt ℝ 2 g x) (h : g x ≠ 0) :
@@ -21,28 +24,30 @@ private theorem divide {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {x
   exact hf.mul (hg.inv h)
 
 
-theorem smooth_raw : ∃ K : ℂ × ℂ → ℝ, ContDiff ℝ 2 K ∧ K =ᶠ[𝓝 (1,1)] raw := by
-  have hc : ContDiffAt ℝ 2 raw (1,1) := by
+theorem smooth_raw : ∃ K : ℂ × ℂ → ℝ, ContDiff ℝ 2 K ∧ K =ᶠ[𝓝 (1,1)] raw a := by
+  have hc : ContDiffAt ℝ 2 (raw a) (1,1) := by
     have H : ContDiffAt ℝ 2 (fun p : ℂ × ℂ => Complex.log p.2) (1,1) :=
       ((Complex.contDiffAt_log one_mem_slitPlane).restrict_scalars ℝ).comp
         (g := Complex.log) (f := Prod.snd) (1,1) contDiffAt_snd
     exact (Complex.imCLM.contDiff.contDiffAt.comp (1,1) H).add
-      (Complex.imCLM.contDiff.contDiffAt.comp (1,1)
-        (divide (x := ((1,1) : ℂ × ℂ)) contDiffAt_fst contDiffAt_snd (by simp)))
+      ((contDiffAt_const.mul (Complex.imCLM.contDiff.contDiffAt.comp (1,1)
+        (divide (x := ((1,1) : ℂ × ℂ)) contDiffAt_fst contDiffAt_snd (by simp)))).add
+        (contDiffAt_const.mul (Complex.imCLM.contDiff.contDiffAt.comp (1,1)
+          ((Complex.conjCLE.contDiff.contDiffAt.comp (1,1) contDiffAt_fst).mul contDiffAt_snd))))
   obtain ⟨K, hK, he⟩ := extend_test
     (Complex.ofRealCLM.contDiff.contDiffAt.comp (1,1) hc)
   refine ⟨fun p => (K p).re, Complex.reCLM.contDiff.comp hK, ?_⟩
   filter_upwards [he] with p hp
   simp [hp]
 
-def kernel := smooth_raw.choose
+def kernel := (smooth_raw a).choose
 
-theorem kernel_smooth : ContDiff ℝ 2 kernel := smooth_raw.choose_spec.1
+theorem kernel_smooth : ContDiff ℝ 2 (kernel a) := (smooth_raw a).choose_spec.1
 
-theorem kernel_local : kernel =ᶠ[𝓝 (1,1)] raw := smooth_raw.choose_spec.2
+theorem kernel_local : kernel a =ᶠ[𝓝 (1,1)] raw a := (smooth_raw a).choose_spec.2
 
-@[simp] theorem kernel_one : kernel (1,1) = 0 := by
-  rw [kernel_local.self_of_nhds]
+@[simp] theorem kernel_one : kernel a (1,1) = 0 := by
+  rw [(kernel_local a).self_of_nhds]
   simp [raw]
 
 def cutoff (δ : ℝ) (hd : 0 < δ) : ContDiffBump (0 : ℂ) :=
@@ -56,10 +61,10 @@ def overlap (M N : Mat n) (j : Fin n) : ℂ := ∑ i, conj (M i j) * N i j
     overlap V V j = 1 := by simpa [overlap] using column_pair V j j
 
 def error (r j : Fin n) (δ : ℝ) (hd : 0 < δ) (p : Mat n × Mat n) : ℝ :=
-  (1 - cutoff δ hd (p.1 r j)) * kernel (overlap p.1 p.2 j, p.2 r j / p.1 r j)
+  (1 - cutoff δ hd (p.1 r j)) * kernel a (overlap p.1 p.2 j, p.2 r j / p.1 r j)
 
 theorem error_self (r j : Fin n) {δ : ℝ} (hd : 0 < δ) (V : Frame n) :
-    error r j δ hd (V,V) = 0 := by
+    error a r j δ hd (V,V) = 0 := by
   by_cases h : V r j = 0
   · simp [error, h, (cutoff δ hd).eventuallyEq_one.self_of_nhds]
   · simp [error, div_self h]
@@ -71,7 +76,7 @@ theorem overlap_smooth (j : Fin n) :
   have he := (Matrix.entryLinearMap ℝ ℂ i j).toContinuousLinearMap.contDiff (n := 2)
   exact (Complex.conjCLE.contDiff.comp (he.comp contDiff_fst)).mul (he.comp contDiff_snd)
 
-theorem error_smooth (r j : Fin n) {δ : ℝ} (hd : 0 < δ) : ContDiff ℝ 2 (error r j δ hd) := by
+theorem error_smooth (r j : Fin n) {δ : ℝ} (hd : 0 < δ) : ContDiff ℝ 2 (error a r j δ hd) := by
   apply contDiff_iff_contDiffAt.mpr
   intro p
   have he := (Matrix.entryLinearMap ℝ ℂ r j).toContinuousLinearMap.contDiff (n := 2)
@@ -84,7 +89,7 @@ theorem error_smooth (r j : Fin n) {δ : ℝ} (hd : 0 < δ) : ContDiff ℝ 2 (er
     filter_upwards [H.eventually (cutoff δ hd).eventuallyEq_one] with q hq
     simp [error, hq]
   · exact (contDiffAt_const.sub ((cutoff δ hd).contDiffAt.comp p hl.contDiffAt)).mul
-      (kernel_smooth.contDiffAt.comp p
+      ((kernel_smooth a).contDiffAt.comp p
         ((overlap_smooth j).contDiffAt.prodMk (divide (x := p) hr.contDiffAt hl.contDiffAt h)))
 
 
@@ -106,28 +111,36 @@ theorem overlap_jet (V : Frame n) (H : Mat n) (j : Fin n) (hh : Horizontal H) :
   simpa using h
 
 theorem kernel_jet {f g : ℝ → ℂ} {w b c : ℂ} (h : Jet f 1 0 w) (k : Jet g 1 b c) :
-    Jet (fun t => kernel (f t, g t)) 0 0 (w + b^2).im := by
+    Jet (fun t => kernel a (f t, g t)) 0 0 (w.im + (1-2*a) * (b^2).im) := by
   have hp := k.phase 0 one_ne_zero
   simp only [localPhase, zero_add, div_one] at hp
-  have H := hp.add (h.quotient k).imag
-  have he : (c - b^2).im + (w - c + 2 * b^2).im = (w + b^2).im := by
-    rw [← add_im]; congr 1; ring
-  rw [he, one_im, zero_add, neg_im, add_neg_cancel] at H
+  have hc := h.conjugate
+  rw [map_one, map_zero] at hc
+  have H := hp.add (((h.quotient k).imag.scale (1-a)).add
+    ((hc.product k).imag.scale (-a)))
+  simp only [one_im, mul_zero, add_zero, sub_im, add_im, neg_im, conj_im] at H
+  have h₁ : b.im + ((1-a) * -b.im + -a * b.im) = 0 := by ring
+  have h₂ : c.im - (b^2).im + ((1-a) * (w.im - c.im + (2*b^2).im) +
+      -a * (-(w.im) + c.im)) = w.im + (1-2*a) * (b^2).im := by
+    rw [two_mul, add_im]
+    ring
+  rw [h₁, h₂] at H
   apply H.congr
   have ht := (h.velocity.prodMk k.velocity).continuousAt.tendsto
   simp only [h.value, k.value] at ht
-  exact ht.eventually kernel_local
+  exact ht.eventually (kernel_local a)
 
 theorem error_jet (V : Frame n) (H : Mat n) (r j : Fin n) (hh : Horizontal H)
     {δ : ℝ} (hd : 0 < δ) :
-    Jet (fun t => error r j δ hd (V,flow V H t)) 0 0
-      ((1 - cutoff δ hd (V r j)) * ((H^2) j j + (entry (V r) j H / V r j)^2).im) := by
+    Jet (fun t => error a r j δ hd (V,flow V H t)) 0 0
+      ((1 - cutoff δ hd (V r j)) * (((H^2) j j).im +
+        (1-2*a) * ((entry (V r) j H / V r j)^2).im)) := by
   by_cases hv : V r j = 0
   · have hc : cutoff δ hd (V r j) = 1 := by rw [hv]; exact (cutoff δ hd).eventuallyEq_one.self_of_nhds
     simp only [error, hc, sub_self, zero_mul]
     exact ⟨rfl, Eventually.of_forall fun _ => differentiableAt_const _, hasDerivAt_const _ _,
       by simp; exact hasDerivAt_const _ _⟩
-  · have H' := (kernel_jet (overlap_jet V H j hh) ((entry_flow V H r j).normalize hv)).scale
+  · have H' := (kernel_jet a (overlap_jet V H j hh) ((entry_flow V H r j).normalize hv)).scale
       (1 - cutoff δ hd (V r j))
     simp only [mul_zero] at H'
     exact H'

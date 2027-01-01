@@ -26,6 +26,11 @@ argument of the entries in row $r$. Thus an area process exists and
 every version defined by these sums satisfies the joint Cauchy limit.
 The sums use the uniform partitions of $[0,T]$ and depend only on the flags.
 
+**Itô and Stratonovich sums.** `horizontal_endpoint_area` allows any
+fixed real weight $a$ on the right endpoint and $1-a$ on the left.
+In particular, `ito_iff_symmetric` proves that left sums and trapezoidal
+sums define exactly the same area processes under these hypotheses.
+
 [Area/Sums.lean](FlagAreas/Area/Sums.lean) rewrites a single step using
 the inner product of successive unit columns. After a smooth cutoff, the
 difference between that step and the angle increment has zero first
