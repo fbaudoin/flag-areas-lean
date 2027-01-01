@@ -361,3 +361,7 @@ import FlagAreas
 #print axioms FlagAreas.SkewProduct.stage_law
 #print axioms FlagAreas.SkewProduct.unitary_law
 #print axioms FlagAreas.Construction.matrix_solution_continuous
+#print axioms FlagAreas.SkewProduct.unitary_diffusion
+#print axioms FlagAreas.SkewProduct.flag_rotation
+#print axioms FlagAreas.SkewProduct.match_frame
+#print axioms FlagAreas.SkewProduct.representation

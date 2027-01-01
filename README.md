@@ -181,6 +181,22 @@ proves the unitary skew product on the path σ-algebra. Starting at the
 same frame, the full process has the law of the horizontal one with
 independent Brownian rotations of its columns at speed $\sqrt{2}$.
 
+[`SkewProduct.representation`](FlagAreas/SkewProduct/Representation.lean)
+combines both Section 5 identities. Start from any nested flag and sphere
+point with matching positive squared moduli. The theorem constructs a
+flag diffusion with its area, a speed $\sqrt{2}$ sphere diffusion, and
+a round diffusion. It proves equality of the following joint path laws
+
+$$
+(\lambda,\theta+\sqrt{2}\,\beta)
+\ \overset{d}{=}\ (\lambda^{\sqrt{2}},\Delta\eta_{\sqrt{2}})
+\ \overset{d}{=}\ (\lambda^1,\Delta\eta_1+B\mathbf 1).
+$$
+
+Here $\Delta\eta$ denotes the continuous argument increment from time zero.
+The coordinates of $\beta$ are independent. The independent inputs on the
+two sides are realized by product probability measures.
+
 **Flag geometry.** [Flags.lean](FlagAreas/Geometry/Flags.lean) identifies
 nested full flags with unitary frames modulo diagonal phases as sets.
 [Torus.lean](FlagAreas/Geometry/Torus.lean) gives a homeomorphism of the open

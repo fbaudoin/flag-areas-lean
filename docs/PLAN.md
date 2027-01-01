@@ -400,9 +400,18 @@ the martingale problem for the enlarged set of directions.
 and a finite product of independent Brownian inputs to identify the
 full matrix path law for any deterministic starting frame.
 
-**Remaining geometry.** Identify the flag area plus independent
-coordinate rotations with the speed $\sqrt{2}$ winding process.
-Track the Euclidean time change and the loop winding formula as separate
+**Section 5 representation checked.** [Row](../FlagAreas/SkewProduct/Row.lean)
+identifies the projected full generator with the sphere generator at
+speed $\sqrt{2}$. Independent column rotations leave the masses fixed
+and add the Brownian inputs to the continuous arguments.
+[`SkewProduct.representation`](../FlagAreas/SkewProduct/Representation.lean)
+matches initial phases to a prescribed point and constructs all three
+processes from the given flag and sphere point. It supplies both
+identities of joint path laws. The flag area satisfies all partition
+limits in probability. Standalone uniqueness for the affine martingale
+problem would extend this construction to arbitrary affine solutions.
+
+**Further extensions.** Track the Euclidean time change and the loop winding formula as separate
 extensions. The bridge formula needs a fixed-endpoint lift argument.
 
 ## Construction of a frame law
