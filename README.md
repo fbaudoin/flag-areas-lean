@@ -191,6 +191,8 @@ of the winding laws conditioned on shrinking radial balls. The limiting
 law has the explicit characteristic function at all speeds. At nonzero
 speed its density has mass one and is [jointly continuous](FlagAreas/Bridge/Density.lean)
 in speed, time, both endpoints and winding.
+[The lifted transition kernel](FlagAreas/Bridge/Turns.lean) composes
+at fixed endpoints, with the angular variable measured in turns.
 
 **Winding extension.** [`angular_limit`](FlagAreas/Winding.lean) allows
 arbitrary deterministic starting angles and a fixed matrix of corrections

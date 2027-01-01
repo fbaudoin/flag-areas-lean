@@ -465,3 +465,11 @@ import FlagAreas
 #print axioms FlagAreas.Bridge.pdf_symm
 #print axioms FlagAreas.Bridge.at_zero
 #print axioms FlagAreas.Bridge.density_cont
+#print axioms FlagAreas.Bridge.convolve
+#print axioms FlagAreas.Bridge.angular
+#print axioms FlagAreas.Bridge.lifted_semigroup
+#print axioms FlagAreas.Bridge.turns_symm
+#print axioms FlagAreas.Bridge.turns_zero
+#print axioms FlagAreas.Bridge.turns_semigroup
+#print axioms FlagAreas.Bridge.turns_mass
+#print axioms FlagAreas.Bridge.turns_char

@@ -596,6 +596,18 @@ identifies its characteristic function and, at nonzero speed, its density.
 variables, symmetry in the radial endpoints, evenness in the winding and
 strict positivity at zero winding. This conditions only on squared moduli.
 
+**Lifted semigroup.** [Convolution](../FlagAreas/Bridge/Convolution.lean)
+takes the Fourier transform in the winding coordinate and
+[Semigroup](../FlagAreas/Bridge/Semigroup.lean) exchanges radial and
+frequency integrals using the Gaussian bound. Combining these identities
+with composition of $J_u$ proves pointwise composition on the lift.
+In [Turns](../FlagAreas/Bridge/Turns.lean) the reference measures are
+uniform simplex probability and ordinary Lebesgue measure in turns.
+Thus the lifted kernel is $(2\pi)^n q^0_t(x,y)V_t(y,2\pi v)$, with the
+initial point and speed implicit in $V_t$. Integrating over $v$ gives
+$q^0_t(x,y)$. This kernel is symmetric under exchange of endpoints and
+negation of $v$.
+
 **Further extensions.** Track the Euclidean time change and the loop winding formula as separate
 extensions. The bridge formula needs a fixed-endpoint lift argument.
 
