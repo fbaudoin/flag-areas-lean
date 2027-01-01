@@ -33,3 +33,4 @@ public import FlagAreas.Berger.Existence
 public import FlagAreas.Berger.Sphere
 public import FlagAreas.Berger.Law
 public import FlagAreas.Berger.RotationLaw
+public import FlagAreas.Berger.LiftLaw

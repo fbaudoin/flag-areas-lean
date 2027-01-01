@@ -380,8 +380,17 @@ $d$ when $d^2=b^2+c^2$. Independence from the Brownian past contributes
 the Fourier factor at frequency $(p-q)c$. Fubini and differentiation
 under the integral give the moment equations for every joint past event.
 
-**Remaining geometry.** Construct the real Brownian input and identify
-the lifted argument processes.
+**Second process identity checked.** [Brownian](../FlagAreas/Berger/Brownian.lean)
+applies Kolmogorov extension to the Gaussian projective family. Scaling
+a standard Gaussian gives the fourth moment bound for the continuous
+modification theorem. [LiftLaw](../FlagAreas/Berger/LiftLaw.lean)
+reads the lifted coordinates measurably from the whole path and checks
+the effect of rotation using a continuous logarithm. The theorem
+`Berger.round_representation` applies to any speed $\sqrt{2}$ solution
+started at a deterministic sphere point with nonzero coordinates.
+
+**Remaining geometry.** Identify the flag area plus independent
+coordinate rotations with the speed $\sqrt{2}$ winding process.
 Track the Euclidean time change and the loop winding formula as separate
 extensions. The bridge formula needs a fixed-endpoint lift argument.
 

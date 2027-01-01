@@ -348,3 +348,9 @@ import FlagAreas
 #print axioms FlagAreas.Berger.MomentProblem.rotated
 #print axioms FlagAreas.Berger.rotation_law
 #print axioms FlagAreas.Berger.horizontal_rotation
+#print axioms FlagAreas.Berger.brownian_fourth
+#print axioms FlagAreas.Berger.brownian_exists
+#print axioms FlagAreas.Berger.wind_rotate
+#print axioms FlagAreas.Berger.polar_law
+#print axioms FlagAreas.Berger.common_law
+#print axioms FlagAreas.Berger.round_representation
