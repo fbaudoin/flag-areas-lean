@@ -608,6 +608,16 @@ initial point and speed implicit in $V_t$. Integrating over $v$ gives
 $q^0_t(x,y)$. This kernel is symmetric under exchange of endpoints and
 negation of $v$.
 
+**Wrapped angular density.** [Cells](../FlagAreas/Period/Cells.lean)
+partitions Euclidean space into disjoint translates of the centered unit
+cube with one face open in each coordinate. Against Haar probability on
+the torus, the sum of the lifted densities therefore has Fourier
+coefficients given by the integer samples of the joint transform.
+[Characters](../FlagAreas/Period/Characters.lean) proves summability by
+the Gaussian bound. [Series](../FlagAreas/Period/Series.lean) identifies
+the periodization almost everywhere with the continuous Fourier sum,
+using density of characters in the continuous functions.
+
 **Further extensions.** Track the Euclidean time change and the loop winding formula as separate
 extensions. The bridge formula needs a fixed-endpoint lift argument.
 

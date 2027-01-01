@@ -2,7 +2,7 @@
 set -euo pipefail
 
 lake exe cache get \
-  Mathlib.Analysis.Complex.Circle Mathlib.Analysis.Normed.Group.Tannery \
+  Mathlib.Analysis.Complex.Circle Mathlib.Analysis.Fourier.AddCircleMulti Mathlib.Analysis.Normed.Group.Tannery \
   Mathlib.Analysis.RCLike.Extend \
   Mathlib.Analysis.SpecialFunctions.Bernstein \
   Mathlib.Probability.Distributions.Beta \

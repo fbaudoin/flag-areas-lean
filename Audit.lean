@@ -473,3 +473,11 @@ import FlagAreas
 #print axioms FlagAreas.Bridge.turns_semigroup
 #print axioms FlagAreas.Bridge.turns_mass
 #print axioms FlagAreas.Bridge.turns_char
+#print axioms FlagAreas.Period.character
+#print axioms FlagAreas.Period.envelope_sum
+#print axioms FlagAreas.Period.cells_cover
+#print axioms FlagAreas.Period.unfold_sum
+#print axioms FlagAreas.Period.fold_integral
+#print axioms FlagAreas.Period.unique
+#print axioms FlagAreas.Period.series_coeff
+#print axioms FlagAreas.Period.wrapped_ae

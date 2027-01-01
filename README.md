@@ -193,6 +193,8 @@ speed its density has mass one and is [jointly continuous](FlagAreas/Bridge/Dens
 in speed, time, both endpoints and winding.
 [The lifted transition kernel](FlagAreas/Bridge/Turns.lean) composes
 at fixed endpoints, with the angular variable measured in turns.
+[Periodization](FlagAreas/Period/Series.lean) gives a continuous Fourier
+representative for the density with angles taken modulo one turn.
 
 **Winding extension.** [`angular_limit`](FlagAreas/Winding.lean) allows
 arbitrary deterministic starting angles and a fixed matrix of corrections

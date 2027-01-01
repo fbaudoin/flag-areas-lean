@@ -49,3 +49,4 @@ public import FlagAreas.Koornwinder.Constant
 public import FlagAreas.Koornwinder.Expansion
 public import FlagAreas.Bridge.Density
 public import FlagAreas.Bridge.Turns
+public import FlagAreas.Period.Series
