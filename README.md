@@ -341,6 +341,11 @@ winding vector has strictly positive loop probability. The lifted winding
 density is strictly positive at every displacement for all regular radial
 endpoints, positive times and nonzero Berger speeds.
 
+[Doob.equivalent](FlagAreas/Doob/Equivalent.lean) gives mutual absolute
+continuity of the histories before return. [Doob.conditional](FlagAreas/Doob/Conditional.lean)
+identifies the conditional law at a later time given the entire observed
+past by weighting the ordinary transition with the return-density ratio.
+
 **Spherical volume.** [Surface.sphere](FlagAreas/Surface/Main.lean)
 expresses the winding probabilities as the ratio in §5, using the
 diagonal value of a transition density against normalized spherical

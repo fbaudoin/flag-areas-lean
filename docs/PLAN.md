@@ -1360,6 +1360,17 @@ integrates a product positive on an open set. `Positive.pdf_pos`,
 `Positive.heat_pos` and `Positive.sector` give strict positivity for the
 lift, the wrapped kernel and each winding probability.
 
+## Conditional transitions of the loop
+
+Strict positivity implies that Berger transition probabilities and
+normalized spherical volume have the same null sets for regular starts at
+positive times. The pinned and ordinary histories are equivalent strictly
+before return. For an observation at time s and a later time r strictly
+before T, `Doob.pinnedStep` multiplies the ordinary transition by the ratio
+of return densities at r and s. `Doob.pinned_prob` proves normalization
+at every regular start and `Doob.conditional` checks the defining identity
+on every measurable history event.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

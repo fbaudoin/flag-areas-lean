@@ -901,3 +901,9 @@ import FlagAreas
 #print axioms FlagAreas.Positive.sector
 #print axioms FlagAreas.Positive.heat_pos
 #print axioms FlagAreas.Positive.pdf_pos
+#print axioms FlagAreas.Doob.equivalent
+#print axioms FlagAreas.Doob.transition_null
+#print axioms FlagAreas.Doob.pinned_prob
+#print axioms FlagAreas.Doob.pinned_apply
+#print axioms FlagAreas.Doob.weighted_step
+#print axioms FlagAreas.Doob.conditional
