@@ -508,7 +508,12 @@ integrates their triangular equations against the distribution restricted to
 any past event. [Events](../FlagAreas/Change/Events.lean) uses uniqueness
 and the simplex approximation argument to prove the conditional transition
 formula for all Borel sets and every horizon covering the observation times.
-Identification of individual shifted Brownian drivers by Girsanov remains open.
+[Constant](../FlagAreas/Girsanov/Constant.lean) localizes observables
+with constant drift. [Log](../FlagAreas/Girsanov/Log.lean) proves
+the logarithmic radius equation in the rotated basis. [Tilt](../FlagAreas/Girsanov/Tilt.lean)
+computes the squared length of the upper triangular shift and identifies
+the likelihood as the corresponding stochastic exponential. Identification
+of the shifted Brownian law remains open.
 
 ## 6. Transfer to windings (§5)
 

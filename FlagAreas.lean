@@ -74,3 +74,4 @@ public import FlagAreas.Rotate.Rows
 public import FlagAreas.Rotate.Transfer
 public import FlagAreas.Polar.Radial
 public import FlagAreas.PolarArea
+public import FlagAreas.Girsanov.Tilt

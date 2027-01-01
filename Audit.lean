@@ -639,3 +639,8 @@ import FlagAreas
 #print axioms FlagAreas.Polar.equations
 #print axioms FlagAreas.polar_flag_sde
 #print axioms FlagAreas.Rotate.vanishes
+#print axioms FlagAreas.Girsanov.constant_drift
+#print axioms FlagAreas.Girsanov.log_equation
+#print axioms FlagAreas.Girsanov.variance
+#print axioms FlagAreas.Girsanov.mart_limit
+#print axioms FlagAreas.Girsanov.likelihood_exp

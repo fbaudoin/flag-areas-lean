@@ -117,6 +117,12 @@ horizontal model has zero diagonal variance. `polar_flag_sde` realizes
 both pairwise equations together with the matrix and affine equations,
 conditional Gaussian laws and joint limit.
 
+**Logarithmic radii (§4.3).** [Girsanov/Log.lean](FlagAreas/Girsanov/Log.lean)
+proves the stochastic integral equation for $\log |U_{rj}|$ with drift
+$-(n-1)$ in the horizontal model. [Tilt](FlagAreas/Girsanov/Tilt.lean)
+identifies the likelihood as the exponential of the weighted sum of
+these compensated increments minus half the integrated squared shift.
+
 **Horizontal area.** [Area/Partitions.lean](FlagAreas/Area/Partitions.lean)
 specializes the result to horizontal frames in `horizontal_partition_limit`.
 At each fixed $T\ge0$, the left-endpoint sums in §4.1 converge in
