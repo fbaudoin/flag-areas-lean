@@ -576,6 +576,26 @@ extends nonnegativity to every interior point.
 [Main](../FlagAreas/Winding/Main.lean) constructs the diffusion and
 both conditional results at any nonzero speed.
 
+**Fixed radial endpoints.** [Kernel](../FlagAreas/Bridge/Kernel.lean)
+writes the Fourier numerator against the common simplex measure as
+
+$$
+J_u(t,x,y)=e^{-rt}\frac{h_u(x)h_u(y)}{B(1+|u|)}q_t^u(x,y),
+\qquad h_u(x)=\prod_j x_j^{|u_j|/2}.
+$$
+
+Here $B$ denotes the multivariate beta function and $r$ the Fourier
+decay rate including the Berger correction. This kernel is symmetric
+and composes in time. The ratio $J_u/J_0$ is continuous in the frequency
+and both interior endpoints. Thus the characteristic functions of the
+laws conditioned on shrinking radial balls have a continuous limit.
+[Lévy convergence and tightness](../FlagAreas/Bridge/Levy.lean) give a
+probability law at every interior endpoint. [Law](../FlagAreas/Bridge/Law.lean)
+identifies its characteristic function and, at nonzero speed, its density.
+[Density](../FlagAreas/Bridge/Density.lean) proves joint continuity in all
+variables, symmetry in the radial endpoints, evenness in the winding and
+strict positivity at zero winding. This conditions only on squared moduli.
+
 **Further extensions.** Track the Euclidean time change and the loop winding formula as separate
 extensions. The bridge formula needs a fixed-endpoint lift argument.
 

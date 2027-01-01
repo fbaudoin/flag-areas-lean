@@ -13,7 +13,7 @@ lake exe cache get \
   Mathlib.MeasureTheory.Constructions.KolmogorovExtension \
   Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut \
   Mathlib.Algebra.Order.Floor.Semifield \
-  Mathlib.MeasureTheory.Measure.Prokhorov \
+  Mathlib.MeasureTheory.Measure.Prokhorov Mathlib.MeasureTheory.Measure.LevyProkhorovMetric \
   Mathlib.Algebra.Order.BigOperators.Expect \
   Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic \
   Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.MeasureTheory.Group.Integral \

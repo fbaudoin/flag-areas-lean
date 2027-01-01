@@ -185,7 +185,12 @@ jointly continuous in the interior radial endpoint and the winding vector.
 Almost surely in the endpoint it gives the Lebesgue density of the regular
 conditional law. [Inversion](FlagAreas/Inversion/Test.lean) proves the
 underlying Fourier inversion theorem for probability measures by Gaussian
-smoothing.
+smoothing. For **every** prescribed interior radial endpoint,
+[Bridge.bridge_limit](FlagAreas/Bridge/Law.lean) proves weak convergence
+of the winding laws conditioned on shrinking radial balls. The limiting
+law has the explicit characteristic function at all speeds. At nonzero
+speed its density has mass one and is [jointly continuous](FlagAreas/Bridge/Density.lean)
+in speed, time, both endpoints and winding.
 
 **Winding extension.** [`angular_limit`](FlagAreas/Winding.lean) allows
 arbitrary deterministic starting angles and a fixed matrix of corrections

@@ -452,3 +452,16 @@ import FlagAreas
 #print axioms FlagAreas.Koornwinder.transition_series
 #print axioms FlagAreas.Koornwinder.jacobi_expansion
 #print axioms FlagAreas.Koornwinder.eigenfunction
+#print axioms FlagAreas.Bridge.formula_eq
+#print axioms FlagAreas.Bridge.joint_semigroup
+#print axioms FlagAreas.Bridge.ratio_limit
+#print axioms FlagAreas.Bridge.phi_limit
+#print axioms FlagAreas.Bridge.levy
+#print axioms FlagAreas.Bridge.endpoint_probability
+#print axioms FlagAreas.Bridge.phi_bound
+#print axioms FlagAreas.Bridge.bridge_limit
+#print axioms FlagAreas.Bridge.density_law
+#print axioms FlagAreas.Bridge.pdf_even
+#print axioms FlagAreas.Bridge.pdf_symm
+#print axioms FlagAreas.Bridge.at_zero
+#print axioms FlagAreas.Bridge.density_cont
