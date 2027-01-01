@@ -805,3 +805,10 @@ import FlagAreas
 #print axioms FlagAreas.Bundle.generic
 #print axioms FlagAreas.Bundle.translate_solution
 #print axioms FlagAreas.Bundle.independence
+#print axioms FlagAreas.Algebra.skew
+#print axioms FlagAreas.Algebra.covariation
+#print axioms FlagAreas.Algebra.conjugate_covariation
+#print axioms FlagAreas.Algebra.entry_brackets
+#print axioms FlagAreas.Algebra.matrix_limit
+#print axioms FlagAreas.Algebra.ito_limit
+#print axioms FlagAreas.Algebra.symmetric_limit

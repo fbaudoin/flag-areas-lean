@@ -1246,6 +1246,14 @@ averaging and Fubini to choose a single left translation placing almost
 every starting frame in the chart. The reconstructed noise is unchanged
 and the flag action is invertible.
 
+[Complex](../FlagAreas/Algebra/Complex.lean) assembles finite complex
+linear combinations of real limits in probability.
+[Bracket](../FlagAreas/Algebra/Bracket.lean) expands the skew-Hermitian
+matrix driver in the orthonormal directions and contracts the resulting
+covariations, using skew symmetry for conjugated entries.
+[Matrix](../FlagAreas/Algebra/Matrix.lean) sums the entry errors to pass
+from real-linear probes to operator norm convergence of matrix integrals.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

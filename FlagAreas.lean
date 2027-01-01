@@ -100,3 +100,4 @@ public import FlagAreas.TwoPoint.Stable
 public import FlagAreas.Bundle.Vertical
 public import FlagAreas.Bundle.Split
 public import FlagAreas.Bundle.Rotate
+public import FlagAreas.Algebra.Matrix

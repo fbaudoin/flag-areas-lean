@@ -552,6 +552,12 @@ proves that the whole diagonal driver process is independent of the
 whole flag path for any full unitary solution when $n\ge2$. The
 initial distribution is unrestricted.
 
+**Skew-Hermitian Brownian driver.** [Algebra/Bracket.lean](FlagAreas/Algebra/Bracket.lean)
+proves both complex covariations in §3.1, including cross terms between
+distinct entries. [Algebra/Matrix.lean](FlagAreas/Algebra/Matrix.lean)
+proves convergence in probability in matrix operator norm of the
+left and symmetric sums for the Itô and Stratonovich equations.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |
