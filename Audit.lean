@@ -843,3 +843,6 @@ import FlagAreas
 #print axioms FlagAreas.Strong.flow
 #print axioms FlagAreas.Strong.relative_solution
 #print axioms FlagAreas.Strong.increments
+#print axioms FlagAreas.Strong.stopped_law
+#print axioms FlagAreas.Strong.shifted_cont
+#print axioms FlagAreas.Strong.stopping

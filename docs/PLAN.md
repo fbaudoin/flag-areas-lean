@@ -1276,6 +1276,10 @@ The converse direction must preserve tests on every past event in the supplied f
 
 `Strong.move_ito` handles a left multiplier measurable at time zero. Matrix operator norm convergence allows a different linear probe on each sample. `Strong.restart` splits the driver recovery sums at a deterministic time and applies the restarted martingale problem. Pathwise uniqueness gives `Strong.flow` almost surely for all elapsed times, with the restart time fixed. `Strong.increments` proves that the path of pairs of relative frames and future Brownian increments has the same law at every deterministic restart time even after restriction to a past event, up to its probability factor.
 
+## Strong Markov property for matrix increments
+
+`Strong.stopped_law` passes the deterministic conditional law to an arbitrary finite stopping time by rounding up and testing bounded continuous functions. `Strong.stopping` applies this result to a countable array of dyadic observations of the relative matrix and driving increments. A measurable extension recovers both entire continuous future paths at once. The result also proves almost-everywhere measurability of the stopped path and permits unbounded finite stopping times.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

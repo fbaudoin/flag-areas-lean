@@ -568,6 +568,8 @@ left and symmetric sums for the Itô and Stratonovich equations.
 
 `Strong.flow` restarts a matrix solution at time s by left multiplication of the identity-started solution driven by the future noise. `Strong.increments` proves stationary independent increments jointly for the multiplicative frame increments and additive Brownian increments, as a law on entire future paths.
 
+`Strong.stopping` extends the joint increment law to any finite stopping time. It covers the whole subsequent path of the matrix increment and the driving noise, conditionally on every event known at the stopping time.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |
