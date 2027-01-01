@@ -890,3 +890,6 @@ import FlagAreas
 #print axioms FlagAreas.Doob.bridge_law
 #print axioms FlagAreas.Doob.history_formula
 #print axioms FlagAreas.Doob.sphere
+#print axioms FlagAreas.Doob.unique
+#print axioms FlagAreas.Doob.read_eq
+#print axioms FlagAreas.Doob.winding

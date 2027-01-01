@@ -332,6 +332,9 @@ $$
 \frac{p_{T-s}(Z_s,z)}{p_T(z,z)}.
 $$
 This includes observations on both sides of the joining time.
+[Doob.winding](FlagAreas/Doob/Unique.lean) transfers the winding
+probabilities to any realization with these histories and the prescribed
+return point.
 
 **Spherical volume.** [Surface.sphere](FlagAreas/Surface/Main.lean)
 expresses the winding probabilities as the ratio in §5, using the

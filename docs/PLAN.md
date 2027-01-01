@@ -1340,6 +1340,15 @@ midpoint. Extending from finite cylinders gives `Doob.bridge_law` and
 before the return time. `Doob.sphere` combines these laws with the
 pathwise loop and winding assertions for the same probability measure.
 
+## Independence of the pinned realization
+
+`Doob.unique` proves that histories before the return together with the
+terminal point determine the closed-interval law. On each finite cylinder,
+replace every observation at or after the horizon with the fixed endpoint.
+`Doob.read_eq` recovers the winding from the stopped path by the original
+mesh formula. Thus `Doob.winding` does not assume that the given realization
+was sampled by conditional halves.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
