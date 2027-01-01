@@ -486,6 +486,10 @@ almost surely. Restarting at any fixed positive time gives each affine
 martingale problem. This does not assign chart coordinates or areas at
 a singular starting flag.
 
+[Mixture/Frame.lean](FlagAreas/Mixture/Frame.lean) starts a matrix motion
+with any independent random frame by left multiplication, preserving
+the martingale problem for the same family of directions.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

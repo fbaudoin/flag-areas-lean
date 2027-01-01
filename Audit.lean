@@ -730,3 +730,6 @@ import FlagAreas
 #print axioms FlagAreas.Normal.Diffusion.positive
 #print axioms FlagAreas.Normal.Diffusion.entrance
 #print axioms FlagAreas.Normal.Diffusion.affine_after
+#print axioms FlagAreas.Mixture.shifted_problem
+#print axioms FlagAreas.Mixture.motion_problem
+#print axioms FlagAreas.Mixture.motion_initial

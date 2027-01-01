@@ -1141,6 +1141,13 @@ $$
 Taking $\delta$ to zero removes any boundary mass. Non-exit from a countable
 sequence of positive restart times then gives simultaneous entrance.
 
+## Random initial frames
+
+[Frame](../FlagAreas/Mixture/Frame.lean) proves that a motion from the
+identity multiplied on the left by an independent frame solves the same
+matrix problem on the enlarged filtration. This applies to horizontal
+noise as well as full unitary noise.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
