@@ -6,3 +6,4 @@ public import FlagAreas.Geometry.Metric
 public import FlagAreas.EdgeProblem
 public import FlagAreas.FrameProblem
 public import FlagAreas.SquaresProblem
+public import FlagAreas.LiftProcess

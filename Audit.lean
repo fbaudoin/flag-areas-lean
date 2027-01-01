@@ -120,3 +120,12 @@ import FlagAreas
 #print axioms FlagAreas.Geometry.unitary_squares
 #print axioms FlagAreas.Geometry.SquaresProblem.nonexit
 #print axioms FlagAreas.Geometry.squares_limit
+#print axioms FlagAreas.Geometry.meshAngle_eventually
+#print axioms FlagAreas.Geometry.increment_eq
+#print axioms FlagAreas.Geometry.log_lift
+#print axioms FlagAreas.Geometry.increment_continuous
+#print axioms FlagAreas.Geometry.increment_measurable
+#print axioms FlagAreas.Geometry.increment_local
+#print axioms FlagAreas.Geometry.increment_phase
+#print axioms FlagAreas.Geometry.wind_adapted
+#print axioms FlagAreas.Geometry.MatrixProblem.lift

@@ -40,9 +40,10 @@ This uses global smooth tests and requires no lifted angles.
 compute the joint generators by twice differentiating along $U\exp(tH)$
 with local angle increments $\mathrm{Im}\log(z(t)/z(0))$.
 [`squares_limit`](FlagAreas/SquaresProblem.lean) deduces the Cauchy limit
-for the lifted sum-of-squares martingale problem. It requires a continuous
-angle process with the specified lifted tests. Establishing these tests
-for the actual lift and constructing the Brownian frame remain open.
+for the lifted sum-of-squares martingale problem. [LiftProcess.lean](FlagAreas/LiftProcess.lean)
+constructs the continuous adapted angle increments from the entries of
+an adapted frame and proves their phase identity. Transferring martingale
+tests to that lift and constructing the Brownian frame remain open.
 
 **Pairwise drivers.** [`area_limit_of_edges`](FlagAreas/EdgeProblem.lean)
 starts from the Itô martingale problem for the two real noises on each

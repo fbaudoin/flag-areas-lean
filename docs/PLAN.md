@@ -188,7 +188,14 @@ these steps for a manifold.
    from the global matrix martingale problem alone.
    [SquaresProblem.lean](../FlagAreas/SquaresProblem.lean) identifies both
    generators and proves the limit under lifted sum-of-squares tests.
-6. Define areas with the manuscript's sign (`def-theta`). Prove the
+6. **Continuous adapted winding increments complete.**
+   [Lift.lean](../FlagAreas/Geometry/Lift.lean) sums principal argument
+   changes on deterministic meshes. For a nonvanishing continuous path
+   every sufficiently fine mesh computes the exact change in a continuous
+   logarithm. The limsup formula is measurable even on exceptional paths.
+   [LiftProcess.lean](../FlagAreas/LiftProcess.lean) gives adaptedness,
+   continuity almost surely and reconstruction of the pivot phases.
+7. Define areas with the manuscript's sign (`def-theta`). Prove the
    horizontal lift and joint generator (`skew product unitary`,
    `horizontal Laplace`). Identify the noises with those in step 3.
 
