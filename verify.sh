@@ -2,6 +2,8 @@
 set -euo pipefail
 
 lake exe cache get \
+  Mathlib.Probability.Distributions.Cauchy Mathlib.Analysis.Fourier.Inversion \
+  Mathlib.Analysis.SpecialFunctions.ImproperIntegrals \
   Mathlib.Analysis.SpecialFunctions.Pow.Continuity \
   Mathlib.MeasureTheory.Measure.LevyConvergence \
   Mathlib.Analysis.InnerProductSpace.PiL2 \
@@ -9,6 +11,7 @@ lake exe cache get \
   Mathlib.Algebra.BigOperators.Field \
   Mathlib.MeasureTheory.Integral.Bochner.Basic Mathlib.Analysis.Complex.Basic
 lake build
+lake env lean Tests.lean
 audit=$(lake env lean Audit.lean)
 printf '%s\n' "$audit"
 if grep -Fq 'sorryAx' <<< "$audit"; then

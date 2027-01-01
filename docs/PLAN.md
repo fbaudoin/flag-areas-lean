@@ -13,18 +13,18 @@ interior for logarithms, inverse powers and the affine chart.
 
 ## 1. Identify the target law
 
-**First pull request.** Prove the scalar characteristic function of
-`ProbabilityTheory.cauchyMeasure 0 γ` for positive scale. Check the scaling
-and Fourier convention against the pinned mathlib source. A possible proof
-starts with the Fourier transform of $e^{-\gamma |v|}$, splits at zero,
-integrates two exponentials, and uses Fourier inversion. Account for the
-$2\pi$ in the Fourier transform convention when switching to `charFun`.
+**Complete.** [Cauchy.lean](../FlagAreas/Cauchy.lean) proves
+`charFun_cauchy_zero` at every nonnegative scale. For $\gamma>0$ the Fourier
+transform of $e^{-2\pi\gamma|t|}$ is the centered Cauchy density. Integrate
+over each half-line and invert at $s/(2\pi)$ to obtain $e^{-\gamma|s|}$.
+At zero scale the law is the point mass at zero.
 
-Take $\gamma=n-1$ and use `product_charFun` to identify the pushforward of
-the product measure under `WithLp.toLp 2`. Package it as a probability
-measure. The deliverable is `weakLimit_of_weighted` specialized to the
-concrete product Cauchy law with no `identify` hypothesis. Test $n=2$,
-$u=0$ and frequencies supported on one coordinate.
+[LimitLaw.lean](../FlagAreas/LimitLaw.lean) defines `limitLaw` by transporting
+the product of the scalar laws at scale $n-1$ to Euclidean space.
+`charFun_limitLaw` and `tendsto_limitLaw_of_weighted` discharge the target
+identification in the general Lévy reduction. [Tests.lean](../Tests.lean)
+checks zero frequency, a coordinate axis at $n=2$ and both signs in the
+ordered cross term.
 
 ## 2. Remove the terminal weight (§4.4, `limit stochastic area`)
 

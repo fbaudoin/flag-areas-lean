@@ -16,12 +16,20 @@ $$
 
 ## What Lean proves so far
 
+**Milestone 1 is complete.** The target is now a concrete product of mathlib's
+Cauchy probability measures. The theorem
+[`tendsto_limitLaw_of_weighted`](FlagAreas/LimitLaw.lean) reduces convergence
+to that law to a bound on the error in the weighted identity. The next step
+is to derive the bound from control of the simplex boundary.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Justify the derivatives and apply the generator. |
 | [Weight](FlagAreas/Weight.lean) | Dropping a terminal weight from a unit phase costs at most the expected weight deficit. | Control the radial process near the boundary. |
 | [Transform](FlagAreas/Transform.lean) | The explicit weighted expression converges. The area transform has the same limit given a vanishing error bound. The winding correction preserves this limit. | Derive the weighted identity and the winding relation from the processes. |
-| [WeakLimit](FlagAreas/WeakLimit.lean) | A continuous-time Lévy reduction and a product characteristic function calculation. | Identify the scalar Cauchy transform and instantiate the laws and estimates. |
+| [WeakLimit](FlagAreas/WeakLimit.lean) | A continuous-time Lévy reduction and a product characteristic function calculation. | Apply to the specific laws. |
+| [Cauchy](FlagAreas/Cauchy.lean) | The centered Cauchy characteristic function at all nonnegative scales, by Fourier inversion. | Complete. |
+| [LimitLaw](FlagAreas/LimitLaw.lean) | Identifies the independent product law and specializes weak convergence to it for $n\ge 2$. | Derive the transform error estimate for flag areas. |
 
 These are intermediate results. The Brownian construction and the paper's main theorems remain open.
 The hypotheses appear as arguments to the Lean theorems.
@@ -35,6 +43,6 @@ From this directory run
 ./verify.sh
 ```
 
-The script builds the project and runs the audit. Its cache command fetches only the modules used here and their dependencies.
+The script builds the project, checks [examples](Tests.lean) and runs the audit. Its cache command fetches only the modules used here and their dependencies.
 Use `lake exe cache get` for the whole library. Check that the audit lists only
 `propext`, `Classical.choice` and `Quot.sound`. Add new public milestones to the audit.
