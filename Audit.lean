@@ -15,3 +15,8 @@ import FlagAreas
 #print axioms FlagAreas.terminalWeight_tendsto
 #print axioms FlagAreas.deficit_tendsto
 #print axioms FlagAreas.tendsto_limitLaw_of_boundary
+#print axioms FlagAreas.radialGenerator_power
+#print axioms FlagAreas.moments_of_generator
+#print axioms FlagAreas.JacobiMoments.limit
+#print axioms FlagAreas.avoidsBoundary_of_moments
+#print axioms FlagAreas.tendsto_limitLaw_of_generator

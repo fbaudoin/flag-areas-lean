@@ -7,7 +7,7 @@ lake exe cache get \
   Mathlib.Analysis.SpecialFunctions.Pow.Continuity \
   Mathlib.MeasureTheory.Measure.LevyConvergence \
   Mathlib.Analysis.InnerProductSpace.PiL2 \
-  Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring \
+  Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring Mathlib.Tactic.Linarith \
   Mathlib.Algebra.BigOperators.Field \
   Mathlib.MeasureTheory.Integral.Bochner.Basic Mathlib.Analysis.Complex.Basic
 lake build

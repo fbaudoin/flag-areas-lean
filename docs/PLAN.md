@@ -55,9 +55,9 @@ process $Y$ is assumed.
 Start from the joint generator in §4.2 (`skew product`) as a martingale
 problem. Record continuity, interior non-exit and the allowed stopped test
 functions explicitly. The following proposed route bypasses the spectral
-expansion for the limit theorem. It needs a proof in Lean.
+expansion for the limit theorem. The radial implication is proved. The weighted identity remains open.
 
-* **Boundary bound.** For a coordinate $j$ set $m_k(t)=\mathbb E[(1-\lambda_j(t))^k]$.
+* **Boundary bound.** [Moments.lean](../FlagAreas/Moments.lean) proves this step assuming the differential expectation identity on powers. For a coordinate $j$ set $m_k(t)=\mathbb E[(1-\lambda_j(t))^k]$.
   Applying the radial generator $2\widehat{\mathcal G}$ in §3.3 (`Th1`) gives
   $m_0=1$ and, for $k\ge1$,
 
@@ -68,7 +68,7 @@ expansion for the limit theorem. It needs a proof in Lean.
   Induct on $k$ using the stable linear ODE to get
   $m_k\to(n-1)/(n+k-1)$. Bound $\Pr(\lambda_j(t)\le\delta)$ by
   $m_k(t)/(1-\delta)^k$. Choose $k$ large before taking $\delta$ small
-  and use a finite union bound. The paper's alternative is convergence
+  and use a finite union bound. The Lean proof chooses the strip so that $(1-\delta)^k>1/2$. The paper's alternative is convergence
   to the uniform simplex law via the Jacobi kernel.
 * **Weighted identity.** At fixed frequency $v$, differentiate
   $F_v(y,a)=e^{i\langle v,a\rangle}\prod_j y_j^{|v_j|/2}$ in the interior.

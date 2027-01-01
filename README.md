@@ -17,16 +17,19 @@ $$
 ## What Lean proves so far
 
 **Milestones 1 and 2 are complete.** The main result so far is
-[`tendsto_limitLaw_of_boundary`](FlagAreas/Boundary.lean). It gives weak convergence
+[`tendsto_limitLaw_of_generator`](FlagAreas/Moments.lean). It gives weak convergence
 to the independent product of Cauchy laws for a measurable rescaled process
 and associated radial coordinates in $[0,1]$ under two substantive assumptions.
 
 1. The weighted expectation satisfies the integrated identity from §4.4.
-2. For every $\varepsilon>0$, there is a $\delta>0$ such that at all sufficiently
-   large times the probability that any radial coordinate is below $\delta$
-   is less than $\varepsilon$.
+2. Each radial coordinate satisfies the differential form of Dynkin's
+   expectation identity on the polynomials $(1-y)^k$ for positive times.
 
-The next goal is to prove both assumptions from the joint generator.
+The second assumption yields the moment recurrence and the limit
+$\mathbb E[(1-\lambda_j(t))^k]\to(n-1)/(n-1+k)$. Markov's inequality and
+a union bound then control the probability near the simplex faces.
+
+The next goal is to derive the weighted identity from the joint generator.
 The construction of flag Brownian motion remains open.
 
 | File | Result | Remaining input |
@@ -37,7 +40,8 @@ The construction of flag Brownian motion remains open.
 | [WeakLimit](FlagAreas/WeakLimit.lean) | A continuous-time Lévy reduction and a product characteristic function calculation. | Apply to the specific laws. |
 | [Cauchy](FlagAreas/Cauchy.lean) | The centered Cauchy characteristic function at all nonnegative scales, by Fourier inversion. | Complete. |
 | [LimitLaw](FlagAreas/LimitLaw.lean) | Identifies the independent product law and specializes weak convergence to it for $n\ge 2$. | Applied in the boundary theorem. |
-| [Boundary](FlagAreas/Boundary.lean) | Derives the error estimate and weak convergence from the two assumptions above. | Prove both assumptions for the radial and area processes. |
+| [Boundary](FlagAreas/Boundary.lean) | Derives the error estimate and weak convergence from the two assumptions above. | Supply boundary control using radial moments. |
+| [Moments](FlagAreas/Moments.lean) | Derives boundary control from the radial generator equations and applies it to weak convergence. | Establish the two process identities above. |
 
 ## Build and check
 

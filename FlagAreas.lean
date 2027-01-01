@@ -1,4 +1,4 @@
 module
 
-public import FlagAreas.Boundary
+public import FlagAreas.Moments
 public import FlagAreas.Jacobi
