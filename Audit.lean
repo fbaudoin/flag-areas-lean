@@ -929,3 +929,6 @@ import FlagAreas
 #print axioms FlagAreas.Spherical.section_meas
 #print axioms FlagAreas.Spherical.start
 #print axioms FlagAreas.Spherical.metric_start
+#print axioms FlagAreas.Spherical.safe_event
+#print axioms FlagAreas.Spherical.horizontal
+#print axioms FlagAreas.Spherical.entrance

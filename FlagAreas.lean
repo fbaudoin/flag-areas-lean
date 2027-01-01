@@ -123,3 +123,4 @@ public import FlagAreas.Metric.Symbol
 public import FlagAreas.Metric.Weak
 public import FlagAreas.Metric.Converse
 public import FlagAreas.Spherical.Start
+public import FlagAreas.Spherical.Entrance

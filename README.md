@@ -374,6 +374,11 @@ process from any initial sphere distribution, including starts with zero
 coordinates, at all speeds. For nonzero speed this also gives existence
 for the real weak problem.
 
+[Spherical.entrance](FlagAreas/Spherical/Entrance.lean) proves that every
+Berger diffusion, at any speed and with any initial distribution, has
+all coordinates nonzero simultaneously at all strictly positive times
+almost surely.
+
 **Exponential clock.** [The clock](FlagAreas/Clock/Adapted.lean)
 is the inverse of the integral of the squared geometric Brownian radius.
 It is a stopping time in the radial filtration. For drift $a>0$ the

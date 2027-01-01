@@ -1406,6 +1406,14 @@ an independent unitary solution realizes the desired law in
 `Spherical.start`. `Spherical.metric_start` gives the corresponding weak
 metric problem without a coordinate regularity assumption.
 
+## Simultaneous sphere entrance
+
+A column of the horizontal frame inherits simultaneous entrance from
+the global flag process. Independent common rotation preserves the
+coordinate zero sets and recovers every Berger speed in law. A countable
+family of delayed continuous-path events transfers this property to
+any solution, including a random start on coordinate hyperplanes.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
