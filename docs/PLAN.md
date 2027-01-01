@@ -1286,6 +1286,10 @@ The converse direction must preserve tests on every past event in the supplied f
 
 `Projective.Tangent` fixes the pivot and linearizes the off-diagonal entries of the column Gram matrix. Removing the diagonal part of the body velocity gives an explicit inverse to the horizontal differential. `Projective.velocities` proves that every such velocity is realized by a curve and conversely. This identifies the metric on the affine locus directly, without a separate abstract smooth-manifold instance.
 
+## Projective Brownian columns in §3.2
+
+`Projective.restrict_column` computes the generator on a single affine column from the second jets. Only mixed derivatives survive. `Projective.inverse_gram` inverts the Hermitian matrix of the squared speed verified by `Projective.form`, on indices excluding the pivot. To pass to the process, `Projective.extension` extends compactly supported single-column tests to invariant ambient matrix tests, since pulling the test back to all columns does not preserve compact support. `Projective.column` then applies the invariant martingale problem. It keeps the pivot coordinate equal to one.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

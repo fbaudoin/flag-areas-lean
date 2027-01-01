@@ -854,3 +854,8 @@ import FlagAreas
 #print axioms FlagAreas.Projective.positive
 #print axioms FlagAreas.Projective.realize
 #print axioms FlagAreas.Projective.velocities
+#print axioms FlagAreas.Projective.form
+#print axioms FlagAreas.Projective.inverse_gram
+#print axioms FlagAreas.Projective.restrict_column
+#print axioms FlagAreas.Projective.extension
+#print axioms FlagAreas.Projective.column

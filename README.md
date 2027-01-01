@@ -572,6 +572,8 @@ left and symmetric sums for the Itô and Stratonovich equations.
 
 `Projective.velocities` characterizes actual velocities of curves in the affine flag locus by the linearized orthogonality relations. `Projective.tangent_iff` gives their unique horizontal lifts. `Projective.isometry` identifies the trace metric with half the product Fubini–Study metric, including the normalization in the second remark after §3.2.
 
+`Projective.column` proves the projective Brownian martingale problem for every column of an affine flag solution. `Projective.form` and `inverse_gram` identify the coefficient tensor of the mixed derivatives as the inverse Fubini–Study metric.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |
