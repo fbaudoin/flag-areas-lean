@@ -126,9 +126,18 @@ separate work for matrix Itô calculus, stochastic integration, horizontal
 lifts and non-exit. Mathlib's Brownian motion files alone do not establish
 these steps for a manifold.
 
-1. Model column phases by the diagonal torus acting on $U(n)$. Relate the
-   quotient to flags and prove that the squared moduli of the last row sum
-   to one. In the chart prove $\lambda_j=(1+\|w_j\|^2)^{-1}$.
+1. **Set-level quotient and chart topology complete.**
+   [Flags.lean](../FlagAreas/Geometry/Flags.lean) defines the nested spaces
+   of a full flag, constructs a frame from unit vectors in successive
+   orthogonal differences and identifies the fibers of the flag map.
+   [Chart.lean](../FlagAreas/Geometry/Chart.lean) allows any pivot row,
+   retaining a row of ones. It proves the simplex and radius identities
+   $\lambda_j=(1+\|w_j\|^2)^{-1}$ and $w_j^* w_k=-1$ for $j\ne k$.
+   [Section.lean](../FlagAreas/Geometry/Section.lean) normalizes columns
+   to give the positive pivot section.
+   [Torus.lean](../FlagAreas/Geometry/Torus.lean) recovers the phases
+   and proves the chart trivialization is a homeomorphism. The quotient
+   equivalence alone makes no smoothness claim.
 2. With the paper's trace normalization construct the unitary diffusion
    and its projection. Verify the chart SDE and quadratic variations
    (`lemma:expression_wt`, `lemma-qv-dw`, `Laplacian full flag`).

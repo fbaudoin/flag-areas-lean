@@ -50,3 +50,16 @@ import FlagAreas
 #print axioms FlagAreas.AngularProblem.weighted
 #print axioms FlagAreas.angular_limit
 #print axioms FlagAreas.winding_limit
+#print axioms FlagAreas.Geometry.weights_sum
+#print axioms FlagAreas.Geometry.weight_radius
+#print axioms FlagAreas.Geometry.chart_eq_iff
+#print axioms FlagAreas.Geometry.mem_chart_image_iff
+#print axioms FlagAreas.Geometry.samePhases_iff
+#print axioms FlagAreas.Geometry.rotate_free
+#print axioms FlagAreas.Geometry.chartHomeomorph
+#print axioms FlagAreas.Geometry.columnSpan_rank
+#print axioms FlagAreas.Geometry.flag_eq_iff
+#print axioms FlagAreas.Geometry.flag_surjective
+#print axioms FlagAreas.Geometry.quotientEquiv
+#print axioms FlagAreas.Geometry.flag_weights
+#print axioms FlagAreas.Geometry.flag_chart_eq

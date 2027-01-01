@@ -39,6 +39,12 @@ case. It assumes that the angular and radial processes solve the indicated
 martingale problem. Identifying that problem with sphere Brownian motion
 is still required.
 
+**Flag geometry.** [Flags.lean](FlagAreas/Geometry/Flags.lean) identifies
+nested full flags with unitary frames modulo diagonal phases as sets.
+[Torus.lean](FlagAreas/Geometry/Torus.lean) gives a homeomorphism of the open
+frame chart with its affine image times the torus. Smoothness and the
+Riemannian claims require further work.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

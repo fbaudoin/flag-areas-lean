@@ -38,3 +38,12 @@ example : quadratic (berger 1) ![(1 : ℝ), 1] = 0 := by
 example : quadratic (berger 1) ![(1 : ℝ), -1] = 2 := by
   rw [quadratic_berger]
   norm_num [Fin.sum_univ_two]
+
+-- The pivot need not be the last row. Even a one-dimensional flag
+-- gives the correct simplex mass and the empty affine column.
+open FlagAreas.Geometry
+example : weights (1 : Frame 1) 0 0 = 1 := by
+  simpa using weights_sum (1 : Frame 1) 0
+
+example (U : Frame 1) : radiusSq U 0 0 = 0 := by
+  simp [radiusSq]
