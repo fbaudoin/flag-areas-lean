@@ -32,3 +32,4 @@ public import FlagAreas.ConditionalArea
 public import FlagAreas.Berger.Existence
 public import FlagAreas.Berger.Sphere
 public import FlagAreas.Berger.Law
+public import FlagAreas.Berger.RotationLaw

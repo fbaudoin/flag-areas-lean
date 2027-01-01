@@ -372,7 +372,16 @@ to characteristic functions. Induction over observation times gives
 [`Berger.Diffusion.law`](../FlagAreas/Berger/Law.lean) on the product
 σ-algebra of all nonnegative times.
 
-**Remaining geometry.** Prove the independent common rotation and process-level representation.
+**Common rotation checked.** On the product of a sphere solution
+and a real pre-Brownian process with measurable evaluations,
+[`Berger.rotation_law`](../FlagAreas/Berger/RotationLaw.lean) identifies
+the law of the whole rotated path with that of a solution at speed
+$d$ when $d^2=b^2+c^2$. Independence from the Brownian past contributes
+the Fourier factor at frequency $(p-q)c$. Fubini and differentiation
+under the integral give the moment equations for every joint past event.
+
+**Remaining geometry.** Construct the real Brownian input and identify
+the lifted argument processes.
 Track the Euclidean time change and the loop winding formula as separate
 extensions. The bridge formula needs a fixed-endpoint lift argument.
 

@@ -6,6 +6,7 @@ lake exe cache get \
   Mathlib.Analysis.RCLike.Extend \
   Mathlib.Analysis.SpecialFunctions.Bernstein \
   Mathlib.Probability.Distributions.Beta \
+  Mathlib.Probability.BrownianMotion.Basic Mathlib.Probability.Independence.Integration \
   Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut \
   Mathlib.Algebra.Order.Floor.Semifield \
   Mathlib.MeasureTheory.Measure.Prokhorov \

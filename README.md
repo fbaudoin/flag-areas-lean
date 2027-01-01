@@ -166,6 +166,11 @@ of the path law for any fixed speed and initial distribution, including
 the horizontal case $b=0$. The proof uses mixed moments of complex linear
 forms on the sphere.
 
+[`Berger.rotation_law`](FlagAreas/Berger/RotationLaw.lean) identifies
+the path law after multiplying every coordinate by $e^{icB_t}$ for
+independent real Brownian motion $B$. The new speed satisfies
+$d^2=b^2+c^2$, so one can start with the horizontal diffusion.
+
 **Flag geometry.** [Flags.lean](FlagAreas/Geometry/Flags.lean) identifies
 nested full flags with unitary frames modulo diagonal phases as sets.
 [Torus.lean](FlagAreas/Geometry/Torus.lean) gives a homeomorphism of the open

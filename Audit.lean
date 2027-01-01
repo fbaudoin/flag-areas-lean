@@ -342,3 +342,9 @@ import FlagAreas
 #print axioms FlagAreas.Berger.sphere_ext
 #print axioms FlagAreas.Berger.MomentProblem.law
 #print axioms FlagAreas.Berger.Diffusion.law
+#print axioms FlagAreas.Berger.Evolution.rotate
+#print axioms FlagAreas.Berger.conditional_wave
+#print axioms FlagAreas.Berger.Evolution.average
+#print axioms FlagAreas.Berger.MomentProblem.rotated
+#print axioms FlagAreas.Berger.rotation_law
+#print axioms FlagAreas.Berger.horizontal_rotation
