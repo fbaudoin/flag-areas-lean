@@ -415,3 +415,11 @@ import FlagAreas
 #print axioms FlagAreas.Spectral.transition_symm
 #print axioms FlagAreas.Spectral.transition_limit
 #print axioms FlagAreas.Spectral.equilibration
+#print axioms FlagAreas.Spectral.action
+#print axioms FlagAreas.Spectral.integrate_series
+#print axioms FlagAreas.Spectral.propagate
+#print axioms FlagAreas.Spectral.unique_series
+#print axioms FlagAreas.Spectral.closed_projection
+#print axioms FlagAreas.Spectral.mass_one
+#print axioms FlagAreas.Spectral.closed_semigroup
+#print axioms FlagAreas.Spectral.transition_pos

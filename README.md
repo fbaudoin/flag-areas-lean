@@ -337,7 +337,9 @@ The construction uses finite polynomial kernels and a uniform error bound.
 [The spectral expansion](FlagAreas/Spectral/Expansion.lean) groups the
 Jacobi kernel by degree. Lean proves absolute convergence, joint continuity
 in both endpoints, frequency and positive time, and uniform exponential
-convergence to equilibrium.
+convergence to equilibrium. For $n\ge2$, the [closed-simplex identities](FlagAreas/Spectral/Closed.lean)
+include orthogonal projection by degree, mass one, strict positivity and
+the Chapman–Kolmogorov equation at every pair of endpoints.
 
 ## Build and check
 

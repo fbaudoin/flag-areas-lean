@@ -387,6 +387,23 @@ For $t\ge1$, the error from the constant density is bounded by an
 explicit constant depending only on $a$ times $e^{-2a(t-1)}$.
 Time here is matrix time, corresponding to Jacobi time $2t$ in the paper.
 
+**Checked projection identity.** [Spectral.action](../FlagAreas/Spectral/Action.lean)
+integrates the triangular inversion against a Jacobi law. The block
+$B_i(\cdot,y)$ evolves by the scalar $e^{-\lambda_i t}$. Integrate the
+degree expansion against this same block and use uniqueness of exponential
+series to isolate each coefficient. For the Dirichlet probability $D_u$
+with parameters $1+|u_j|$, this yields
+
+$$
+\int B_j(x,z)B_i(z,y)\,D_u(dz)=\mathbf{1}_{i=j}B_i(x,y).
+$$
+
+[Closed](../FlagAreas/Spectral/Closed.lean) extends this identity, mass one,
+and the Chapman–Kolmogorov identity to arbitrary endpoints on the closed
+simplex when $n\ge2$. The proof uses existence of Jacobi laws only at
+interior starts. Symmetry and composition through the interior give
+strict positivity also at boundary pairs.
+
 **Checked continuous formula.** [ConditionalArea](../FlagAreas/ConditionalArea.lean)
 constructs one continuous adapted area process that satisfies both the
 finite-time and asymptotic results. At every positive time and frequency,
