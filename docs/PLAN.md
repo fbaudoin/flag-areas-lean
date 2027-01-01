@@ -37,17 +37,18 @@ $$
   w_t(x).
 $$
 
-The right side is `weightedRhs`. Use `weight_error` to bound the difference
+**Complete.** The right side is `weightedRhs`. In
+[Boundary.lean](../FlagAreas/Boundary.lean), `weight_error` bounds the difference
 from the ordinary characteristic function by $\mathbb E[1-w_t(\lambda(t))]$.
-Prove a lemma with two parameters. On $\min_j y_j\ge\delta>0$ the weight is
-at least $\delta^{\sum_j |u_j|/(2t)}$. On the complement bound the deficit by
-one. First choose $\delta$ to control the boundary probability, then send
-$t$ to infinity. Pointwise convergence alone would miss the moving law.
+On $\min_j y_j\ge\delta>0$ the weight is at least $w_t((\delta,\ldots,\delta))$.
+On the complement the deficit is at most one. The proof of `deficit_tendsto`
+uses `AvoidsBoundary` to choose $\delta$ first, then sends $t$ to infinity.
+This order handles the changing law of the endpoint.
 
-**Exit test.** Obtain convergence to the product Cauchy law from the integrated
-identity and a boundary probability bound, with no abstract error hypothesis.
-Use `weakLimit_of_weighted`, which already reduces real time to arbitrary
-sequences via mathlib's Lévy convergence theorem.
+The theorem `tendsto_limitLaw_of_boundary` applies this bound to the identity
+above and proves weak convergence to the product Cauchy law. Its input $X(t)$
+is already rescaled by time. No independence between $X$ and the radial
+process $Y$ is assumed.
 
 ## 3. Prove the two inputs from the joint generator
 

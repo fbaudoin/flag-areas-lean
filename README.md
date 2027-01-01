@@ -16,23 +16,28 @@ $$
 
 ## What Lean proves so far
 
-**Milestone 1 is complete.** The target is now a concrete product of mathlib's
-Cauchy probability measures. The theorem
-[`tendsto_limitLaw_of_weighted`](FlagAreas/LimitLaw.lean) reduces convergence
-to that law to a bound on the error in the weighted identity. The next step
-is to derive the bound from control of the simplex boundary.
+**Milestones 1 and 2 are complete.** The main result so far is
+[`tendsto_limitLaw_of_boundary`](FlagAreas/Boundary.lean). It gives weak convergence
+to the independent product of Cauchy laws for a measurable rescaled process
+and associated radial coordinates in $[0,1]$ under two substantive assumptions.
+
+1. The weighted expectation satisfies the integrated identity from §4.4.
+2. For every $\varepsilon>0$, there is a $\delta>0$ such that at all sufficiently
+   large times the probability that any radial coordinate is below $\delta$
+   is less than $\varepsilon$.
+
+The next goal is to prove both assumptions from the joint generator.
+The construction of flag Brownian motion remains open.
 
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Justify the derivatives and apply the generator. |
-| [Weight](FlagAreas/Weight.lean) | Dropping a terminal weight from a unit phase costs at most the expected weight deficit. | Control the radial process near the boundary. |
+| [Weight](FlagAreas/Weight.lean) | Dropping a terminal weight from a unit phase costs at most the expected weight deficit. | Applied in the boundary theorem. |
 | [Transform](FlagAreas/Transform.lean) | The explicit weighted expression converges. The area transform has the same limit given a vanishing error bound. The winding correction preserves this limit. | Derive the weighted identity and the winding relation from the processes. |
 | [WeakLimit](FlagAreas/WeakLimit.lean) | A continuous-time Lévy reduction and a product characteristic function calculation. | Apply to the specific laws. |
 | [Cauchy](FlagAreas/Cauchy.lean) | The centered Cauchy characteristic function at all nonnegative scales, by Fourier inversion. | Complete. |
-| [LimitLaw](FlagAreas/LimitLaw.lean) | Identifies the independent product law and specializes weak convergence to it for $n\ge 2$. | Derive the transform error estimate for flag areas. |
-
-These are intermediate results. The Brownian construction and the paper's main theorems remain open.
-The hypotheses appear as arguments to the Lean theorems.
+| [LimitLaw](FlagAreas/LimitLaw.lean) | Identifies the independent product law and specializes weak convergence to it for $n\ge 2$. | Applied in the boundary theorem. |
+| [Boundary](FlagAreas/Boundary.lean) | Derives the error estimate and weak convergence from the two assumptions above. | Prove both assumptions for the radial and area processes. |
 
 ## Build and check
 

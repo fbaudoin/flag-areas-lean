@@ -1,5 +1,4 @@
 module
 
-public import FlagAreas.LimitLaw
-public import FlagAreas.Weight
+public import FlagAreas.Boundary
 public import FlagAreas.Jacobi

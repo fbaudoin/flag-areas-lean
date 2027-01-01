@@ -21,25 +21,32 @@ def limitValue (u : Fin n → ℝ) : ℝ :=
 def crossTerm (u : Fin n → ℝ) : ℝ :=
   ∑ j, ∑ k ∈ Finset.univ.erase j, (u j * u k + |u j * u k|)
 
+/-- The factor on the terminal radial coordinates in the integrated identity. -/
+def terminalWeight (u : Fin n → ℝ) (t : ℝ) (x : Fin n → ℝ) : ℝ :=
+  ∏ j, x j ^ (|u j| / 2 / t)
+
 /-- Right side of the weighted expectation identity, with initial radii squared x. -/
 def weightedRhs (x u : Fin n → ℝ) (t : ℝ) : ℝ :=
   Real.exp (-((n : ℝ) - 1) * (∑ j, |u j|) - crossTerm u / 2 / t) *
-    ∏ j, x j ^ (|u j| / 2 / t)
+    terminalWeight u t x
 
 private theorem div_time (a : ℝ) :
     Tendsto (fun t : ℝ => a / t) atTop (𝓝 0) :=
   tendsto_const_nhds.div_atTop tendsto_id
 
+theorem terminalWeight_tendsto {x : Fin n → ℝ} (hx : ∀ j, 0 < x j) (u : Fin n → ℝ) :
+    Tendsto (fun t => terminalWeight u t x) atTop (𝓝 1) := by
+  have h (j : Fin n) : Tendsto (fun t : ℝ => x j ^ (|u j| / 2 / t)) atTop (𝓝 1) := by
+    simpa only [Function.comp_def, Real.rpow_zero] using
+      (Real.continuous_const_rpow (hx j).ne').continuousAt.tendsto.comp
+        (div_time (|u j| / 2))
+  simpa [terminalWeight] using tendsto_finsetProd Finset.univ (fun j _ => h j)
+
 theorem weightedRhs_tendsto {x : Fin n → ℝ} (hx : ∀ j, 0 < x j) (u : Fin n → ℝ) :
     Tendsto (weightedRhs x u) atTop (𝓝 (limitValue u)) := by
-  have hp : Tendsto (fun t : ℝ => ∏ j, x j ^ (|u j| / 2 / t)) atTop (𝓝 1) := by
-    have h (j : Fin n) : Tendsto (fun t : ℝ => x j ^ (|u j| / 2 / t)) atTop (𝓝 1) := by
-      simpa only [Function.comp_def, Real.rpow_zero] using (Real.continuous_const_rpow (hx j).ne').continuousAt.tendsto.comp
-        (div_time (|u j| / 2))
-    simpa using tendsto_finsetProd Finset.univ (fun j _ => h j)
   have he := ((div_time (crossTerm u / 2)).const_sub
     (-((n : ℝ) - 1) * ∑ j, |u j|)).rexp
-  simpa only [sub_zero, mul_one] using! he.mul hp
+  simpa only [sub_zero, mul_one] using! he.mul (terminalWeight_tendsto hx u)
 
 /-- An error bound allows removal of the terminal weight. The probabilistic
 identity and boundary estimate must be supplied by the caller. -/
