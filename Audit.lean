@@ -698,3 +698,9 @@ import FlagAreas
 #print axioms FlagAreas.Normal.volume_act
 #print axioms FlagAreas.Normal.invariant
 #print axioms FlagAreas.Normal.Diffusion.stationary
+#print axioms FlagAreas.Normal.heat_cont
+#print axioms FlagAreas.Normal.heat_zero
+#print axioms FlagAreas.Normal.semigroup
+#print axioms FlagAreas.Normal.Diffusion.markov
+#print axioms FlagAreas.Normal.Diffusion.strong_markov
+#print axioms FlagAreas.Normal.Diffusion.strong_transition

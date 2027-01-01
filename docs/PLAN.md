@@ -1098,6 +1098,14 @@ arbitrary initial laws. [Stationary](../FlagAreas/Normal/Stationary.lean)
 pushes Haar invariance through the action to prove invariance of the
 one-time marginals under the normalized quotient volume.
 
+[Feller](../FlagAreas/Normal/Feller.lean) proves joint continuity
+on continuous tests, the initial identity and the semigroup law.
+[Grid](../FlagAreas/Normal/Grid.lean) rounds a finite stopping time up
+on a countable grid. For an event known at the stopping time, each
+slice is measurable at its grid point. [Strong](../FlagAreas/Normal/Strong.lean)
+takes limits by path continuity and dominated convergence, then uses
+projector tests to identify the entire conditional transition measure.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

@@ -452,6 +452,12 @@ solution for every initial distribution using an independent unitary path.
 [Normal/Stationary.lean](FlagAreas/Normal/Stationary.lean) shows that the
 normalized quotient volume is invariant at every time.
 
+[Normal/Feller.lean](FlagAreas/Normal/Feller.lean) gives a Feller
+semigroup with joint continuity in time and starting flag.
+[Normal/Strong.lean](FlagAreas/Normal/Strong.lean) proves the strong
+Markov transition identity for every finite stopping time and every
+event known by that time. The time need not be bounded.
+
 [Normal/Chart.lean](FlagAreas/Normal/Chart.lean) derives non-exit and
 the explicit affine martingale problem for every such diffusion started
 in the chart. The theorem `Normal.area_limit` gives a continuous adapted

@@ -83,3 +83,4 @@ public import FlagAreas.Normal.Gradient
 public import FlagAreas.Normal.Global
 public import FlagAreas.Normal.Law
 public import FlagAreas.Normal.Stationary
+public import FlagAreas.Normal.Strong
