@@ -745,3 +745,13 @@ import FlagAreas
 #print axioms FlagAreas.Immersion.match_event
 #print axioms FlagAreas.Immersion.martingale_mean
 #print axioms FlagAreas.Immersion.transport
+#print axioms FlagAreas.Immersion.Past.integral
+#print axioms FlagAreas.Immersion.sumDrift_eq
+#print axioms FlagAreas.Immersion.transfer
+#print axioms FlagAreas.Immersion.frame_spec
+#print axioms FlagAreas.Immersion.lift_past
+#print axioms FlagAreas.Immersion.recovered_spec
+#print axioms FlagAreas.Immersion.recovered_problem
+#print axioms FlagAreas.Immersion.indistinguishable
+#print axioms FlagAreas.Immersion.recover_reference
+#print axioms FlagAreas.Immersion.reconstruct

@@ -1167,6 +1167,17 @@ to a Radon–Nikodym weight on the second process, bounded by one.
 identities in the original filtration, including for past events outside
 the natural flag filtration.
 
+[Integral](../FlagAreas/Immersion/Integral.lean) reads a drift integral
+using past dyadic approximations. [Test](../FlagAreas/Immersion/Test.lean)
+transfers the resulting compensated tests between realizations.
+[Lift](../FlagAreas/Immersion/Lift.lean) and [Recovered](../FlagAreas/Immersion/Recovered.lean)
+construct an adapted matrix from the flag and its area.
+[Identify](../FlagAreas/Immersion/Identify.lean) proves indistinguishability
+of continuous area versions on nonnegative times.
+[Reconstruct](../FlagAreas/Immersion/Reconstruct.lean) proves that the
+recovered matrix solves the horizontal martingale problem in the given
+filtration, for any initial distribution in the chart.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

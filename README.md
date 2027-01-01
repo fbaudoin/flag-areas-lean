@@ -501,6 +501,12 @@ martingales given by measurable functions of the observed flag past
 between global solutions with the same initial law, even on different
 filtered probability spaces.
 
+**Horizontal reconstruction.** [Immersion/Reconstruct.lean](FlagAreas/Immersion/Reconstruct.lean)
+starts with any global diffusion whose initial flag is almost surely in
+the chart. The positive-pivot section rotated by the stochastic areas
+solves the horizontal matrix martingale problem on the original filtered
+probability space and projects back to the given diffusion.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |
