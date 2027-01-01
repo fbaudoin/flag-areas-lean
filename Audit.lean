@@ -354,3 +354,10 @@ import FlagAreas
 #print axioms FlagAreas.Berger.polar_law
 #print axioms FlagAreas.Berger.common_law
 #print axioms FlagAreas.Berger.round_representation
+#print axioms FlagAreas.SkewProduct.wrapped_law
+#print axioms FlagAreas.SkewProduct.partial_translate
+#print axioms FlagAreas.SkewProduct.turn_deriv
+#print axioms FlagAreas.SkewProduct.turned_problem
+#print axioms FlagAreas.SkewProduct.stage_law
+#print axioms FlagAreas.SkewProduct.unitary_law
+#print axioms FlagAreas.Construction.matrix_solution_continuous

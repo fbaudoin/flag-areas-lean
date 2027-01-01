@@ -30,18 +30,19 @@ theorem solution {S I : Type*} [Fintype I] [Nonempty I] [MetricSpace S] [Compact
 
 abbrev Sample (n : ℕ) := Raw ℝ (Frame n)
 
-/-- A solution starting at an arbitrary deterministic frame. -/
-theorem matrix_solution [NeZero n] (V : Frame n) (hD : ∀ i j, Skew (D i j)) :
+/-- The constructed version is continuous on every sample path. -/
+theorem matrix_solution_continuous [NeZero n] (V : Frame n) (hD : ∀ i j, Skew (D i j)) :
     ∃ (P : ProbabilityMeasure (Sample n)) (Y : ℝ → Sample n → Frame n),
       ContinuousFrame (P : Measure (Sample n)) (history (P : Measure (Sample n))) Y ∧
       (∀ᵐ ω ∂(P : Measure _), Y 0 ω = V) ∧
-      MatrixProblem D (P : Measure (Sample n)) (history (P : Measure (Sample n))) Y := by
+      MatrixProblem D (P : Measure (Sample n)) (history (P : Measure (Sample n))) Y ∧
+      (∀ x, ContinuousOn (fun t => Y t x) (Ici 0)) := by
   have hc : CompactSpace (Frame n) := inferInstance
   obtain ⟨C,b⟩ := frame_control hD
   let _ : MeasurableSpace (Frame n) := borel _
   have hb : BorelSpace (Frame n) := ⟨rfl⟩
   obtain ⟨P,Y,hv,h0,ht⟩ := @solution (Frame n) (Choice n) _ _ _ hc _ hb V _ _ _ b
-  refine ⟨P,Y,?_,h0,?_⟩
+  refine ⟨P,Y,?_,h0,?_,hv.cont⟩
   · have hm (i j : Fin n) : Continuous (fun W : Frame n => W i j) :=
       (continuous_apply j).comp ((continuous_apply i).comp continuous_subtypeVal)
     refine ⟨?_,?_,ae_of_all _ hv.cont⟩
@@ -53,5 +54,14 @@ theorem matrix_solution [NeZero n] (V : Frame n) (hD : ∀ i j, Skew (D i j)) :
   · intro F hF
     exact ht (fun W => F W) (matrixOperator D F) (hF.continuous.comp continuous_subtypeVal)
       (matrixOperator_continuous D hF) (jump_consistent hD hF)
+
+/-- A solution starting at an arbitrary deterministic frame. -/
+theorem matrix_solution [NeZero n] (V : Frame n) (hD : ∀ i j, Skew (D i j)) :
+    ∃ (P : ProbabilityMeasure (Sample n)) (Y : ℝ → Sample n → Frame n),
+      ContinuousFrame (P : Measure (Sample n)) (history (P : Measure (Sample n))) Y ∧
+      (∀ᵐ ω ∂(P : Measure _), Y 0 ω = V) ∧
+      MatrixProblem D (P : Measure (Sample n)) (history (P : Measure (Sample n))) Y := by
+  obtain ⟨P,Y,p,h0,h,_⟩ := matrix_solution_continuous V hD
+  exact ⟨P,Y,p,h0,h⟩
 
 end FlagAreas.Construction

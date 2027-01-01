@@ -389,6 +389,17 @@ the effect of rotation using a continuous logarithm. The theorem
 `Berger.round_representation` applies to any speed $\sqrt{2}$ solution
 started at a deterministic sphere point with nonzero coordinates.
 
+**Unitary skew product checked.** [Circle](../FlagAreas/SkewProduct/Circle.lean)
+identifies a one-dimensional unitary solution with a wrapped real Brownian
+motion in law. [Derivative](../FlagAreas/SkewProduct/Derivative.lean)
+differentiates expectations at two times on the product space.
+The two partial derivatives add on the diagonal, supplying one missing
+vertical generator. [Fair](../FlagAreas/SkewProduct/Fair.lean) recovers
+the martingale problem for the enlarged set of directions.
+[Stage](../FlagAreas/SkewProduct/Stage.lean) uses uniqueness at each step
+and a finite product of independent Brownian inputs to identify the
+full matrix path law for any deterministic starting frame.
+
 **Remaining geometry.** Identify the flag area plus independent
 coordinate rotations with the speed $\sqrt{2}$ winding process.
 Track the Euclidean time change and the loop winding formula as separate

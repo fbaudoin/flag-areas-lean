@@ -176,6 +176,11 @@ constructs the independent Brownian input and proves the second
 process identity of Section 5. Adding it to every lifted round winding
 gives the joint radial and winding law at speed $\sqrt{2}$.
 
+[`SkewProduct.unitary_law`](FlagAreas/SkewProduct/Stage.lean)
+proves the unitary skew product on the path σ-algebra. Starting at the
+same frame, the full process has the law of the horizontal one with
+independent Brownian rotations of its columns at speed $\sqrt{2}$.
+
 **Flag geometry.** [Flags.lean](FlagAreas/Geometry/Flags.lean) identifies
 nested full flags with unitary frames modulo diagonal phases as sets.
 [Torus.lean](FlagAreas/Geometry/Torus.lean) gives a homeomorphism of the open
