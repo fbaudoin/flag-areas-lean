@@ -1332,6 +1332,14 @@ conditional weight on the reverse path. The identity survives both
 advancing the time and intersecting with an observation event. At a positive
 remaining time, `Doob.Dual.finish` evaluates the return factor.
 
+## Full bridge identity
+
+`Doob.cylinder` matches ordered observations on either side of the
+midpoint. Extending from finite cylinders gives `Doob.bridge_law` and
+`Doob.history_formula` for every measurable position history strictly
+before the return time. `Doob.sphere` combines these laws with the
+pathwise loop and winding assertions for the same probability measure.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

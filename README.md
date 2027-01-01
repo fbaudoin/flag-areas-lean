@@ -324,6 +324,15 @@ Almost surely each coordinate stays nonzero and the winding, computed
 from the joined path, belongs to $2\pi\mathbb Z^n$. For every $k$,
 the probability of $2\pi k$ equals the corresponding loop weight.
 
+[Doob.sphere](FlagAreas/Doob/Main.lean) identifies this same loop law
+as a Berger bridge. For every $0\le s<T$, the law of the position
+history through $s$ is absolutely continuous with respect to the ordinary
+Berger history from $z$, with density
+$$
+\frac{p_{T-s}(Z_s,z)}{p_T(z,z)}.
+$$
+This includes observations on both sides of the joining time.
+
 **Spherical volume.** [Surface.sphere](FlagAreas/Surface/Main.lean)
 expresses the winding probabilities as the ratio in §5, using the
 diagonal value of a transition density against normalized spherical

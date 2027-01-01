@@ -885,3 +885,8 @@ import FlagAreas
 #print axioms FlagAreas.Doob.Dual.move
 #print axioms FlagAreas.Doob.Dual.observe
 #print axioms FlagAreas.Doob.Dual.finish
+#print axioms FlagAreas.Doob.cylinder
+#print axioms FlagAreas.Doob.late_cylinder
+#print axioms FlagAreas.Doob.bridge_law
+#print axioms FlagAreas.Doob.history_formula
+#print axioms FlagAreas.Doob.sphere

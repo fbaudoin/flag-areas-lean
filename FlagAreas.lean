@@ -115,3 +115,4 @@ public import FlagAreas.Doob.Markov
 public import FlagAreas.Doob.Composition
 public import FlagAreas.Doob.Half
 public import FlagAreas.Doob.Dual
+public import FlagAreas.Doob.Main
