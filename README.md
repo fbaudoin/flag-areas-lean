@@ -507,6 +507,12 @@ the chart. The positive-pivot section rotated by the stochastic areas
 solves the horizontal matrix martingale problem on the original filtered
 probability space and projects back to the given diffusion.
 
+**Conditional areas for random starts.** [Immersion/Gaussian.lean](FlagAreas/Immersion/Gaussian.lean)
+proves the conditional Gaussian law and conditional independence of
+increments given the weight history for every such global diffusion.
+Any measurable, almost surely continuous version of the left endpoint
+area limit has these laws.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

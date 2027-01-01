@@ -755,3 +755,8 @@ import FlagAreas
 #print axioms FlagAreas.Immersion.indistinguishable
 #print axioms FlagAreas.Immersion.recover_reference
 #print axioms FlagAreas.Immersion.reconstruct
+#print axioms FlagAreas.Immersion.Reconstruction.wind_eq
+#print axioms FlagAreas.Immersion.history_congr
+#print axioms FlagAreas.Immersion.Reconstruction.model
+#print axioms FlagAreas.Immersion.Reconstruction.identify
+#print axioms FlagAreas.Immersion.gaussian_area

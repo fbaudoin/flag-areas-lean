@@ -92,3 +92,4 @@ public import FlagAreas.Mixture.Frame
 public import FlagAreas.Mixture.Area
 public import FlagAreas.Immersion.Transport
 public import FlagAreas.Immersion.Reconstruct
+public import FlagAreas.Immersion.Gaussian

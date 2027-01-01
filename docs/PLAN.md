@@ -1178,6 +1178,14 @@ of continuous area versions on nonnegative times.
 recovered matrix solves the horizontal martingale problem in the given
 filtration, for any initial distribution in the chart.
 
+[Winding](../FlagAreas/Immersion/Winding.lean) identifies the pivot
+arguments of the reconstructed frame by uniqueness of the logarithmic lift.
+[History](../FlagAreas/Immersion/History.lean) factors conditional expectations
+through the stopped weight record and transfers them across indistinguishable
+paths. [Gaussian](../FlagAreas/Immersion/Gaussian.lean) applies both arguments
+to obtain the Gaussian law and the joint product law of increments for
+any continuous area version, allowing a random initial flag in the chart.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
