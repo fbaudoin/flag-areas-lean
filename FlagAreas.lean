@@ -46,3 +46,4 @@ public import FlagAreas.Spectral.Closed
 public import FlagAreas.Spectral.Polynomial
 public import FlagAreas.Jacobi.Normalize
 public import FlagAreas.Koornwinder.Constant
+public import FlagAreas.Koornwinder.Expansion

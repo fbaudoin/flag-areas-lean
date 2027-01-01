@@ -443,3 +443,12 @@ import FlagAreas
 #print axioms FlagAreas.Koornwinder.constant_eq
 #print axioms FlagAreas.Koornwinder.product_step
 #print axioms FlagAreas.Koornwinder.normalized_eq
+#print axioms FlagAreas.Koornwinder.coefficient_zero
+#print axioms FlagAreas.Koornwinder.reconstruction
+#print axioms FlagAreas.Koornwinder.poly_expansion
+#print axioms FlagAreas.Koornwinder.project_raw
+#print axioms FlagAreas.Koornwinder.addition
+#print axioms FlagAreas.Koornwinder.absolute
+#print axioms FlagAreas.Koornwinder.transition_series
+#print axioms FlagAreas.Koornwinder.jacobi_expansion
+#print axioms FlagAreas.Koornwinder.eigenfunction

@@ -346,6 +346,9 @@ the degree filtration of these projections.
 the endpoint normalization and beta orthogonality formula in one variable.
 The [Koornwinder family](FlagAreas/Koornwinder/Constant.lean) is
 orthonormal with the product normalization of §2.2.
+[Koornwinder.jacobi_expansion](FlagAreas/Koornwinder/Expansion.lean)
+gives the absolutely convergent sum over all multi-indices for
+$\kappa_j=1/2+|u_j|$, the parameters used in the paper’s transforms.
 
 ## Build and check
 

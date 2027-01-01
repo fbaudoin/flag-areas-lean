@@ -448,6 +448,22 @@ gives [orthonormality](../FlagAreas/Koornwinder/Orthogonal.lean).
 for $C_\tau$ by telescoping the ratios of beta integrals. These results
 use the parameter range of the paper's transforms, $\kappa_j=1/2+|u_j|$.
 
+**Checked multi-index expansion.** [Reconstruction](../FlagAreas/Koornwinder/Reconstruction.lean)
+groups the terms of degree at most $d$ by the tail multi-index.
+The one-variable reconstruction applies to the remaining first-coordinate
+power and the unused powers of $1-z$. Induction recovers every monomial
+of degree at most $d$. Projecting $B_d$ on this finite family yields
+
+$$
+B_d(x,y)=\sum_{|\tau|=d}P_\tau(x)P_\tau(y).
+$$
+
+[Expansion](../FlagAreas/Koornwinder/Expansion.lean) bounds the absolute
+series by the two diagonal series and sums by degree. This gives the
+§2.2 formula for all positive times, including endpoints on the boundary.
+Each normalized polynomial is an eigenfunction of the integral operator
+with eigenvalue $e^{-\lambda_{|\tau|}t}$ in matrix time.
+
 **Checked continuous formula.** [ConditionalArea](../FlagAreas/ConditionalArea.lean)
 constructs one continuous adapted area process that satisfies both the
 finite-time and asymptotic results. At every positive time and frequency,
@@ -455,8 +471,7 @@ finite-time and asymptotic results. At every positive time and frequency,
 endpoint. Lean proves continuity and strict positivity on the entire
 relative interior and equality to conditional expectation almost surely.
 The shifted and unshifted Jacobi laws and both reference weights enter
-the formula. The endpoint proof uses the moment hierarchy. The Girsanov argument and
-the specific Koornwinder expansion remain open.
+the formula. The endpoint proof uses the moment hierarchy. The Girsanov argument remains open.
 
 ## 6. Transfer to windings (§5)
 
