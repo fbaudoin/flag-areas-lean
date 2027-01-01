@@ -31,3 +31,7 @@ import FlagAreas
 #print axioms FlagAreas.LocalTest.dynkin
 #print axioms FlagAreas.mode_norm_le
 #print axioms FlagAreas.area_limit_of_martingales
+#print axioms FlagAreas.mode_smooth
+#print axioms FlagAreas.jointGenerator_radial
+#print axioms FlagAreas.JointProblem.tests
+#print axioms FlagAreas.area_limit_of_joint_problem

@@ -94,8 +94,11 @@ separately as stopping times.
 and continuity for radial powers and joint modes, using the eigenfunction
 calculation to control the singular terms together. The theorem
 `area_limit_of_martingales` assumes pathwise non-exit and these martingale tests.
-The next step is to obtain both families from one martingale problem for
-smooth functions on the interior.
+[JointProblem.lean](../FlagAreas/JointProblem.lean) derives both families
+from a single martingale problem for interior C² functions. It computes
+the generator on one-coordinate tests and projects the resulting complex
+martingale to its real part by commutation with conditional expectation.
+Theorem `area_limit_of_joint_problem` still assumes non-exit.
 
 ## 4. Construct the process (§§2.1, 3 and 4.1–4.2)
 

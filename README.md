@@ -16,19 +16,19 @@ $$
 
 ## What Lean proves so far
 
-[`area_limit_of_martingales`](FlagAreas/MartingaleLimit.lean) gives weak
+[`area_limit_of_joint_problem`](FlagAreas/JointProblem.lean) gives weak
 convergence of the laws of $A(t)/t$ for continuous processes $(Y,A)$ with
 measurable time slices and a deterministic start $(x,0)$. Almost surely,
-all radial coordinates stay in $(0,1]$ for all nonnegative times.
-The process must satisfy two families of localized martingale tests.
+all radial coordinates must stay in $(0,1]$ for all nonnegative times.
+The process must solve the localized martingale problem for the joint
+generator in §4.2 on twice continuously differentiable complex functions
+of the positive radial and unrestricted angular coordinates.
 
-1. For the joint generator, test against
-   $F_v(y,a)=e^{i\langle v,a\rangle}\prod_j y_j^{|v_j|/2}$ at every fixed frequency.
-2. For each radial coordinate, test against the powers $(1-y)^k$.
-
-Lean derives the differential expectation equations, the weighted identity
-and the simplex boundary estimate. Applying the theorem to flag Brownian
-motion still requires its construction, non-exit and the martingale tests.
+Lean verifies the smoothness of the Fourier modes, derives the radial
+generator by restriction to one coordinate, removes localization and
+proves the differential expectation equations, weighted identity and
+large-time boundary estimate. The construction of the flag process
+and the proof that it satisfies these hypotheses remain open.
 
 | File | Result | Remaining input |
 | --- | --- | --- |
@@ -43,7 +43,8 @@ motion still requires its construction, non-exit and the martingale tests.
 | [Eigenfunction](FlagAreas/Eigenfunction.lean) | Computes the joint generator on the Fourier modes. | Complete. |
 | [WeightedIdentity](FlagAreas/WeightedIdentity.lean) | Derives the integrated formula and area limit. | Applied to the martingale tests. |
 | [Localization](FlagAreas/Localization.lean) | Removes stopping times and proves the differential Dynkin identity. | Requires bounded tests with continuous drift paths. |
-| [MartingaleLimit](FlagAreas/MartingaleLimit.lean) | Verifies the bounds and deduces the area limit. | Establish the hypotheses for flag Brownian motion. |
+| [MartingaleLimit](FlagAreas/MartingaleLimit.lean) | Verifies the bounds and deduces the area limit. | Derived from the joint problem. |
+| [JointProblem](FlagAreas/JointProblem.lean) | Obtains both test families from one martingale problem. | Establish non-exit and the joint problem for flag Brownian motion. |
 
 ## Build and check
 
