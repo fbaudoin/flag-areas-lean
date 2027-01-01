@@ -372,8 +372,16 @@ $$
 
 at each interior endpoint $y$. Here $u$ labels the Dirichlet parameters
 $1+|u_j|$. The construction uses the Jacobi moment problem and polynomial
-approximation. The paper's specific orthogonal-polynomial expansion and
-its pathwise Gaussian argument remain separate questions.
+approximation. The orthogonal-polynomial expansion and the conditional
+Gaussian law are proved separately.
+
+**Change of measure (§4.3).** [The likelihood](FlagAreas/Change/Density.lean)
+is strictly positive almost surely. [Its martingale property](FlagAreas/Change/Martingale.lean)
+gives equivalent, consistent probabilities on every finite horizon.
+[The tilted endpoint law](FlagAreas/Change/Jacobi.lean) at any earlier
+time is exactly $Q_t^u$. [The change-of-measure identity](FlagAreas/Change/Transform.lean)
+applies to path functionals, with the horizontal density expressed in
+terms of the diagonal potential from the paper.
 
 **Dirichlet reference laws.** [The simplex construction](FlagAreas/Simplex/Reference.lean)
 uses beta integrals and stick breaking to evaluate all nonnegative real

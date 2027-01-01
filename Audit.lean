@@ -556,3 +556,12 @@ import FlagAreas
 #print axioms FlagAreas.Surface.transition
 #print axioms FlagAreas.Surface.sector_density
 #print axioms FlagAreas.Surface.sphere
+#print axioms FlagAreas.Change.Model.martingale
+#print axioms FlagAreas.Change.Model.equivalent
+#print axioms FlagAreas.Change.Model.probability
+#print axioms FlagAreas.Change.Model.consistent
+#print axioms FlagAreas.Change.Model.shifted
+#print axioms FlagAreas.Change.Model.identify
+#print axioms FlagAreas.Change.Model.change
+#print axioms FlagAreas.Change.Model.horizontal_formula
+#print axioms FlagAreas.Change.horizontal

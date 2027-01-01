@@ -471,7 +471,20 @@ finite-time and asymptotic results. At every positive time and frequency,
 endpoint. Lean proves continuity and strict positivity on the entire
 relative interior and equality to conditional expectation almost surely.
 The shifted and unshifted Jacobi laws and both reference weights enter
-the formula. The endpoint proof uses the moment hierarchy. The Girsanov argument remains open.
+the formula. The endpoint proof uses the moment hierarchy.
+
+**Finite-horizon change of measure.**
+[Density](../FlagAreas/Change/Density.lean) defines the positive likelihood
+as the radial power ratio times the exponential of a constant rate minus
+the integrated angular potential. [Martingale](../FlagAreas/Change/Martingale.lean)
+cancels the constant rate in the evolution after each past event.
+The degree-zero equation gives the martingale property.
+[Horizon](../FlagAreas/Change/Horizon.lean) proves equivalence and consistency
+of the tilted probability measures. [Jacobi](../FlagAreas/Change/Jacobi.lean)
+identifies the marginals at every earlier time with the shifted Jacobi law.
+[Transform](../FlagAreas/Change/Transform.lean) gives the expectation identity
+and separates the constant off-diagonal term for the horizontal process.
+Identification of individual shifted Brownian drivers by Girsanov remains open.
 
 ## 6. Transfer to windings (§5)
 
