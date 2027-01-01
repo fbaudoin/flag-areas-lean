@@ -587,3 +587,9 @@ import FlagAreas
 #print axioms FlagAreas.Driver.developed_exists
 #print axioms FlagAreas.Driver.Developed.characteristic
 #print axioms FlagAreas.Driver.full_energy
+#print axioms FlagAreas.Driver.full_diagonal
+#print axioms FlagAreas.Driver.horizontal_diagonal
+#print axioms FlagAreas.Driver.Developed.law
+#print axioms FlagAreas.Driver.IncrementLaw.coordinate
+#print axioms FlagAreas.Driver.IncrementLaw.fourth
+#print axioms FlagAreas.Driver.brownian_exists

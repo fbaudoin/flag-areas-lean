@@ -881,6 +881,13 @@ for the trace coordinates of the relative frame increment.
 [Noise](../FlagAreas/Driver/Noise.lean) combines the coordinate limits
 and obtains the conditional Fourier formula for arbitrary skew directions.
 
+[Distribution](../FlagAreas/Driver/Distribution.lean) identifies
+the increment law on each past event for diagonal covariance rates.
+This includes the full and horizontal bases, with zero diagonal rates
+in the latter. [Continuity](../FlagAreas/Driver/Continuity.lean)
+uses Gaussian fourth moments and limits of dyadic samples from the
+left to retain adaptedness to the original filtration.
+
 ## Uniqueness of the matrix law
 
 **Complete for fixed skew directions.** [Event](../FlagAreas/Uniqueness/Event.lean)

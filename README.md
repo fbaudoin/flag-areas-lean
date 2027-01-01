@@ -55,6 +55,13 @@ directions, `Developed.characteristic` computes their joint increment
 characteristic function on every past event. In the full unitary basis
 the exponent is $-(t-s)\sum_{ij} u_{ij}^2/2$.
 
+[Driver/Continuity.lean](FlagAreas/Driver/Continuity.lean) proves that
+these limits admit continuous adapted versions starting from zero.
+For either basis, the joint law of their increments restricted to a past
+event equals the probability of the event times a product of centered
+Gaussian laws. Each active coordinate has variance $t-s$. Diagonal
+coordinates in the horizontal model are identically zero almost surely.
+
 **Horizontal area.** [Area/Partitions.lean](FlagAreas/Area/Partitions.lean)
 specializes the result to horizontal frames in `horizontal_partition_limit`.
 At each fixed $T\ge0$, the left-endpoint sums in §4.1 converge in

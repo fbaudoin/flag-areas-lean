@@ -65,3 +65,4 @@ public import FlagAreas.Change.Events
 public import FlagAreas.Winding.Independent
 public import FlagAreas.Affine.Area
 public import FlagAreas.Driver.Noise
+public import FlagAreas.Driver.Continuity
