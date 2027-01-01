@@ -20,3 +20,10 @@ import FlagAreas
 #print axioms FlagAreas.JacobiMoments.limit
 #print axioms FlagAreas.avoidsBoundary_of_moments
 #print axioms FlagAreas.tendsto_limitLaw_of_generator
+#print axioms FlagAreas.mode_eq
+#print axioms FlagAreas.radialDD
+#print axioms FlagAreas.angleDD
+#print axioms FlagAreas.jointGenerator_mode
+#print axioms FlagAreas.mode_expectation
+#print axioms FlagAreas.weighted_identity
+#print axioms FlagAreas.area_limit_of_equations

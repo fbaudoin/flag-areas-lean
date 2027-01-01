@@ -2,6 +2,7 @@
 set -euo pipefail
 
 lake exe cache get \
+  Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.Analysis.SpecialFunctions.ExpDeriv \
   Mathlib.Probability.Distributions.Cauchy Mathlib.Analysis.Fourier.Inversion \
   Mathlib.Analysis.SpecialFunctions.ImproperIntegrals \
   Mathlib.Analysis.SpecialFunctions.Pow.Continuity \

@@ -22,3 +22,10 @@ example : crossTerm ![(1 : ℝ), 1] = 4 := by
 
 example : crossTerm ![(1 : ℝ), -1] = 0 := by
   norm_num [crossTerm, Fin.sum_univ_two, Finset.univ_fin2]
+
+-- Equal signs add two units of decay in dimension two. Opposite signs cancel.
+example : rate ![(1 : ℝ), 1] = 4 := by
+  norm_num [rate, crossTerm, Fin.sum_univ_two, Finset.univ_fin2]
+
+example : rate ![(1 : ℝ), -1] = 2 := by
+  norm_num [rate, crossTerm, Fin.sum_univ_two, Finset.univ_fin2]

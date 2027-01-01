@@ -55,7 +55,7 @@ process $Y$ is assumed.
 Start from the joint generator in §4.2 (`skew product`) as a martingale
 problem. Record continuity, interior non-exit and the allowed stopped test
 functions explicitly. The following proposed route bypasses the spectral
-expansion for the limit theorem. The radial implication is proved. The weighted identity remains open.
+expansion for the limit theorem. Both implications are proved under differential expectation equations.
 
 * **Boundary bound.** [Moments.lean](../FlagAreas/Moments.lean) proves this step assuming the differential expectation identity on powers. For a coordinate $j$ set $m_k(t)=\mathbb E[(1-\lambda_j(t))^k]$.
   Applying the radial generator $2\widehat{\mathcal G}$ in §3.3 (`Th1`) gives
@@ -70,18 +70,20 @@ expansion for the limit theorem. The radial implication is proved. The weighted 
   $m_k(t)/(1-\delta)^k$. Choose $k$ large before taking $\delta$ small
   and use a finite union bound. The Lean proof chooses the strip so that $(1-\delta)^k>1/2$. The paper's alternative is convergence
   to the uniform simplex law via the Jacobi kernel.
-* **Weighted identity.** At fixed frequency $v$, differentiate
-  $F_v(y,a)=e^{i\langle v,a\rangle}\prod_j y_j^{|v_j|/2}$ in the interior.
-  Combine `jacobi_cancellation` with the angular second derivatives.
-  The eigenvalue should be
+* **Weighted identity.** [Eigenfunction.lean](../FlagAreas/Eigenfunction.lean)
+  differentiates the logarithmic representation of $F_v$ on the positive
+  orthant. The diagonal and ordered mixed terms give the eigenvalue
   $-(n-1)\sum_j|v_j|-\tfrac12\sum_{j\ne k}(|v_jv_k|+v_jv_k)$.
-  Test the real and imaginary parts, stop away from the boundary and
-  remove the stops using boundedness on finite horizons. Only then set
-  $v=u/t$ at the chosen terminal time. Check both $v=(1,1)$ and
-  $v=(1,-1)$ in dimension two to catch a sign or pair-counting error.
+  [WeightedIdentity.lean](../FlagAreas/WeightedIdentity.lean) solves the
+  expectation equation with an integrating factor and then takes $v=u/t$.
+  The two sign tests in dimension two give rates four and two.
 
-**Exit test.** Prove the area limit for solutions of this martingale problem.
-Neither the integrated transform nor radial convergence should remain as a premise.
+**Remaining step.** Derive the expectation equations in
+`area_limit_of_equations` from the martingale problem. Stop away from the faces,
+test the real and imaginary parts and justify passage to the limit using
+boundedness of the mode and its generator on the simplex interior. Check the
+right derivative at time zero. The definition of `mode` uses real logarithms
+and its values on the boundary play no role in the current theorem.
 
 ## 4. Construct the process (§§2.1, 3 and 4.1–4.2)
 

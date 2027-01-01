@@ -16,32 +16,34 @@ $$
 
 ## What Lean proves so far
 
-**Milestones 1 and 2 are complete.** The main result so far is
-[`tendsto_limitLaw_of_generator`](FlagAreas/Moments.lean). It gives weak convergence
-to the independent product of Cauchy laws for a measurable rescaled process
-and associated radial coordinates in $[0,1]$ under two substantive assumptions.
+[`area_limit_of_equations`](FlagAreas/WeightedIdentity.lean) proves weak
+convergence of the law of $A(t)/t$ to the product Cauchy law. It assumes
+measurable time slices, a deterministic start $(x,0)$ and radial coordinates
+in $(0,1]$ almost surely at each time. The two process assumptions are
+differential forms of Dynkin's expectation identity.
 
-1. The weighted expectation satisfies the integrated identity from §4.4.
-2. Each radial coordinate satisfies the differential form of Dynkin's
-   expectation identity on the polynomials $(1-y)^k$ for positive times.
+1. For the joint generator, test against
+   $F_v(y,a)=e^{i\langle v,a\rangle}\prod_j y_j^{|v_j|/2}$ at every fixed frequency,
+   including the right derivative in time at zero.
+2. For each radial coordinate, test against $(1-y)^k$ at positive times.
 
-The second assumption yields the moment recurrence and the limit
-$\mathbb E[(1-\lambda_j(t))^k]\to(n-1)/(n-1+k)$. Markov's inequality and
-a union bound then control the probability near the simplex faces.
-
-The next goal is to derive the weighted identity from the joint generator.
-The construction of flag Brownian motion remains open.
+The eigenfunction calculation gives the weighted identity from the first
+assumption. The second yields the moment recurrence and controls probability
+near the simplex faces. Applying this result to flag Brownian motion still
+requires its construction and justification of both expectation equations.
 
 | File | Result | Remaining input |
 | --- | --- | --- |
-| [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Justify the derivatives and apply the generator. |
+| [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |
 | [Weight](FlagAreas/Weight.lean) | Dropping a terminal weight from a unit phase costs at most the expected weight deficit. | Applied in the boundary theorem. |
-| [Transform](FlagAreas/Transform.lean) | The explicit weighted expression converges. The area transform has the same limit given a vanishing error bound. The winding correction preserves this limit. | Derive the weighted identity and the winding relation from the processes. |
+| [Transform](FlagAreas/Transform.lean) | The explicit weighted expression converges. The area transform has the same limit given a vanishing error bound. The winding correction preserves this limit. | Establish the winding relation. |
 | [WeakLimit](FlagAreas/WeakLimit.lean) | A continuous-time Lévy reduction and a product characteristic function calculation. | Apply to the specific laws. |
 | [Cauchy](FlagAreas/Cauchy.lean) | The centered Cauchy characteristic function at all nonnegative scales, by Fourier inversion. | Complete. |
 | [LimitLaw](FlagAreas/LimitLaw.lean) | Identifies the independent product law and specializes weak convergence to it for $n\ge 2$. | Applied in the boundary theorem. |
-| [Boundary](FlagAreas/Boundary.lean) | Derives the error estimate and weak convergence from the two assumptions above. | Supply boundary control using radial moments. |
-| [Moments](FlagAreas/Moments.lean) | Derives boundary control from the radial generator equations and applies it to weak convergence. | Establish the two process identities above. |
+| [Boundary](FlagAreas/Boundary.lean) | Derives the error estimate and weak convergence from the weighted identity and boundary control. | Supply boundary control using radial moments. |
+| [Moments](FlagAreas/Moments.lean) | Derives boundary control from the radial generator equations and applies it to weak convergence. | Apply the weighted identity. |
+| [Eigenfunction](FlagAreas/Eigenfunction.lean) | Computes the joint generator on the Fourier modes. | Complete. |
+| [WeightedIdentity](FlagAreas/WeightedIdentity.lean) | Derives the integrated formula and area limit. | Establish both expectation equations for flag Brownian motion. |
 
 ## Build and check
 
