@@ -479,6 +479,13 @@ non-exit for any random start almost surely in the chosen chart.
 For stationary starts all pivot charts hold simultaneously at every
 nonnegative time almost surely.
 
+**Entrance from the boundary.** [Normal/Entrance.lean](FlagAreas/Normal/Entrance.lean)
+proves that every global solution, with any initial distribution, belongs
+to all pivot charts simultaneously at **every strictly positive time**
+almost surely. Restarting at any fixed positive time gives each affine
+martingale problem. This does not assign chart coordinates or areas at
+a singular starting flag.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

@@ -120,13 +120,12 @@ theorem no_hit_on (hd : 0 ≤ d) (hx : 0 < x)
   have hzero : F t ω = r + K + 1 := by simp [F,barrier,hz,δ]
   linarith [hi ω hw]
 
-theorem random_nonexit (hd : 0 ≤ d) (hm : Measurable[ℱ 0] (Y 0))
-    (init : ∀ᵐ ω ∂P, 0 < Y 0 ω)
+theorem positive_persists (hd : 0 ≤ d) (hm : Measurable[ℱ 0] (Y 0))
     (paths : ∀ᵐ ω ∂P, ContinuousOn (fun s => Y s ω) (Ici 0) ∧
       ∀ s, 0 ≤ s → Y s ω ∈ Icc (0 : ℝ) 1)
     (tests : ∀ δ : ℝ, 0 < δ → LocalTest P ℱ (fun t ω => barrier δ (Y t ω))
       (fun t ω => radialGenerator d (barrier δ) (Y t ω))) :
-    ∀ᵐ ω ∂P, ∀ t, 0 ≤ t → 0 < Y t ω := by
+    ∀ᵐ ω ∂P, 0 < Y 0 ω → ∀ t, 0 ≤ t → 0 < Y t ω := by
   let a (k : ℕ) := 1 / ((k:ℝ)+1)
   have H (N k : ℕ) : ∀ᵐ ω ∂P, ¬(a k ≤ Y 0 ω ∧ ∃ t ∈ Icc (0 : ℝ) (N : ℝ≥0),
       Y t ω = 0) := by
@@ -134,11 +133,21 @@ theorem random_nonexit (hd : 0 ≤ d) (hm : Measurable[ℱ 0] (Y 0))
     simp only [not_not]
     exact no_hit_on hd (show 0 < a k by unfold a; positivity)
       (hm measurableSet_Ici) (fun _ hw => hw) paths tests (N:ℝ≥0)
-  filter_upwards [init,paths,ae_all_iff.mpr (fun N => ae_all_iff.mpr (H N))] with ω hi h hω
+  filter_upwards [paths,ae_all_iff.mpr (fun N => ae_all_iff.mpr (H N))] with ω h hω hi
   intro t ht
   obtain ⟨N,hN⟩ := exists_nat_ge t
   obtain ⟨k,hk⟩ := exists_nat_one_div_lt hi
   exact lt_of_le_of_ne (h.2 t ht).1 fun he =>
     hω N k ⟨hk.le,t,⟨ht,by simpa using hN⟩,he.symm⟩
+
+theorem random_nonexit (hd : 0 ≤ d) (hm : Measurable[ℱ 0] (Y 0))
+    (init : ∀ᵐ ω ∂P, 0 < Y 0 ω)
+    (paths : ∀ᵐ ω ∂P, ContinuousOn (fun s => Y s ω) (Ici 0) ∧
+      ∀ s, 0 ≤ s → Y s ω ∈ Icc (0 : ℝ) 1)
+    (tests : ∀ δ : ℝ, 0 < δ → LocalTest P ℱ (fun t ω => barrier δ (Y t ω))
+      (fun t ω => radialGenerator d (barrier δ) (Y t ω))) :
+    ∀ᵐ ω ∂P, ∀ t, 0 ≤ t → 0 < Y t ω := by
+  filter_upwards [init,positive_persists hd hm paths tests] with ω hi h
+  exact h hi
 
 end FlagAreas.Normal

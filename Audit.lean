@@ -721,3 +721,12 @@ import FlagAreas
 #print axioms FlagAreas.Normal.Diffusion.random_nonexit
 #print axioms FlagAreas.Normal.Diffusion.stationary_affine
 #print axioms FlagAreas.Normal.Diffusion.all_charts
+#print axioms FlagAreas.Normal.positive_persists
+#print axioms FlagAreas.Normal.restart
+#print axioms FlagAreas.Normal.Diffusion.restart
+#print axioms FlagAreas.Normal.Diffusion.no_return
+#print axioms FlagAreas.Normal.Diffusion.force_bound
+#print axioms FlagAreas.Normal.Diffusion.zero_estimate
+#print axioms FlagAreas.Normal.Diffusion.positive
+#print axioms FlagAreas.Normal.Diffusion.entrance
+#print axioms FlagAreas.Normal.Diffusion.affine_after

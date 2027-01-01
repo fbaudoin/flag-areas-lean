@@ -1128,6 +1128,19 @@ where its initial value is bounded. A countable union removes that bound
 without any initial log moment hypothesis. [Typical](../FlagAreas/Normal/Typical.lean)
 deduces non-exit and the simultaneous affine equations under quotient volume.
 
+[Restart](../FlagAreas/Normal/Restart.lean) translates the localizing times,
+increments of the stopped martingales and drift integrals by a deterministic
+time. Once a given weight is positive it stays positive almost surely.
+[Entrance](../FlagAreas/Normal/Entrance.lean) applies the mean value theorem
+to the expected regularized log barrier. If the probability of zero at time
+$t>0$ is $p$, its value at each earlier time is at least $p$. The generator
+at zero gives
+$$
+2tp\le \delta(2(n-1)t+1)-\delta\log\delta,\qquad 0<\delta\le 1.
+$$
+Taking $\delta$ to zero removes any boundary mass. Non-exit from a countable
+sequence of positive restart times then gives simultaneous entrance.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
