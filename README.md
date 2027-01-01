@@ -169,6 +169,15 @@ unordered pair and assumes unit radial mass. Lean computes the covariance
 blocks, proves non-exit using only radial tests, and then identifies the
 joint generator. Deriving these tests from stochastic integrals remains open.
 
+**Radial support and winding bounds.** [Support](FlagAreas/Simplex/Support.lean)
+proves that every positive-time Jacobi law has full support on the closed
+simplex. Continuous interior versions of conditional formulas are therefore
+unique. For Berger windings [`Winding.conditional`](FlagAreas/Winding/Sphere.lean)
+identifies a centered Gaussian conditional law given the radial path, and
+[`Winding.estimate`](FlagAreas/Winding/Sphere.lean) bounds the modulus of
+the endpoint transform by $\exp(-t\min(1,b^2)\|u\|^2/2)$ throughout
+the relative interior.
+
 **Winding extension.** [`angular_limit`](FlagAreas/Winding.lean) allows
 arbitrary deterministic starting angles and a fixed matrix of corrections
 to the angular second derivatives. [`winding_limit`](FlagAreas/Winding.lean)

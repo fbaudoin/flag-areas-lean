@@ -451,6 +451,19 @@ identities of joint path laws. The flag area satisfies all partition
 limits in probability. Standalone uniqueness for the affine martingale
 problem would extend this construction to arbitrary affine solutions.
 
+**Path conditioning and uniform Fourier estimate complete.**
+The angular test argument accepts directions depending on the frame.
+[Variance](../FlagAreas/Berger/Variance.lean) obtains the exact
+Berger variance rate and the lower bound by weighted Cauchy–Schwarz.
+[Support](../FlagAreas/Simplex/Support.lean) uses convergence of second
+moments of the multinomial kernels to prove full support.
+[Average](../FlagAreas/Winding/Average.lean) recovers the endpoint
+transform by averaging over shrinking balls. This gives joint Borel
+measurability in frequency and endpoint on the relative interior.
+[Sphere](../FlagAreas/Winding/Sphere.lean) proves the Gaussian law given
+the radial history and the endpoint bound for every interior point.
+The bound is integrable in frequency for nonzero speed at positive times.
+
 **Further extensions.** Track the Euclidean time change and the loop winding formula as separate
 extensions. The bridge formula needs a fixed-endpoint lift argument.
 

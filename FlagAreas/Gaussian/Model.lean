@@ -55,19 +55,41 @@ theorem phase_eq (u : Coord n) (k : Index n) (t : ℝ) (x : Ω) :
 
 variable [IsProbabilityMeasure P]
 
-theorem phase_tests (hp : MatrixProblem D P ℱ U)
+/-- The row tests can come from constant matrix directions or from
+directions depending on the current frame. -/
+structure ChartModel (P : Measure Ω) (ℱ : Filtration ℝ≥0 m)
+    (U : ℝ → Ω → Frame n) (r : Fin n) (B : Cov n) (a : Coord n) : Prop where
+  cont : ContinuousFrame P ℱ U
+  interior : InteriorPaths P (massPath (rowPath U r)) (wind (rowPath U r))
+  nonexit : ∀ᵐ x ∂P, ∀ t, 0 ≤ t → InChart (U t x) r
+  data : ∀ X : Frame n, ∃ D, matrixData D (X r) = rowModel B (X r)
+  paths : ∀ᵐ x ∂P, ContinuousOn (fun t => logState a (rowPath U r) t x) (Ici 0)
+  chart : ∀ {f : Test n}, SmoothTest f → ∀ L,
+    ChartTest P ℱ (logState a (rowPath U r))
+      (fun t ω => f (weights (U t ω) r) (wind (rowPath U r) t ω))
+      (fun t ω => angularGenerator B f (weights (U t ω) r) (wind (rowPath U r) t ω)) L
+
+theorem matrix_model (hp : MatrixProblem D P ℱ U)
     (h : ∀ X : Frame n, matrixData D (X r) = rowModel B (X r))
     (hn : 2 ≤ n) (hv : InChart V r) (p : ContinuousFrame P ℱ U)
-    (init : ∀ᵐ ω ∂P, U 0 ω = V) (u : Coord n) :
+    (init : ∀ᵐ ω ∂P, U 0 ω = V) :
+    ChartModel P ℱ U r B (initialAngles V r) := by
+  have H := hp.log_paths h hn hv p init
+  exact ⟨p,hp.interior h hn hv p init,hp.nonexit h hn hv p.paths init,fun X => ⟨D,h X⟩,
+    H.mono fun _ hx => hx.1,fun hf L => hp.chart h p _ (H.mono fun _ hx => hx.2) hf L⟩
+
+variable {a : Coord n}
+
+theorem phase_tests (hp : ChartModel P ℱ U r B a) (u : Coord n) :
     Tests P ℱ (massPath (rowPath U r)) (phase u (wind (rowPath U r))) u
       (rate u + quadratic B u) := by
-  have i := hp.interior h hn hv p init
+  have i := hp.interior
+  have p := hp.cont
   have q := phase_paths u p i
-  have H := hp.log_paths h hn hv p init
-  refine ⟨q,fun k => local_chart_test (q.bounded u _ k) (p.observed r (initialAngles V r))
-    univ (fun L _ => ?_) (H.mono fun _ hx => ⟨hx.1,fun _ _ => mem_univ _⟩)
+  refine ⟨q,fun k => local_chart_test (q.bounded u _ k) (p.observed r a)
+    univ (fun L _ => ?_) (hp.paths.mono fun _ hx => ⟨hx,fun _ _ => mem_univ _⟩)
     (q.basis_obs _ _) (q.action_obs _ _ _)⟩
-  apply local_congr (hp.chart h p _ (H.mono fun _ hx => hx.2) (mixed_smooth u k) L).localChart
+  apply local_congr (hp.chart (mixed_smooth u k) L).localChart
   filter_upwards [i.paths] with x hx t ht
   refine ⟨phase_eq _ _ _ _,?_⟩
   simp only [action,rhs,phase_eq]
@@ -83,29 +105,28 @@ theorem cost_cont (i : InteriorPaths P Y A) (B : Cov n) (u : Coord n) :
   exact (potential_cont B u (fun j => (hx.2.2 t ht j).1)).comp_continuousWithinAt
     (f := fun t => Y t x) (H t ht)
 
-theorem discount_tests (hp : MatrixProblem D P ℱ U)
-    (h : ∀ X : Frame n, matrixData D (X r) = rowModel B (X r))
-    (hn : 2 ≤ n) (hv : InChart V r) (p : ContinuousFrame P ℱ U)
-    (init : ∀ᵐ ω ∂P, U 0 ω = V) (u : Coord n) :
+theorem discount_tests (hp : ChartModel P ℱ U r B a) (u : Coord n) :
     Tests P ℱ (massPath (rowPath U r)) (discount (cost B u (massPath (rowPath U r)))) u
       (rate u + quadratic B u) := by
   let Y := massPath (rowPath U r)
-  have i := hp.interior h hn hv p init
-  have H := hp.log_paths h hn hv p init
+  have i := hp.interior
+  have p := hp.cont
   have obs : Observed ℱ (cost B u Y) :=
     fun t ht => (potential_meas B u).comp (masses_obs p r t ht)
   have w : Weight P ℱ (discount (cost B u Y)) (speed (cost B u Y)) := by
     apply discount_weight obs
-    filter_upwards [cost_cont i B u,hp.nonexit h hn hv p.paths init] with x hx he
-    exact ⟨hx,fun t ht => potential_nonneg (h _) (he t ht) u⟩
+    filter_upwards [cost_cont i B u,hp.nonexit] with x hx he
+    refine ⟨hx,fun t ht => ?_⟩
+    obtain ⟨_,h⟩ := hp.data (U t x)
+    exact potential_nonneg h (he t ht) u
   have q : Paths P ℱ Y (discount (cost B u Y)) := by
     refine ⟨masses_obs p r,w.obs,?_⟩
     filter_upwards [i.paths,w.paths] with ω hx hw
     exact ⟨continuousOn_pi.mpr hx.1,hw.1,fun t ht => ⟨hw.2.2.2.1 t ht,hx.2.2 t ht⟩⟩
-  refine ⟨q,fun k => local_chart_test (q.bounded u _ k) (p.observed r (initialAngles V r))
-    univ (fun L _ => ?_) (H.mono fun _ hx => ⟨hx.1,fun _ _ => mem_univ _⟩)
+  refine ⟨q,fun k => local_chart_test (q.bounded u _ k) (p.observed r a)
+    univ (fun L _ => ?_) (hp.paths.mono fun _ hx => ⟨hx,fun _ _ => mem_univ _⟩)
     (q.basis_obs _ _) (q.action_obs _ _ _)⟩
-  apply local_congr (w.chart (hp.chart h p _ (H.mono fun _ hx => hx.2) (radial_smooth u k) L))
+  apply local_congr (w.chart (hp.chart (radial_smooth u k) L))
   filter_upwards [i.paths] with x hx t ht
   refine ⟨rfl,?_⟩
   rw [action_eq B u k (fun j => (hx.2.2 t ht j).1),

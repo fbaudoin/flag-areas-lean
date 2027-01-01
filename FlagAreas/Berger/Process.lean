@@ -109,20 +109,14 @@ theorem Model.log_paths (p : Model b P ℱ U) (hn : 2 ≤ n) (hv : InChart V r)
 
 open FlagAreas.Patching
 
-theorem Model.dynkin (p : Model b P ℱ U) (hn : 2 ≤ n) (hv : InChart V r)
+theorem Model.chart (p : Model b P ℱ U) (hn : 2 ≤ n) (hv : InChart V r)
     (init : ∀ᵐ ω ∂P, U 0 ω = V)
-    (hf : SmoothTest f) (hb : BoundedTest P
+    (hf : SmoothTest f) (L : Row n) :
+    ChartTest P ℱ (logState (initialAngles V r) (rowPath U r))
       (fun t ω => f (weights (U t ω) r) (wind (rowPath U r) t ω))
-      (fun t ω => angularGenerator (berger b) f (weights (U t ω) r) (wind (rowPath U r) t ω)))
-    (s : ℝ) (hs : 0 ≤ s) :
-    HasDerivWithinAt (fun t => ∫ ω, f (weights (U t ω) r) (wind (rowPath U r) t ω) ∂P)
-      (∫ ω, angularGenerator (berger b) f (weights (U s ω) r) (wind (rowPath U r) s ω) ∂P)
-      (Ici 0) s := by
+      (fun t ω => angularGenerator (berger b) f (weights (U t ω) r) (wind (rowPath U r) t ω)) L := by
   let a := initialAngles V r
   have H := p.log_paths hn hv init
-  refine chart_dynkin hb (p.cont.observed r a) univ ?_
-    (H.mono fun _ hω => ⟨hω.1,fun _ _ => trivial⟩) s hs
-  intro L _
   obtain ⟨F,hF,hlocal⟩ := local_extension a L hf
   let G (M : Mat n) := F (M r)
   have hG : ContDiff ℝ 2 G := hF.comp (row_smooth r)
@@ -139,5 +133,20 @@ theorem Model.dynkin (p : Model b P ℱ U) (hn : 2 ≤ n) (hv : InChart V r)
     rw [logState_angles,squares_eq _ _ _ _ (hne t ht) f
       (hf _ (weight_pos _ _ (hne t ht))),berger_data] at h₂
     exact ⟨h₁.symm,(h₂.trans (polar_apply (berger b) _ (weight_pos _ _ (hne t ht)) f _)).symm⟩
+
+theorem Model.dynkin (p : Model b P ℱ U) (hn : 2 ≤ n) (hv : InChart V r)
+    (init : ∀ᵐ ω ∂P, U 0 ω = V)
+    (hf : SmoothTest f) (hb : BoundedTest P
+      (fun t ω => f (weights (U t ω) r) (wind (rowPath U r) t ω))
+      (fun t ω => angularGenerator (berger b) f (weights (U t ω) r) (wind (rowPath U r) t ω)))
+    (s : ℝ) (hs : 0 ≤ s) :
+    HasDerivWithinAt (fun t => ∫ ω, f (weights (U t ω) r) (wind (rowPath U r) t ω) ∂P)
+      (∫ ω, angularGenerator (berger b) f (weights (U s ω) r) (wind (rowPath U r) s ω) ∂P)
+      (Ici 0) s := by
+  let a := initialAngles V r
+  have H := p.log_paths hn hv init
+  refine chart_dynkin hb (p.cont.observed r a) univ ?_
+    (H.mono fun _ hω => ⟨hω.1,fun _ _ => trivial⟩) s hs
+  exact fun L _ => p.chart hn hv init hf L
 
 end FlagAreas.Berger

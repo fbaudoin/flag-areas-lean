@@ -39,3 +39,4 @@ public import FlagAreas.SkewProduct.Representation
 public import FlagAreas.Joint.Tests
 public import FlagAreas.Gaussian.Evolution
 public import FlagAreas.GaussianArea
+public import FlagAreas.Winding.Sphere

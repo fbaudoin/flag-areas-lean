@@ -56,16 +56,14 @@ def Formula (B : Cov n) (P : Measure Ω) (Y : ℝ → Ω → Coord n) (A : ℝ �
     P[fun x => Complex.exp (↑(∑ j, A T x j * u j) * Complex.I) | history Y T] =ᵐ[P]
       fun x => (Real.exp (-(quadratic (covariance B Y T x) u / 2)) : ℂ)
 
-theorem matrix_formula [IsProbabilityMeasure P] (hp : MatrixProblem D P ℱ U)
-    (h : ∀ X : Frame n, matrixData D (X r) = rowModel B (X r))
-    (hn : 2 ≤ n) (hv : InChart V r) (p : ContinuousFrame P ℱ U)
-    (init : ∀ᵐ ω ∂P, U 0 ω = V) :
+theorem ChartModel.formula [IsProbabilityMeasure P] {a : Coord n}
+    (hp : ChartModel P ℱ U r B a) :
     Formula B P (massPath (rowPath U r)) (wind (rowPath U r)) := by
   intro T u
   let Y := massPath (rowPath U r)
   let A := wind (rowPath U r)
-  have q := phase_tests hp h hn hv p init u
-  have g := discount_tests hp h hn hv p init u
+  have q := phase_tests hp u
+  have g := discount_tests hp u
   have hy : ∀ t, 0 ≤ t → ∀ᵐ x ∂P, Simplex (Y t x) :=
     fun t _ => ae_of_all _ fun x => ⟨weights_mem (U t x) r,weights_sum (U t x) r⟩
   have hi : Match P Y (phase u A) (discount (cost B u Y)) u univ 0 := by
@@ -78,9 +76,16 @@ theorem matrix_formula [IsProbabilityMeasure P] (hp : MatrixProblem D P ℱ U)
     funext x; simp [phase,mode]
   rw [he]
   refine H.trans ?_
-  have i := hp.interior h hn hv p init
+  have i := hp.interior
   filter_upwards [cost_cont i B u,integrated i B u T.val_nonneg] with x hx hx'
   erw [discount_eq hx T.val_nonneg,hx']
   rfl
+
+theorem matrix_formula [IsProbabilityMeasure P] (hp : MatrixProblem D P ℱ U)
+    (h : ∀ X : Frame n, matrixData D (X r) = rowModel B (X r))
+    (hn : 2 ≤ n) (hv : InChart V r) (p : ContinuousFrame P ℱ U)
+    (init : ∀ᵐ ω ∂P, U 0 ω = V) :
+    Formula B P (massPath (rowPath U r)) (wind (rowPath U r)) := by
+  exact (matrix_model hp h hn hv p init).formula
 
 end FlagAreas.Gaussian

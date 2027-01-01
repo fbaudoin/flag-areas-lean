@@ -390,3 +390,12 @@ import FlagAreas
 #print axioms FlagAreas.Gaussian.kernel_fourier
 #print axioms FlagAreas.Gaussian.Formula.conditional
 #print axioms FlagAreas.gaussian_flag_area
+#print axioms FlagAreas.Dirichlet.law_near
+#print axioms FlagAreas.Dirichlet.ball_pos
+#print axioms FlagAreas.Dirichlet.extend_eq
+#print axioms FlagAreas.Gaussian.ChartModel.formula
+#print axioms FlagAreas.Berger.potential_eq
+#print axioms FlagAreas.Berger.potential_lower
+#print axioms FlagAreas.Winding.Transform.meas
+#print axioms FlagAreas.Winding.conditional
+#print axioms FlagAreas.Winding.estimate
