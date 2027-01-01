@@ -235,3 +235,9 @@ import FlagAreas
 #print axioms FlagAreas.Symmetry.OrbitAgree.propagate
 #print axioms FlagAreas.Symmetry.orbital_meas
 #print axioms FlagAreas.Symmetry.projected_law
+#print axioms FlagAreas.PathArea.Regular.continuous
+#print axioms FlagAreas.PathArea.area_adapted
+#print axioms FlagAreas.PathArea.realize
+#print axioms FlagAreas.PathArea.common_area
+#print axioms FlagAreas.PathArea.continuous_area_limit
+#print axioms FlagAreas.continuous_flag_area

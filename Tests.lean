@@ -146,5 +146,18 @@ theorem check_existence :
     flag_area_existence (by decide) rotation_in_chart horizontalDir (Or.inr rfl)
   exact ⟨P,U,A,init,sums,lim⟩
 
+-- The flag-only theorem also gives a continuous area on the full unitary model.
+theorem check_continuous :
+    ∃ (P : ProbabilityMeasure (Construction.Sample 2))
+      (A : ℝ → Construction.Sample 2 → State 2),
+      (∀ᵐ ω ∂(P : Measure _), Continuous (fun t => A t ω)) ∧
+      Tendsto (fun t => P.map (fun ω => t⁻¹ • A t ω)) atTop (𝓝 (limitLaw 2)) := by
+  have hw : ∀ j, 0 < (flag start).weights 1 j := by
+    rw [flag_weights]
+    exact weight_pos _ _ rotation_in_chart
+  obtain ⟨P,_,_,A,_,_,_,_,hc,_,hl⟩ :=
+    continuous_flag_area (by decide) (flag start) hw
+  exact ⟨P,A,hc,hl⟩
+
 end
 end TwoDimensionalExample

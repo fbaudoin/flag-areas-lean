@@ -16,12 +16,10 @@ $$
 
 ## What Lean proves so far
 
-**Main theorem.** [`flag_area_existence`](FlagAreas/Existence.lean) starts
-from $n\ge2$, a unitary frame with no zero entries in row $r$, and a choice
-of full unitary or horizontal directions. Lean constructs a probability law,
-a filtration and a continuous adapted frame solving the corresponding
-matrix martingale problem. [`projected_flag_theorem`](FlagAreas/Projection.lean)
-applies to every such solution and gives three conclusions.
+**Main theorem.** [`continuous_flag_area`](FlagAreas/FlagArea.lean) starts
+from $n\ge2$ and a nested flag whose pivot weights are all positive.
+Lean constructs the probability law, filtration, flag diffusion and
+adapted area process with almost surely continuous trajectories.
 
 1. The projected nested flags stay in the chart almost surely and solve
    the affine martingale problem of §3 for compactly supported $C^2$ tests.
@@ -107,9 +105,15 @@ The proof uses the quotient σ-algebra on nested flags and allows initial
 frames outside the affine chart. Uniqueness for arbitrary solutions of
 the affine problem and the intrinsic
 Laplace–Beltrami description from the quotient metric remain open.
-The full unitary construction gives fixed-time measurable area variables.
-Continuity of that version is still open. The horizontal area has a
-continuous version given by the lifted angles.
+
+**Continuous area from either lift.** [PathArea/Continuous](FlagAreas/PathArea/Continuous.lean)
+proves `continuous_area_limit` for every full or horizontal matrix solution
+starting over the prescribed flag. The initial column phases may be random.
+The same measurable function of past flags works for both lifts. It agrees
+with the continuous winding process of a horizontal reference solution and
+gives a continuous modification of the fixed-time area variables of a full
+unitary solution. [Existence](FlagAreas/Existence.lean) also exposes the frame
+and its matrix martingale problem for either choice of directions.
 
 **From unitary frames.** [`MatrixProblem.nonexit`](FlagAreas/MatrixProblem.lean)
 proves that a continuous frame satisfying the horizontal or full matrix

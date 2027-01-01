@@ -243,8 +243,8 @@ these steps for a manifold.
     and constructs a version measurable at each fixed time.
     [Partitions.lean](../FlagAreas/Area/Partitions.lean) extends this
     identification to all vanishing deterministic meshes and all
-    fixed choices of endpoint weights, including symmetric sums. Continuity
-    of this version for the full unitary case is a separate question.
+    fixed choices of endpoint weights, including symmetric sums. The
+    continuous modification follows from equality of projected laws below.
 
 **Exit test passed.** [flag_area_existence](../FlagAreas/Existence.lean)
 constructs the processes and proves the scaled joint limit from dimension,
@@ -378,6 +378,25 @@ the initial flag distribution. [FlagLaw](../FlagAreas/Symmetry/FlagLaw.lean)
 proves equality of the path laws, allowing arbitrary initial flag laws
 and no chart restriction. This comparison covers projections of matrix
 solutions. It leaves uniqueness for the standalone affine problem open.
+
+## Continuous area from the flag path
+
+**Complete.** [Selection](../FlagAreas/PathArea/Selection.lean) chooses
+subsequences of uniform sums converging almost surely at each dyadic time
+for a reference horizontal solution. [Regular](../FlagAreas/PathArea/Regular.lean)
+expresses uniform continuity on bounded dyadic grids as a measurable event.
+Taking limits from below gives [a functional](../FlagAreas/PathArea/Functional.lean)
+depending only on observations up to the evaluation time. It agrees with
+the continuous winding path of the reference solution simultaneously at
+all nonnegative times almost surely.
+
+[Continuous](../FlagAreas/PathArea/Continuous.lean) transports regularity,
+all partition limits and the scaled weak limit using only equality of the
+projected laws. [continuous_flag_area](../FlagAreas/FlagArea.lean) starts
+from an interior nested flag, chooses a representing frame and uses the
+full unitary solution. This proves existence of a continuous modification.
+Other versions specified only at each fixed time are equal almost surely
+at each such time, without an assertion of indistinguishability.
 
 ## Review standard
 
