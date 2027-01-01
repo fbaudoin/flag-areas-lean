@@ -951,6 +951,14 @@ ends of a radial edge. [Drift](../FlagAreas/Polar/Drift.lean) computes
 the second derivatives. [Radial](../FlagAreas/Polar/Radial.lean)
 proves the radial SDE by the rotation substitution rule.
 
+[Argument](../FlagAreas/Polar/Argument.lean) and
+[Angular](../FlagAreas/Polar/Angular.lean) compare local logarithmic
+increments with their first-order noise. [Vanishing](../FlagAreas/Rotate/Vanishing.lean)
+removes the remainder by localization. The lower triangle drives
+the lifted angles, with symmetric signs at the two ends of each edge.
+[PolarArea](../FlagAreas/PolarArea.lean) combines the two simultaneous
+equations and the conditional laws on the horizontal space.
+
 ## Uniqueness of the matrix law
 
 **Complete for fixed skew directions.** [Event](../FlagAreas/Uniqueness/Event.lean)

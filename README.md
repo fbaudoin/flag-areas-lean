@@ -16,7 +16,7 @@ $$
 
 ## What Lean proves so far
 
-**Main theorem.** [`gaussian_flag_sde`](FlagAreas/GaussianArea.lean) starts
+**Main theorem.** [`polar_flag_sde`](FlagAreas/PolarArea.lean) starts
 from $n\ge2$ and a nested flag whose pivot weights are all positive.
 Lean constructs the probability law, filtration, flag diffusion and
 adapted area process with almost surely continuous trajectories.
@@ -107,6 +107,15 @@ triangle drives the radial coordinates. At each unordered pair $(i,j)$
 with $i<j$, the coefficient is $2\sqrt{Y_iY_j}$ at $j$ and its negative
 at $i$. The drift of $Y_j$ is $2(1-nY_j)$. The proof works in either
 model on trajectories staying inside the chart.
+
+**Angular SDE (§4.2).** [Polar/Angular.lean](FlagAreas/Polar/Angular.lean)
+uses the lower triangle of the same Brownian family for the angular
+increments. At a pair $i<j$, the coefficient of the lower driver
+is $\sqrt{Y_i/Y_j}$ at $j$ and $\sqrt{Y_j/Y_i}$ at $i$. The full
+unitary model also has a diagonal term of size $\sqrt{2}$. The
+horizontal model has zero diagonal variance. `polar_flag_sde` realizes
+both pairwise equations together with the matrix and affine equations,
+conditional Gaussian laws and joint limit.
 
 **Horizontal area.** [Area/Partitions.lean](FlagAreas/Area/Partitions.lean)
 specializes the result to horizontal frames in `horizontal_partition_limit`.
@@ -242,7 +251,8 @@ statement when both the test and drift are adapted.
 starts from the Itô martingale problem for the two real noises on each
 unordered pair and assumes unit radial mass. Lean computes the covariance
 blocks, proves non-exit using only radial tests, and then identifies the
-joint generator. Deriving these tests from stochastic integrals remains open.
+joint generator. The constructed horizontal solution also satisfies the pairwise
+stochastic integral equations by `polar_flag_sde`.
 
 **Radial support and winding bounds.** [Support](FlagAreas/Simplex/Support.lean)
 proves that every positive-time Jacobi law has full support on the closed

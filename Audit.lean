@@ -635,3 +635,7 @@ import FlagAreas
 #print axioms FlagAreas.Polar.turn_sum
 #print axioms FlagAreas.Polar.radial_equation
 #print axioms FlagAreas.Polar.radial_exists
+#print axioms FlagAreas.Polar.angular_equation
+#print axioms FlagAreas.Polar.equations
+#print axioms FlagAreas.polar_flag_sde
+#print axioms FlagAreas.Rotate.vanishes
