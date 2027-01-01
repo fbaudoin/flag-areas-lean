@@ -161,6 +161,11 @@ for a solution of the sphere martingale problem on arbitrary ambient
 $C^2$ tests. Its generator is half the round Laplacian plus
 $(b^2-1)T^2/2$, where $T$ generates common phase rotation.
 
+[`Berger.Diffusion.law`](FlagAreas/Berger/Law.lean) proves uniqueness
+of the path law for any fixed speed and initial distribution, including
+the horizontal case $b=0$. The proof uses mixed moments of complex linear
+forms on the sphere.
+
 **Flag geometry.** [Flags.lean](FlagAreas/Geometry/Flags.lean) identifies
 nested full flags with unitary frames modulo diagonal phases as sets.
 [Torus.lean](FlagAreas/Geometry/Torus.lean) gives a homeomorphism of the open

@@ -336,3 +336,9 @@ import FlagAreas
 #print axioms FlagAreas.Berger.Model.diffusion
 #print axioms FlagAreas.Berger.Diffusion.bounded
 #print axioms FlagAreas.Berger.sphere_diffusion
+#print axioms FlagAreas.Berger.generator_test
+#print axioms FlagAreas.Berger.Diffusion.evolution
+#print axioms FlagAreas.Berger.Evolution.unique
+#print axioms FlagAreas.Berger.sphere_ext
+#print axioms FlagAreas.Berger.MomentProblem.law
+#print axioms FlagAreas.Berger.Diffusion.law

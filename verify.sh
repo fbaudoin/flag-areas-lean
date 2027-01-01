@@ -3,6 +3,7 @@ set -euo pipefail
 
 lake exe cache get \
   Mathlib.Analysis.Complex.Circle \
+  Mathlib.Analysis.RCLike.Extend \
   Mathlib.Analysis.SpecialFunctions.Bernstein \
   Mathlib.Probability.Distributions.Beta \
   Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut \

@@ -364,8 +364,15 @@ $(b^2-1)/2$ times the second derivative along common rotation.
 `Berger.sphere_diffusion` supplies the resulting process from an initial
 sphere point. The generator is specified extrinsically.
 
-**Remaining geometry.** Prove uniqueness of the sphere path law,
-the independent common rotation and process-level representation.
+**Sphere uniqueness checked.** For a complex linear form $L$, the
+generator on $L^p\overline{L}^q$ couples only to the same test and
+the pair $(p-1,q-1)$. On any past event this gives a triangular
+system of scalar ODEs. Compactness allows passage from the moments
+to characteristic functions. Induction over observation times gives
+[`Berger.Diffusion.law`](../FlagAreas/Berger/Law.lean) on the product
+σ-algebra of all nonnegative times.
+
+**Remaining geometry.** Prove the independent common rotation and process-level representation.
 Track the Euclidean time change and the loop winding formula as separate
 extensions. The bridge formula needs a fixed-endpoint lift argument.
 
