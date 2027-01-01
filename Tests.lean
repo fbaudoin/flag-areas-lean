@@ -47,3 +47,10 @@ example : weights (1 : Frame 1) 0 0 = 1 := by
 
 example (U : Frame 1) : radiusSq U 0 0 = 0 := by
   simp [radiusSq]
+
+-- The lower triangle is the imaginary direction, orthogonal to the real one.
+example : metric (direction (0 : Fin 2) 1) (direction 1 0) = 0 := by
+  simp [metric_direction]
+
+example (i : Fin 2) : metric (vertical i) (vertical i) = 1 := by
+  simpa [direction] using metric_direction i i i i

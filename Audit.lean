@@ -63,3 +63,12 @@ import FlagAreas
 #print axioms FlagAreas.Geometry.quotientEquiv
 #print axioms FlagAreas.Geometry.flag_weights
 #print axioms FlagAreas.Geometry.flag_chart_eq
+#print axioms FlagAreas.Geometry.direction_skew
+#print axioms FlagAreas.Geometry.sum_direction_sq
+#print axioms FlagAreas.Geometry.metric_direction
+#print axioms FlagAreas.Geometry.expansion
+#print axioms FlagAreas.Geometry.unitary_correction
+#print axioms FlagAreas.Geometry.metric_conjugate
+#print axioms FlagAreas.Geometry.column_isometry
+#print axioms FlagAreas.Geometry.horizontal_iff
+#print axioms FlagAreas.Geometry.hopf_iff

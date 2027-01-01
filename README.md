@@ -42,8 +42,11 @@ is still required.
 **Flag geometry.** [Flags.lean](FlagAreas/Geometry/Flags.lean) identifies
 nested full flags with unitary frames modulo diagonal phases as sets.
 [Torus.lean](FlagAreas/Geometry/Torus.lean) gives a homeomorphism of the open
-frame chart with its affine image times the torus. Smoothness and the
-Riemannian claims require further work.
+frame chart with its affine image times the torus. [Metric.lean](FlagAreas/Geometry/Metric.lean)
+proves orthonormality and expansion for the trace metric, its invariance
+under conjugation, the column norm and horizontality identities, and
+the algebraic Itô correction $-nU$. Smooth quotient geometry and the
+stochastic differential equation still require further work.
 
 | File | Result | Remaining input |
 | --- | --- | --- |

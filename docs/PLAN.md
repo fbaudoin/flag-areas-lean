@@ -138,7 +138,14 @@ these steps for a manifold.
    [Torus.lean](../FlagAreas/Geometry/Torus.lean) recovers the phases
    and proves the chart trivialization is a homeomorphism. The quotient
    equivalence alone makes no smoothness claim.
-2. With the paper's trace normalization construct the unitary diffusion
+2. **Trace and tangent calculations complete.**
+   [Metric.lean](../FlagAreas/Geometry/Metric.lean) indexes the skew-Hermitian
+   directions by ordered pairs. The diagonal is $i\sqrt{2} E_{jj}$.
+   `metric_direction` and `expansion` prove orthonormality and spanning.
+   `column_isometry`, `horizontal_iff` and `hopf_iff` verify the metric
+   and horizontal-space calculations of §2.1 on matrices $UA$.
+   `unitary_correction` evaluates the half-sum of $UA_\alpha^2$ as $-nU$.
+   Use these identities to construct the unitary diffusion
    and its projection. Verify the chart SDE and quadratic variations
    (`lemma:expression_wt`, `lemma-qv-dw`, `Laplacian full flag`).
    Prove almost sure nonvanishing from an interior start.
