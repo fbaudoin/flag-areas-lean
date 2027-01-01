@@ -90,3 +90,4 @@ public import FlagAreas.Normal.Typical
 public import FlagAreas.Normal.Entrance
 public import FlagAreas.Mixture.Frame
 public import FlagAreas.Mixture.Area
+public import FlagAreas.Immersion.Transport

@@ -1156,6 +1156,17 @@ uses uniqueness of the global flag law to transfer this functional and its
 joint Cauchy limit to any affine solution. This also applies after a fixed
 positive delay to every global solution.
 
+## Transport between filtrations
+
+[Weight](../FlagAreas/Immersion/Weight.lean) preserves transition formulas
+under a density measurable at a given time. [Compare](../FlagAreas/Immersion/Compare.lean)
+matches the weighted laws on the full path space by cylinder induction.
+[Density](../FlagAreas/Immersion/Density.lean) transfers each past event
+to a Radon–Nikodym weight on the second process, bounded by one.
+[Transport](../FlagAreas/Immersion/Transport.lean) deduces the martingale
+identities in the original filtration, including for past events outside
+the natural flag filtration.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

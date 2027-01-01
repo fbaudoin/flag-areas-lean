@@ -496,6 +496,11 @@ every affine solution, with any initial distribution in the chart. For an
 arbitrary global solution, `Mixture.delayed_area` starts the area at any
 fixed positive time, including when the original flag lies on the boundary.
 
+[Immersion/Transport.lean](FlagAreas/Immersion/Transport.lean) transfers
+martingales given by measurable functions of the observed flag past
+between global solutions with the same initial law, even on different
+filtered probability spaces.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

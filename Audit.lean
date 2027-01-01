@@ -740,3 +740,8 @@ import FlagAreas
 #print axioms FlagAreas.Mixture.horizontal_reference
 #print axioms FlagAreas.Mixture.area_limit
 #print axioms FlagAreas.Mixture.delayed_area
+#print axioms FlagAreas.Immersion.weighted
+#print axioms FlagAreas.Immersion.compare_law
+#print axioms FlagAreas.Immersion.match_event
+#print axioms FlagAreas.Immersion.martingale_mean
+#print axioms FlagAreas.Immersion.transport
