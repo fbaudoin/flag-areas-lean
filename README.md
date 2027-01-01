@@ -541,6 +541,12 @@ the covering property and period lattice of the cylindrical coordinates,
 the three connection identities of §4.1, the vertical metric and the
 decomposition of the connection in an affine chart.
 
+**Connection integral.** [Bundle/Split.lean](FlagAreas/Bundle/Split.lean)
+identifies the pivot winding of a full unitary solution with the sum
+of its flag area and $\sqrt{2}$ times the diagonal Brownian driver,
+almost surely at all nonnegative times. The connection integral of a
+horizontal solution vanishes.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

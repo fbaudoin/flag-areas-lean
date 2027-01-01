@@ -98,3 +98,4 @@ public import FlagAreas.TwoPoint.Flag
 public import FlagAreas.TwoPoint.Increment
 public import FlagAreas.TwoPoint.Stable
 public import FlagAreas.Bundle.Vertical
+public import FlagAreas.Bundle.Split

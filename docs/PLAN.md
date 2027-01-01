@@ -1227,6 +1227,15 @@ negative of the base form on the chord. [Vertical](../FlagAreas/Bundle/Vertical.
 identifies the kernel of the chart differential and the metric of the
 angular directions.
 
+[Integral](../FlagAreas/Bundle/Integral.lean) reduces every weighted
+endpoint sum of the connection to the same scaled diagonal driver sum.
+[Residual](../FlagAreas/Bundle/Residual.lean) subtracts the localized
+connection from the winding minus area and checks zero first derivatives
+and zero total drift, including the vertical directions.
+[Split](../FlagAreas/Bundle/Split.lean) removes the cutoff using the
+minimum pivot modulus on compact time intervals, then identifies any
+continuous area version by indistinguishability.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

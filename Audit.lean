@@ -792,3 +792,9 @@ import FlagAreas
 #print axioms FlagAreas.Bundle.axes_metric
 #print axioms FlagAreas.Bundle.angle_metric
 #print axioms FlagAreas.Bundle.vertical
+#print axioms FlagAreas.Bundle.step_eq
+#print axioms FlagAreas.Bundle.integral
+#print axioms FlagAreas.Bundle.horizontal_integral
+#print axioms FlagAreas.Bundle.vanish
+#print axioms FlagAreas.Bundle.corrected_sums
+#print axioms FlagAreas.Bundle.winding_split
