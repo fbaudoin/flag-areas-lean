@@ -838,3 +838,8 @@ import FlagAreas
 #print axioms FlagAreas.Strong.identify
 #print axioms FlagAreas.Strong.converse
 #print axioms FlagAreas.Strong.iff_ito
+#print axioms FlagAreas.Strong.move_ito
+#print axioms FlagAreas.Strong.restart
+#print axioms FlagAreas.Strong.flow
+#print axioms FlagAreas.Strong.relative_solution
+#print axioms FlagAreas.Strong.increments

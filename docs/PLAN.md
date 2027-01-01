@@ -1272,6 +1272,10 @@ from real-linear probes to operator norm convergence of matrix integrals.
 
 The converse direction must preserve tests on every past event in the supplied filtration. `Strong.split` factors the input law on such an event as the restricted law of the stopped input times the unchanged future increment law. `Strong.match_event` uses the Radon–Nikodym derivative of that restricted law to weight the reference space at the same time. This transfers the entire input distribution, so `Strong.transfer_problem` gives the martingale identities on the new filtration. Pathwise uniqueness identifies this realization with any supplied continuous adapted Itô solution. Consequently `Strong.iff_ito` needs no assumption of driver recovery, and `Strong.converse` proves recovery as well as the matrix problem.
 
+## Multiplicative flow and joint increments
+
+`Strong.move_ito` handles a left multiplier measurable at time zero. Matrix operator norm convergence allows a different linear probe on each sample. `Strong.restart` splits the driver recovery sums at a deterministic time and applies the restarted martingale problem. Pathwise uniqueness gives `Strong.flow` almost surely for all elapsed times, with the restart time fixed. `Strong.increments` proves that the path of pairs of relative frames and future Brownian increments has the same law at every deterministic restart time even after restriction to a past event, up to its probability factor.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

@@ -566,6 +566,8 @@ left and symmetric sums for the Itô and Stratonovich equations.
 
 `Strong.iff_ito` proves the converse characterization on the original filtration. A continuous adapted frame solves the matrix martingale problem exactly when it satisfies the Itô equation for some Brownian drivers with the specified rates. `Strong.converse` also recovers the given drivers.
 
+`Strong.flow` restarts a matrix solution at time s by left multiplication of the identity-started solution driven by the future noise. `Strong.increments` proves stationary independent increments jointly for the multiplicative frame increments and additive Brownian increments, as a law on entire future paths.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |
