@@ -529,6 +529,13 @@ and bounded by one throughout the interior.
 conditions the increment over any fixed interval on its two radial
 endpoints or on the intervening weight path.
 
+**Conditioning on the past.** [TwoPoint/Past.lean](FlagAreas/TwoPoint/Past.lean)
+shows that once the final weights are given, the entire past enters the
+increment transform only through the starting weights.
+[TwoPoint/Stable.lean](FlagAreas/TwoPoint/Stable.lean) proves the same
+Cauchy limit for future increments under conditioning on any event of
+positive probability in the starting filtration.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

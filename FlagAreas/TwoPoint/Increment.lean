@@ -34,6 +34,23 @@ theorem wind_tail (r : Fin n) (U : ℝ → Ω → Frame n) (x : Ω)
   exact increment_tail (z := fun v => U v x r j)
     ((continuous_subtypeVal.matrix_elem r j).comp_continuousOn hc) (fun v hv => hi v hv j) s ht
 
+theorem restart_data (p : Normal.Diffusion P ℱ X)
+    (hi : ∀ᵐ ω ∂P, X 0 ω ∈ Normal.interior r)
+    (h : AllSums P r (flagCoordinates X r) A)
+    (c : ∀ᵐ ω ∂P, ContinuousOn (fun t => A t ω) (Ici 0)) (s : ℝ≥0) :
+    (∀ᵐ ω ∂P, Normal.after s X 0 ω ∈ Normal.interior r) ∧
+    AllSums P r (flagCoordinates (Normal.after s X) r) (change s A) ∧
+    ∀ᵐ ω ∂P, ContinuousOn (fun t => change s A t ω) (Ici 0) := by
+  have e : ∀ᵐ ω ∂P, Normal.after s X 0 ω ∈ Normal.interior r := by
+    filter_upwards [p.random_nonexit hi] with ω hx
+    simpa only [Normal.after,add_zero] using hx s s.coe_nonneg
+  have S : AllSums P r (flagCoordinates (Normal.after s X) r) (change s A) := h.restart s.coe_nonneg
+  have C : ∀ᵐ ω ∂P, ContinuousOn (fun t => change s A t ω) (Ici 0) := by
+    filter_upwards [c] with ω hx
+    exact (hx.comp (f := fun t : ℝ => s+t) (by fun_prop)
+      fun _ ht => add_nonneg s.coe_nonneg ht).sub continuousOn_const
+  exact ⟨e,S,C⟩
+
 theorem flag_increments (hn : 2 ≤ n) (p : Normal.Diffusion P ℱ X)
     (hi : ∀ᵐ ω ∂P, X 0 ω ∈ Normal.interior r)
     (h : AllSums P r (flagCoordinates X r) A)
@@ -43,14 +60,7 @@ theorem flag_increments (hn : 2 ≤ n) (p : Normal.Diffusion P ℱ X)
     let B := change s A
     Formula P Y B ∧ Gaussian.Conditional 0 P Y B ∧ Gaussian.ConditionalIncrements 0 P Y B := by
   have q := p.restart s
-  have e : ∀ᵐ ω ∂P, Normal.after s X 0 ω ∈ Normal.interior r := by
-    filter_upwards [p.random_nonexit hi] with ω hx
-    simpa only [Normal.after,add_zero] using hx s s.coe_nonneg
-  have S : AllSums P r (flagCoordinates (Normal.after s X) r) (change s A) := h.restart s.coe_nonneg
-  have C : ∀ᵐ ω ∂P, ContinuousOn (fun t => change s A t ω) (Ici 0) := by
-    filter_upwards [c] with ω hx
-    exact (hx.comp (f := fun t : ℝ => s+t) (by fun_prop)
-      fun _ ht => add_nonneg s.coe_nonneg ht).sub continuousOn_const
+  obtain ⟨e,S,C⟩ := restart_data p hi h c s
   have M (t : ℝ≥0) : Measurable (change s A t) := (ha (s+t)).sub (ha s)
   exact ⟨flag_formula hn q e S.left C M,(Immersion.gaussian_area hn q e S.left C M).2⟩
 

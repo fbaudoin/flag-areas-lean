@@ -1209,6 +1209,13 @@ restarts the matrix equation and proves the corresponding identity for
 lifted arguments. [Increment](../FlagAreas/TwoPoint/Increment.lean) applies
 both conditional formulas after restarting the flag diffusion.
 
+[Event](../FlagAreas/TwoPoint/Event.lean) preserves the martingale
+problem and all area sums under normalized restriction to an initial
+event. A π-system argument upgrades the transformed identities to the
+join of two σ-fields. [Past](../FlagAreas/TwoPoint/Past.lean) applies
+this to the past and final radial vector. [Stable](../FlagAreas/TwoPoint/Stable.lean)
+applies the random-start limit under each conditional law.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

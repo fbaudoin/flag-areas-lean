@@ -774,3 +774,8 @@ import FlagAreas
 #print axioms FlagAreas.TwoPoint.tail_problem
 #print axioms FlagAreas.TwoPoint.wind_tail
 #print axioms FlagAreas.TwoPoint.flag_increments
+#print axioms FlagAreas.TwoPoint.event
+#print axioms FlagAreas.TwoPoint.on_sup
+#print axioms FlagAreas.TwoPoint.past
+#print axioms FlagAreas.TwoPoint.area_limit
+#print axioms FlagAreas.TwoPoint.limit_given_past
