@@ -863,6 +863,24 @@ displacement by $2n^2 C d$, then deduces the fourth-moment inequality.
 [Solution](../FlagAreas/Construction/Solution.lean) assembles the solution
 for any skew-Hermitian family and any deterministic frame.
 
+## Driving Brownian motion (§3.1)
+
+[Limit](../FlagAreas/Driver/Limit.lean) and [Interval](../FlagAreas/Driver/Interval.lean)
+construct adapted limits for smooth two-point functions vanishing on
+the diagonal and recover the same increments on subintervals.
+[Fourier](../FlagAreas/Driver/Fourier.lean) freezes a plane wave at each
+mesh point. Its predictable correction cancels in expectation by the
+matrix problem. A telescoping estimate controls the remaining terms
+using compactness and path continuity. This works whenever the real
+part of the diagonal symbol is constant.
+
+[Jets](../FlagAreas/Driver/Jets.lean) computes the symbol from the two
+directional derivatives. The pairing of a skew-Hermitian matrix with
+the square of another vanishes. Hence the imaginary drift disappears
+for the trace coordinates of the relative frame increment.
+[Noise](../FlagAreas/Driver/Noise.lean) combines the coordinate limits
+and obtains the conditional Fourier formula for arbitrary skew directions.
+
 ## Uniqueness of the matrix law
 
 **Complete for fixed skew directions.** [Event](../FlagAreas/Uniqueness/Event.lean)

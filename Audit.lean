@@ -579,3 +579,11 @@ import FlagAreas
 #print axioms FlagAreas.Affine.law
 #print axioms FlagAreas.Affine.flag_law
 #print axioms FlagAreas.Affine.area_limit
+#print axioms FlagAreas.Driver.characteristic_limit
+#print axioms FlagAreas.Driver.integral_exists
+#print axioms FlagAreas.Driver.Integral.interval
+#print axioms FlagAreas.Driver.symbol
+#print axioms FlagAreas.Driver.increment_jet
+#print axioms FlagAreas.Driver.developed_exists
+#print axioms FlagAreas.Driver.Developed.characteristic
+#print axioms FlagAreas.Driver.full_energy

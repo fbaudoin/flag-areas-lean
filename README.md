@@ -48,6 +48,13 @@ $\Delta/2$ for both bases. [AffineExtension.lean](FlagAreas/Geometry/AffineExten
 extends compactly supported tests using a cutoff on the product of pivot
 entries. This connects the local formula to the global matrix problem.
 
+**Recovering the driving noise.** [Driver/Noise.lean](FlagAreas/Driver/Noise.lean)
+constructs adapted limits of trace coordinates of $U_s^*U_t-I$ summed
+over deterministic partitions. For any solution with skew-Hermitian
+directions, `Developed.characteristic` computes their joint increment
+characteristic function on every past event. In the full unitary basis
+the exponent is $-(t-s)\sum_{ij} u_{ij}^2/2$.
+
 **Horizontal area.** [Area/Partitions.lean](FlagAreas/Area/Partitions.lean)
 specializes the result to horizontal frames in `horizontal_partition_limit`.
 At each fixed $T\ge0$, the left-endpoint sums in §4.1 converge in
