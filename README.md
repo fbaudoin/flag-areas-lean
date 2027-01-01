@@ -142,6 +142,12 @@ into the affine generator, the angular half-trace and the mixed derivatives.
 [`Joint.mixed_wirtinger`](FlagAreas/Joint/Generator.lean) expresses the latter
 in complex coordinates.
 
+**Radial damping (§4.2).** [Gaussian/Model](FlagAreas/Gaussian/Model.lean)
+proves that the angular Fourier factor and the exponential of minus half
+the integrated angular variance give the same triangular evolution on
+tilted monomials. [Evolution](FlagAreas/Gaussian/Evolution.lean) propagates
+agreement of these moments on any event known at the starting time.
+
 **Passing between charts.** [`chart_dynkin`](FlagAreas/Patching/Glue.lean)
 proves the differential expectation identity for a bounded test that
 agrees locally, including its drift, with global martingale tests. The

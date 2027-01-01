@@ -98,23 +98,40 @@ theorem steps_gain (ht : 0 ≤ T) (hc : 0 ≤ C)
 
 variable [MetricSpace E]
 
-theorem ChartTest.after_patch {x : E} (h : ChartTest P ℱ X F G x)
+/-- The compensator may have unbounded speed. Only its compensated
+process needs a deterministic bound on each finite time interval. -/
+def LocalChart (P : Measure Ω) (ℱ : Filtration ℝ≥0 m) (X : ℝ → Ω → E)
+    (F G : ℝ → Ω → ℂ) (x : E) : Prop :=
+  ∃ (δ : ℝ) (f g : ℝ → Ω → ℂ), 0 < δ ∧ LocalTest P ℱ f g ∧
+    (∀ T, 0 ≤ T → ∃ C : ℝ, 0 ≤ C ∧ ∀ᵐ ω ∂P, ∀ t ∈ Icc 0 T, ‖compensated f g t ω‖ ≤ C) ∧
+    (∀ᵐ ω ∂P, ContinuousOn (fun s => g s ω) (Ici 0)) ∧
+    (∀ᵐ ω ∂P, ContinuousOn (fun s => f s ω) (Ici 0)) ∧
+    ∀ᵐ ω ∂P, ∀ t, 0 ≤ t → dist (X t ω) x < δ → F t ω = f t ω ∧ G t ω = g t ω
+
+omit [IsProbabilityMeasure P] in
+theorem ChartTest.localChart {x : E} (h : ChartTest P ℱ X F G x) :
+    LocalChart P ℱ X F G x := by
+  obtain ⟨δ,f,g,hd,p,hb,hf,he⟩ := h
+  refine ⟨δ,f,g,hd,p,?_,hb.paths,hf,he⟩
+  intro T ht
+  obtain ⟨C,hc,hC⟩ := hb.bounded
+  exact ⟨C+C*T,by positivity,hC.mono fun _ hw _ hr => comp_bound hw hc hr⟩
+
+theorem LocalChart.after_patch {x : E} (h : LocalChart P ℱ X F G x)
     (hs : 0 ≤ s) (ht : s ≤ T) (ha : MeasurableSet[ℱ s.toNNReal] A)
     (b : BoundedTest P F G)
     (hx : ∀ᵐ ω ∂P, ContinuousOn (fun s => X s ω) (Icc 0 T)) :
     ∃ S : Set E, IsOpen S ∧ x ∈ S ∧ Patch P ℱ T X (after s A (compensated F G)) S := by
-  obtain ⟨δ,f,g,hd,p,hb,hf,he⟩ := h
-  obtain ⟨C,hc,hC⟩ := hb.bounded
+  obtain ⟨δ,f,g,hd,p,hb,hg,hf,he⟩ := h
   have ht0 := hs.trans ht
-  have K : 0 ≤ C + C*T := by positivity
-  have H := hC.mono fun ω hω r (hr : r ∈ Icc 0 T) => comp_bound hω hc hr
+  obtain ⟨_,K,H⟩ := hb T ht0
   obtain ⟨u,hu,hm⟩ := steps_gain (Y := after s A (compensated f g)) ht0 (add_nonneg K K)
     (fun _ _ hab ht' => after_step p hs ha hab ht' H)
     (H.mono fun _ hw => after_bound hs ht K hw)
-    ((hf.and hb.paths).mono fun _ hw =>
+    ((hf.and hg).mono fun _ hw =>
       after_cont hs ht ((comp_continuous hw.1 hw.2).mono Icc_subset_Ici_self))
   refine ⟨Metric.ball x (δ/2),Metric.isOpen_ball,Metric.mem_ball_self (by positivity),u,hu,?_⟩
-  filter_upwards [hm,he,hx,b.paths,hb.paths] with ω hmω heω hxω hg hg'
+  filter_upwards [hm,he,hx,b.paths,hg] with ω hmω heω hxω hg hg'
   filter_upwards [mesh_small ht0 hxω (half_pos hd)] with N hN
   intro j hj hstart
   have hj1 := sample_mono ht0 N j
@@ -135,9 +152,10 @@ theorem ChartTest.after_patch {x : E} (h : ChartTest P ℱ X F G x)
 
 variable [MeasurableSpace E] [OpensMeasurableSpace E] [SecondCountableTopology E]
 
-theorem chart_event (b : BoundedTest P F G) (hx : Observed ℱ X)
-    (good : Set E) (loc : ∀ x ∈ good, ChartTest P ℱ X F G x)
+theorem local_event (b : BoundedTest P F G) (hx : Observed ℱ X)
+    (good : Set E) (loc : ∀ x ∈ good, LocalChart P ℱ X F G x)
     (hp : ∀ᵐ ω ∂P, ContinuousOn (fun s => X s ω) (Ici 0) ∧ ∀ t, 0 ≤ t → X t ω ∈ good)
+    (hi : ∀ r, 0 ≤ r → Integrable (compensated F G r) P)
     (hs : 0 ≤ s) (ht : s ≤ T) (ha : MeasurableSet[ℱ s.toNNReal] A) :
     (∫ x in A, compensated F G T x ∂P) = ∫ x in A, compensated F G s x ∂P := by
   obtain ⟨C,hc,hb⟩ := b.bounded
@@ -151,11 +169,17 @@ theorem chart_event (b : BoundedTest P F G) (hx : Observed ℱ X)
   have he := (local_mean ht0 hx good (fun x h => (loc x h).after_patch hs ht ha b H)
     (hp.mono fun ω h => ⟨h.1.mono Icc_subset_Ici_self,fun t ht => h.2 t ht.1⟩)
     (add_nonneg K K) hy).2
-  have hi (r : ℝ) (hr : 0 ≤ r) : IntegrableOn (compensated F G r) A P :=
-    (chart_mean b hx good loc hp ⟨r,hr⟩).1.integrableOn
   unfold after at he
-  rw [max_eq_right ht,integral_indicator (ℱ.le _ _ ha),integral_sub (hi T ht0) (hi s hs),
+  rw [max_eq_right ht,integral_indicator (ℱ.le _ _ ha),integral_sub (hi T ht0).restrict (hi s hs).restrict,
     sub_eq_zero] at he
   exact he
+
+theorem chart_event (b : BoundedTest P F G) (hx : Observed ℱ X)
+    (good : Set E) (loc : ∀ x ∈ good, ChartTest P ℱ X F G x)
+    (hp : ∀ᵐ ω ∂P, ContinuousOn (fun s => X s ω) (Ici 0) ∧ ∀ t, 0 ≤ t → X t ω ∈ good)
+    (hs : 0 ≤ s) (ht : s ≤ T) (ha : MeasurableSet[ℱ s.toNNReal] A) :
+    (∫ x in A, compensated F G T x ∂P) = ∫ x in A, compensated F G s x ∂P := by
+  exact local_event b hx good (fun x h => (loc x h).localChart) hp
+    (fun r hr => (chart_mean b hx good loc hp ⟨r,hr⟩).1) hs ht ha
 
 end FlagAreas.Patching

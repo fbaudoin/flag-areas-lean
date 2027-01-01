@@ -262,6 +262,23 @@ constructs the processes and proves the scaled joint limit from dimension,
 starting frame in the chart and choice of full or horizontal directions.
 [Tests](../Tests.lean) checks a specific rotation without any assumed process.
 
+### Conditional Gaussian calculation (§4.2)
+
+[Product](../FlagAreas/Gaussian/Product.lean) proves that for a continuous
+martingale $M$ bounded on each finite time interval and an adapted
+continuously differentiable weight $D$ with $|D|\le 1$ and total variation
+at most one, $D_t M_t-\int_0^t D'_s M_s\,ds$ is a martingale.
+The proof conditions each increment on its past and uses Fubini with
+the variation bound. [Integration](../FlagAreas/Gaussian/Integration.lean)
+applies this to local tests. The patched test has bounded drift even
+when the individual extensions have only bounded compensated processes.
+
+[Potential](../FlagAreas/Gaussian/Potential.lean) identifies the killing
+term with half the angular variance rate, nonnegative by the sum of
+squares. [Model](../FlagAreas/Gaussian/Model.lean) and
+[Evolution](../FlagAreas/Gaussian/Evolution.lean) give the same moment
+equations for the Fourier and exponential damping factors on past events.
+
 ## 5. Recover the exact conditional law (§§2.2, 4.2–4.3)
 
 **Checked for monomials.** Write $M_k$ for the expectation of the mode

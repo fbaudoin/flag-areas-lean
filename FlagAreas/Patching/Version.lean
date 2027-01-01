@@ -92,17 +92,23 @@ theorem version_meas (hf : Observed ℱ F) (hg : Observed ℱ G) (t : ℝ≥0) :
 variable [IsProbabilityMeasure P] [MetricSpace E] [MeasurableSpace E]
     [OpensMeasurableSpace E] [SecondCountableTopology E]
 
-theorem chart_test (b : BoundedTest P F G) (hx : Observed ℱ X)
-    (good : Set E) (loc : ∀ x ∈ good, ChartTest P ℱ X F G x)
+theorem local_chart_test (b : BoundedTest P F G) (hx : Observed ℱ X)
+    (good : Set E) (loc : ∀ x ∈ good, LocalChart P ℱ X F G x)
     (hp : ∀ᵐ ω ∂P, ContinuousOn (fun s => X s ω) (Ici 0) ∧ ∀ t, 0 ≤ t → X t ω ∈ good)
     (hf : Observed ℱ F) (hg : Observed ℱ G) : LocalTest P ℱ F G := by
   have he (t : ℝ≥0) : version F G t =ᵐ[P] compensated F G t :=
     b.paths.mono fun _ hw => version_eq hw t.val_nonneg
+  have hi (r : ℝ) (hr : 0 ≤ r) : Integrable (compensated F G r) P := by
+    obtain ⟨C,hC,hb⟩ := b.bounded
+    have hm : AEStronglyMeasurable (compensated F G r) P :=
+      (((version_meas hf hg ⟨r,hr⟩).mono (ℱ.le _)).aestronglyMeasurable).congr (he ⟨r,hr⟩)
+    exact (integrable_const (C+C*r)).mono' hm
+      (hb.mono fun _ hw => comp_bound hw hC ⟨hr,le_rfl⟩)
   have H : Construction.Fair P ℱ (version F G) := by
-    refine ⟨version_meas hf hg,fun t => (chart_mean b hx good loc hp t).1.congr (he t).symm,?_⟩
+    refine ⟨version_meas hf hg,fun t => (hi t t.val_nonneg).congr (he t).symm,?_⟩
     intro s t hst A ha
     rw [integral_congr_ae (ae_restrict_of_ae (he s)),integral_congr_ae (ae_restrict_of_ae (he t))]
-    exact (chart_event b hx good loc hp (s := ↑s) (T := ↑t) s.val_nonneg hst
+    exact (local_event b hx good loc hp hi (s := ↑s) (T := ↑t) s.val_nonneg hst
       (by rw [Real.toNNReal_coe]; exact ha)).symm
   refine ⟨fun k _ => k,ae_of_all _ fun _ => tendsto_natCast_atTop_atTop,
     fun k t => version F G (min (t:ℝ) (k:ℝ)),fun k => ?_,?_⟩
@@ -111,5 +117,11 @@ theorem chart_test (b : BoundedTest P F G) (hx : Observed ℱ X)
     intro k t
     rw [NNReal.coe_min,NNReal.coe_natCast]
     exact version_eq hw (le_min t.val_nonneg (by positivity))
+
+theorem chart_test (b : BoundedTest P F G) (hx : Observed ℱ X)
+    (good : Set E) (loc : ∀ x ∈ good, ChartTest P ℱ X F G x)
+    (hp : ∀ᵐ ω ∂P, ContinuousOn (fun s => X s ω) (Ici 0) ∧ ∀ t, 0 ≤ t → X t ω ∈ good)
+    (hf : Observed ℱ F) (hg : Observed ℱ G) : LocalTest P ℱ F G := by
+  exact local_chart_test b hx good (fun x h => (loc x h).localChart) hp hf hg
 
 end FlagAreas.Patching

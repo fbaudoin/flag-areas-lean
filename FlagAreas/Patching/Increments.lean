@@ -14,7 +14,7 @@ namespace FlagAreas.Patching
 variable {Ω : Type*} [m : MeasurableSpace Ω] {P : Measure Ω}
     {ℱ : Filtration ℝ≥0 m} {s t T C : ℝ} {F G : ℝ → Ω → ℂ}
 
-private theorem version {u : ℕ → Ω → ℂ} (hm : ∀ i, Measurable (u i)) :
+theorem eventual_version {u : ℕ → Ω → ℂ} (hm : ∀ i, Measurable (u i)) :
     ∃ v : Ω → ℂ, Measurable v ∧ ∀ ω y, (∀ᶠ i in atTop, u i ω = y) → v ω = y := by
   let R (ω : Ω) := limsup (fun i => (u i ω).re) atTop
   let I (ω : Ω) := limsup (fun i => (u i ω).im) atTop
@@ -32,7 +32,7 @@ variable [IsProbabilityMeasure P]
 theorem Step.limit {u : ℕ → Ω → ℂ} {Y : Ω → ℂ} (h : ∀ k, Step P ℱ s t (u k))
     (hb : ∀ᵐ ω ∂P, ∀ k, ‖u k ω‖ ≤ C) (hy : ∀ᵐ ω ∂P, ∀ᶠ k in atTop, u k ω = Y ω) :
     ∃ v, Step P ℱ s t v ∧ v =ᵐ[P] Y := by
-  obtain ⟨v, hm, he⟩ := version (m := ℱ t.toNNReal) (fun i => (h i).meas)
+  obtain ⟨v, hm, he⟩ := eventual_version (m := ℱ t.toNNReal) (fun i => (h i).meas)
   have hv : v =ᵐ[P] Y := hy.mono fun ω hω => he ω _ hω
   have lim : ∀ᵐ ω ∂P, Tendsto (fun k => u k ω) atTop (𝓝 (v ω)) := by
     filter_upwards [hy, hv] with ω hω hω'

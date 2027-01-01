@@ -373,3 +373,12 @@ import FlagAreas
 #print axioms FlagAreas.Patching.chart_test
 #print axioms FlagAreas.Joint.horizontal_problem
 #print axioms FlagAreas.Joint.flag_area
+#print axioms FlagAreas.Patching.local_chart_test
+#print axioms FlagAreas.Gaussian.Regular.weighted
+#print axioms FlagAreas.Gaussian.Weight.chart
+#print axioms FlagAreas.Gaussian.potential_nonneg
+#print axioms FlagAreas.Gaussian.cancellation
+#print axioms FlagAreas.Gaussian.discount_weight
+#print axioms FlagAreas.Gaussian.phase_tests
+#print axioms FlagAreas.Gaussian.discount_tests
+#print axioms FlagAreas.Gaussian.Match.propagate
