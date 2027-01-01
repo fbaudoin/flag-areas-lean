@@ -718,8 +718,27 @@ to the exponential on the stopped interval and
 the integrable envelope for the squared radius. This avoids any
 assumption of exponential integrability for a lognormal radius.
 
-**Further extensions.** Prove the Gaussian increment law for the constructed
-skew product and identify the polar reference law with normalized sphere volume.
+**Euclidean Brownian identification proved.**
+[Observed](../FlagAreas/Lamperti/Observed.lean) recovers the time-changed
+history on each active event by sampling the adapted sphere process
+on deterministic grids. [Physical](../FlagAreas/Lamperti/Physical.lean)
+cancels the squared radius by changing variables in the integrated drift.
+At an angular time capped by $A_t$ the compensated plane wave has norm
+at most $1+t\|L\|_2^2/2$. This gives the limit as the deterministic
+sampling horizon tends to infinity.
+[Heat](../FlagAreas/Lamperti/Heat.lean) solves the resulting scalar
+evolution equation on each past event.
+[Increment](../FlagAreas/Lamperti/Increment.lean) removes the initial
+phase by conditional expectation. [Normal](../FlagAreas/Lamperti/Normal.lean)
+computes the dual characteristic function of the product of circular
+Gaussians, with independent real and imaginary parts.
+[Brownian](../FlagAreas/Lamperti/Brownian.lean) identifies the law of
+each increment restricted to an arbitrary past event, proving independence.
+The theorem `skew_brownian` packages the construction and both joint
+winding limits for $n\ge 2$ and nonzero initial coordinates.
+
+**Further extensions.** Transfer the winding laws to arbitrary Euclidean
+Brownian motions and identify the polar reference law with normalized sphere volume.
 
 ## Construction of a frame law
 

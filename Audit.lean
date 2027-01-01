@@ -534,3 +534,11 @@ import FlagAreas
 #print axioms FlagAreas.Lamperti.stopped
 #print axioms FlagAreas.Lamperti.fourier_fair
 #print axioms FlagAreas.Lamperti.fourier_dominated
+#print axioms FlagAreas.Lamperti.active
+#print axioms FlagAreas.Lamperti.time_change
+#print axioms FlagAreas.Lamperti.flat_zero
+#print axioms FlagAreas.Lamperti.Heat.evolve
+#print axioms FlagAreas.Lamperti.Heat.increment
+#print axioms FlagAreas.Lamperti.normal_char
+#print axioms FlagAreas.Lamperti.Heat.brownian
+#print axioms FlagAreas.Lamperti.skew_brownian

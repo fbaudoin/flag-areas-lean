@@ -225,8 +225,10 @@ gives independent standard Cauchys. [Lamperti.fair](FlagAreas/Lamperti/Fair.lean
 proves the polynomial martingale identities in spherical time.
 [Lamperti.fourier_fair](FlagAreas/Lamperti/Fourier.lean) extends
 these identities to plane waves by stopping at a radius threshold.
-Identification of the skew product
-as Euclidean Brownian motion remains open.
+[Lamperti.skew_brownian](FlagAreas/Lamperti/Brownian.lean) proves that the
+skew product is Euclidean Brownian motion. Each increment is independent
+of the entire past. Its real and imaginary coordinates are independent
+centered Gaussians of variance equal to the elapsed time.
 
 **Winding extension.** [`angular_limit`](FlagAreas/Winding.lean) allows
 arbitrary deterministic starting angles and a fixed matrix of corrections
