@@ -32,9 +32,9 @@ theorem discount_past (B : Cov n) (u : Coord n) (Y : ℝ → Ω → Coord n) (T 
 
 variable [IsProbabilityMeasure P]
 
-theorem remove_weight (q : Tests P ℱ Y Z u b) (p : Tests P ℱ Y W u b)
-    (hy : ∀ t, 0 ≤ t → ∀ᵐ x ∂P, Simplex (Y t x))
-    (init : Match P Y Z W u univ 0) (hw : Measurable[history Y T] (W T)) :
+theorem remove_weight_at (q : Paths P ℱ Y Z) (p : Paths P ℱ Y W)
+    (heq : ∀ E, MeasurableSet[history Y T] E → Match P Y Z W u E T)
+    (hw : Measurable[history Y T] (W T)) :
     P[Z T | history Y T] =ᵐ[P] W T := by
   let L (x : Ω) := mixed u (0 : Index n) (Y T x) 0
   have hm : Measurable[history Y T] L := by
@@ -48,7 +48,7 @@ theorem remove_weight (q : Tests P ℱ Y Z u b) (p : Tests P ℱ Y W u b)
     refine ae_eq_condExp_of_forall_setIntegral_eq hl (q.integrable u 0 T.val_nonneg)
       (fun _ _ _ => (p.integrable u 0 T.val_nonneg).integrableOn) ?_ ?_
     · intro E hE _
-      exact (init.past q p hy hE 0).symm
+      exact (heq E hE 0).symm
     · let _ := history Y T
       exact (hw.mul hm).stronglyMeasurable.aestronglyMeasurable
   have H := condExp_bilin_of_stronglyMeasurable_right (ContinuousLinearMap.mul ℝ ℂ)
@@ -57,5 +57,11 @@ theorem remove_weight (q : Tests P ℱ Y Z u b) (p : Tests P ℱ Y W u b)
   change W T x * L x = P[Z T | history Y T] x * L x at hx
   exact mul_right_cancel₀ (show L x ≠ 0 from
     mul_ne_zero (Complex.exp_ne_zero _) (Complex.exp_ne_zero _)) hx.symm
+
+theorem remove_weight (q : Tests P ℱ Y Z u b) (p : Tests P ℱ Y W u b)
+    (hy : ∀ t, 0 ≤ t → ∀ᵐ x ∂P, Simplex (Y t x))
+    (init : Match P Y Z W u univ 0) (hw : Measurable[history Y T] (W T)) :
+    P[Z T | history Y T] =ᵐ[P] W T := by
+  exact remove_weight_at q.toPaths p.toPaths (fun _ he => init.past q p hy he) hw
 
 end FlagAreas.Gaussian

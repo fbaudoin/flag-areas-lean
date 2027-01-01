@@ -292,6 +292,24 @@ regular conditional law, simultaneously for all frequencies at a fixed time.
 [`gaussian_flag_area`](../FlagAreas/GaussianArea.lean) combines this
 result with the joint generator, endpoint transform and Cauchy limit.
 
+**Conditional increments.** [PastWeight](../FlagAreas/Gaussian/PastWeight.lean)
+allows multiplication of the equations by a bounded variable observed at
+the start of an interval. [After](../FlagAreas/Gaussian/After.lean) and
+[Pass](../FlagAreas/Gaussian/Pass.lean) propagate equality on radial events
+from that time onward. [Transfer](../FlagAreas/Gaussian/Transfer.lean) adds
+one interval by multiplying through by the earlier damping factor, then
+cancelling it after conditioning. [Mesh](../FlagAreas/Gaussian/Mesh.lean)
+uses frequency zero to extend the observation horizon.
+[Increments](../FlagAreas/Gaussian/Increments.lean) computes the joint
+characteristic function. [Independent](../FlagAreas/Gaussian/Independent.lean)
+and [JointLaw](../FlagAreas/Gaussian/JointLaw.lean) identify a product of
+centered Gaussian laws for each fixed grid, including repeated times.
+The exceptional null set may depend on the grid and horizon.
+[`gaussian_flag_increments`](../FlagAreas/GaussianArea.lean) gives this
+conclusion for the constructed diffusion, and
+[`Winding.increments`](../FlagAreas/Winding/Independent.lean) applies to
+the Berger model.
+
 ## 5. Recover the exact conditional law (§§2.2, 4.2–4.3)
 
 **Checked for monomials.** Write $M_k$ for the expectation of the mode

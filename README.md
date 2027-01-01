@@ -16,7 +16,7 @@ $$
 
 ## What Lean proves so far
 
-**Main theorem.** [`gaussian_flag_area`](FlagAreas/GaussianArea.lean) starts
+**Main theorem.** [`gaussian_flag_increments`](FlagAreas/GaussianArea.lean) starts
 from $n\ge2$ and a nested flag whose pivot weights are all positive.
 Lean constructs the probability law, filtration, flag diffusion and
 adapted area process with almost surely continuous trajectories.
@@ -31,6 +31,9 @@ adapted area process with almost surely continuous trajectories.
    through $T$, the area vector has a centered Gaussian law almost surely.
    Its covariance has off-diagonal entries $T$ and diagonal entries
    $\int_0^T (1-Y_j(s))/Y_j(s)\,ds$. This includes singular covariances.
+   For every fixed finite grid through $T$, the conditional law of the
+   successive increments is a product of centered Gaussians. Each covariance
+   is the difference of the integrated matrices at the interval endpoints.
 4. At every positive time and frequency the conditional characteristic
    function of the area given the radial endpoint has the continuous,
    strictly positive version in §4.3.
@@ -155,6 +158,11 @@ agreement of these moments on any event known at the starting time.
 [History](FlagAreas/Gaussian/History.lean) extends the identities to the
 entire radial history. [Law](FlagAreas/Gaussian/Law.lean) identifies
 mathlib’s regular conditional distribution, its mean and covariance form.
+[Mesh](FlagAreas/Gaussian/Mesh.lean) extends the Fourier identity to
+successive increments with separate frequencies. [JointLaw](FlagAreas/Gaussian/JointLaw.lean)
+identifies the conditional product measure given the radial history through
+any later finite horizon. This also applies to [Berger windings](FlagAreas/Winding/Independent.lean)
+at every speed.
 
 **Passing between charts.** [`chart_dynkin`](FlagAreas/Patching/Glue.lean)
 proves the differential expectation identity for a bounded test that

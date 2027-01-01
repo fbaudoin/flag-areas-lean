@@ -1,7 +1,6 @@
 module
 
-public import FlagAreas.Gaussian.Model
-public import FlagAreas.Berger.Evolution
+public import FlagAreas.Gaussian.Compare
 
 /-! Propagation of the tilted moment identities after a past event. -/
 
@@ -57,32 +56,7 @@ theorem Tests.deriv (q : Tests P ℱ Y Z u b) (hs : 0 ≤ s)
 theorem Match.propagate (init : Match P Y Z W u E s)
     (q : Tests P ℱ Y Z u b) (p : Tests P ℱ Y W u b) (hs : 0 ≤ s)
     (he : MeasurableSet[ℱ s.toNNReal] E) (ht : s ≤ t) : Match P Y Z W u E t := by
-  intro k
-  let M := momentOn P Y Z u E
-  let N := momentOn P Y W u E
-  induction k using (measure degree).wf.induction generalizing t with
-  | h k ih =>
-    let c := b + loss u (degree k)
-    let F (r : ℝ) := (M k r - N k r) * ↑(Real.exp (c*r))
-    have hc : ContinuousOn F (Ici s) :=
-      ((q.moment_cont u E k hs).sub (p.moment_cont u E k hs)).mul (by fun_prop)
-    have hd (r : ℝ) (hr : s < r) : HasDerivAt F 0 r := by
-      have ha : (∑ i, M (lower k i) r * ↑(gain u k i)) =
-          ∑ i, N (lower k i) r * ↑(gain u k i) := by
-        apply Finset.sum_congr rfl
-        intro i _
-        by_cases hi : k i = 0
-        · simp [Endpoint.gain,hi]
-        · exact congrArg (· * (↑(gain u k i) : ℂ)) (ih _ (lower_degree hi) hr.le)
-      convert ((q.deriv hs he hr k).sub (p.deriv hs he hr k)).mul
-        (((hasDerivAt_id' r).const_mul c).exp.ofReal_comp) using 1
-      unfold rhs
-      unfold M N at ha
-      rw [ha]
-      simp only [c,Pi.sub_apply]
-      push_cast
-      ring
-    have H := Berger.zero_deriv hc hd ht
-    simpa [F,M,N,init k,Real.exp_ne_zero,sub_eq_zero] using H
+  exact compare_after (fun l => q.moment_cont u E l hs) (fun l => p.moment_cont u E l hs)
+    (fun _ hr => q.deriv hs he hr) (fun _ hr => p.deriv hs he hr) init ht
 
 end FlagAreas.Gaussian

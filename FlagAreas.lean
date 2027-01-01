@@ -62,3 +62,4 @@ public import FlagAreas.Lamperti.Spitzer
 public import FlagAreas.Surface.Main
 public import FlagAreas.Change.Transform
 public import FlagAreas.Change.Events
+public import FlagAreas.Winding.Independent

@@ -1,6 +1,6 @@
 module
 
-public import FlagAreas.Gaussian.Law
+public import FlagAreas.Gaussian.JointLaw
 public import FlagAreas.Joint.Tests
 public import FlagAreas.ConditionalArea
 
@@ -20,11 +20,12 @@ variable {n : ℕ} {r : Fin n}
 /-- Sections 4.1–4.4 for one flag diffusion started from any interior flag.
 The conditional measure at each time is a centered Gaussian, possibly
 degenerate. Its covariance is given by Gaussian.horizontal_covariance. -/
-theorem gaussian_flag_area (hn : 2 ≤ n) (W : FullFlag n) (hw : ∀ j, 0 < W.weights r j) :
+theorem gaussian_flag_increments (hn : 2 ≤ n) (W : FullFlag n) (hw : ∀ j, 0 < W.weights r j) :
     ∃ (P : SkewProduct.Law n) (ℱ : Hist n) (X : FlagPath n) (A : Angles n),
       WithArea P ℱ r W X A ∧ Joint.Problem P ℱ r X A ∧
       Gaussian.Formula 0 P (flagWeights X r) A ∧
       Gaussian.Conditional 0 P (flagWeights X r) A ∧
+      Gaussian.ConditionalIncrements 0 P (flagWeights X r) A ∧
       ConditionalArea P (W.weights r) (flagWeights X r) A ∧
       Tendsto (fun t => P.map (fun ω => t⁻¹ • A t ω)) atTop (𝓝 (limitLaw n)) := by
   obtain ⟨P,ℱ,_,_,U,h,q,p,hp,rfl,rfl,e⟩ := Joint.flag_area hn W hw
@@ -40,11 +41,25 @@ theorem gaussian_flag_area (hn : 2 ≤ n) (W : FullFlag n) (hw : ∀ j, 0 < W.we
     rw [flagWeights,projection,flag_weights]
     rfl
   have g := Gaussian.matrix_formula hp (fun V => horizontal_data V r) hn hx.1 p i
-  refine ⟨P,ℱ,_,_,h,q,he.symm ▸ g,?_,?_,horizontal_matrix_limit hn hx.1 P p i hp⟩
+  refine ⟨P,ℱ,_,_,h,q,he.symm ▸ g,?_,?_,?_,horizontal_matrix_limit hn hx.1 P p i hp⟩
   · rw [he]
     exact g.conditional (Gaussian.masses_obs p r) (fun T => (h.adapted T).mono
       (ℱ.le T) le_rfl) (fun _ _ => rfl)
+  · rw [he]
+    exact Gaussian.MeshFormula.conditional (Gaussian.matrix_model hp (fun V => horizontal_data V r) hn hx.1 p i).increments
+      (Gaussian.masses_obs p r) (fun T => (h.adapted T).mono (ℱ.le T) le_rfl) (fun _ _ => rfl)
   · rw [← hx.2.2,projection,flag_weights]
     exact horizontal_conditional hn hx.1 P p i hp h.sums.left
+
+/-- The single-time formulation of the Gaussian area theorem. -/
+theorem gaussian_flag_area (hn : 2 ≤ n) (W : FullFlag n) (hw : ∀ j, 0 < W.weights r j) :
+    ∃ (P : SkewProduct.Law n) (ℱ : Hist n) (X : FlagPath n) (A : Angles n),
+      WithArea P ℱ r W X A ∧ Joint.Problem P ℱ r X A ∧
+      Gaussian.Formula 0 P (flagWeights X r) A ∧
+      Gaussian.Conditional 0 P (flagWeights X r) A ∧
+      ConditionalArea P (W.weights r) (flagWeights X r) A ∧
+      Tendsto (fun t => P.map (fun ω => t⁻¹ • A t ω)) atTop (𝓝 (limitLaw n)) := by
+  obtain ⟨P,ℱ,X,A,h,q,g,c,_,e,l⟩ := gaussian_flag_increments hn W hw
+  exact ⟨P,ℱ,X,A,h,q,g,c,e,l⟩
 
 end FlagAreas

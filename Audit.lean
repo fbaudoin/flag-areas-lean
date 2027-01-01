@@ -568,3 +568,8 @@ import FlagAreas
 #print axioms FlagAreas.Change.flow_jacobi
 #print axioms FlagAreas.Change.Model.conditional_moments
 #print axioms FlagAreas.Change.Model.markov
+#print axioms FlagAreas.Gaussian.transfer
+#print axioms FlagAreas.Gaussian.ChartModel.increments
+#print axioms FlagAreas.Gaussian.MeshFormula.conditional
+#print axioms FlagAreas.Winding.increments
+#print axioms FlagAreas.gaussian_flag_increments
