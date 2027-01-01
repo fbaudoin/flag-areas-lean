@@ -163,7 +163,10 @@ stochastic differential equation still require further work.
 **Towards existence.** [Fourth.modification](FlagAreas/Construction/Modification.lean)
 constructs a version continuous on the nonnegative half-line from the bound
 $\mathbb E[d(X_s,X_t)^4]\le C(t-s)^2$ in a complete separable metric space.
-Applying it to a frame law still requires constructing that law and proving the bound.
+[Limit](FlagAreas/Construction/Limit.lean) constructs a limiting law for finite
+walks on a compact metric space. Lean proves the prescribed initial value and
+the fourth-moment bound from two uniform one-step estimates. The estimates for
+unitary jumps and the limiting martingale equation remain open.
 
 ## Build and check
 

@@ -289,9 +289,21 @@ bounds the probability of a bad edge by Markov's inequality. Summing over
 the grid and applying Borel–Cantelli gives continuous paths. Convergence in
 probability at each fixed time identifies the modification.
 
-Next take a weak cluster point of discrete walk laws on a compact product.
-Prove the fourth moment estimate and the generator identities against past
-observations, then transfer them to the continuous version.
+**Compact limit proved.** [Walk](../FlagAreas/Construction/Walk.lean) averages
+over finite words of independent uniform choices. Its conditioning identity
+allows dependence on every observation through the current step.
+[Moments](../FlagAreas/Construction/Moments.lean) estimates a two-point
+function $q$ and its square by induction, freezing the first argument.
+[Limit](../FlagAreas/Construction/Limit.lean) takes a weak cluster point on
+the full Borel product of compact state spaces, using the same filter for
+all continuous tests. If $q$ dominates squared distance and the one-step
+bounds hold with arbitrarily small error per unit time, the limiting law
+satisfies the continuity criterion and starts at the specified point.
+
+Next prove the generator identity against past observations by differentiating
+the expected increments from the right. Transfer this identity to the
+continuous version. Verify consistency and the one-step bounds for the
+matrix exponential walks.
 
 ## Review standard
 

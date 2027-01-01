@@ -4,6 +4,8 @@ set -euo pipefail
 lake exe cache get \
   Mathlib.Analysis.Complex.Circle \
   Mathlib.Algebra.Order.Floor.Semifield \
+  Mathlib.MeasureTheory.Measure.Prokhorov \
+  Mathlib.Algebra.Order.BigOperators.Expect \
   Mathlib.Analysis.Calculus.FDeriv.Symmetric \
   Mathlib.Analysis.Normed.Algebra.MatrixExponential Mathlib.MeasureTheory.Function.ConvergenceInDistribution \
   Mathlib.Probability.Martingale.Basic Mathlib.Analysis.Calculus.ParametricIntegral \

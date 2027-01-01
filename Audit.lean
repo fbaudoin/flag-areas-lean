@@ -192,3 +192,9 @@ import FlagAreas
 #print axioms FlagAreas.Construction.Dyadic.Good.continuous
 #print axioms FlagAreas.Construction.Fourth.good
 #print axioms FlagAreas.Construction.Fourth.modification
+#print axioms FlagAreas.Construction.Raw.limit
+#print axioms FlagAreas.Construction.Walk.step
+#print axioms FlagAreas.Construction.Walk.moments
+#print axioms FlagAreas.Construction.limit_exists
+#print axioms FlagAreas.Construction.Limit.fourth
+#print axioms FlagAreas.Construction.Limit.initial
