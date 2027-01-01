@@ -670,6 +670,17 @@ gives the exact loop probability under this construction. Its agreement
 with the near-return limit is at the level of winding probabilities.
 Convergence of the full conditional path measures remains separate.
 
+**Exponential clock proved.** [StrongLaw](../FlagAreas/Clock/StrongLaw.lean)
+combines time inversion with the fourth-moment continuity criterion
+to get $B_s/s\to 0$ almost surely. For $r,a>0$ let
+$R_s=r\exp(B_s+as)$ and $D_s=\int_0^s R_u^2\,du$.
+[Growth](../FlagAreas/Clock/Growth.lean) bounds the integral from below
+using its last unit interval and from above using the entire history.
+[Inverse](../FlagAreas/Clock/Inverse.lean) gives $A=D^{-1}$ and
+$A_t/\log t\to 1/(2a)$.
+[Adapted](../FlagAreas/Clock/Adapted.lean) proves that $A_t$ is a stopping
+time and $A_t=\int_0^t R_{A_u}^{-2}\,du$.
+
 **Further extensions.** Identify the polar reference law with normalized
 sphere volume and prove the Euclidean time change.
 

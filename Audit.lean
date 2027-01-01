@@ -508,3 +508,10 @@ import FlagAreas
 #print axioms FlagAreas.Pinned.loop_wind
 #print axioms FlagAreas.Pinned.Source.loop_law
 #print axioms FlagAreas.Pinned.sphere
+#print axioms FlagAreas.Clock.strong_law
+#print axioms FlagAreas.Clock.growth
+#print axioms FlagAreas.Clock.Regular.asymptotic
+#print axioms FlagAreas.Clock.driver_exists
+#print axioms FlagAreas.Clock.Driver.clock_limit
+#print axioms FlagAreas.Clock.Driver.stopping
+#print axioms FlagAreas.Clock.Driver.identity

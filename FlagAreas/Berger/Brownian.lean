@@ -50,12 +50,14 @@ theorem gaussian_fourth (v : ℝ≥0) :
   rw [e,mul_comm]
   rfl
 
-theorem brownian_fourth : Fourth wiener (fun t x => x t.toNNReal) gaussFourth := by
+theorem fourth_of_preBrownian {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    {B : ℝ≥0 → Ω → ℝ} (h : IsPreBrownianReal B P) (hm : ∀ t, Measurable (B t)) :
+    Fourth P (fun t x => B t.toNNReal x) gaussFourth := by
   constructor
   · exact integral_nonneg fun _ => by positivity
-  · exact fun _ _ => measurable_pi_apply _
+  · exact fun _ _ => hm _
   · intro s t _ _
-    have H := raw_brownian.hasLaw_sub s.toNNReal t.toNNReal
+    have H := h.hasLaw_sub s.toNNReal t.toNNReal
     have hi : Integrable (fun x : ℝ => ‖x‖^4) (gaussianReal 0 (nnDist (s.toNNReal:ℝ) t.toNNReal)) :=
       (memLp_id_gaussianReal' _ (by simp : (↑(4:ℕ) : ENNReal) ≠ ⊤)).integrable_norm_pow
         (p := 4) (by decide)
@@ -63,7 +65,7 @@ theorem brownian_fourth : Fourth wiener (fun t x => x t.toNNReal) gaussFourth :=
     simp only [dist_eq_norm]
     exact (integrable_map_measure (by fun_prop) H.aemeasurable).mp hi
   · intro s t hs ht
-    have H := (raw_brownian.hasLaw_sub s.toNNReal t.toNNReal).integral_comp
+    have H := (h.hasLaw_sub s.toNNReal t.toNNReal).integral_comp
       (f := fun x : ℝ => ‖x‖^4) (by fun_prop)
     simp only [dist_eq_norm]
     apply le_of_eq
@@ -73,6 +75,9 @@ theorem brownian_fourth : Fourth wiener (fun t x => x t.toNNReal) gaussFourth :=
       rw [Real.coe_toNNReal _ hs,Real.coe_toNNReal _ (hs.trans ht),
         Real.dist_eq,abs_of_nonpos (sub_nonpos.mpr ht),neg_sub]
     exact congrArg (fun r : ℝ => gaussFourth * r^2) e
+
+theorem brownian_fourth : Fourth wiener (fun t x => x t.toNNReal) gaussFourth :=
+  fourth_of_preBrownian raw_brownian measurable_pi_apply
 
 theorem brownian_exists : ∃ B : ℝ≥0 → Noise → ℝ, IsBrownianReal B wiener ∧
     (∀ t, Measurable (B t)) ∧ ∀ x, Continuous (fun t => B t x) := by

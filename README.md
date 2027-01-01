@@ -212,6 +212,12 @@ Almost surely each coordinate stays nonzero and the winding, computed
 from the joined path, belongs to $2\pi\mathbb Z^n$. For every $k$,
 the probability of $2\pi k$ equals the corresponding loop weight.
 
+**Exponential clock.** [The clock](FlagAreas/Clock/Adapted.lean)
+is the inverse of the integral of the squared geometric Brownian radius.
+It is a stopping time in the radial filtration. For drift $a>0$ the
+[logarithmic asymptotic](FlagAreas/Clock/Random.lean) is
+$A_t/\log t\to 1/(2a)$ almost surely, with $a=n-1$ in the Euclidean application.
+
 **Winding extension.** [`angular_limit`](FlagAreas/Winding.lean) allows
 arbitrary deterministic starting angles and a fixed matrix of corrections
 to the angular second derivatives. [`winding_limit`](FlagAreas/Winding.lean)
