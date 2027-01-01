@@ -691,6 +691,21 @@ of $X$ at $A_t$, by lifting the logarithm.
 and Slutsky's theorem. [Skew](../FlagAreas/Euclidean/Skew.lean) constructs
 all ingredients for each prescribed start and gives both joint limits.
 
+**Mixed moments before the time change.**
+[Radial](../FlagAreas/Lamperti/Radial.lean) computes the exponential
+growth rate of the conditional radial moment of degree $d$ as
+$d(n-1)+d^2/2$. This cancels the top-degree term of the spherical
+generator on $(Lz)^i\overline{(Lz)}^j$ with $d=i+j$.
+[Rectangle](../FlagAreas/Lamperti/Rectangle.lean) combines the two
+calculations on independent past events and
+[Fair](../FlagAreas/Lamperti/Fair.lean) extends to their joint filtration.
+[Envelope](../FlagAreas/Lamperti/Envelope.lean) controls radial powers
+uniformly on compact time intervals by integrable random variables.
+[Bound](../FlagAreas/Lamperti/Bound.lean) extends this to compensated
+polynomials, allowing [Sample](../FlagAreas/Lamperti/Sample.lean) to
+pass from deterministic grids to bounded stopping times. The sampling
+lemma allows almost sure versions of past events.
+
 **Further extensions.** Prove the Gaussian increment law for the constructed
 skew product and identify the polar reference law with normalized sphere volume.
 

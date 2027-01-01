@@ -55,3 +55,4 @@ public import FlagAreas.Loop.Main
 public import FlagAreas.Pinned.Main
 public import FlagAreas.Clock.Adapted
 public import FlagAreas.Euclidean.Skew
+public import FlagAreas.Lamperti.Bound

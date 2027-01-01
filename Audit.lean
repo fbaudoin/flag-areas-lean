@@ -523,3 +523,8 @@ import FlagAreas
 #print axioms FlagAreas.Euclidean.wind_limits
 #print axioms FlagAreas.Euclidean.Round.skew
 #print axioms FlagAreas.Euclidean.skew_exists
+#print axioms FlagAreas.Lamperti.rectangular
+#print axioms FlagAreas.Lamperti.fair
+#print axioms FlagAreas.Lamperti.radial_envelope
+#print axioms FlagAreas.Lamperti.Fair.sample
+#print axioms FlagAreas.Lamperti.dominated

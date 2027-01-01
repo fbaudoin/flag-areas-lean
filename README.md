@@ -221,7 +221,9 @@ $A_t/\log t\to 1/(2a)$ almost surely, with $a=n-1$ in the Euclidean application.
 radial and round-sphere skew product at any start with nonzero coordinates.
 Its pathwise winding divided by $A_t$ converges jointly to independent
 Cauchy variables of scale $n-1$. Multiplication by $2/\log t$ instead
-gives independent standard Cauchys. Identification of the skew product
+gives independent standard Cauchys. [Lamperti.fair](FlagAreas/Lamperti/Fair.lean)
+proves the polynomial martingale identities in spherical time.
+Identification of the skew product
 as Euclidean Brownian motion remains open.
 
 **Winding extension.** [`angular_limit`](FlagAreas/Winding.lean) allows
