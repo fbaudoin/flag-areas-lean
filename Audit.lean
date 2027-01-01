@@ -943,3 +943,9 @@ import FlagAreas
 #print axioms FlagAreas.Spherical.Driver.mixed
 #print axioms FlagAreas.Spherical.Driver.future
 #print axioms FlagAreas.Spherical.Driver.at_time
+#print axioms FlagAreas.Spherical.Driver.independent
+#print axioms FlagAreas.Spherical.Driver.feller
+#print axioms FlagAreas.Spherical.Driver.markov
+#print axioms FlagAreas.Spherical.stopped_meas
+#print axioms FlagAreas.Spherical.Driver.strong
+#print axioms FlagAreas.Spherical.Driver.strong_transition

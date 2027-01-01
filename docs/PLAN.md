@@ -1430,6 +1430,14 @@ realizes the global law by the measurable starting frame and an independent
 matrix motion. `Spherical.Driver.future` identifies the full future path
 on past events, including zero speed and singular starting points.
 
+## Feller and strong Markov properties on the sphere
+
+The expectation of a continuous ambient test descends through the compact
+quotient by the column map, independently of the completion.
+`Spherical.Driver.strong` uses grid approximation to pass to finite
+stopping times. `Spherical.Driver.strong_transition` identifies the
+resulting measure via characteristic functions.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

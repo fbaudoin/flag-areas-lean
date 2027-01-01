@@ -389,6 +389,11 @@ whole future path law on any past event by running an independent frame
 motion from the current position. This holds for every speed and includes
 observation time zero.
 
+[Spherical.Driver.feller](FlagAreas/Spherical/Feller.lean) gives continuous
+dependence of expectations on the starting point. The
+[strong transition law](FlagAreas/Spherical/Strong.lean) covers arbitrary
+finite stopping times for all speeds.
+
 **Exponential clock.** [The clock](FlagAreas/Clock/Adapted.lean)
 is the inverse of the integral of the squared geometric Brownian radius.
 It is a stopping time in the radial filtration. For drift $a>0$ the
