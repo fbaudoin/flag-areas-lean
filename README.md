@@ -201,6 +201,22 @@ defines a probability absolutely continuous with respect to the radial
 endpoint law. Its positivity follows from the moment equations and positive
 Bernstein approximation on the simplex.
 
+**Conditional Fourier formula (§4.3).** [`matrix_conditional`](FlagAreas/Endpoint/Law.lean)
+constructs the unique family of shifted simplex laws $Q_t^u$ for nonnegative
+times via the Jacobi moment equations. With $R_t$ the radial law, $x$ the
+starting weights, $Y_t$ the current weights and $A_t$ the row windings,
+
+$$
+\mathbb E[e^{i\langle u,A_t\rangle}\mid Y_t]
+=e^{-(\mathrm{rate}(u)+u^T B u)t}
+\prod_j(x_j/Y_{t,j})^{|u_j|/2}
+\frac{dQ_t^u}{dR_t}(Y_t).
+$$
+
+This holds almost surely for each fixed time and frequency. The horizontal
+case has $B=0$ and the full unitary case has $B=I$. Evaluating at a prescribed
+interior endpoint still requires a continuous density version.
+
 ## Build and check
 
 Install [elan](https://github.com/leanprover/elan). Lean and mathlib are pinned to v4.37.1.

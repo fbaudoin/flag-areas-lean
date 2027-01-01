@@ -280,6 +280,14 @@ Thus the normalized transform defines a probability measure by countable
 additivity of the integral (`Endpoint.tilted_probability`). This statement
 concerns the radial endpoint. The original complex weight need not be real.
 
+**Checked conditional formula.** `Endpoint.JacobiLaw` specifies simplex
+support and the full moment recurrence. `Endpoint.JacobiLaw.unique`
+identifies these probabilities at each nonnegative time. The normalized
+event identity gives the conditional expectation of the tilted mode
+as the Radon–Nikodym derivative. Pull the radial weight out of conditional
+expectation and cancel it using non-exit. This proves the almost-everywhere
+version for the matrix model (`Endpoint.matrix_conditional`).
+
 **Further tasks.** Prove conditional
 Gaussianity given the radial path, justifying the independent driving noise.
 Establish the bounded density martingale and the drift shift

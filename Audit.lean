@@ -264,3 +264,12 @@ import FlagAreas
 #print axioms FlagAreas.Endpoint.normalized
 #print axioms FlagAreas.Endpoint.probability_of_moments
 #print axioms FlagAreas.Endpoint.tilted_probability
+#print axioms FlagAreas.Endpoint.conditional_density
+#print axioms FlagAreas.Endpoint.conditional_tilt
+#print axioms FlagAreas.Endpoint.conditional_transform
+#print axioms FlagAreas.Endpoint.weighted_integral
+#print axioms FlagAreas.Endpoint.JacobiLaw.unique
+#print axioms FlagAreas.Endpoint.tilted_moment
+#print axioms FlagAreas.Endpoint.exists_law
+#print axioms FlagAreas.Endpoint.JacobiLaw.conditional
+#print axioms FlagAreas.Endpoint.matrix_conditional

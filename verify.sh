@@ -4,6 +4,7 @@ set -euo pipefail
 lake exe cache get \
   Mathlib.Analysis.Complex.Circle \
   Mathlib.Analysis.SpecialFunctions.Bernstein \
+  Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut \
   Mathlib.Algebra.Order.Floor.Semifield \
   Mathlib.MeasureTheory.Measure.Prokhorov \
   Mathlib.Algebra.Order.BigOperators.Expect \
