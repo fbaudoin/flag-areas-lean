@@ -35,3 +35,11 @@ import FlagAreas
 #print axioms FlagAreas.jointGenerator_radial
 #print axioms FlagAreas.JointProblem.tests
 #print axioms FlagAreas.area_limit_of_joint_problem
+#print axioms FlagAreas.maximal_countable
+#print axioms FlagAreas.LocalTest.maximal
+#print axioms FlagAreas.barrier_generator
+#print axioms FlagAreas.barrier_drift_le
+#print axioms FlagAreas.radial_no_hit
+#print axioms FlagAreas.radial_nonexit
+#print axioms FlagAreas.JointProblem.interior
+#print axioms FlagAreas.area_limit_of_closed_paths

@@ -98,7 +98,26 @@ calculation to control the singular terms together. The theorem
 from a single martingale problem for interior C² functions. It computes
 the generator on one-coordinate tests and projects the resulting complex
 martingale to its real part by commutation with conditional expectation.
-Theorem `area_limit_of_joint_problem` still assumes non-exit.
+Theorem `area_limit_of_joint_problem` uses non-exit.
+
+**Non-exit from a closed box.** [NonExit.lean](../FlagAreas/NonExit.lean)
+proves that the regularized barriers $b_\delta(y)=-\log(\delta+y)$ suffice to
+establish non-exit of a continuous coordinate started at $x>0$. For $d=n-1$,
+
+$$
+L b_\delta(y)=2\left(\frac{dy}{\delta+y}
+-\frac{\delta(1-y)}{(\delta+y)^2}\right)\le 2d.
+$$
+
+On a horizon $T$, add $1+2dT$ to the compensated barrier to dominate the
+positive part of the barrier. [Maximal.lean](../FlagAreas/Maximal.lean)
+bounds crossing probabilities, first on finite time sets and then on
+countable dense sets by continuity. Set $\delta=e^{-r-1}$. A visit to zero
+forces a crossing of level $r$, with probability bounded by
+$(1+2dT-\log x)/r$. Let $r$ grow and take integer horizons.
+Theorem `area_limit_of_closed_paths` applies this result to each coordinate.
+The proof of non-exit itself uses only the regularized one-coordinate tests.
+The area theorem still requires the joint martingale problem.
 
 ## 4. Construct the process (§§2.1, 3 and 4.1–4.2)
 

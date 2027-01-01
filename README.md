@@ -16,15 +16,16 @@ $$
 
 ## What Lean proves so far
 
-[`area_limit_of_joint_problem`](FlagAreas/JointProblem.lean) gives weak
+[`area_limit_of_closed_paths`](FlagAreas/NonExit.lean) gives weak
 convergence of the laws of $A(t)/t$ for continuous processes $(Y,A)$ with
-measurable time slices and a deterministic start $(x,0)$. Almost surely,
-all radial coordinates must stay in $(0,1]$ for all nonnegative times.
+measurable time slices and a deterministic start $(x,0)$ with $x_j>0$.
+Almost surely, the radial coordinates must stay in $[0,1]$ for all nonnegative times.
 The process must solve the localized martingale problem for the joint
 generator in §4.2 on twice continuously differentiable complex functions
 of the positive radial and unrestricted angular coordinates.
 
-Lean verifies the smoothness of the Fourier modes, derives the radial
+Lean proves that the radial coordinates almost surely never hit zero.
+It verifies the smoothness of the Fourier modes, derives the radial
 generator by restriction to one coordinate, removes localization and
 proves the differential expectation equations, weighted identity and
 large-time boundary estimate. The construction of the flag process
@@ -44,7 +45,9 @@ and the proof that it satisfies these hypotheses remain open.
 | [WeightedIdentity](FlagAreas/WeightedIdentity.lean) | Derives the integrated formula and area limit. | Applied to the martingale tests. |
 | [Localization](FlagAreas/Localization.lean) | Removes stopping times and proves the differential Dynkin identity. | Requires bounded tests with continuous drift paths. |
 | [MartingaleLimit](FlagAreas/MartingaleLimit.lean) | Verifies the bounds and deduces the area limit. | Derived from the joint problem. |
-| [JointProblem](FlagAreas/JointProblem.lean) | Obtains both test families from one martingale problem. | Establish non-exit and the joint problem for flag Brownian motion. |
+| [JointProblem](FlagAreas/JointProblem.lean) | Obtains both test families from one martingale problem. | Used for the interior limit. |
+| [Maximal](FlagAreas/Maximal.lean) | Proves a maximal inequality for localized martingale tests on a finite horizon. | Applied to a logarithmic barrier. |
+| [NonExit](FlagAreas/NonExit.lean) | Rules out boundary hits and gives the limit from closed-box paths. | Establish the joint problem for the constructed process. |
 
 ## Build and check
 

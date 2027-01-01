@@ -90,17 +90,21 @@ theorem jointGenerator_single (g : ℝ → ℂ) (j : Fin n) (x a : Coord n) :
     simp [h]
   · simp
 
-theorem jointGenerator_radial (g : ℝ → ℝ) (hg : ContDiff ℝ 2 g)
-    (j : Fin n) (x a : Coord n) :
+private theorem deriv_cast (g : ℝ → ℝ) :
+    deriv (fun s => (g s : ℂ)) = fun s => (↑(deriv g s) : ℂ) := by
+  funext s
+  by_cases h : DifferentiableAt ℝ g s
+  · exact h.hasDerivAt.ofReal_comp.deriv
+  · have H : ¬DifferentiableAt ℝ (fun t => (g t : ℂ)) s := by
+      intro hc
+      exact h (Complex.reCLM.differentiableAt.comp s hc)
+    rw [deriv_zero_of_not_differentiableAt H, deriv_zero_of_not_differentiableAt h, ofReal_zero]
+
+theorem jointGenerator_radial (g : ℝ → ℝ) (j : Fin n) (x a : Coord n) :
     jointGenerator (fun y _ => (g (y j) : ℂ)) x a =
       ↑(radialGenerator (n - 1 : ℝ) g (x j)) := by
-  have hd : Differentiable ℝ g := hg.differentiable (by decide)
-  have hd' : Differentiable ℝ (deriv g) :=
-    (show ContDiff ℝ 1 (deriv g) from ContDiff.deriv' hg).differentiable (by decide)
-  have H : deriv (fun s => (g s : ℂ)) = fun s => (↑(deriv g s) : ℂ) :=
-    funext fun s => (hd s).hasDerivAt.ofReal_comp.deriv
-  rw [jointGenerator_single (fun s => (g s : ℂ)), H,
-    (hd' (x j)).hasDerivAt.ofReal_comp.deriv, radialGenerator]
+  rw [jointGenerator_single (fun s => (g s : ℂ)), deriv_cast g,
+    deriv_cast (deriv g), radialGenerator]
   push_cast
   ring
 
@@ -108,12 +112,11 @@ theorem JointProblem.tests (h : JointProblem P ℱ Y A) : AreaTests P ℱ Y A wh
   modes v := h (mode v) (mode_smooth v)
   powers j k := by
     let g (s : ℝ) := (1 - s) ^ (k + 1)
-    have hg : ContDiff ℝ 2 g := by unfold g; fun_prop
     have H := h (fun y _ => (g (y j) : ℂ)) (by
       intro p _
       unfold uncurry g
       fun_prop)
-    simp_rw [jointGenerator_radial g hg] at H
+    simp_rw [jointGenerator_radial g] at H
     exact LocalTest.of_complex H
 
 /-- Weak convergence for the joint martingale problem on the interior. -/
