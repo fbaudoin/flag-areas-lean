@@ -340,6 +340,8 @@ in both endpoints, frequency and positive time, and uniform exponential
 convergence to equilibrium. For $n\ge2$, the [closed-simplex identities](FlagAreas/Spectral/Closed.lean)
 include orthogonal projection by degree, mass one, strict positivity and
 the Chapman–Kolmogorov equation at every pair of endpoints.
+[Polynomial reproduction](FlagAreas/Spectral/Polynomial.lean) identifies
+the degree filtration of these projections.
 
 ## Build and check
 

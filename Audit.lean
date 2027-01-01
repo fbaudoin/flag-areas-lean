@@ -423,3 +423,9 @@ import FlagAreas
 #print axioms FlagAreas.Spectral.mass_one
 #print axioms FlagAreas.Spectral.closed_semigroup
 #print axioms FlagAreas.Spectral.transition_pos
+#print axioms FlagAreas.Spectral.annihilate
+#print axioms FlagAreas.Spectral.low_zero
+#print axioms FlagAreas.Spectral.reproduce
+#print axioms FlagAreas.Spectral.Poly.project_zero
+#print axioms FlagAreas.Spectral.Poly.recover_poly
+#print axioms FlagAreas.Spectral.block_poly

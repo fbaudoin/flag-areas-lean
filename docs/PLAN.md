@@ -404,6 +404,16 @@ simplex when $n\ge2$. The proof uses existence of Jacobi laws only at
 interior starts. Symmetry and composition through the interior give
 strict positivity also at boundary pairs.
 
+**Checked polynomial reproduction.** Each $B_i(x,\cdot)$ is a polynomial
+of degree at most $i$. To see why its projection kills all monomials of
+lower degree $d$, first apply $K_d$ to the block. The projection formula
+makes this zero. [Energy](../FlagAreas/Spectral/Energy.lean) writes the
+quadratic form of $K_d$ as a positive sum of squared moments, so each
+moment of degree $d$ vanishes separately. Passing to the limit in the
+finite multiplier formula recovers a degree-$d$ monomial using only
+blocks $0,\ldots,d$. The same result for polynomial functions follows
+by linearity in [Polynomial](../FlagAreas/Spectral/Polynomial.lean).
+
 **Checked continuous formula.** [ConditionalArea](../FlagAreas/ConditionalArea.lean)
 constructs one continuous adapted area process that satisfies both the
 finite-time and asymptotic results. At every positive time and frequency,
