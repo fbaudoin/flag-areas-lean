@@ -617,3 +617,9 @@ import FlagAreas
 #print axioms FlagAreas.Driver.ratio_jet
 #print axioms FlagAreas.Driver.Developed.affine
 #print axioms FlagAreas.Driver.Solution.affine
+#print axioms FlagAreas.Rotate.predict
+#print axioms FlagAreas.Rotate.final_mean
+#print axioms FlagAreas.Rotate.LocalPair.exists_integral
+#print axioms FlagAreas.Rotate.composition
+#print axioms FlagAreas.Rotate.Regular.interval
+#print axioms FlagAreas.Rotate.Regular.characteristic

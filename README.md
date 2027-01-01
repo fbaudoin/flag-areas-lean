@@ -88,6 +88,12 @@ $((U D_{il})_{kj}-w_{kj}(U D_{il})_{rj})/U_{rj}$, where $D_{il}$ is
 the full trace basis direction. The drift is zero. The same drivers
 appear in the frame and affine equations.
 
+**Predictable rotations.** [Rotate/Rows.lean](FlagAreas/Rotate/Rows.lean)
+constructs stochastic integrals of locally smooth rows of coefficients
+against the matrix drivers. If the variance rate is constant in the
+chart, each increment has the corresponding centered Gaussian law
+independently of the past, as expressed by `Regular.characteristic`.
+
 **Horizontal area.** [Area/Partitions.lean](FlagAreas/Area/Partitions.lean)
 specializes the result to horizontal frames in `horizontal_partition_limit`.
 At each fixed $T\ge0$, the left-endpoint sums in §4.1 converge in

@@ -70,3 +70,4 @@ public import FlagAreas.Driver.Weight
 public import FlagAreas.Driver.FiniteVariation
 public import FlagAreas.Driver.Existence
 public import FlagAreas.Driver.Ratios
+public import FlagAreas.Rotate.Rows

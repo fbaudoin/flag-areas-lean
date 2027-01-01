@@ -923,6 +923,18 @@ Itô equation applies to observables with zero generator in the chart.
 [Ratios](../FlagAreas/Driver/Ratios.lean) specializes it to affine
 coordinates using the vanishing sum of accelerations in §3.2.
 
+### Rotation into radial coordinates (§3.3)
+
+[Freeze](../FlagAreas/Rotate/Freeze.lean) splits the joint law of a
+past observation and the next Brownian increment, then iterates the
+conditional Fourier identity. [Pair](../FlagAreas/Rotate/Pair.lean)
+extends two-point integration to locally smooth first arguments by
+cutting off the pivot product. [Composition](../FlagAreas/Rotate/Composition.lean)
+proves that integrating a new coefficient against such a limit amounts
+to multiplying the two-point integrand on the left. [Rows](../FlagAreas/Rotate/Rows.lean)
+passes the Fourier identity to locally smooth stochastic integrals
+of constant variance rate on the chart.
+
 ## Uniqueness of the matrix law
 
 **Complete for fixed skew directions.** [Event](../FlagAreas/Uniqueness/Event.lean)
