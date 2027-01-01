@@ -1119,6 +1119,15 @@ for these events. [Reversal](../FlagAreas/Normal/Reversal.lean) compares
 the forward and reversed observations by induction over finite time sets,
 then extends the equality to the path σ-algebra.
 
+[Right](../FlagAreas/Normal/Right.lean) realizes right multiplication by
+a unitary matrix as a real isometry of complex Euclidean space.
+[Uniform](../FlagAreas/Normal/Uniform.lean) integrates a random sphere
+point acted on by a Haar unitary in both orders to identify the pivot law.
+[Initial](../FlagAreas/Normal/Initial.lean) centers the barrier on events
+where its initial value is bounded. A countable union removes that bound
+without any initial log moment hypothesis. [Typical](../FlagAreas/Normal/Typical.lean)
+deduces non-exit and the simultaneous affine equations under quotient volume.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

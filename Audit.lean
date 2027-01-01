@@ -712,3 +712,12 @@ import FlagAreas
 #print axioms FlagAreas.Normal.Future.reverse
 #print axioms FlagAreas.Normal.cylinder_reverse
 #print axioms FlagAreas.Normal.Diffusion.time_reversal
+#print axioms FlagAreas.Normal.pivot_law
+#print axioms FlagAreas.Normal.pivot_uniform
+#print axioms FlagAreas.Normal.volume_inside
+#print axioms FlagAreas.Normal.centered
+#print axioms FlagAreas.Normal.no_hit_on
+#print axioms FlagAreas.Normal.random_nonexit
+#print axioms FlagAreas.Normal.Diffusion.random_nonexit
+#print axioms FlagAreas.Normal.Diffusion.stationary_affine
+#print axioms FlagAreas.Normal.Diffusion.all_charts

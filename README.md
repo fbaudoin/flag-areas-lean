@@ -472,6 +472,13 @@ in the chart. The theorem `Normal.area_limit` gives a continuous adapted
 area, all partition limits and the joint Cauchy limit with no assumption
 of a matrix lift or of chart non-exit.
 
+[Normal/Uniform.lean](FlagAreas/Normal/Uniform.lean) identifies each row
+of pivot weights under normalized quotient volume with the uniform
+Dirichlet law. [Normal/Typical.lean](FlagAreas/Normal/Typical.lean) proves
+non-exit for any random start almost surely in the chosen chart.
+For stationary starts all pivot charts hold simultaneously at every
+nonnegative time almost surely.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |
