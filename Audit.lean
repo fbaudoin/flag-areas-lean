@@ -137,3 +137,15 @@ import FlagAreas
 #print axioms FlagAreas.Patching.ChartTest.patch
 #print axioms FlagAreas.Patching.chart_mean
 #print axioms FlagAreas.Patching.chart_dynkin
+#print axioms FlagAreas.Geometry.matrixOperator_continuous
+#print axioms FlagAreas.Geometry.ContinuousFrame.bounded
+#print axioms FlagAreas.Geometry.local_extension
+#print axioms FlagAreas.Geometry.local_operator
+#print axioms FlagAreas.Geometry.MatrixProblem.log_paths
+#print axioms FlagAreas.Geometry.MatrixProblem.chart
+#print axioms FlagAreas.Geometry.MatrixProblem.dynkin
+#print axioms FlagAreas.Geometry.MatrixProblem.radial
+#print axioms FlagAreas.Geometry.MatrixProblem.equations
+#print axioms FlagAreas.Geometry.matrix_limit
+#print axioms FlagAreas.Geometry.horizontal_matrix_limit
+#print axioms FlagAreas.Geometry.unitary_matrix_limit

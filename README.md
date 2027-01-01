@@ -16,20 +16,21 @@ $$
 
 ## What Lean proves so far
 
-[`area_limit_of_closed_paths`](FlagAreas/NonExit.lean) gives weak
-convergence of the laws of $A(t)/t$ for continuous processes $(Y,A)$ with
-measurable time slices and a deterministic start $(x,0)$ with $x_j>0$.
-Almost surely, the radial coordinates must stay in $[0,1]$ for all nonnegative times.
-The process must solve the localized martingale problem for the joint
-generator in §4.2 on twice continuously differentiable complex functions
-of the positive radial and unrestricted angular coordinates.
+**Main result.** [MatrixLimit.lean](FlagAreas/MatrixLimit.lean) proves
+`horizontal_matrix_limit` and `unitary_matrix_limit`. Let $U$ be a
+continuous adapted unitary frame starting at a deterministic frame with
+no zero entries in row $r$. Assume the global matrix martingale problem
+for the horizontal or full trace basis. Lean constructs the continuous
+changes in argument of $U_{rj}$ starting at zero. Their joint law after
+division by time converges to the product Cauchy law above. The statement
+requires no hypotheses about an additional angle process, non-exit,
+or a polar Itô formula.
 
-Lean proves that the radial coordinates almost surely never hit zero.
-It verifies the smoothness of the Fourier modes, derives the radial
-generator by restriction to one coordinate, removes localization and
-proves the differential expectation equations, weighted identity and
-large-time boundary estimate. The construction of the flag process
-and the proof that it satisfies these hypotheses remain open.
+The [matrix martingale problem](FlagAreas/MatrixProblem.lean) tests
+globally $C^2$ complex functions of matrix entries with generator
+$\frac12\sum_H \frac{d^2}{ds^2}\big|_{s=0} F(U\exp(sH))$.
+The construction of a solution and identification of the horizontal
+winding with the chart stochastic integral remain open.
 
 **From unitary frames.** [`MatrixProblem.nonexit`](FlagAreas/MatrixProblem.lean)
 proves that a continuous frame satisfying the horizontal or full matrix
@@ -42,8 +43,8 @@ with local angle increments $\mathrm{Im}\log(z(t)/z(0))$.
 [`squares_limit`](FlagAreas/SquaresProblem.lean) deduces the Cauchy limit
 for the lifted sum-of-squares martingale problem. [LiftProcess.lean](FlagAreas/LiftProcess.lean)
 constructs the continuous adapted angle increments from the entries of
-an adapted frame and proves their phase identity. Transferring martingale
-tests to that lift and constructing the Brownian frame remain open.
+an adapted frame and proves their phase identity. [MatrixTransfer.lean](FlagAreas/MatrixTransfer.lean)
+derives the lifted expectation equations from global matrix tests.
 
 **Passing between charts.** [`chart_dynkin`](FlagAreas/Patching/Glue.lean)
 proves the differential expectation identity for a bounded test that
@@ -89,9 +90,9 @@ stochastic differential equation still require further work.
 | [MartingaleLimit](FlagAreas/MartingaleLimit.lean) | Verifies the bounds and deduces the area limit. | Derived from the joint problem. |
 | [JointProblem](FlagAreas/JointProblem.lean) | Obtains both test families from one martingale problem. | Used for the interior limit. |
 | [Maximal](FlagAreas/Maximal.lean) | Proves a maximal inequality for localized martingale tests on a finite horizon. | Applied to a logarithmic barrier. |
-| [NonExit](FlagAreas/NonExit.lean) | Rules out boundary hits and gives the limit from closed-box paths. | Establish the joint problem for the constructed process. |
+| [NonExit](FlagAreas/NonExit.lean) | Rules out boundary hits and gives the limit from closed-box paths. | Applied to the matrix problem via radial tests. |
 | [Angular](FlagAreas/Angular.lean) | Computes the perturbed eigenvalue and the Berger correction. | Complete. |
-| [Winding](FlagAreas/Winding.lean) | Transfers the Cauchy limit to the angular generator family. | Derive the generator for geometric windings. |
+| [Winding](FlagAreas/Winding.lean) | Transfers the Cauchy limit to the angular generator family. | The full unitary case is verified. |
 
 ## Build and check
 

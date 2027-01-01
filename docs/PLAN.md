@@ -206,7 +206,15 @@ these steps for a manifold.
    justifies both limits even though the bounds on the individual global
    tests need not be uniform in the number of charts. The result gives
    Dynkin's expectation identity without assuming optional sampling.
-8. Define areas with the manuscript's sign (`def-theta`). Prove the
+8. **Global matrix problem to winding limit complete.**
+   [Branches.lean](../FlagAreas/Geometry/Branches.lean) uses smooth cutoffs
+   on a local logarithm branch and proves equality of the matrix and
+   lifted derivatives there. [LogProcess.lean](../FlagAreas/LogProcess.lean)
+   constructs the adapted logarithm state. [MatrixTransfer.lean](../FlagAreas/MatrixTransfer.lean)
+   proves the Dynkin equation for each bounded admissible test.
+   [MatrixLimit.lean](../FlagAreas/MatrixLimit.lean) establishes weak
+   convergence from only the global matrix problem and frame path assumptions.
+9. Define areas with the manuscript's sign (`def-theta`). Prove the
    horizontal lift and joint generator (`skew product unitary`,
    `horizontal Laplace`). Identify the noises with those in step 3.
 

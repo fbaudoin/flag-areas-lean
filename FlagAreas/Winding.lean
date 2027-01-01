@@ -20,19 +20,32 @@ theorem AngularProblem.interior (problem : AngularProblem B P ℱ Y A)
     (hn : 2 ≤ n) (hx : ∀ j, 0 < x j)
     (init : ∀ᵐ ω ∂P, Y 0 ω = x) (p : ClosedPaths P Y A) :
     InteriorPaths P Y A := by
-  have hd : 0 ≤ (n : ℝ) - 1 := sub_nonneg.mpr (by exact_mod_cast (show 1 ≤ n by omega))
-  have pos (j : Fin n) : ∀ᵐ ω ∂P, ∀ t, 0 ≤ t → 0 < Y t ω j := by
-    refine radial_nonexit (ℱ := ℱ) (Y := fun t ω => Y t ω j) hd (hx j)
-      (init.mono fun ω h => congrFun h j)
-      (p.paths.mono fun ω h => ⟨h.1 j, fun t ht => h.2.2 t ht j⟩) ?_
-    intro δ hδ
-    exact problem.radial j _ fun s hs =>
-      ((show ContDiffAt ℝ 2 (fun t => δ + t) s by fun_prop).log (add_pos hδ hs).ne').neg
-  refine ⟨p.radial, p.angle, ?_⟩
-  filter_upwards [p.paths, ae_all_iff.mpr pos] with ω h hpos
-  exact ⟨h.1, h.2.1, fun t ht j => ⟨hpos j t ht, (h.2.2 t ht j).2⟩⟩
+  refine p.interior_of_barrier (ℱ := ℱ) hn hx init ?_
+  intro j δ hδ
+  exact problem.radial j _ fun s hs =>
+    ((show ContDiffAt ℝ 2 (fun t => δ + t) s by fun_prop).log (add_pos hδ hs).ne').neg
 
-theorem AngularProblem.weighted (problem : AngularProblem B P ℱ Y A)
+/-- Only two families of expectation equations are needed.
+They can come from either a joint martingale problem or chartwise matrix tests. -/
+structure AngularEquations (B : Angular n) (P : Measure Ω)
+    (Y : ℝ → Ω → Coord n) (A : ℝ → Ω → State n) : Prop where
+  powers : ∀ (j : Fin n) (k : ℕ) (t : ℝ), 0 < t →
+    HasDerivAt (radialMoment P Y j (k + 1))
+      (∫ ω, radialGenerator (n - 1 : ℝ) (fun y => (1 - y) ^ (k + 1)) (Y t ω j) ∂P) t
+  modes : ∀ (v : Coord n) (s : ℝ), 0 ≤ s →
+    HasDerivWithinAt (fun r => ∫ ω, mode v (Y r ω) (A r ω) ∂P)
+      (∫ ω, angularGenerator B (mode v) (Y s ω) (A s ω) ∂P) (Ici 0) s
+
+theorem AngularProblem.equations (problem : AngularProblem B P ℱ Y A)
+    (hp : InteriorPaths P Y A) : AngularEquations B P Y A := by
+  constructor
+  · intro j k t ht
+    have H := problem.radial j (fun s => (1 - s) ^ (k + 1)) (by intros; fun_prop)
+    exact (H.dynkin (hp.power_test _ j k) t ht.le).hasDerivAt (Ici_mem_nhds ht)
+  · intro v
+    exact (problem _ (mode_smooth v)).dynkin (hp.eigen_test v _ _ (angular_mode B v))
+
+theorem AngularEquations.weighted (problem : AngularEquations B P Y A)
     (p : InteriorPaths P Y A) (hx : ∀ j, 0 < x j)
     (init : ∀ᵐ ω ∂P, Y 0 ω = x ∧ A 0 ω = a) (u : State n) (t : ℝ) (ht : 0 < t) :
     (∫ ω, (terminalWeight u t (Y t ω) : ℂ) *
@@ -43,7 +56,7 @@ theorem AngularProblem.weighted (problem : AngularProblem B P ℱ Y A)
   have eig := angular_mode B v
   have H := eigen_expectation init
     (fun s hs => p.paths.mono fun ω h j => (h.2.2 s hs j).1)
-    v _ _ eig ((problem _ (mode_smooth v)).dynkin (p.eigen_test v _ _ eig)) t ht
+    v _ _ eig (problem.modes v) t ht
   have E : -(rate v + quadratic B v) * t =
       (-((n : ℝ) - 1) * (∑ j, |u j|) - crossTerm u / 2 / t) + -quadratic B u / t := by
     rw [neg_add, add_mul, ← scaling u ht]
@@ -60,23 +73,28 @@ theorem AngularProblem.weighted (problem : AngularProblem B P ℱ Y A)
       rw [mode_scaled u a x hx ht]
       ring
 
+theorem AngularProblem.weighted (problem : AngularProblem B P ℱ Y A)
+    (p : InteriorPaths P Y A) (hx : ∀ j, 0 < x j)
+    (init : ∀ᵐ ω ∂P, Y 0 ω = x ∧ A 0 ω = a) (u : State n) (t : ℝ) (ht : 0 < t) :
+    (∫ ω, (terminalWeight u t (Y t ω) : ℂ) *
+      cexp (↑(inner ℝ (t⁻¹ • A t ω) u) * I) ∂P) =
+      (weightedRhs x u t : ℂ) * cexp (↑(inner ℝ (t⁻¹ • a) u) * I) *
+        ↑(Real.exp (-quadratic B u / t)) :=
+  (problem.equations p).weighted p hx init u t ht
+
 /-- Any fixed angular second-order correction contributes an exponent of
 order 1/t. No sign assumption on the correction is used. -/
-theorem angular_limit (hn : 2 ≤ n) (hx : ∀ j, 0 < x j)
+theorem angular_limit_of_equations (hn : 2 ≤ n) (hx : ∀ j, 0 < x j)
     (P : ProbabilityMeasure Ω) (p : ClosedPaths P Y A)
     (init : ∀ᵐ ω ∂(P : Measure Ω), Y 0 ω = x ∧ A 0 ω = a)
-    (problem : AngularProblem B P ℱ Y A) :
+    (hp : InteriorPaths P Y A) (problem : AngularEquations B P Y A) :
     Tendsto (fun t => P.map (fun ω => t⁻¹ • A t ω)) atTop (𝓝 (limitLaw n)) := by
-  have hp := problem.interior hn hx (init.mono fun _ h => h.1) p
   have box : ∀ t, 0 < t → ∀ᵐ ω ∂(P : Measure Ω), ∀ j, Y t ω j ∈ Icc (0 : ℝ) 1 :=
     fun t ht => p.paths.mono fun ω h => h.2.2 t ht.le
   have hd : 0 < (n : ℝ) - 1 := sub_pos.mpr (by exact_mod_cast (show 1 < n from hn))
   have avoid : AvoidsBoundary P Y := by
     refine avoidsBoundary_of_moments p.radial box hd fun j =>
-      moments_of_generator p.radial box j ?_
-    intro k t ht
-    have H := problem.radial j (fun s => (1 - s) ^ (k + 1)) (by intros; fun_prop)
-    exact ((H.dynkin (hp.power_test _ j k) t ht.le).hasDerivAt (Ici_mem_nhds ht))
+      moments_of_generator p.radial box j (problem.powers j)
   refine tendsto_limitLaw_of_weighted_tendsto hn P (fun t ω => t⁻¹ • A t ω) Y
     (fun t => (p.angle t).const_smul (t⁻¹ : ℝ)) p.radial box avoid fun u => ?_
   have h₁ := Complex.continuous_ofReal.continuousAt.tendsto.comp (weightedRhs_tendsto hx u)
@@ -94,6 +112,14 @@ theorem angular_limit (hn : 2 ≤ n) (hx : ∀ j, 0 < x j)
   apply H.congr'
   filter_upwards [eventually_gt_atTop (0 : ℝ)] with t ht
   exact (problem.weighted hp hx init u t ht).symm
+
+theorem angular_limit (hn : 2 ≤ n) (hx : ∀ j, 0 < x j)
+    (P : ProbabilityMeasure Ω) (p : ClosedPaths P Y A)
+    (init : ∀ᵐ ω ∂(P : Measure Ω), Y 0 ω = x ∧ A 0 ω = a)
+    (problem : AngularProblem B P ℱ Y A) :
+    Tendsto (fun t => P.map (fun ω => t⁻¹ • A t ω)) atTop (𝓝 (limitLaw n)) := by
+  have hp := problem.interior hn hx (init.mono fun _ h => h.1) p
+  exact angular_limit_of_equations hn hx P p init hp (problem.equations hp)
 
 /-- §5 at the generator level, including the round case μ = 1. -/
 theorem winding_limit (μ : ℝ) (hn : 2 ≤ n) (hx : ∀ j, 0 < x j)
