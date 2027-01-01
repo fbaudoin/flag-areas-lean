@@ -859,3 +859,8 @@ import FlagAreas
 #print axioms FlagAreas.Projective.restrict_column
 #print axioms FlagAreas.Projective.extension
 #print axioms FlagAreas.Projective.column
+#print axioms FlagAreas.Projective.matrix_near
+#print axioms FlagAreas.Projective.full_support
+#print axioms FlagAreas.Projective.large
+#print axioms FlagAreas.Projective.dependent_weights
+#print axioms FlagAreas.Projective.dependent

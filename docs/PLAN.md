@@ -1290,6 +1290,10 @@ The converse direction must preserve tests on every past event in the supplied f
 
 `Projective.restrict_column` computes the generator on a single affine column from the second jets. Only mixed derivatives survive. `Projective.inverse_gram` inverts the Hermitian matrix of the squared speed verified by `Projective.form`, on indices excluding the pivot. To pass to the process, `Projective.extension` extends compactly supported single-column tests to invariant ambient matrix tests, since pulling the test back to all columns does not preserve compact support. `Projective.column` then applies the invariant martingale problem. It keeps the pivot coordinate equal to one.
 
+## Dependence in the first remark after §3.2
+
+For a fixed row, each column has positive probability of carrying more than one half of the total mass at positive time. Two distinct columns cannot do this together. The proof uses the support of Jacobi laws and the horizontal mixture, restarting after half the elapsed time to admit initial distributions on the chart boundary. The squared mass is a measurable function of its own affine column on the full-measure chart, so the contradiction to independence passes to those columns.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

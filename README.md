@@ -574,6 +574,8 @@ left and symmetric sums for the Itô and Stratonovich equations.
 
 `Projective.column` proves the projective Brownian martingale problem for every column of an affine flag solution. `Projective.form` and `inverse_gram` identify the coefficient tensor of the mixed derivatives as the inverse Fubini–Study metric.
 
+`Projective.dependent` proves that every pair of distinct projective columns is dependent at every strictly positive time for any global initial flag law. `Projective.full_support` gives full support of each row of squared moduli on the closed simplex.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |
