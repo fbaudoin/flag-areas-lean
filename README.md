@@ -440,6 +440,13 @@ half the weak Laplace operator. Both matrix projections solve this problem.
 [Normal/Global.lean](FlagAreas/Normal/Global.lean) gives existence and
 uniqueness in path law from every deterministic flag for $n\ge 2$.
 
+[Normal/Transition.lean](FlagAreas/Normal/Transition.lean) gives the Markov
+property at deterministic times. Given the past up to $s$, the law at
+$t\ge s$ is obtained by acting on the current flag with an independent
+unitary motion run for $t-s$ from the identity.
+[Normal/Law.lean](FlagAreas/Normal/Law.lean) proves uniqueness in path law
+for **arbitrary initial distributions** when $n\ge 1$.
+
 [Normal/Chart.lean](FlagAreas/Normal/Chart.lean) derives non-exit and
 the explicit affine martingale problem for every such diffusion started
 in the chart. The theorem `Normal.area_limit` gives a continuous adapted

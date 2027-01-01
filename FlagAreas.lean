@@ -81,3 +81,4 @@ public import FlagAreas.Stratonovich.Matrix
 public import FlagAreas.Normal.Unique
 public import FlagAreas.Normal.Gradient
 public import FlagAreas.Normal.Global
+public import FlagAreas.Normal.Law

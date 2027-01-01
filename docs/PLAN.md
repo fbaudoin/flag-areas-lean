@@ -1080,6 +1080,16 @@ of the operator and the problem. A unitary change of frame puts any
 fixed initial flag into a chart. [Global](../FlagAreas/Normal/Global.lean)
 uses this reduction to prove uniqueness from arbitrary fixed flags.
 
+[Pair](../FlagAreas/Normal/Pair.lean) proves joint continuity of the action
+and of expectations over a past event. [Forward](../FlagAreas/Normal/Forward.lean)
+identifies the two partial derivatives for a flag at one time acted on by
+independent unitary motion at another. [Backward](../FlagAreas/Normal/Backward.lean)
+runs the second time backwards, making the expectation constant.
+[Transition](../FlagAreas/Normal/Transition.lean) separates measures by
+characteristic functions of the projector entries and obtains the transition
+law on every past event. [Law](../FlagAreas/Normal/Law.lean) iterates this
+identity on cylinders for any two solutions with the same initial law.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

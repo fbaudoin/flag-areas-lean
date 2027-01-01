@@ -689,3 +689,7 @@ import FlagAreas
 #print axioms FlagAreas.Normal.lap_translate
 #print axioms FlagAreas.Normal.exists_diffusion
 #print axioms FlagAreas.Normal.fixed_law
+#print axioms FlagAreas.Normal.joint
+#print axioms FlagAreas.Normal.backward
+#print axioms FlagAreas.Normal.Diffusion.transition
+#print axioms FlagAreas.Normal.Diffusion.law
