@@ -562,6 +562,8 @@ left and symmetric sums for the Itô and Stratonovich equations.
 
 `Strong.solution_map` recovers the frame at every time from the initial frame and stopped driving path via measurable functions. The equality holds simultaneously for all nonnegative times on one event of probability one.
 
+`Strong.full` and `Strong.horizontal` give strong existence and pathwise uniqueness in positive dimension on a prescribed filtered probability space. Supply Brownian drivers with the indicated rates and any initial frame measurable at time zero. The resulting solution recovers those same drivers by the two-point sums.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

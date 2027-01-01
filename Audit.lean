@@ -822,3 +822,12 @@ import FlagAreas
 #print axioms FlagAreas.Strong.factor
 #print axioms FlagAreas.Strong.scalar_map
 #print axioms FlagAreas.Strong.solution_map
+#print axioms FlagAreas.Strong.continuous
+#print axioms FlagAreas.Strong.equation
+#print axioms FlagAreas.Strong.recovery
+#print axioms FlagAreas.Strong.realize
+#print axioms FlagAreas.Strong.matching
+#print axioms FlagAreas.Strong.on_space
+#print axioms FlagAreas.Strong.strong
+#print axioms FlagAreas.Strong.full
+#print axioms FlagAreas.Strong.horizontal
