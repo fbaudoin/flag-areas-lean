@@ -364,6 +364,11 @@ identifies that covariance with the inverse of the positive Berger metric.
 twice the real generator satisfies the weak Laplace–Beltrami identity
 and that this identity determines its values throughout the sphere.
 
+[Metric.iff](FlagAreas/Metric/Converse.lean) equates the real weak
+Laplacian martingale problem and the complex ambient Berger problem.
+For nonzero speed, [Metric.Problem.law](FlagAreas/Metric/Converse.lean)
+gives path-law uniqueness from the initial distribution.
+
 **Exponential clock.** [The clock](FlagAreas/Clock/Adapted.lean)
 is the inverse of the integral of the squared geometric Brownian radius.
 It is a stopping time in the radial filtration. For drift $a>0$ the

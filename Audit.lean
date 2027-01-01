@@ -919,3 +919,9 @@ import FlagAreas
 #print axioms FlagAreas.Metric.gradient_eval
 #print axioms FlagAreas.Metric.weak
 #print axioms FlagAreas.Metric.unique
+#print axioms FlagAreas.Metric.problem
+#print axioms FlagAreas.Metric.weak_problem
+#print axioms FlagAreas.Metric.component
+#print axioms FlagAreas.Metric.Problem.diffusion
+#print axioms FlagAreas.Metric.iff
+#print axioms FlagAreas.Metric.Problem.law

@@ -1389,6 +1389,15 @@ verify positivity, gradient duality and the inverse tensor identity.
 `Metric.unique` uses smooth bump tests and Haar support to prove uniqueness
 on the sphere among continuous ambient representatives.
 
+## Real weak martingale problem
+
+`Metric.Problem` uses real ambient tests and any continuous representative
+satisfying the weak identity. `Metric.problem` projects complex tests to
+real ones. Conversely `Metric.Problem.diffusion` constructs compatible
+martingale versions of both components using compact bounds, then combines
+them and stops at deterministic levels. The equivalence and uniqueness
+hold for nonzero speed and positive complex dimension.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
