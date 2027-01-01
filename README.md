@@ -16,8 +16,9 @@ $$
 
 ## What Lean proves so far
 
-**Stochastic area.** [Area/Main.lean](FlagAreas/Area/Main.lean) proves
-`horizontal_area` and `flag_area_limit`. Assume a continuous adapted
+**Stochastic area.** Start with [Area/Partitions.lean](FlagAreas/Area/Partitions.lean).
+The main theorems are `horizontal_partition_limit` and `unitary_partition_limit`.
+Assume a continuous adapted
 unitary frame solves the horizontal matrix martingale problem and starts
 at a fixed frame with no zeros in row $r$. Project it to a full flag.
 At each fixed $T\ge0$, the left-endpoint sums in §4.1 converge in
@@ -25,15 +26,18 @@ probability, coordinate by coordinate, to the continuous changes in
 argument of the entries in row $r$. Thus an area process exists and
 every version defined by these sums satisfies the joint Cauchy limit.
 The sums depend only on the flags.
-[`horizontal_partition_area`](FlagAreas/Area/Main.lean) works along
-any deterministic sequence of partitions of $[0,T]$ whose mesh tends
-to zero. They need not be nested. Uniform partitions alone suffice for
-the uniqueness and limit theorem.
+Both the horizontal and full unitary statements work along any
+deterministic sequence of partitions of $[0,T]$ whose mesh tends
+to zero. They need not be nested. [Overlay.lean](FlagAreas/Area/Overlay.lean)
+constructs a common refinement by clipping the points of each partition
+to the intervals of the other.
 
 **Itô and Stratonovich sums.** `horizontal_endpoint_area` allows any
 fixed real weight $a$ on the right endpoint and $1-a$ on the left.
 In particular, `ito_iff_symmetric` proves that left sums and trapezoidal
 sums define exactly the same area processes under these hypotheses.
+[Symmetry.lean](FlagAreas/Area/Symmetry.lean) proves the corresponding
+identity for the full unitary projection by cancelling vertical rotations.
 
 [Area/Sums.lean](FlagAreas/Area/Sums.lean) rewrites a single step using
 the inner product of successive unit columns. After a smooth cutoff, the

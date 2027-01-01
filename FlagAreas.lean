@@ -12,3 +12,4 @@ public import FlagAreas.MatrixLimit
 public import FlagAreas.Area.Main
 public import FlagAreas.Area.Unitary
 public import FlagAreas.Area.Existence
+public import FlagAreas.Area.Partitions

@@ -172,3 +172,9 @@ import FlagAreas
 #print axioms FlagAreas.Area.chart_stable
 #print axioms FlagAreas.Area.area_exists
 #print axioms FlagAreas.Area.unitary_area_exists_limit
+#print axioms FlagAreas.Area.close_partitions
+#print axioms FlagAreas.Area.matrix_close
+#print axioms FlagAreas.Area.unitary_endpoint_iff
+#print axioms FlagAreas.Area.unitary_all_sums
+#print axioms FlagAreas.Area.unitary_partition_limit
+#print axioms FlagAreas.Area.horizontal_partition_limit

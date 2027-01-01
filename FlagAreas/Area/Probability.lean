@@ -83,26 +83,37 @@ theorem Stable.exists_limit (h : Stable P X) (hm : ∀ N, Measurable (X N)) :
     (Y := X ∘ a) (Z := fun _ => A) (tendstoInMeasure_iff_measureReal_norm.mp hl)
 
 
+theorem Close.of_agree {A : Ω → ℝ} {D E : ℕ → ℕ → Ω → ℝ}
+    (hx : ∀ i, Measurable (X i)) (hy : ∀ i, Measurable (Y i))
+    (hd : ∀ k i, Measurable (D k i)) (he : ∀ k i, Measurable (E k i))
+    (h : ∀ k, Close P (D k) (E k))
+    (h₁ : ∀ᵐ ω ∂P, ∀ᶠ k in atTop, ∀ᶠ i in atTop, D k i ω = A ω - X i ω)
+    (h₂ : ∀ᵐ ω ∂P, ∀ᶠ k in atTop, ∀ᶠ i in atTop, E k i ω = A ω - Y i ω) :
+    Close P X Y := by
+  have H : TendstoInMeasure P (fun N ω => X N ω - Y N ω) atTop (fun _ => 0) := by
+    refine tendsto_of_agree (Z := fun k N ω => D k N ω - E k N ω) ?_ ?_ ?_
+    · exact fun k N => measurableSet_eq_fun ((hd k _).sub (he k _))
+        (measurable_const.sub ((hx _).sub (hy _)))
+    · intro k
+      rw [tendstoInMeasure_iff_measureReal_norm]
+      simpa only [sub_zero] using (show ∀ ε : ℝ, 0 < ε → _ from h k)
+    · filter_upwards [h₁,h₂] with ω hx' hy'
+      filter_upwards [hx',hy'] with k hk hl
+      filter_upwards [hk,hl] with N h₁' h₂'
+      rw [h₁',h₂']
+      abel
+  intro ε hε
+  simpa only [sub_zero] using tendstoInMeasure_iff_measureReal_norm.mp H ε hε
+
 theorem Stable.of_agree {A : Ω → ℝ} {D : ℕ → ℕ → Ω → ℝ}
     (hm : ∀ i, Measurable (X i)) (hd : ∀ k i, Measurable (D k i))
     (h : ∀ k, Stable P (D k))
     (he : ∀ᵐ ω ∂P, ∀ᶠ k in atTop, ∀ᶠ i in atTop, D k i ω = A ω - X i ω) :
     Stable P X := by
   intro a b ha hb
-  have H : TendstoInMeasure P (fun N ω => X (a N) ω - X (b N) ω) atTop (fun _ => 0) := by
-    refine tendsto_of_agree (Z := fun k N ω => D k (a N) ω - D k (b N) ω) ?_ ?_ ?_
-    · exact fun k N => measurableSet_eq_fun ((hd k _).sub (hd k _))
-        (measurable_const.sub ((hm _).sub (hm _)))
-    · intro k
-      rw [tendstoInMeasure_iff_measureReal_norm]
-      simpa only [sub_zero, Function.comp_apply] using (show ∀ ε : ℝ, 0 < ε → _ from
-        h k a b ha hb)
-    · filter_upwards [he] with ω hω
-      filter_upwards [hω] with k hk
-      filter_upwards [ha.eventually hk, hb.eventually hk] with N h₁ h₂
-      rw [h₁,h₂]
-      abel
-  intro ε hε
-  simpa only [sub_zero, Function.comp_apply] using tendstoInMeasure_iff_measureReal_norm.mp H ε hε
+  exact Close.of_agree (A := A) (fun i => hm (a i)) (fun i => hm (b i))
+    (fun k i => hd k (a i)) (fun k i => hd k (b i)) (fun k => h k a b ha hb)
+    (he.mono fun _ hω => hω.mono fun _ hk => ha.eventually hk)
+    (he.mono fun _ hω => hω.mono fun _ hk => hb.eventually hk)
 
 end FlagAreas.Area

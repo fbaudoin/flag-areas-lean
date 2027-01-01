@@ -234,7 +234,10 @@ these steps for a manifold.
     uniform sums of any smooth two-point test vanishing on the diagonal
     are Cauchy in probability under a matrix martingale problem.
     [Existence.lean](../FlagAreas/Area/Existence.lean) removes the cutoff
-    and constructs a version measurable at each fixed time. Continuity
+    and constructs a version measurable at each fixed time.
+    [Partitions.lean](../FlagAreas/Area/Partitions.lean) extends this
+    identification to all vanishing deterministic meshes and all
+    fixed choices of endpoint weights, including symmetric sums. Continuity
     of this version for the full unitary case is a separate question.
 
 **Exit test.** Apply step 3 to the constructed process with only the

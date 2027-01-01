@@ -1,10 +1,10 @@
 module
 
 public import FlagAreas.Area.Matrix
-public import FlagAreas.Area.Refine
+public import FlagAreas.Area.Overlay
 
 /-! Any smooth two-point increment zero on the diagonal has Cauchy
-uniform sums under the global matrix martingale problem. -/
+sums under the global matrix martingale problem. -/
 
 open Filter Topology MeasureTheory Set Matrix FlagAreas.Geometry
 open scoped NNReal Matrix.Norms.Operator
@@ -74,5 +74,13 @@ theorem matrix_stable [IsProbabilityMeasure P] {f : Mat n × Mat n → ℝ} (hf 
   have hc : CompactSpace (Frame n) := inferInstance
   exact @stable_of_difference (Frame n) Ω T _ hc _ P _ ℱ U _ _
     (mismatch_controlled hf hz p problem) hz (mismatch_zero hz) ht
+
+theorem matrix_close [IsProbabilityMeasure P] {f : Mat n × Mat n → ℝ} (hf : ContDiff ℝ 2 f)
+    (hz : ∀ V : Frame n, f (V,V) = 0)
+    (p : ContinuousFrame P ℱ U) (problem : MatrixProblem D P ℱ U) {T : ℝ} (ht : 0 ≤ T)
+    (A B : Mesh T) : Close P (meshSum (view f) U A) (meshSum (view f) U B) := by
+  have hc : CompactSpace (Frame n) := inferInstance
+  exact @close_partitions (Frame n) Ω T _ hc _ P _ ℱ U _ _
+    (mismatch_controlled hf hz p problem) hz (mismatch_zero hz) ht A B
 
 end FlagAreas.Area
