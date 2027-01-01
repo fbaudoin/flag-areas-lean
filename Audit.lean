@@ -218,3 +218,12 @@ import FlagAreas
 #print axioms FlagAreas.Construction.solution
 #print axioms FlagAreas.Construction.matrix_solution
 #print axioms FlagAreas.flag_area_existence
+#print axioms FlagAreas.Uniqueness.maximum
+#print axioms FlagAreas.Uniqueness.Evolution.compare
+#print axioms FlagAreas.Uniqueness.event_deriv
+#print axioms FlagAreas.Uniqueness.evolution
+#print axioms FlagAreas.Uniqueness.Agree.propagate
+#print axioms FlagAreas.Uniqueness.Agree.map
+#print axioms FlagAreas.Uniqueness.cylinder
+#print axioms FlagAreas.Uniqueness.law
+#print axioms FlagAreas.Uniqueness.deterministic_law

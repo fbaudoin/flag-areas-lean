@@ -94,8 +94,12 @@ The [matrix martingale problem](FlagAreas/MatrixProblem.lean) tests
 globally $C^2$ complex functions of matrix entries with generator
 $\frac12\sum_H \frac{d^2}{ds^2}\big|_{s=0} F(U\exp(sH))$.
 [Solution.lean](FlagAreas/Construction/Solution.lean) constructs such a
-process for any array of skew-Hermitian directions. Uniqueness in law
-for the affine problem and the intrinsic
+process for any array of skew-Hermitian directions.
+[Uniqueness.law](FlagAreas/Uniqueness/Cylinder.lean) proves that, for
+fixed directions and $n>0$, any two continuous adapted solutions with
+the same initial distribution have the same law of all matrix entries
+on the product σ-algebra over nonnegative times. Uniqueness in law for
+the affine problem and the intrinsic
 Laplace–Beltrami description from the quotient metric remain open.
 The full unitary construction gives fixed-time measurable area variables.
 Continuity of that version is still open. The horizontal area has a

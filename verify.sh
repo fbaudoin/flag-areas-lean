@@ -6,6 +6,7 @@ lake exe cache get \
   Mathlib.Algebra.Order.Floor.Semifield \
   Mathlib.MeasureTheory.Measure.Prokhorov \
   Mathlib.Algebra.Order.BigOperators.Expect \
+  Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic \
   Mathlib.Analysis.Calculus.FDeriv.Symmetric \
   Mathlib.Analysis.Normed.Algebra.MatrixExponential Mathlib.MeasureTheory.Function.ConvergenceInDistribution \
   Mathlib.Probability.Martingale.Basic Mathlib.Analysis.Calculus.ParametricIntegral \

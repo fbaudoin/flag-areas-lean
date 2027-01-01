@@ -340,6 +340,27 @@ displacement by $2n^2 C d$, then deduces the fourth-moment inequality.
 [Solution](../FlagAreas/Construction/Solution.lean) assembles the solution
 for any skew-Hermitian family and any deterministic frame.
 
+## Uniqueness of the matrix law
+
+**Complete for fixed skew directions.** [Event](../FlagAreas/Uniqueness/Event.lean)
+differentiates expectations restricted to an event at time $s$. For each
+smooth test $F$, [Translation](../FlagAreas/Uniqueness/Translation.lean)
+uses the family $F(U_{s+t}W)$ indexed by a unitary frame $W$. Right jumps
+of $U$ are left jumps of $W$. At a maximum over $W$, a finite average of
+the test differences is nonpositive. [Maximum](../FlagAreas/Uniqueness/Maximum.lean)
+uses this to compare two evolutions after subtracting a small linear time
+penalty. [Compare](../FlagAreas/Uniqueness/Compare.lean) propagates agreement
+of expected smooth tests from time $s$ to every later time.
+
+[Marginal](../FlagAreas/Uniqueness/Marginal.lean) passes to laws on matrix
+entries using characteristic functions of finite measures. Intersecting
+with an event at the new time preserves the comparison hypothesis.
+[Cylinder](../FlagAreas/Uniqueness/Cylinder.lean) inducts over observation
+times, then extends from finite intersections to the product σ-algebra.
+This permits distinct probability spaces, filtrations and random starting
+frames with equal initial laws. Uniqueness of the projected flag law
+across the two different bases requires a further comparison.
+
 ## Review standard
 
 Every milestone should build via `./verify.sh`, add its main declaration to
