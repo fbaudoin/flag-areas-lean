@@ -1203,6 +1203,12 @@ uses uniqueness of the matrix path law for the joint observation of
 initial and final weights and winding. [Flag](../FlagAreas/TwoPoint/Flag.lean)
 transfers the identity to any continuous area version of the given diffusion.
 
+[Append](../FlagAreas/TwoPoint/Append.lean) prefixes arbitrary partitions
+by uniform meshes to prove area additivity. [Restart](../FlagAreas/TwoPoint/Restart.lean)
+restarts the matrix equation and proves the corresponding identity for
+lifted arguments. [Increment](../FlagAreas/TwoPoint/Increment.lean) applies
+both conditional formulas after restarting the flag diffusion.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

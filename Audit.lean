@@ -770,3 +770,7 @@ import FlagAreas
 #print axioms FlagAreas.TwoPoint.data_law
 #print axioms FlagAreas.TwoPoint.matrix_formula
 #print axioms FlagAreas.TwoPoint.flag_formula
+#print axioms FlagAreas.Area.AllSums.restart
+#print axioms FlagAreas.TwoPoint.tail_problem
+#print axioms FlagAreas.TwoPoint.wind_tail
+#print axioms FlagAreas.TwoPoint.flag_increments

@@ -525,6 +525,10 @@ gives the conditional characteristic function of the area given both
 the initial and final weights. The ratio in §4.3 is jointly measurable
 and bounded by one throughout the interior.
 
+**Area increments.** [TwoPoint/Increment.lean](FlagAreas/TwoPoint/Increment.lean)
+conditions the increment over any fixed interval on its two radial
+endpoints or on the intervening weight path.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |
