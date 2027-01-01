@@ -27,3 +27,4 @@ public import FlagAreas.Endpoint.Probability
 public import FlagAreas.Endpoint.Law
 public import FlagAreas.Simplex.Raise
 public import FlagAreas.Simplex.Evolution
+public import FlagAreas.Simplex.Density

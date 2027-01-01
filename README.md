@@ -214,8 +214,7 @@ $$
 $$
 
 This holds almost surely for each fixed time and frequency. The horizontal
-case has $B=0$ and the full unitary case has $B=I$. Evaluating at a prescribed
-interior endpoint still requires a continuous density version.
+case has $B=0$ and the full unitary case has $B=I$. The density ratio has a continuous version on the relative interior.
 
 **Dirichlet reference laws.** [The simplex construction](FlagAreas/Simplex/Reference.lean)
 uses beta integrals and stick breaking to evaluate all nonnegative real
@@ -225,6 +224,12 @@ satisfy the stationary Jacobi moment equations.
 [Finite polynomial kernels](FlagAreas/Simplex/Kernel.lean) recover
 all simplex moments in the limit. The smoothed Jacobi densities satisfy
 a scalar recurrence in the degree of the kernel.
+
+**Positive transition densities.** [The density theorem](FlagAreas/Simplex/Density.lean)
+constructs a continuous strictly positive kernel on the closed simplex
+relative to the Dirichlet law at positive times. Its product with the
+Dirichlet weight gives the density relative to the common simplex measure.
+The construction uses finite polynomial kernels and a uniform error bound.
 
 ## Build and check
 

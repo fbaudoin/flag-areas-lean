@@ -311,6 +311,17 @@ $$
 
 See `Dirichlet.approx_deriv` for the reduction from the full hierarchy.
 
+**Checked density theorem.** The time derivatives of these polynomials
+satisfy the same equations. Comparison with a finite sum of exponentials
+bounds every derivative uniformly in degree at fixed positive time.
+Dividing by the quadratic rates and telescoping gives the error
+$C(t)/(d+1)$ on the closed simplex. A second comparison supplies a
+strictly positive lower bound in the limit. The limit has the correct
+moments and hence gives the density relative to the Dirichlet probability.
+Multiplying by the reference weight supplies the common-measure density.
+`Dirichlet.density_ratio` identifies the Radon–Nikodym derivative with
+the quotient of these continuous positive densities on the interior.
+
 **Further tasks.** Prove conditional
 Gaussianity given the radial path, justifying the independent driving noise.
 Establish the bounded density martingale and the drift shift
