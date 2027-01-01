@@ -27,21 +27,21 @@ omit [IsProbabilityMeasure P] in
 theorem trace_meas (p : ContinuousFrame P ℱ U) : Measurable (tracePath U) :=
   Measurable.of_eval fun t => read_meas p t.val_nonneg
 
-def slice (n : ℕ) (t : ℝ≥0) : Set (Set (Trace n)) :=
-  {A | ∃ E : Set (Entries n), MeasurableSet E ∧ (fun z : Trace n => z t) ⁻¹' E = A}
+def slice (E : Type*) [MeasurableSpace E] (t : ℝ≥0) : Set (Set (ℝ≥0 → E)) :=
+  {A | ∃ B : Set E, MeasurableSet B ∧ (fun z : ℝ≥0 → E => z t) ⁻¹' B = A}
 
-theorem slice_pi (n : ℕ) (t : ℝ≥0) : IsPiSystem (slice n t) := by
+theorem slice_pi (E : Type*) [MeasurableSpace E] (t : ℝ≥0) : IsPiSystem (slice E t) := by
   rintro A ⟨E,hE,rfl⟩ B ⟨G,hG,rfl⟩ _
   exact ⟨E ∩ G,hE.inter hG,rfl⟩
 
-theorem generate (n : ℕ) :
-    (inferInstance : MeasurableSpace (Trace n)) =
-      MeasurableSpace.generateFrom (piiUnionInter (slice n) univ) := by
+theorem generate (E : Type*) [MeasurableSpace E] :
+    (inferInstance : MeasurableSpace (ℝ≥0 → E)) =
+      MeasurableSpace.generateFrom (piiUnionInter (slice E) univ) := by
   apply le_antisymm
   · rw [MeasurableSpace.pi_eq_generateFrom_projections]
     apply MeasurableSpace.generateFrom_mono
-    rintro A ⟨t,E,he,rfl⟩
-    exact subset_piiUnionInter (π := slice n) (mem_univ t) ⟨E,he,rfl⟩
+    rintro A ⟨t,B,he,rfl⟩
+    exact subset_piiUnionInter (π := slice E) (mem_univ t) ⟨B,he,rfl⟩
   · apply generateFrom_piiUnionInter_le
     intro t
     apply MeasurableSpace.generateFrom_le
@@ -51,7 +51,7 @@ theorem generate (n : ℕ) :
 variable {T : Finset ℝ≥0} {f : ℝ≥0 → Set (Trace n)}
 
 omit [IsProbabilityMeasure P] in
-theorem seen (p : ContinuousFrame P ℱ U) (hf : ∀ t ∈ T, f t ∈ slice n t) :
+theorem seen (p : ContinuousFrame P ℱ U) (hf : ∀ t ∈ T, f t ∈ slice (Entries n) t) :
     MeasurableSet[ℱ (T.sup id)] (tracePath U ⁻¹' ⋂ t ∈ T, f t) := by
   have hread (t : ℝ≥0) : Measurable[ℱ t] (readFrame U t) := by
     have h := read_adapted p (s := (t:ℝ)) t.val_nonneg
@@ -70,13 +70,13 @@ theorem cylinder [NeZero n] (hD : ∀ i j, Skew (D i j))
     (p : ContinuousFrame P ℱ U) (hp : MatrixProblem D P ℱ U)
     (q : ContinuousFrame Q ℱ' V) (hq : MatrixProblem D Q ℱ' V)
     (init : Agree P U univ Q V univ 0)
-    (hf : ∀ t ∈ T, f t ∈ slice n t) :
+    (hf : ∀ t ∈ T, f t ∈ slice (Entries n) t) :
     Agree P U (tracePath U ⁻¹' ⋂ t ∈ T, f t) Q V
       (tracePath V ⁻¹' ⋂ t ∈ T, f t) (T.sup id : ℝ≥0) := by
   induction T using Finset.induction_on_max with
   | empty => simpa using init
   | insert t T hlt ih =>
-    have hf' : ∀ u ∈ T, f u ∈ slice n u := fun u hu => hf u (Finset.mem_insert_of_mem hu)
+    have hf' : ∀ u ∈ T, f u ∈ slice (Entries n) u := fun u hu => hf u (Finset.mem_insert_of_mem hu)
     obtain ⟨E,he,eq⟩ := hf t (Finset.mem_insert_self _ _)
     have hle : T.sup id ≤ t := Finset.sup_le fun u hu => (hlt u hu).le
     have H := (ih hf').propagate hD p hp q hq (show 0 ≤ (↑(T.sup id) : ℝ) from (T.sup id).val_nonneg)
@@ -95,10 +95,10 @@ theorem law [NeZero n] (hD : ∀ i j, Skew (D i j))
     P.map (tracePath U) = Q.map (tracePath V) := by
   have hi : Agree P U univ Q V univ 0 :=
     agree_of_map (read_meas p le_rfl) (read_meas q le_rfl) (by simpa using init)
-  refine ext_of_generate_finite _ (generate n)
-    (isPiSystem_piiUnionInter _ (slice_pi n) _) ?_ ?_
+  refine ext_of_generate_finite _ (generate (Entries n))
+    (isPiSystem_piiUnionInter _ (slice_pi (Entries n)) _) ?_ ?_
   · intro E he
-    have hm : MeasurableSet E := (generate n).ge _ (MeasurableSpace.measurableSet_generateFrom he)
+    have hm : MeasurableSet E := (generate (Entries n)).ge _ (MeasurableSpace.measurableSet_generateFrom he)
     rw [Measure.map_apply (trace_meas p) hm, Measure.map_apply (trace_meas q) hm]
     obtain ⟨T,_,f,hf,rfl⟩ := he
     have H := (cylinder hD p hp q hq hi hf).map

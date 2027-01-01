@@ -98,7 +98,13 @@ process for any array of skew-Hermitian directions.
 [Uniqueness.law](FlagAreas/Uniqueness/Cylinder.lean) proves that, for
 fixed directions and $n>0$, any two continuous adapted solutions with
 the same initial distribution have the same law of all matrix entries
-on the product σ-algebra over nonnegative times. Uniqueness in law for
+on the product σ-algebra over nonnegative times.
+
+**Equality of the projected laws.** [Symmetry.projected_law](FlagAreas/Symmetry/FlagLaw.lean)
+allows either choice of directions for each solution. Equality of the initial
+flag distributions implies equality of the entire projected path laws.
+The proof uses the quotient σ-algebra on nested flags and allows initial
+frames outside the affine chart. Uniqueness for arbitrary solutions of
 the affine problem and the intrinsic
 Laplace–Beltrami description from the quotient metric remain open.
 The full unitary construction gives fixed-time measurable area variables.

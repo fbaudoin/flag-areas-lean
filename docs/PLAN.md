@@ -358,8 +358,26 @@ with an event at the new time preserves the comparison hypothesis.
 [Cylinder](../FlagAreas/Uniqueness/Cylinder.lean) inducts over observation
 times, then extends from finite intersections to the product σ-algebra.
 This permits distinct probability spaces, filtrations and random starting
-frames with equal initial laws. Uniqueness of the projected flag law
-across the two different bases requires a further comparison.
+frames with equal initial laws.
+
+## Equality of full and horizontal projected laws
+
+**Complete.** [Basis](../FlagAreas/Symmetry/Basis.lean) contracts the
+second derivatives against the conjugated trace basis.
+[Operator](../FlagAreas/Symmetry/Operator.lean) proves right equivariance of
+the full generator under every unitary matrix, and of the horizontal
+generator under the diagonal torus. [Haar](../FlagAreas/Symmetry/Haar.lean)
+identifies a vertical jump with a phase change. The jump leaves a Haar
+average unchanged. Thus [Evolution](../FlagAreas/Symmetry/Evolution.lean)
+obtains the same comparison equation for the two averaged problems.
+
+[FlagMeasure](../FlagAreas/Symmetry/FlagMeasure.lean) gives nested flags
+the quotient σ-algebra induced by the matrix entries. Averaging over a
+uniform independent phase makes the initial comparison depend only on
+the initial flag distribution. [FlagLaw](../FlagAreas/Symmetry/FlagLaw.lean)
+proves equality of the path laws, allowing arbitrary initial flag laws
+and no chart restriction. This comparison covers projections of matrix
+solutions. It leaves uniqueness for the standalone affine problem open.
 
 ## Review standard
 

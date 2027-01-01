@@ -20,3 +20,4 @@ public import FlagAreas.Construction.Compensation
 public import FlagAreas.Construction.Complex
 public import FlagAreas.Existence
 public import FlagAreas.Uniqueness.Cylinder
+public import FlagAreas.Symmetry.FlagLaw

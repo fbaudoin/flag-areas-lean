@@ -227,3 +227,11 @@ import FlagAreas
 #print axioms FlagAreas.Uniqueness.cylinder
 #print axioms FlagAreas.Uniqueness.law
 #print axioms FlagAreas.Uniqueness.deterministic_law
+#print axioms FlagAreas.Symmetry.rotate_sum
+#print axioms FlagAreas.Symmetry.full_translate
+#print axioms FlagAreas.Symmetry.horizontal_translate
+#print axioms FlagAreas.Symmetry.phase_average
+#print axioms FlagAreas.Symmetry.smear_evolution
+#print axioms FlagAreas.Symmetry.OrbitAgree.propagate
+#print axioms FlagAreas.Symmetry.orbital_meas
+#print axioms FlagAreas.Symmetry.projected_law

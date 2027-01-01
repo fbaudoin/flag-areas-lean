@@ -7,6 +7,7 @@ lake exe cache get \
   Mathlib.MeasureTheory.Measure.Prokhorov \
   Mathlib.Algebra.Order.BigOperators.Expect \
   Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic \
+  Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.MeasureTheory.Group.Integral \
   Mathlib.Analysis.Calculus.FDeriv.Symmetric \
   Mathlib.Analysis.Normed.Algebra.MatrixExponential Mathlib.MeasureTheory.Function.ConvergenceInDistribution \
   Mathlib.Probability.Martingale.Basic Mathlib.Analysis.Calculus.ParametricIntegral \

@@ -83,13 +83,14 @@ theorem jump_assoc (hD : ∀ i j, Skew (D i j)) (k : ℕ) (W V : Frame n) (d : C
   change (V : Mat n) * ((jump hD k 1 d : Mat n) * W) = _
   simp [jump, flow, mul_assoc]
 
-theorem evolution [NeZero n] (hD : ∀ i j, Skew (D i j))
-    (p : ContinuousFrame P ℱ U) (problem : MatrixProblem D P ℱ U)
-    (hs : 0 ≤ s) (hA : MeasurableSet[ℱ s.toNNReal] A)
-    (hF : ContDiff ℝ 2 F) (L : ℂ →L[ℝ] ℝ) :
-    Evolution (leftJump hD) (shifted P U A s F L) := by
-  refine ⟨shifted_cont p hs hF L, fun t ht W => ⟨_,shifted_deriv p problem hs hA ht hF L W,?_⟩⟩
-  intro ε hε
+theorem shifted_error [NeZero n] (hD : ∀ i j, Skew (D i j))
+    (p : ContinuousFrame P ℱ U) (hs : 0 ≤ s) (ht : 0 < t)
+    (hF : ContDiff ℝ 2 F) (L : ℂ →L[ℝ] ℝ) (W : Frame n)
+    {ε : ℝ} (hε : 0 < ε) {k : ℕ}
+    (hk : Accurate (jump hD k) (fun V => L (translate F W V))
+      (fun V => L (matrixOperator D (translate F W) V)) (mesh k) ε) :
+    |(𝔼 i, shifted P U A s F L t (leftJump hD k W i)) - shifted P U A s F L t W -
+      mesh k * ∫ x in A, L (matrixOperator D (translate F W) (U (t+s) x)) ∂P| ≤ ε * mesh k := by
   have H := translate_smooth hF W
   have hr := add_nonneg ht.le hs
   have hi (V : Frame n) : Integrable
@@ -98,10 +99,19 @@ theorem evolution [NeZero n] (hD : ∀ i j, Skew (D i j))
   have hg : Integrable (fun x => L (matrixOperator D (translate F W) (U (t+s) x))) P := by
     simp_rw [matrixOperator_eq D H]
     exact L.integrable_comp (obs_int p (extendedOperator_continuous D H) hr)
-  filter_upwards [jump_consistent hD H L ε hε] with k hk
   apply averaged (fun i => hi (leftJump hD k W i)) (hi W) hg hε
   intro x
   simp only [jump_assoc]
   exact hk (U (t+s) x)
+
+theorem evolution [NeZero n] (hD : ∀ i j, Skew (D i j))
+    (p : ContinuousFrame P ℱ U) (problem : MatrixProblem D P ℱ U)
+    (hs : 0 ≤ s) (hA : MeasurableSet[ℱ s.toNNReal] A)
+    (hF : ContDiff ℝ 2 F) (L : ℂ →L[ℝ] ℝ) :
+    Evolution (leftJump hD) (shifted P U A s F L) := by
+  refine ⟨shifted_cont p hs hF L, fun t ht W => ⟨_,shifted_deriv p problem hs hA ht hF L W,?_⟩⟩
+  intro ε hε
+  filter_upwards [jump_consistent hD (translate_smooth hF W) L ε hε] with k hk
+  exact shifted_error hD p hs ht hF L W hε hk
 
 end FlagAreas.Uniqueness
