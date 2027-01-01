@@ -5,3 +5,4 @@ public import FlagAreas.Geometry.Flags
 public import FlagAreas.Geometry.Metric
 public import FlagAreas.EdgeProblem
 public import FlagAreas.FrameProblem
+public import FlagAreas.SquaresProblem

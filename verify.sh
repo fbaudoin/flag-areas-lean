@@ -11,6 +11,8 @@ lake exe cache get \
   Mathlib.Analysis.SpecialFunctions.Pow.Continuity \
   Mathlib.MeasureTheory.Measure.LevyConvergence \
   Mathlib.Analysis.InnerProductSpace.PiL2 \
+  Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv Mathlib.Analysis.Matrix.Normed \
+  Mathlib.Analysis.SpecialFunctions.Exponential Mathlib.Analysis.Calculus.Deriv.Prod \
   Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring Mathlib.Tactic.Linarith \
   Mathlib.Algebra.BigOperators.Field \
   Mathlib.MeasureTheory.Integral.Bochner.Basic Mathlib.Analysis.Complex.Basic

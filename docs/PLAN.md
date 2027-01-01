@@ -177,7 +177,18 @@ these steps for a manifold.
    from the two sets of polar martingale tests. The full unitary basis
    adds the identity to the angular second-order coefficients, as expected
    at Berger parameter $\sqrt{2}$.
-5. Define areas with the manuscript's sign (`def-theta`). Prove the
+5. **Lifted sum of squares complete.**
+   [Curves.lean](../FlagAreas/Geometry/Curves.lean) proves that $U\exp(tH)$
+   stays unitary and computes two derivatives of the masses and local phases.
+   [Chain.lean](../FlagAreas/Geometry/Chain.lean) derives the second-order
+   chain rule with both mixed derivatives for arbitrary $C^2$ tests.
+   [Squares.lean](../FlagAreas/Geometry/Squares.lean) identifies the resulting
+   operator with the polar data. Radial tests remain valid on the boundary.
+   [MatrixProblem.lean](../FlagAreas/MatrixProblem.lean) proves non-exit
+   from the global matrix martingale problem alone.
+   [SquaresProblem.lean](../FlagAreas/SquaresProblem.lean) identifies both
+   generators and proves the limit under lifted sum-of-squares tests.
+6. Define areas with the manuscript's sign (`def-theta`). Prove the
    horizontal lift and joint generator (`skew product unitary`,
    `horizontal Laplace`). Identify the noises with those in step 3.
 

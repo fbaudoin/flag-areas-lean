@@ -31,13 +31,18 @@ proves the differential expectation equations, weighted identity and
 large-time boundary estimate. The construction of the flag process
 and the proof that it satisfies these hypotheses remain open.
 
-**From unitary frames.** [`horizontal_limit` and `unitary_winding_limit`](FlagAreas/FrameProblem.lean)
-start from continuous unitary frames with polar martingale tests. Their
-coefficients are computed from the horizontal and full trace bases,
-respectively. Lean proves chart non-exit and reduces both limits to the
-joint generator calculation. The tests assume the polar Itô rule.
-Constructing the motion and identifying the angle with the stochastic
-area or winding are separate steps.
+**From unitary frames.** [`MatrixProblem.nonexit`](FlagAreas/MatrixProblem.lean)
+proves that a continuous frame satisfying the horizontal or full matrix
+martingale problem stays in the chart almost surely from an interior start.
+This uses global smooth tests and requires no lifted angles.
+
+[`horizontal_squares` and `unitary_squares`](FlagAreas/SquaresProblem.lean)
+compute the joint generators by twice differentiating along $U\exp(tH)$
+with local angle increments $\mathrm{Im}\log(z(t)/z(0))$.
+[`squares_limit`](FlagAreas/SquaresProblem.lean) deduces the Cauchy limit
+for the lifted sum-of-squares martingale problem. It requires a continuous
+angle process with the specified lifted tests. Establishing these tests
+for the actual lift and constructing the Brownian frame remain open.
 
 **Pairwise drivers.** [`area_limit_of_edges`](FlagAreas/EdgeProblem.lean)
 starts from the Itô martingale problem for the two real noises on each
