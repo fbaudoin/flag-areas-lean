@@ -462,6 +462,10 @@ event known by that time. The time need not be bounded.
 balance and equality in law of a stationary pair of observations with
 the swapped pair.
 
+[Normal/Reversal.lean](FlagAreas/Normal/Reversal.lean) extends this
+symmetry to the whole stationary path on every fixed interval $[0,T]$.
+Both paths use constant continuation after $T$.
+
 [Normal/Chart.lean](FlagAreas/Normal/Chart.lean) derives non-exit and
 the explicit affine martingale problem for every such diffusion started
 in the chart. The theorem `Normal.area_limit` gives a continuous adapted

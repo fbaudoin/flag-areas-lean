@@ -85,3 +85,4 @@ public import FlagAreas.Normal.Law
 public import FlagAreas.Normal.Stationary
 public import FlagAreas.Normal.Strong
 public import FlagAreas.Normal.Balance
+public import FlagAreas.Normal.Reversal

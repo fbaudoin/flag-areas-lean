@@ -1112,6 +1112,13 @@ of motion from the identity. [Balance](../FlagAreas/Normal/Balance.lean)
 combines it with volume invariance to obtain detailed balance on arbitrary
 Borel rectangles and symmetry in law of stationary pairs.
 
+[Future](../FlagAreas/Normal/Future.lean) represents the conditional
+probability of a future observation event by a measurable function of
+the current flag. Detailed balance gives the backwards transition identity
+for these events. [Reversal](../FlagAreas/Normal/Reversal.lean) compares
+the forward and reversed observations by induction over finite time sets,
+then extends the equality to the path σ-algebra.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

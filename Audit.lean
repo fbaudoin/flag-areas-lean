@@ -708,3 +708,7 @@ import FlagAreas
 #print axioms FlagAreas.Normal.inverse_law
 #print axioms FlagAreas.Normal.detailed_balance
 #print axioms FlagAreas.Normal.Diffusion.reversible
+#print axioms FlagAreas.Normal.terminal_event
+#print axioms FlagAreas.Normal.Future.reverse
+#print axioms FlagAreas.Normal.cylinder_reverse
+#print axioms FlagAreas.Normal.Diffusion.time_reversal
