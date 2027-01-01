@@ -99,3 +99,40 @@ example (U : Frame n) (r k j : Fin n) (h : InChart U r) (hk : k ≠ r) :
   simp [Complex.mul_conj, Complex.normSq_eq_norm_sq]
   left
   rw [← Complex.ofReal_pow, Complex.ofReal_re]
+
+namespace TwoDimensionalExample
+
+/-! A two-dimensional check of the public interface.
+Use the second row as pivot and rotate by a 3-4-5 triangle. -/
+open FlagAreas FlagAreas.Area FlagAreas.Geometry Filter Topology MeasureTheory Matrix
+open scoped NNReal Matrix.Norms.Operator
+
+noncomputable section
+
+def rotation : Mat 2 := !![(3:ℂ)/5, -(4:ℂ)/5; (4:ℂ)/5, (3:ℂ)/5]
+
+def start : Frame 2 := by
+  refine ⟨rotation, Matrix.mem_unitaryGroup_iff.mpr ?_⟩
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [rotation, Matrix.mul_apply, Matrix.one_apply, Fin.sum_univ_two,
+      Matrix.conjTranspose_apply, Complex.star_def, map_ofNat]
+
+theorem rotation_in_chart : InChart start 1 := by
+  intro j
+  fin_cases j <;> norm_num [start, rotation]
+
+theorem initial_weights : weights start 1 0 = 16/25 ∧ weights start 1 1 = 9/25 := by
+  norm_num [weights, start, rotation, norm_div, Complex.norm_ofNat]
+
+theorem check_projection {Ω : Type*} [m : MeasurableSpace Ω] {ℱ : Filtration ℝ≥0 m}
+    {U : ℝ → Ω → Frame 2} (P : ProbabilityMeasure Ω) (p : ContinuousFrame P ℱ U)
+    (h : ∀ᵐ ω ∂(P : Measure Ω), U 0 ω = start) (q : MatrixProblem direction P ℱ U) :
+    FlagDiffusion P ℱ 1 (projection U) ∧
+    ∃ A : ℝ → Ω → State 2, (∀ t, Measurable (A t)) ∧
+      AllSums P 1 (flagCoordinates (projection U) 1) A ∧
+      Tendsto (fun t => P.map (fun ω => t⁻¹ • A t ω)) atTop (𝓝 (limitLaw 2)) :=
+  projected_flag_theorem (by decide) rotation_in_chart P p h (Or.inl q)
+
+end
+end TwoDimensionalExample
