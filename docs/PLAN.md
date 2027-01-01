@@ -681,8 +681,18 @@ $A_t/\log t\to 1/(2a)$.
 [Adapted](../FlagAreas/Clock/Adapted.lean) proves that $A_t$ is a stopping
 time and $A_t=\int_0^t R_{A_u}^{-2}\,du$.
 
-**Further extensions.** Identify the polar reference law with normalized
-sphere volume and prove the Euclidean time change.
+**Windings under the independent time change.**
+[Transfer](../FlagAreas/Clock/Transfer.lean) proves weak convergence at
+an independent random time by testing against bounded continuous functions
+and applying dominated convergence. [Wind](../FlagAreas/Euclidean/Wind.lean)
+proves that the winding of $Z_t=R_{A_t}X_{A_t}$ is precisely the winding
+of $X$ at $A_t$, by lifting the logarithm.
+[Limits](../FlagAreas/Euclidean/Limits.lean) applies the transfer theorem
+and Slutsky's theorem. [Skew](../FlagAreas/Euclidean/Skew.lean) constructs
+all ingredients for each prescribed start and gives both joint limits.
+
+**Further extensions.** Prove the Gaussian increment law for the constructed
+skew product and identify the polar reference law with normalized sphere volume.
 
 ## Construction of a frame law
 

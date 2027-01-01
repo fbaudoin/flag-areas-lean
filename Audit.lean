@@ -515,3 +515,11 @@ import FlagAreas
 #print axioms FlagAreas.Clock.Driver.clock_limit
 #print axioms FlagAreas.Clock.Driver.stopping
 #print axioms FlagAreas.Clock.Driver.identity
+#print axioms FlagAreas.Clock.random_times
+#print axioms FlagAreas.Clock.scale
+#print axioms FlagAreas.Clock.standard_scale
+#print axioms FlagAreas.Euclidean.winding
+#print axioms FlagAreas.Euclidean.clock_eq
+#print axioms FlagAreas.Euclidean.wind_limits
+#print axioms FlagAreas.Euclidean.Round.skew
+#print axioms FlagAreas.Euclidean.skew_exists
