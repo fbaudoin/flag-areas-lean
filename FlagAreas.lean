@@ -101,3 +101,4 @@ public import FlagAreas.Bundle.Vertical
 public import FlagAreas.Bundle.Split
 public import FlagAreas.Bundle.Rotate
 public import FlagAreas.Algebra.Matrix
+public import FlagAreas.Strong.Unique

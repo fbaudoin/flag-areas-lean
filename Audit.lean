@@ -812,3 +812,8 @@ import FlagAreas
 #print axioms FlagAreas.Algebra.matrix_limit
 #print axioms FlagAreas.Algebra.ito_limit
 #print axioms FlagAreas.Algebra.symmetric_limit
+#print axioms FlagAreas.Strong.isometry
+#print axioms FlagAreas.Strong.contract
+#print axioms FlagAreas.Strong.vanish
+#print axioms FlagAreas.Strong.probe_unique
+#print axioms FlagAreas.Strong.pathwise

@@ -1254,6 +1254,12 @@ covariations, using skew symmetry for conjugated entries.
 [Matrix](../FlagAreas/Algebra/Matrix.lean) sums the entry errors to pass
 from real-linear probes to operator norm convergence of matrix integrals.
 
+## Pathwise uniqueness for §3.1
+
+`Strong.isometry` computes the second moment of a predictable scalar sum on an arbitrary deterministic mesh. Each step uses independence from the past and the one-dimensional Gaussian moments, also valid at variance zero. `Strong.contract` applies this result to the stochastic terms and weighted Cauchy–Schwarz to the drift. On each finite horizon an exponential time weight makes the update contract by a factor of one half in a uniform bound on the second moments of all unit linear probes. Truncation by the squared limit passes this bound through convergence in probability.
+
+`Strong.pathwise` iterates the estimate for the difference of two continuous adapted solutions. Applying the resulting zero bound to the real and imaginary entry probes, then using continuity from dyadic times, gives equality for all times on one event of probability one. The hypotheses are `ContinuousFrame`, `Brownian`, `Ito` and equality almost surely at time zero. Neither solution needs a martingale problem or a prescribed construction.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
