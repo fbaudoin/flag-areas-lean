@@ -581,6 +581,10 @@ The Berger transition law is a measurable Markov kernel on the regular sphere.
 `Doob.path_markov` handles the entire observed position history of the lifted path.
 `Doob.semigroup` includes zero time.
 
+`Doob.convolution` proves the Chapman–Kolmogorov identity pointwise at all
+regular endpoints for unequal positive times. `Doob.backward` propagates a
+fixed terminal heat density on every event in the observed past.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

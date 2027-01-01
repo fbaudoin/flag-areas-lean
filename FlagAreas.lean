@@ -112,3 +112,4 @@ public import FlagAreas.Projective.Inverse
 public import FlagAreas.Projective.Column
 public import FlagAreas.Projective.Support
 public import FlagAreas.Doob.Markov
+public import FlagAreas.Doob.Composition

@@ -1305,6 +1305,15 @@ over the law on a past event gives the same evolution and initial moments as
 the original process. `Doob.path_markov` then transfers the identity to the
 continuous path model used for the pinned loop.
 
+## Pointwise composition on the sphere
+
+The torus displacement adds under changes of reference vector, including
+crossings of the cut in the principal argument. `Doob.symmetric` reverses
+the winding lattice. `Doob.convolution` integrates the onward density under
+the lifted law and uses the radial Fourier composition theorem. This gives
+the identity even for coincident endpoints, where an equality of measures
+alone would leave the density unspecified.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

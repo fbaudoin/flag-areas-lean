@@ -871,3 +871,7 @@ import FlagAreas
 #print axioms FlagAreas.Doob.propagate
 #print axioms FlagAreas.Doob.path_markov
 #print axioms FlagAreas.Doob.semigroup
+#print axioms FlagAreas.Doob.cocycle
+#print axioms FlagAreas.Doob.symmetric
+#print axioms FlagAreas.Doob.convolution
+#print axioms FlagAreas.Doob.backward
