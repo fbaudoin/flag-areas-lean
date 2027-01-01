@@ -279,6 +279,19 @@ squares. [Model](../FlagAreas/Gaussian/Model.lean) and
 [Evolution](../FlagAreas/Gaussian/Evolution.lean) give the same moment
 equations for the Fourier and exponential damping factors on past events.
 
+**Conditional distribution proved.**
+[History](../FlagAreas/Gaussian/History.lean) propagates the equations
+through ordered finite observation times, using the simplex approximation
+theorem to insert a Borel restriction at each observation. A monotone
+class argument then covers the generated σ-algebra.
+[Remove](../FlagAreas/Gaussian/Remove.lean) cancels the positive endpoint
+weight inside conditional expectations. [Fourier](../FlagAreas/Gaussian/Fourier.lean)
+integrates the covariance matrix entry by entry. [Law](../FlagAreas/Gaussian/Law.lean)
+uses a countable dense set of frequencies and continuity to identify the
+regular conditional law, simultaneously for all frequencies at a fixed time.
+[`gaussian_flag_area`](../FlagAreas/GaussianArea.lean) combines this
+result with the joint generator, endpoint transform and Cauchy limit.
+
 ## 5. Recover the exact conditional law (§§2.2, 4.2–4.3)
 
 **Checked for monomials.** Write $M_k$ for the expectation of the mode
@@ -357,9 +370,8 @@ finite-time and asymptotic results. At every positive time and frequency,
 endpoint. Lean proves continuity and strict positivity on the entire
 relative interior and equality to conditional expectation almost surely.
 The shifted and unshifted Jacobi laws and both reference weights enter
-the formula. The proof uses the moment hierarchy instead of the paper's
-conditional Gaussian and Girsanov proofs. These pathwise results and the
-specific Koornwinder expansion remain open.
+the formula. The endpoint proof uses the moment hierarchy. The Girsanov argument and
+the specific Koornwinder expansion remain open.
 
 ## 6. Transfer to windings (§5)
 

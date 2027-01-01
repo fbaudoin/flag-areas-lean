@@ -382,3 +382,11 @@ import FlagAreas
 #print axioms FlagAreas.Gaussian.phase_tests
 #print axioms FlagAreas.Gaussian.discount_tests
 #print axioms FlagAreas.Gaussian.Match.propagate
+#print axioms FlagAreas.Gaussian.Match.past
+#print axioms FlagAreas.Gaussian.remove_weight
+#print axioms FlagAreas.Gaussian.horizontal_covariance
+#print axioms FlagAreas.Gaussian.matrix_formula
+#print axioms FlagAreas.Gaussian.centered_of_charFun
+#print axioms FlagAreas.Gaussian.kernel_fourier
+#print axioms FlagAreas.Gaussian.Formula.conditional
+#print axioms FlagAreas.gaussian_flag_area

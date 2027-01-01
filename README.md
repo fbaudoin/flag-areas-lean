@@ -16,7 +16,7 @@ $$
 
 ## What Lean proves so far
 
-**Main theorem.** [`conditional_flag_area`](FlagAreas/ConditionalArea.lean) starts
+**Main theorem.** [`gaussian_flag_area`](FlagAreas/GaussianArea.lean) starts
 from $n\ge2$ and a nested flag whose pivot weights are all positive.
 Lean constructs the probability law, filtration, flag diffusion and
 adapted area process with almost surely continuous trajectories.
@@ -26,10 +26,15 @@ adapted area process with almost surely continuous trajectories.
 2. The area sums in §4.1 converge in probability at each fixed time to a
    measurable random vector, for every deterministic sequence of partitions
    with vanishing mesh and every fixed choice of endpoint weights.
-3. At every positive time and frequency the conditional characteristic
+3. The flag coordinates and areas solve the joint martingale problem
+   of §4.2. At each fixed time $T$, conditional on the radial observations
+   through $T$, the area vector has a centered Gaussian law almost surely.
+   Its covariance has off-diagonal entries $T$ and diagonal entries
+   $\int_0^T (1-Y_j(s))/Y_j(s)\,ds$. This includes singular covariances.
+4. At every positive time and frequency the conditional characteristic
    function of the area given the radial endpoint has the continuous,
    strictly positive version in §4.3.
-4. The joint law of this vector divided by time converges to the product
+5. The joint law of this vector divided by time converges to the product
    of independent centered Cauchy laws of scale $n-1$.
 
 **Affine generator.** [AffineNoise.lean](FlagAreas/Geometry/AffineNoise.lean)
@@ -147,6 +152,9 @@ proves that the angular Fourier factor and the exponential of minus half
 the integrated angular variance give the same triangular evolution on
 tilted monomials. [Evolution](FlagAreas/Gaussian/Evolution.lean) propagates
 agreement of these moments on any event known at the starting time.
+[History](FlagAreas/Gaussian/History.lean) extends the identities to the
+entire radial history. [Law](FlagAreas/Gaussian/Law.lean) identifies
+mathlib’s regular conditional distribution, its mean and covariance form.
 
 **Passing between charts.** [`chart_dynkin`](FlagAreas/Patching/Glue.lean)
 proves the differential expectation identity for a bounded test that
