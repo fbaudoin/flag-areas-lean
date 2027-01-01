@@ -227,6 +227,12 @@ these steps for a manifold.
    the horizontal lift from flag Brownian motion and identify the noises
    with those in step 3.
 
+10. **Full unitary comparison complete given area existence.**
+    [Unitary.lean](../FlagAreas/Area/Unitary.lean) proves that the
+    projected area has the same joint scaled limit as the windings.
+    Establish convergence in probability of the affine sums for full
+    unitary solutions without assuming an area process.
+
 **Exit test.** Apply step 3 to the constructed process with only the
 paper's starting hypotheses. This is the first full area theorem.
 

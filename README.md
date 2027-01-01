@@ -43,6 +43,16 @@ diagonal. [Area/Vanishing.lean](FlagAreas/Area/Vanishing.lean) controls
 the second moment of the stopped cumulative error. Almost sure non-exit
 allows removal of the cutoff.
 
+**Area from a full unitary frame.** [Area/Unitary.lean](FlagAreas/Area/Unitary.lean)
+proves `unitary_flag_area_limit` for any process given by the uniform
+left sums of the projected flag. This assumes a solution of the full
+unitary martingale problem and existence of those probability limits.
+[Vertical.lean](FlagAreas/Area/Vertical.lean) isolates the diagonal
+phase rotations. Their contribution to the stopped second moment of
+the rescaled error is bounded asymptotically by $2/t$ per coordinate.
+The difference between area and winding divided by time vanishes in
+probability, so Slutsky's theorem transfers the joint weak limit.
+
 **Frame windings.** [MatrixLimit.lean](FlagAreas/MatrixLimit.lean) proves
 `horizontal_matrix_limit` and `unitary_matrix_limit`. Let $U$ be a
 continuous adapted unitary frame starting at a deterministic frame with

@@ -85,16 +85,22 @@ theorem drift_continuous {f : Mat n × Mat n → ℝ} (hf : ContDiff ℝ 2 f)
     continuous_finsetSum _ fun j _ => (h (D i j)).comp hc) _
 
 
-theorem matrix_flat {f : Mat n × Mat n → ℝ} (hf : ContDiff ℝ 2 f)
+theorem matrix_controlled {f : Mat n × Mat n → ℝ} (hf : ContDiff ℝ 2 f)
     (hz : ∀ V : Frame n, f (V,V) = 0)
-    (hd : ∀ (V : Frame n) (c : Coeff), matrixDrift D f (V,c) V = 0)
     (p : ContinuousFrame P ℱ U) (problem : MatrixProblem D P ℱ U) :
-    Flat P ℱ U (view f) (matrixDrift D f) := by
-  refine ⟨frame_observed p, p.paths, ?_, drift_continuous hf D, hz, hd, ?_⟩
+    Controlled P ℱ U (view f) (matrixDrift D f) := by
+  refine ⟨frame_observed p, p.paths, ?_, drift_continuous hf D, hz, ?_⟩
   · exact hf.continuous.comp ((continuous_subtypeVal.comp continuous_fst).prodMk
       (continuous_subtypeVal.comp continuous_snd))
   · intro a
     exact problem (fun M => weighted f (param a,M))
       ((weighted_smooth hf).comp (contDiff_const.prodMk contDiff_id))
+
+theorem matrix_flat {f : Mat n × Mat n → ℝ} (hf : ContDiff ℝ 2 f)
+    (hz : ∀ V : Frame n, f (V,V) = 0)
+    (hd : ∀ (V : Frame n) (c : Coeff), matrixDrift D f (V,c) V = 0)
+    (p : ContinuousFrame P ℱ U) (problem : MatrixProblem D P ℱ U) :
+    Flat P ℱ U (view f) (matrixDrift D f) :=
+  ⟨matrix_controlled hf hz p problem, hd⟩
 
 end FlagAreas.Area

@@ -161,3 +161,8 @@ import FlagAreas
 #print axioms FlagAreas.Area.ito_iff_symmetric
 #print axioms FlagAreas.Area.horizontal_partition_area
 #print axioms FlagAreas.Area.Mesh.angle_eventually
+#print axioms FlagAreas.Area.Controlled.tail
+#print axioms FlagAreas.Area.operator_split
+#print axioms FlagAreas.Area.full_drift
+#print axioms FlagAreas.Area.unitary_small
+#print axioms FlagAreas.Area.unitary_flag_area_limit
