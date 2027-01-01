@@ -254,3 +254,13 @@ import FlagAreas
 #print axioms FlagAreas.Endpoint.system_of_matrix
 #print axioms FlagAreas.Endpoint.compare
 #print axioms FlagAreas.Endpoint.initial
+#print axioms FlagAreas.Endpoint.Cone.continuous_coord
+#print axioms FlagAreas.Endpoint.good_of_measurable
+#print axioms FlagAreas.Endpoint.Functional.ext_event
+#print axioms FlagAreas.Endpoint.Functional.positive_event
+#print axioms FlagAreas.Endpoint.weighted_functional
+#print axioms FlagAreas.Endpoint.System.positive
+#print axioms FlagAreas.Endpoint.Jacobi.mass
+#print axioms FlagAreas.Endpoint.normalized
+#print axioms FlagAreas.Endpoint.probability_of_moments
+#print axioms FlagAreas.Endpoint.tilted_probability

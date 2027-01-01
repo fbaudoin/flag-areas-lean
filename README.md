@@ -196,6 +196,11 @@ They determine these expectations uniquely for the matrix and angular
 problems. Changing the constant angular coefficients from $B$ to $C$
 multiplies each expectation by $\exp(t u^T(B-C)u)$ at fixed initial data.
 
+[The normalized endpoint transform](FlagAreas/Endpoint/Probability.lean)
+defines a probability absolutely continuous with respect to the radial
+endpoint law. Its positivity follows from the moment equations and positive
+Bernstein approximation on the simplex.
+
 ## Build and check
 
 Install [elan](https://github.com/leanprover/elan). Lean and mathlib are pinned to v4.37.1.

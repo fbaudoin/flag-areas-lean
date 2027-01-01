@@ -23,3 +23,4 @@ public import FlagAreas.Uniqueness.Cylinder
 public import FlagAreas.Symmetry.FlagLaw
 public import FlagAreas.FlagArea
 public import FlagAreas.Endpoint.Comparison
+public import FlagAreas.Endpoint.Probability
