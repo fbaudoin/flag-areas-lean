@@ -198,3 +198,9 @@ import FlagAreas
 #print axioms FlagAreas.Construction.limit_exists
 #print axioms FlagAreas.Construction.Limit.fourth
 #print axioms FlagAreas.Construction.Limit.initial
+#print axioms FlagAreas.Construction.Walk.drift
+#print axioms FlagAreas.Construction.Limit.expansion
+#print axioms FlagAreas.Construction.Limit.deriv
+#print axioms FlagAreas.Construction.Limit.version
+#print axioms FlagAreas.Construction.Limit.integrated
+#print axioms FlagAreas.Construction.Limit.zero

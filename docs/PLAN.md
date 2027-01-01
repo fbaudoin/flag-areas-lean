@@ -300,10 +300,19 @@ all continuous tests. If $q$ dominates squared distance and the one-step
 bounds hold with arbitrarily small error per unit time, the limiting law
 satisfies the continuity criterion and starts at the specified point.
 
-Next prove the generator identity against past observations by differentiating
-the expected increments from the right. Transfer this identity to the
-continuous version. Verify consistency and the one-step bounds for the
-matrix exponential walks.
+**Generator identity proved for continuous past tests.**
+[Drift](../FlagAreas/Construction/Drift.lean) uses uniform continuity of
+the generator and the second moment bound to control freezing the drift at
+the left endpoint. [Derivative](../FlagAreas/Construction/Derivative.lean)
+passes the estimate to the limit. The resulting error over duration $h$
+is at most $2\varepsilon h + K_\varepsilon h^2$. The right derivative
+therefore equals the expected generator against the same past test.
+[Compensation](../FlagAreas/Construction/Compensation.lean) uses the
+continuous version, the fundamental theorem of calculus and Fubini to
+prove the zero-mean identity for compensated increments.
+
+Next extend the test class to past events and verify consistency and
+the one-step bounds for the matrix exponential walks.
 
 ## Review standard
 
