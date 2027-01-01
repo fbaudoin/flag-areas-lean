@@ -31,6 +31,14 @@ proves the differential expectation equations, weighted identity and
 large-time boundary estimate. The construction of the flag process
 and the proof that it satisfies these hypotheses remain open.
 
+**From unitary frames.** [`horizontal_limit` and `unitary_winding_limit`](FlagAreas/FrameProblem.lean)
+start from continuous unitary frames with polar martingale tests. Their
+coefficients are computed from the horizontal and full trace bases,
+respectively. Lean proves chart non-exit and reduces both limits to the
+joint generator calculation. The tests assume the polar Itô rule.
+Constructing the motion and identifying the angle with the stochastic
+area or winding are separate steps.
+
 **Pairwise drivers.** [`area_limit_of_edges`](FlagAreas/EdgeProblem.lean)
 starts from the Itô martingale problem for the two real noises on each
 unordered pair and assumes unit radial mass. Lean computes the covariance

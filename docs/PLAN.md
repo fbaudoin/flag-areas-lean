@@ -163,7 +163,21 @@ these steps for a manifold.
    [EdgeProblem.lean](../FlagAreas/EdgeProblem.lean) first uses the radial
    restriction on the closed simplex. Non-exit justifies the subsequent
    use of angular coefficients on the interior.
-4. Define areas with the manuscript's sign (`def-theta`). Prove the
+4. **From matrix directions to the joint generator.**
+   [Brackets.lean](../FlagAreas/Geometry/Brackets.lean) contracts the
+   trace basis against arbitrary complex-linear functionals. Removing the
+   diagonal directions gives the horizontal correction $-(n-1)U$.
+   [FrameData.lean](../FlagAreas/Geometry/FrameData.lean) computes the
+   complex row drift and both brackets directly from the matrices.
+   [Polar.lean](../FlagAreas/Geometry/Polar.lean) expresses the Itô rule for
+   $|z_j|^2$ and a local angle in terms of these data.
+   [PolarProblem.lean](../FlagAreas/PolarProblem.lean) proves non-exit
+   before evaluating angular derivatives.
+   [FrameProblem.lean](../FlagAreas/FrameProblem.lean) deduces the limits
+   from the two sets of polar martingale tests. The full unitary basis
+   adds the identity to the angular second-order coefficients, as expected
+   at Berger parameter $\sqrt{2}$.
+5. Define areas with the manuscript's sign (`def-theta`). Prove the
    horizontal lift and joint generator (`skew product unitary`,
    `horizontal Laplace`). Identify the noises with those in step 3.
 

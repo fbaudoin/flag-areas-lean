@@ -61,3 +61,13 @@ example : (edgeData ![(1 : ℝ) / 2, 1 / 2]).rr 0 1 = -1 ∧
     (edgeData ![(1 : ℝ) / 2, 1 / 2]).aa 0 1 = 1 := by
   rw [edgeData_eq (by intro i; refine Fin.cases ?_ (fun j => ?_) i <;> simp) (by norm_num [Fin.sum_univ_two])]
   norm_num [jointData]
+
+-- The real and imaginary off-diagonal directions cancel in the
+-- unconjugated square. Transposing one factor changes the answer.
+example : (∑ a, ∑ b, direction a b (0 : Fin 2) 1 * direction a b 0 1) = 0 := by
+  rw [basis_cov]
+  simp
+
+example : (∑ a, ∑ b, direction a b (0 : Fin 2) 1 * direction a b 1 0) = -2 := by
+  rw [basis_cov]
+  simp
