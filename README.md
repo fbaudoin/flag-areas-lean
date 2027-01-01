@@ -432,6 +432,20 @@ full matrix generator. This is a weak characterization using quotient
 volume. A comparison with a separate smooth manifold construction and
 its Riemannian volume is outside this result.
 
+**Global flag diffusion.** [Normal/Topology.lean](FlagAreas/Normal/Topology.lean)
+realizes the compact quotient by ordered line projectors. Its Borel
+σ-algebra is the quotient σ-algebra. [Normal/Problem.lean](FlagAreas/Normal/Problem.lean)
+defines continuous adapted flag diffusion by the martingale tests for
+half the weak Laplace operator. Both matrix projections solve this problem.
+[Normal/Global.lean](FlagAreas/Normal/Global.lean) gives existence and
+uniqueness in path law from every deterministic flag for $n\ge 2$.
+
+[Normal/Chart.lean](FlagAreas/Normal/Chart.lean) derives non-exit and
+the explicit affine martingale problem for every such diffusion started
+in the chart. The theorem `Normal.area_limit` gives a continuous adapted
+area, all partition limits and the joint Cauchy limit with no assumption
+of a matrix lift or of chart non-exit.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

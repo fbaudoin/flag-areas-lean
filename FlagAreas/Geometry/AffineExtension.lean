@@ -62,13 +62,14 @@ theorem ratios_smooth {M : Mat n} (h : pivotProduct r M ≠ 0) :
   simp only [ratios, div_eq_mul_inv]
   exact (he _ _).mul ((he _ _).inv ((pivotProduct_ne r M).mp h _))
 
-theorem affine_extension {f : AffineSpace n → ℂ} (hf : ContDiff ℝ 2 f)
+theorem affine_extension_zero {f : AffineSpace n → ℂ} (hf : ContDiff ℝ 2 f)
     (hs : HasCompactSupport f) :
-    ∃ F : Mat n → ℂ, ContDiff ℝ 2 F ∧ ∀ V : Frame n, InChart V r → F V = f (ratios r V) := by
+    ∃ F : Mat n → ℂ, ContDiff ℝ 2 F ∧ (∀ V : Frame n, InChart V r → F V = f (ratios r V)) ∧
+      ∀ V : Frame n, ¬ InChart V r → F V = 0 := by
   obtain ⟨δ,hd,hδ⟩ := support_separated r hs
   let b := Area.cutoff δ hd
   let F (M : Mat n) := Complex.ofReal (1 - b (pivotProduct r M)) * f (ratios r M)
-  refine ⟨F, contDiff_iff_contDiffAt.mpr ?_, ?_⟩
+  refine ⟨F, contDiff_iff_contDiffAt.mpr ?_, ?_, ?_⟩
   · intro M
     by_cases h : pivotProduct r M = 0
     · apply (contDiffAt_const (c := (0 : ℂ))).congr_of_eventuallyEq
@@ -88,7 +89,17 @@ theorem affine_extension {f : AffineSpace n → ℂ} (hf : ContDiff ℝ 2 f)
       rw [b.support_eq, Metric.mem_ball, dist_zero_right] at hb
       exact (hδ V hv h).not_gt hb
     simp [F,hb]
+  · intro V hv
+    have H : pivotProduct r V = 0 := by
+      by_contra hn
+      exact hv ((pivotProduct_ne r V).mp hn)
+    simp [F,H,b.eventuallyEq_one.self_of_nhds]
 
+theorem affine_extension {f : AffineSpace n → ℂ} (hf : ContDiff ℝ 2 f)
+    (hs : HasCompactSupport f) :
+    ∃ F : Mat n → ℂ, ContDiff ℝ 2 F ∧ ∀ V : Frame n, InChart V r → F V = f (ratios r V) := by
+  obtain ⟨F,hF,he,_⟩ := affine_extension_zero r hf hs
+  exact ⟨F,hF,he⟩
 
 theorem operator_on_chart {F G : Mat n → ℂ} (h : ∀ V : Frame n, InChart V r → F V = G V)
     {D : Directions n} (hd : ∀ i j, Skew (D i j)) {V : Frame n} (hv : InChart V r) :

@@ -679,3 +679,13 @@ import FlagAreas
 #print axioms FlagAreas.Normal.gradient_derivative
 #print axioms FlagAreas.Normal.gradient_unique
 #print axioms FlagAreas.Normal.energy_metric
+#print axioms FlagAreas.Normal.quotient_map
+#print axioms FlagAreas.Normal.projectors_embedding
+#print axioms FlagAreas.Normal.project
+#print axioms FlagAreas.Normal.from_affine
+#print axioms FlagAreas.Normal.Diffusion.nonexit
+#print axioms FlagAreas.Normal.Diffusion.affine
+#print axioms FlagAreas.Normal.area_limit
+#print axioms FlagAreas.Normal.lap_translate
+#print axioms FlagAreas.Normal.exists_diffusion
+#print axioms FlagAreas.Normal.fixed_law

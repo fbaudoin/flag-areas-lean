@@ -1064,6 +1064,22 @@ distinct flags. [Unique](../FlagAreas/Normal/Unique.lean) applies a smooth
 bump in that distance and positivity of Haar measure on open sets to
 prove pointwise uniqueness among functions continuous on the quotient.
 
+[Topology](../FlagAreas/Normal/Topology.lean) embeds nested flags in
+a finite product of complex matrix spaces. [Borel](../FlagAreas/Normal/Borel.lean)
+identifies its Borel structure with the quotient measurable space.
+[Problem](../FlagAreas/Normal/Problem.lean) formulates a global problem
+on that compact space and projects both matrix solutions. The scalar
+barrier tests descend, proving non-exit whenever the initial pivot
+weights are positive. [Chart](../FlagAreas/Normal/Chart.lean) uses a
+zero extension across the chart boundary to recover the affine problem.
+This transfers the partition and long-time area results to any global
+solution started in the chart.
+
+[Action](../FlagAreas/Normal/Action.lean) proves unitary equivariance
+of the operator and the problem. A unitary change of frame puts any
+fixed initial flag into a chart. [Global](../FlagAreas/Normal/Global.lean)
+uses this reduction to prove uniqueness from arbitrary fixed flags.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
