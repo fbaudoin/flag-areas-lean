@@ -27,3 +27,7 @@ import FlagAreas
 #print axioms FlagAreas.mode_expectation
 #print axioms FlagAreas.weighted_identity
 #print axioms FlagAreas.area_limit_of_equations
+#print axioms FlagAreas.LocalTest.mean
+#print axioms FlagAreas.LocalTest.dynkin
+#print axioms FlagAreas.mode_norm_le
+#print axioms FlagAreas.area_limit_of_martingales

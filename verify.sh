@@ -2,6 +2,8 @@
 set -euo pipefail
 
 lake exe cache get \
+  Mathlib.Probability.Martingale.Basic Mathlib.Analysis.Calculus.ParametricIntegral \
+  Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus \
   Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.Analysis.SpecialFunctions.ExpDeriv \
   Mathlib.Probability.Distributions.Cauchy Mathlib.Analysis.Fourier.Inversion \
   Mathlib.Analysis.SpecialFunctions.ImproperIntegrals \

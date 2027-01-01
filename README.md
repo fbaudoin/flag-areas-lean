@@ -16,21 +16,19 @@ $$
 
 ## What Lean proves so far
 
-[`area_limit_of_equations`](FlagAreas/WeightedIdentity.lean) proves weak
-convergence of the law of $A(t)/t$ to the product Cauchy law. It assumes
-measurable time slices, a deterministic start $(x,0)$ and radial coordinates
-in $(0,1]$ almost surely at each time. The two process assumptions are
-differential forms of Dynkin's expectation identity.
+[`area_limit_of_martingales`](FlagAreas/MartingaleLimit.lean) gives weak
+convergence of the laws of $A(t)/t$ for continuous processes $(Y,A)$ with
+measurable time slices and a deterministic start $(x,0)$. Almost surely,
+all radial coordinates stay in $(0,1]$ for all nonnegative times.
+The process must satisfy two families of localized martingale tests.
 
 1. For the joint generator, test against
-   $F_v(y,a)=e^{i\langle v,a\rangle}\prod_j y_j^{|v_j|/2}$ at every fixed frequency,
-   including the right derivative in time at zero.
-2. For each radial coordinate, test against $(1-y)^k$ at positive times.
+   $F_v(y,a)=e^{i\langle v,a\rangle}\prod_j y_j^{|v_j|/2}$ at every fixed frequency.
+2. For each radial coordinate, test against the powers $(1-y)^k$.
 
-The eigenfunction calculation gives the weighted identity from the first
-assumption. The second yields the moment recurrence and controls probability
-near the simplex faces. Applying this result to flag Brownian motion still
-requires its construction and justification of both expectation equations.
+Lean derives the differential expectation equations, the weighted identity
+and the simplex boundary estimate. Applying the theorem to flag Brownian
+motion still requires its construction, non-exit and the martingale tests.
 
 | File | Result | Remaining input |
 | --- | --- | --- |
@@ -43,7 +41,9 @@ requires its construction and justification of both expectation equations.
 | [Boundary](FlagAreas/Boundary.lean) | Derives the error estimate and weak convergence from the weighted identity and boundary control. | Supply boundary control using radial moments. |
 | [Moments](FlagAreas/Moments.lean) | Derives boundary control from the radial generator equations and applies it to weak convergence. | Apply the weighted identity. |
 | [Eigenfunction](FlagAreas/Eigenfunction.lean) | Computes the joint generator on the Fourier modes. | Complete. |
-| [WeightedIdentity](FlagAreas/WeightedIdentity.lean) | Derives the integrated formula and area limit. | Establish both expectation equations for flag Brownian motion. |
+| [WeightedIdentity](FlagAreas/WeightedIdentity.lean) | Derives the integrated formula and area limit. | Applied to the martingale tests. |
+| [Localization](FlagAreas/Localization.lean) | Removes stopping times and proves the differential Dynkin identity. | Requires bounded tests with continuous drift paths. |
+| [MartingaleLimit](FlagAreas/MartingaleLimit.lean) | Verifies the bounds and deduces the area limit. | Establish the hypotheses for flag Brownian motion. |
 
 ## Build and check
 

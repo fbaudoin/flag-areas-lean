@@ -78,12 +78,24 @@ expansion for the limit theorem. Both implications are proved under differential
   expectation equation with an integrating factor and then takes $v=u/t$.
   The two sign tests in dimension two give rates four and two.
 
-**Remaining step.** Derive the expectation equations in
-`area_limit_of_equations` from the martingale problem. Stop away from the faces,
-test the real and imaginary parts and justify passage to the limit using
-boundedness of the mode and its generator on the simplex interior. Check the
-right derivative at time zero. The definition of `mode` uses real logarithms
-and its values on the boundary play no role in the current theorem.
+**Localization complete for the two test families.**
+[Localization.lean](../FlagAreas/Localization.lean) uses stopped martingales
+in mathlib with time index $\mathbb R_{\ge0}$. For a test observable $F$
+and drift $G$, assume that $F_t-\int_0^t G_s\,ds$ stopped at each member
+of a sequence of random times tending almost surely to infinity is a martingale.
+On $[0,T]$ the stopped processes are bounded by $C(1+T)$ when both functions
+are bounded by $C$. Dominated convergence gives the expectation identity.
+Continuity of drift paths permits differentiation under the integral,
+including a right derivative at zero. The proof only needs the stopped
+martingale property, so it does not require the times to be certified
+separately as stopping times.
+
+[MartingaleLimit.lean](../FlagAreas/MartingaleLimit.lean) verifies boundedness
+and continuity for radial powers and joint modes, using the eigenfunction
+calculation to control the singular terms together. The theorem
+`area_limit_of_martingales` assumes pathwise non-exit and these martingale tests.
+The next step is to obtain both families from one martingale problem for
+smooth functions on the interior.
 
 ## 4. Construct the process (§§2.1, 3 and 4.1–4.2)
 
