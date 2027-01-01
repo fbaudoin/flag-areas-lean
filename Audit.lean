@@ -166,3 +166,9 @@ import FlagAreas
 #print axioms FlagAreas.Area.full_drift
 #print axioms FlagAreas.Area.unitary_small
 #print axioms FlagAreas.Area.unitary_flag_area_limit
+#print axioms FlagAreas.Area.Stable.exists_limit
+#print axioms FlagAreas.Area.stable_of_difference
+#print axioms FlagAreas.Area.matrix_stable
+#print axioms FlagAreas.Area.chart_stable
+#print axioms FlagAreas.Area.area_exists
+#print axioms FlagAreas.Area.unitary_area_exists_limit

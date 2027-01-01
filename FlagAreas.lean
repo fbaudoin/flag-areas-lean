@@ -11,3 +11,4 @@ public import FlagAreas.Patching.Glue
 public import FlagAreas.MatrixLimit
 public import FlagAreas.Area.Main
 public import FlagAreas.Area.Unitary
+public import FlagAreas.Area.Existence

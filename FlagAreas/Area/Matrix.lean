@@ -38,7 +38,9 @@ def weighted (f : Mat n × Mat n → ℝ) (z : Param n × Mat n) : ℂ :=
 
 def view (f : Mat n × Mat n → ℝ) (V W : Frame n) : ℝ := f (V,W)
 
-def d₂ (H : Mat n) (F : Param n × Mat n → ℂ) (z : Param n × Mat n) : ℂ :=
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+def d₂ (H : Mat n) (F : E × Mat n → ℂ) (z : E × Mat n) : ℂ :=
   fderiv ℝ F z (0, z.2 * H)
 
 theorem weighted_smooth {f : Mat n × Mat n → ℝ} (hf : ContDiff ℝ 2 f) :
@@ -49,13 +51,13 @@ theorem weighted_smooth {f : Mat n × Mat n → ℝ} (hf : ContDiff ℝ 2 f) :
     (((contDiff_const.mul contDiff_fst.snd.fst).mul h).add
       (contDiff_fst.snd.snd.mul (h.pow 2)))
 
-theorem d₂_smooth {F : Param n × Mat n → ℂ} (h : ContDiff ℝ 2 F) (H : Mat n) :
+theorem d₂_smooth {F : E × Mat n → ℂ} (h : ContDiff ℝ 2 F) (H : Mat n) :
     ContDiff ℝ 1 (d₂ H F) :=
   (h.fderiv_right (by norm_num)).clm_apply
     (contDiff_const.prodMk (contDiff_snd.mul contDiff_const))
 
-theorem d₂_deriv {F : Param n × Mat n → ℂ} (h : Differentiable ℝ F)
-    (H : Mat n) (a : Param n) (V : Frame n) (t : ℝ) :
+theorem d₂_deriv {F : E × Mat n → ℂ} (h : Differentiable ℝ F)
+    (H : Mat n) (a : E) (V : Frame n) (t : ℝ) :
     deriv (fun s => F (a, flow V H s)) t = d₂ H F (a, flow V H t) := by
   exact ((h _).hasFDerivAt.comp_hasDerivAt t (f := fun s => (a, flow V H s))
     ((hasDerivAt_const t a).prodMk (flow_deriv V H t))).deriv
@@ -63,27 +65,31 @@ theorem d₂_deriv {F : Param n × Mat n → ℂ} (h : Differentiable ℝ F)
 def matrixDrift (D : Directions n) (f : Mat n × Mat n → ℝ) (p : Frame n × Coeff)
     (V : Frame n) := matrixOperator D (fun M => weighted f (param p,M)) V
 
-theorem drift_continuous {f : Mat n × Mat n → ℝ} (hf : ContDiff ℝ 2 f)
-    (D : Directions n) : Continuous (Function.uncurry (matrixDrift D f)) := by
-  let H := weighted f
-  have hs := weighted_smooth hf
-  let R (p : (Frame n × Coeff) × Frame n) : Param n × Mat n := (param p.1, p.2)
-  have hc : Continuous R := by unfold R param; fun_prop
+theorem parameter_drift {Q : Type*} [TopologicalSpace Q] {param : Q → E}
+    (hp : Continuous param) {H : E × Mat n → ℂ} (hs : ContDiff ℝ 2 H)
+    (D : Directions n) : Continuous (fun p : Q × Frame n =>
+      matrixOperator D (fun M => H (param p.1,M)) p.2) := by
+  let R (p : Q × Frame n) : E × Mat n := (param p.1, p.2)
+  have hc : Continuous R := by exact (hp.comp continuous_fst).prodMk (continuous_subtypeVal.comp continuous_snd)
   have h (A : Mat n) : Continuous (d₂ A (d₂ A H)) :=
     ((d₂_smooth hs A).continuous_fderiv (by norm_num)).clm_apply
       (continuous_const.prodMk (continuous_snd.mul continuous_const))
-  have eq (p : (Frame n × Coeff) × Frame n) (A : Mat n) :
+  have eq (p : Q × Frame n) (A : Mat n) :
       deriv (deriv (fun s => H (param p.1, flow p.2 A s))) 0 = d₂ A (d₂ A H) (R p) := by
     have H' : deriv (fun s => H (param p.1, flow p.2 A s)) =
         fun t => d₂ A H (param p.1, flow p.2 A t) :=
       funext (d₂_deriv (hs.differentiable (by norm_num)) A _ _)
     rw [H', d₂_deriv ((d₂_smooth hs A).differentiable (by norm_num)), flow_zero]
-  change Continuous (fun p : (Frame n × Coeff) × Frame n =>
+  change Continuous (fun p : Q × Frame n =>
     (∑ i, ∑ j, deriv (deriv (fun s => H (param p.1, flow p.2 (D i j) s))) 0) / 2)
   simp_rw [eq]
   exact Continuous.div_const (continuous_finsetSum _ fun i _ =>
     continuous_finsetSum _ fun j _ => (h (D i j)).comp hc) _
 
+
+theorem drift_continuous {f : Mat n × Mat n → ℝ} (hf : ContDiff ℝ 2 f)
+    (D : Directions n) : Continuous (Function.uncurry (matrixDrift D f)) :=
+  parameter_drift (show Continuous (param (n := n)) by unfold param; fun_prop) (weighted_smooth hf) D
 
 theorem matrix_controlled {f : Mat n × Mat n → ℝ} (hf : ContDiff ℝ 2 f)
     (hz : ∀ V : Frame n, f (V,V) = 0)

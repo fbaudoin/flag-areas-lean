@@ -45,8 +45,11 @@ allows removal of the cutoff.
 
 **Area from a full unitary frame.** [Area/Unitary.lean](FlagAreas/Area/Unitary.lean)
 proves `unitary_flag_area_limit` for any process given by the uniform
-left sums of the projected flag. This assumes a solution of the full
-unitary martingale problem and existence of those probability limits.
+left sums of the projected flag. [Existence.lean](FlagAreas/Area/Existence.lean)
+proves `unitary_area_exists_limit`, which constructs a version measurable at
+each fixed time from the full unitary martingale problem. It compares
+two uniform grids on a common refinement and proves that the difference
+of their sums vanishes in probability as both grids become fine.
 [Vertical.lean](FlagAreas/Area/Vertical.lean) isolates the diagonal
 phase rotations. Their contribution to the stopped second moment of
 the rescaled error is bounded asymptotically by $2/t$ per coordinate.

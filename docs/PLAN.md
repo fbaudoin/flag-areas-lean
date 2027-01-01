@@ -227,11 +227,15 @@ these steps for a manifold.
    the horizontal lift from flag Brownian motion and identify the noises
    with those in step 3.
 
-10. **Full unitary comparison complete given area existence.**
+10. **Full unitary comparison and fixed-time existence complete.**
     [Unitary.lean](../FlagAreas/Area/Unitary.lean) proves that the
     projected area has the same joint scaled limit as the windings.
-    Establish convergence in probability of the affine sums for full
-    unitary solutions without assuming an area process.
+    [Comparison.lean](../FlagAreas/Area/Comparison.lean) proves that
+    uniform sums of any smooth two-point test vanishing on the diagonal
+    are Cauchy in probability under a matrix martingale problem.
+    [Existence.lean](../FlagAreas/Area/Existence.lean) removes the cutoff
+    and constructs a version measurable at each fixed time. Continuity
+    of this version for the full unitary case is a separate question.
 
 **Exit test.** Apply step 3 to the constructed process with only the
 paper's starting hypotheses. This is the first full area theorem.
