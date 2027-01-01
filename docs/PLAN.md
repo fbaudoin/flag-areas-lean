@@ -1422,6 +1422,14 @@ the later transition. With nonzero speed and complex dimension at least two,
 events. Inserting an intermediate observation allows the past event in
 `Spherical.irreducible` to be taken at time zero as well.
 
+## Global sphere Markov property
+
+`Spherical.restart` and `Spherical.on_event` preserve the martingale
+problem after shifting time and conditioning. `Spherical.Driver.mixed`
+realizes the global law by the measurable starting frame and an independent
+matrix motion. `Spherical.Driver.future` identifies the full future path
+on past events, including zero speed and singular starting points.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

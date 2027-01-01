@@ -937,3 +937,9 @@ import FlagAreas
 #print axioms FlagAreas.Spherical.null_iff
 #print axioms FlagAreas.Spherical.volume_open
 #print axioms FlagAreas.Spherical.irreducible
+#print axioms FlagAreas.Spherical.restart
+#print axioms FlagAreas.Spherical.on_event
+#print axioms FlagAreas.Spherical.driver
+#print axioms FlagAreas.Spherical.Driver.mixed
+#print axioms FlagAreas.Spherical.Driver.future
+#print axioms FlagAreas.Spherical.Driver.at_time

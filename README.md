@@ -384,6 +384,11 @@ For nonzero speed and complex dimension at least two,
 probability of every open sphere neighborhood at a later time on any
 positive-probability past event, even from a singular start.
 
+[Spherical.Driver.future](FlagAreas/Spherical/Future.lean) gives the
+whole future path law on any past event by running an independent frame
+motion from the current position. This holds for every speed and includes
+observation time zero.
+
 **Exponential clock.** [The clock](FlagAreas/Clock/Adapted.lean)
 is the inverse of the integral of the squared geometric Brownian radius.
 It is a stopping time in the radial filtration. For drift $a>0$ the
