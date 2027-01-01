@@ -907,3 +907,8 @@ import FlagAreas
 #print axioms FlagAreas.Doob.pinned_apply
 #print axioms FlagAreas.Doob.weighted_step
 #print axioms FlagAreas.Doob.conditional
+#print axioms FlagAreas.Metric.column_law
+#print axioms FlagAreas.Metric.symbol_sum
+#print axioms FlagAreas.Metric.lap_lift
+#print axioms FlagAreas.Metric.pairing_lift
+#print axioms FlagAreas.Metric.green

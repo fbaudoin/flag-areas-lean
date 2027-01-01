@@ -1371,6 +1371,14 @@ of return densities at r and s. `Doob.pinned_prob` proves normalization
 at every regular start and `Doob.conditional` checks the defining identity
 on every measurable history event.
 
+## Berger integration by parts
+
+`Metric.column_law` identifies the full law of a Haar column by
+unitary invariance. `Metric.symbol_sum` computes the covariance on any
+pair of real-linear complex forms. Lifting a test to a matrix column
+identifies both its Laplacian and the product of first derivatives.
+`Metric.green` descends the Haar Green identity for all speeds.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

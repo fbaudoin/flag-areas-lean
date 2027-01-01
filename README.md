@@ -353,6 +353,11 @@ volume. [The polar decomposition](FlagAreas/Surface/Polar.lean)
 identifies that volume with the product of uniform simplex probability
 and Haar probability on the torus of phases.
 
+[Metric.green](FlagAreas/Metric/Symbol.lean) proves integration by parts
+for twice the Berger generator against normalized spherical volume,
+including the horizontal case. The proof computes the covariance of
+column velocities and uses the Haar law of a unitary column.
+
 **Exponential clock.** [The clock](FlagAreas/Clock/Adapted.lean)
 is the inverse of the integral of the squared geometric Brownian radius.
 It is a stopping time in the radial filtration. For drift $a>0$ the
