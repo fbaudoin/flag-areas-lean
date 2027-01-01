@@ -100,6 +100,14 @@ continuous adapted Brownian family with the target rates, including
 degenerate rates. [Rotate/Transfer.lean](FlagAreas/Rotate/Transfer.lean)
 transfers stochastic integral identities to the rotated drivers.
 
+**Radial SDE (§3.3).** [Polar/Radial.lean](FlagAreas/Polar/Radial.lean)
+constructs the pairwise Brownian drivers by rotating each off-diagonal
+plane through the difference of the two pivot arguments. The upper
+triangle drives the radial coordinates. At each unordered pair $(i,j)$
+with $i<j$, the coefficient is $2\sqrt{Y_iY_j}$ at $j$ and its negative
+at $i$. The drift of $Y_j$ is $2(1-nY_j)$. The proof works in either
+model on trajectories staying inside the chart.
+
 **Horizontal area.** [Area/Partitions.lean](FlagAreas/Area/Partitions.lean)
 specializes the result to horizontal frames in `horizontal_partition_limit`.
 At each fixed $T\ge0$, the left-endpoint sums in §4.1 converge in

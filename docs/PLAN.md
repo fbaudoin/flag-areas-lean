@@ -941,6 +941,16 @@ fourth moments and continuous adapted versions for the rotated family.
 [Transfer](../FlagAreas/Rotate/Transfer.lean) proves the substitution
 rule by comparison with the same two-point sums in both bases.
 
+[Phase](../FlagAreas/Polar/Phase.lean) and [Twist](../FlagAreas/Polar/Twist.lean)
+use the unit complex number obtained by normalizing the product of
+one pivot entry and the conjugate of another. The real and imaginary
+directions of each pair rotate together, preserving their joint law.
+[Edges](../FlagAreas/Polar/Edges.lean) and [Pull](../FlagAreas/Polar/Pull.lean)
+recover the two coordinate velocities, with opposite signs at the two
+ends of a radial edge. [Drift](../FlagAreas/Polar/Drift.lean) computes
+the second derivatives. [Radial](../FlagAreas/Polar/Radial.lean)
+proves the radial SDE by the rotation substitution rule.
+
 ## Uniqueness of the matrix law
 
 **Complete for fixed skew directions.** [Event](../FlagAreas/Uniqueness/Event.lean)

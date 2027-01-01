@@ -628,3 +628,10 @@ import FlagAreas
 #print axioms FlagAreas.Rotate.Rotation.exists
 #print axioms FlagAreas.Rotate.Transform.approximate
 #print axioms FlagAreas.Rotate.Transform.transfer
+#print axioms FlagAreas.Polar.rotation
+#print axioms FlagAreas.Polar.pull_radial
+#print axioms FlagAreas.Polar.pull_angular
+#print axioms FlagAreas.Polar.acceleration_sum
+#print axioms FlagAreas.Polar.turn_sum
+#print axioms FlagAreas.Polar.radial_equation
+#print axioms FlagAreas.Polar.radial_exists
