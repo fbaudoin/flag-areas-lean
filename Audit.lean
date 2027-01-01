@@ -437,3 +437,9 @@ import FlagAreas
 #print axioms FlagAreas.Jacobi.shifted_one
 #print axioms FlagAreas.Jacobi.shifted_orthogonal
 #print axioms FlagAreas.Jacobi.scaled_lead
+#print axioms FlagAreas.Koornwinder.split_avg
+#print axioms FlagAreas.Koornwinder.raw_poly
+#print axioms FlagAreas.Koornwinder.orthonormal
+#print axioms FlagAreas.Koornwinder.constant_eq
+#print axioms FlagAreas.Koornwinder.product_step
+#print axioms FlagAreas.Koornwinder.normalized_eq

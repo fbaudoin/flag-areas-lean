@@ -431,6 +431,23 @@ $$
 The finite expansion recovers every mixed power $z^j(1-z)^k$ of total
 degree at most the cutoff.
 
+**Checked multivariable normalization.** For $n+1$ coordinates and a
+multi-index $\tau$ of length $n$, put $m=\tau_1$, $l=|\tau|-m$,
+$a=1+|u_1|$ and $b=\sum_{j>1}(1+|u_j|)$. At a point $(z,(1-z)y)$,
+the unnormalized polynomial is the tail polynomial at $y$ times
+
+$$
+(1-z)^l P_m^{(b+2l-1,a-1)}(2z-1).
+$$
+
+[Family](../FlagAreas/Koornwinder/Family.lean) uses homogeneous polynomials
+so evaluation needs no division on simplex faces. Integration first over
+the tail, then against the beta weight with second parameter $b+2l$,
+gives [orthonormality](../FlagAreas/Koornwinder/Orthogonal.lean).
+[Constant](../FlagAreas/Koornwinder/Constant.lean) verifies the formula
+for $C_\tau$ by telescoping the ratios of beta integrals. These results
+use the parameter range of the paper's transforms, $\kappa_j=1/2+|u_j|$.
+
 **Checked continuous formula.** [ConditionalArea](../FlagAreas/ConditionalArea.lean)
 constructs one continuous adapted area process that satisfies both the
 finite-time and asymptotic results. At every positive time and frequency,

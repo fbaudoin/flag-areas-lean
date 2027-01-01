@@ -45,3 +45,4 @@ public import FlagAreas.Spectral.Continuity
 public import FlagAreas.Spectral.Closed
 public import FlagAreas.Spectral.Polynomial
 public import FlagAreas.Jacobi.Normalize
+public import FlagAreas.Koornwinder.Constant
