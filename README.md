@@ -31,6 +31,12 @@ proves the differential expectation equations, weighted identity and
 large-time boundary estimate. The construction of the flag process
 and the proof that it satisfies these hypotheses remain open.
 
+**Pairwise drivers.** [`area_limit_of_edges`](FlagAreas/EdgeProblem.lean)
+starts from the Itô martingale problem for the two real noises on each
+unordered pair and assumes unit radial mass. Lean computes the covariance
+blocks, proves non-exit using only radial tests, and then identifies the
+joint generator. Deriving these tests from stochastic integrals remains open.
+
 **Winding extension.** [`angular_limit`](FlagAreas/Winding.lean) allows
 arbitrary deterministic starting angles and a fixed matrix of corrections
 to the angular second derivatives. [`winding_limit`](FlagAreas/Winding.lean)

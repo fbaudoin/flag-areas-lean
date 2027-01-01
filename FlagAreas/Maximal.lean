@@ -97,15 +97,15 @@ theorem LocalTest.maximal {F G : ℝ → Ω → ℝ} (loc : LocalTest P ℱ F G)
     (major : ∀ᵐ ω ∂P, ∀ s ∈ Icc (0 : ℝ) T,
       max 0 (F s ω) ≤ compensated F G s ω + C) :
     r * P.real {ω | ∃ s ∈ Icc (0 : ℝ) T, r < F s ω} ≤ f₀ + C := by
-  obtain ⟨τ, hτ, hm⟩ := loc
+  obtain ⟨τ, hτ, M, hm, heq⟩ := loc
   have : Nonempty (Icc (0 : ℝ) T) := ⟨⟨0, le_rfl, T.2⟩⟩
   let d := TopologicalSpace.denseSeq (Icc (0 : ℝ) T)
   let u (i : ℕ) : ℝ≥0 := ⟨d i, (d i).2.1⟩
   let N (k : ℕ) (s : ℝ≥0) (ω : Ω) :=
-    compensated F G (min s (τ k ω) : ℝ≥0) ω + C
+    M k s ω + C
   have hN (k : ℕ) : Martingale (N k) ℱ P := (hm k).add (martingale_const ℱ P C)
   refine eventual_cover_bound (U := fun k => ⋃ i, {ω | r ≤ N k (u i) ω}) hr ?_ ?_
-  · filter_upwards [hτ, paths, major] with ω hω hc hmaj
+  · filter_upwards [hτ, paths, major, heq] with ω hω hc hmaj hEq
     rintro ⟨s, hs, hF⟩
     have H : Continuous (fun t : Icc (0 : ℝ) T => F t ω) :=
       hc.comp_continuous continuous_subtypeVal (fun t => t.2.1)
@@ -115,12 +115,14 @@ theorem LocalTest.maximal {F G : ℝ → Ω → ℝ} (loc : LocalTest P ℱ F G)
     refine mem_iUnion.mpr ⟨i, ?_⟩
     change r ≤ N k (u i) ω
     unfold N
-    rw [min_eq_left hk]
+    rw [hEq, min_eq_left hk]
     exact (show r < F (d i) ω from hi).le.trans
       ((le_max_right _ _).trans (hmaj _ (d i).2))
   · intro k
     have hT : ∀ᵐ ω ∂P, 0 ≤ N k T ω := by
-      filter_upwards [major] with ω h
+      filter_upwards [major, heq] with ω h hEq
+      unfold N
+      rw [hEq]
       exact (le_max_left _ _).trans (h (min T (τ k ω) : ℝ≥0)
         ⟨NNReal.coe_nonneg _, NNReal.coe_le_coe.mpr (min_le_left _ _)⟩)
     refine (maximal_countable (hN k) r T hT u (fun i => (d i).2.2)).trans_eq ?_
@@ -130,8 +132,8 @@ theorem LocalTest.maximal {F G : ℝ → Ω → ℝ} (loc : LocalTest P ℱ F G)
     calc
       _ = ∫ _ω, f₀ + C ∂P := by
         apply integral_congr_ae
-        filter_upwards [init] with ω h
-        simp [N, compensated, accumulated, h]
+        filter_upwards [init, heq] with ω h hEq
+        simp [N, hEq, compensated, accumulated, h]
       _ = _ := by simp
 
 end FlagAreas

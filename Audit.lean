@@ -72,3 +72,15 @@ import FlagAreas
 #print axioms FlagAreas.Geometry.column_isometry
 #print axioms FlagAreas.Geometry.horizontal_iff
 #print axioms FlagAreas.Geometry.hopf_iff
+#print axioms FlagAreas.LocalTest.of_stopped
+#print axioms FlagAreas.LocalTest.congr
+#print axioms FlagAreas.radial_covariance
+#print axioms FlagAreas.angular_covariance
+#print axioms FlagAreas.radial_conservative
+#print axioms FlagAreas.mixed_covariance
+#print axioms FlagAreas.jointData_apply
+#print axioms FlagAreas.edgeData_eq
+#print axioms FlagAreas.edgeData_radial
+#print axioms FlagAreas.EdgeProblem.interior
+#print axioms FlagAreas.EdgeProblem.joint
+#print axioms FlagAreas.area_limit_of_edges

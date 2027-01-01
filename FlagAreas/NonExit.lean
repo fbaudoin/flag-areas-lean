@@ -135,31 +135,43 @@ structure ClosedPaths (P : Measure Ω) (Y : ℝ → Ω → Coord n) (A : ℝ →
   paths : ∀ᵐ ω ∂P, (∀ j, ContinuousOn (fun t => Y t ω j) (Ici 0)) ∧
     ContinuousOn (fun t => A t ω) (Ici 0) ∧ ∀ t, 0 ≤ t → ∀ j, Y t ω j ∈ Icc (0 : ℝ) 1
 
+theorem barrier_smooth (j : Fin n) {δ : ℝ} (hδ : 0 < δ)
+    (z : Coord n × Coord n) (hz : ∀ i, 0 < z.1 i) :
+    ContDiffAt ℝ 2 (fun p : Coord n × Coord n => (barrier δ (p.1 j) : ℂ)) z := by
+  have hc : ContDiffAt ℝ 2 (fun p : Coord n × Coord n => δ + p.1 j) z := by fun_prop
+  exact Complex.ofRealCLM.contDiff.contDiffAt.comp z
+    (hc.log (add_pos hδ (hz j)).ne').neg
+
 omit [IsProbabilityMeasure P] in
 theorem JointProblem.barrier_test (p : JointProblem P ℱ Y A) (j : Fin n)
     (δ : ℝ) (hδ : 0 < δ) :
     LocalTest P ℱ (fun t ω => barrier δ (Y t ω j))
       (fun t ω => radialGenerator (n - 1 : ℝ) (barrier δ) (Y t ω j)) := by
-  have H := p (fun y _ => (barrier δ (y j) : ℂ)) (by
-    intro z hz
-    have hc : ContDiffAt ℝ 2 (fun p : Coord n × Coord n => δ + p.1 j) z := by fun_prop
-    exact Complex.ofRealCLM.contDiff.contDiffAt.comp z
-      (hc.log (add_pos hδ (hz j)).ne').neg)
+  have H := p (fun y _ => (barrier δ (y j) : ℂ)) (barrier_smooth j hδ)
   simp_rw [jointGenerator_radial (barrier δ)] at H
   exact LocalTest.of_complex H
 
-theorem JointProblem.interior (problem : JointProblem P ℱ Y A)
+theorem ClosedPaths.interior_of_barrier (p : ClosedPaths P Y A)
     (hn : 2 ≤ n) {x : Coord n} (hx : ∀ j, 0 < x j)
-    (init : ∀ᵐ ω ∂P, Y 0 ω = x) (p : ClosedPaths P Y A) :
+    (init : ∀ᵐ ω ∂P, Y 0 ω = x)
+    (test : ∀ (j : Fin n) (δ : ℝ), 0 < δ →
+      LocalTest P ℱ (fun t ω => barrier δ (Y t ω j))
+        (fun t ω => radialGenerator (n - 1 : ℝ) (barrier δ) (Y t ω j))) :
     InteriorPaths P Y A := by
   have hd : 0 ≤ (n : ℝ) - 1 := sub_nonneg.mpr (by exact_mod_cast (show 1 ≤ n by omega))
   have pos (j : Fin n) : ∀ᵐ ω ∂P, ∀ t, 0 ≤ t → 0 < Y t ω j :=
     radial_nonexit (Y := fun t ω => Y t ω j) hd (hx j)
       (init.mono fun ω h => congrFun h j)
-      (p.paths.mono fun ω h => ⟨h.1 j, fun t ht => h.2.2 t ht j⟩) (problem.barrier_test j)
+      (p.paths.mono fun ω h => ⟨h.1 j, fun t ht => h.2.2 t ht j⟩) (test j)
   refine ⟨p.radial, p.angle, ?_⟩
   filter_upwards [p.paths, ae_all_iff.mpr pos] with ω h hpos
   exact ⟨h.1, h.2.1, fun t ht j => ⟨hpos j t ht, (h.2.2 t ht j).2⟩⟩
+
+theorem JointProblem.interior (problem : JointProblem P ℱ Y A)
+    (hn : 2 ≤ n) {x : Coord n} (hx : ∀ j, 0 < x j)
+    (init : ∀ᵐ ω ∂P, Y 0 ω = x) (p : ClosedPaths P Y A) :
+    InteriorPaths P Y A :=
+  p.interior_of_barrier hn hx init problem.barrier_test
 
 theorem area_limit_of_closed_paths (hn : 2 ≤ n) {x : Coord n} (hx : ∀ j, 0 < x j)
     (P : ProbabilityMeasure Ω) (p : ClosedPaths P Y A)

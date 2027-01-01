@@ -18,20 +18,18 @@ variable {Ω : Type*} [m : MeasurableSpace Ω] {n : ℕ}
 theorem LocalTest.of_complex {F G : ℝ → Ω → ℝ}
     (loc : LocalTest P ℱ (fun t ω => (F t ω : ℂ)) (fun t ω => (G t ω : ℂ))) :
     LocalTest P ℱ F G := by
-  obtain ⟨τ, hτ, hm⟩ := loc
-  refine ⟨τ, hτ, fun k => ?_⟩
-  let M (t : ℝ≥0) (ω : Ω) := compensated F G (min t (τ k ω) : ℝ≥0) ω
-  have H : Martingale (fun t ω => (M t ω : ℂ)) ℱ P := by
-    simpa only [M, compensated, accumulated, intervalIntegral.integral_ofReal, ofReal_sub]
-      using hm k
-  constructor
-  · intro t
-    simpa [M] using (Complex.continuous_re.comp_stronglyMeasurable (H.stronglyMeasurable t))
-  · intro i j hij
-    have hc := Complex.reCLM.comp_condExp_comm (m := ℱ i) (H.integrable j)
-    simp only [Function.comp_def, Complex.reCLM_apply, Complex.ofReal_re] at hc
-    exact hc.symm.trans ((H.condExp_ae_eq hij).mono fun ω he => by
-      simpa [M] using congrArg Complex.re he)
+  obtain ⟨τ, hτ, M, hm, heq⟩ := loc
+  refine ⟨τ, hτ, fun k t ω => (M k t ω).re, fun k => ?_, ?_⟩
+  · constructor
+    · intro t
+      exact Complex.continuous_re.comp_stronglyMeasurable ((hm k).stronglyMeasurable t)
+    · intro i j hij
+      have hc := Complex.reCLM.comp_condExp_comm (m := ℱ i) ((hm k).integrable j)
+      simp only [Function.comp_def, Complex.reCLM_apply] at hc
+      exact hc.symm.trans (((hm k).condExp_ae_eq hij).mono fun ω he => congrArg Complex.re he)
+  · filter_upwards [heq] with ω h
+    intro k t
+    simp [h, compensated, accumulated, intervalIntegral.integral_ofReal]
 
 @[fun_prop] private lemma smooth_cast (x : ℝ) : ContDiffAt ℝ 2 Complex.ofReal x :=
   Complex.ofRealCLM.contDiff.contDiffAt

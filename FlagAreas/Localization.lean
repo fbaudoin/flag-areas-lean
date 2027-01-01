@@ -25,13 +25,37 @@ def accumulated (G : ℝ → Ω → E) (t : ℝ) (ω : Ω) : E :=
 def compensated (F G : ℝ → Ω → E) (t : ℝ) (ω : Ω) : E :=
   F t ω - accumulated G t ω
 
-/-- Each test admits a sequence of stopped compensated martingales.
+/-- Each stopped compensation agrees, simultaneously at all times outside a
+null set, with a martingale. This permits changes on exceptional paths
+even when the filtration is not complete.
 Only the stopped martingale property and escape of the times are needed. -/
 def LocalTest (P : Measure Ω) (ℱ : Filtration ℝ≥0 m) (F G : ℝ → Ω → E) : Prop :=
   ∃ τ : ℕ → Ω → ℝ≥0, (∀ᵐ ω ∂P, Tendsto (fun k => τ k ω) atTop atTop) ∧
-    ∀ k, Martingale (fun (t : ℝ≥0) ω => compensated F G (min t (τ k ω) : ℝ≥0) ω) ℱ P
+    ∃ M : ℕ → ℝ≥0 → Ω → E, (∀ k, Martingale (M k) ℱ P) ∧
+      ∀ᵐ ω ∂P, ∀ k t, M k t ω = compensated F G (min t (τ k ω) : ℝ≥0) ω
 
 variable {ℱ : Filtration ℝ≥0 m} {F G : ℝ → Ω → E}
+
+omit [IsProbabilityMeasure P] [CompleteSpace E] in
+theorem LocalTest.of_stopped (τ : ℕ → Ω → ℝ≥0)
+    (esc : ∀ᵐ ω ∂P, Tendsto (fun k => τ k ω) atTop atTop)
+    (hm : ∀ k, Martingale (fun (t : ℝ≥0) ω =>
+      compensated F G (min t (τ k ω) : ℝ≥0) ω) ℱ P) : LocalTest P ℱ F G :=
+  ⟨τ, esc, _, hm, ae_of_all _ fun _ _ _ => rfl⟩
+
+omit [IsProbabilityMeasure P] [CompleteSpace E] in
+theorem LocalTest.congr {F' G' : ℝ → Ω → E} (loc : LocalTest P ℱ F G)
+    (h : ∀ᵐ ω ∂P, ∀ t : ℝ, 0 ≤ t → F t ω = F' t ω ∧ G t ω = G' t ω) :
+    LocalTest P ℱ F' G' := by
+  obtain ⟨τ, esc, M, hm, he⟩ := loc
+  refine ⟨τ, esc, M, hm, ?_⟩
+  filter_upwards [he, h] with ω heω hω
+  intro k t
+  rw [heω, compensated, compensated, (hω _ (NNReal.coe_nonneg _)).1]
+  have hg : (fun s => G (max s 0) ω) = (fun s => G' (max s 0) ω) :=
+    funext fun s => (hω _ (le_max_right s 0)).2
+  unfold accumulated
+  rw [hg]
 
 /-- Bounds are simultaneous in time so they also hold at the random times. -/
 structure BoundedTest (P : Measure Ω) (F G : ℝ → Ω → E) : Prop where
@@ -43,11 +67,14 @@ structure BoundedTest (P : Measure Ω) (F G : ℝ → Ω → E) : Prop where
 theorem LocalTest.mean (loc : LocalTest P ℱ F G) (b : BoundedTest P F G)
     (t : ℝ≥0) : Integrable (compensated F G t) P ∧
       (∫ ω, compensated F G t ω ∂P) = ∫ ω, F 0 ω ∂P := by
-  obtain ⟨τ, hτ, hm⟩ := loc
+  obtain ⟨τ, hτ, N, hm, heq⟩ := loc
   obtain ⟨C, hC, hb⟩ := b.bounded
   let M (k : ℕ) (ω : Ω) := compensated F G (min t (τ k ω) : ℝ≥0) ω
+  have eq (k : ℕ) (s : ℝ≥0) : N k s =ᵐ[P] fun ω =>
+      compensated F G (min s (τ k ω) : ℝ≥0) ω :=
+    heq.mono fun ω h => h k s
   have hi (k : ℕ) : AEStronglyMeasurable (M k) P :=
-    ((hm k).integrable t).aestronglyMeasurable
+    (((hm k).integrable t).congr (eq k t)).aestronglyMeasurable
   have lim : ∀ᵐ ω ∂P, Tendsto (fun k => M k ω) atTop (𝓝 (compensated F G t ω)) := by
     filter_upwards [hτ] with ω h
     exact tendsto_const_nhds.congr' ((h.eventually (eventually_ge_atTop t)).mono
@@ -68,6 +95,8 @@ theorem LocalTest.mean (loc : LocalTest P ℱ F G) (b : BoundedTest P F G)
     (integrable_const _) (fun k => bound.mono fun ω h => h _ (min_le_left t (τ k ω))) lim
   refine tendsto_nhds_unique H (tendsto_const_nhds.congr' (Eventually.of_forall fun k => ?_))
   have he := (hm k).setIntegral_eq (show (0 : ℝ≥0) ≤ t from bot_le) MeasurableSet.univ
+  rw [setIntegral_univ, setIntegral_univ, integral_congr_ae (eq k 0),
+    integral_congr_ae (eq k t)] at he
   simpa [M, compensated, accumulated] using he
 
 theorem LocalTest.dynkin (loc : LocalTest P ℱ F G) (b : BoundedTest P F G)

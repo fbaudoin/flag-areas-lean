@@ -82,7 +82,10 @@ expansion for the limit theorem. Both implications are proved under differential
 [Localization.lean](../FlagAreas/Localization.lean) uses stopped martingales
 in mathlib with time index $\mathbb R_{\ge0}$. For a test observable $F$
 and drift $G$, assume that $F_t-\int_0^t G_s\,ds$ stopped at each member
-of a sequence of random times tending almost surely to infinity is a martingale.
+of a sequence of random times tending almost surely to infinity agrees
+with a martingale at all times outside a null set. This formulation allows
+changes on exceptional paths without assuming completeness of the filtration.
+`LocalTest.of_stopped` handles exact equality.
 On $[0,T]$ the stopped processes are bounded by $C(1+T)$ when both functions
 are bounded by $C$. Dominated convergence gives the expectation identity.
 Continuity of drift paths permits differentiation under the integral,
@@ -149,10 +152,20 @@ these steps for a manifold.
    and its projection. Verify the chart SDE and quadratic variations
    (`lemma:expression_wt`, `lemma-qv-dw`, `Laplacian full flag`).
    Prove almost sure nonvanishing from an interior start.
-3. Define areas with the manuscript's sign (`def-theta`). Prove the
+3. **Pairwise covariance and operator reduction complete.**
+   [Edges.lean](../FlagAreas/Edges.lean) sums over $i<j$. On each pair
+   the radial noise has coefficients $\pm2\sqrt{x_ix_j}$ and the angular
+   noise has coefficients $\sqrt{x_i/x_j}$ at $j$ and $\sqrt{x_j/x_i}$ at $i$.
+   [Characteristics.lean](../FlagAreas/Characteristics.lean) computes the
+   covariance blocks and identifies the resulting Itô operator. The radial
+   block is $4(\mathrm{diag}(x)-xx^T)$, the mixed block vanishes and the
+   off-diagonal angular entries equal one.
+   [EdgeProblem.lean](../FlagAreas/EdgeProblem.lean) first uses the radial
+   restriction on the closed simplex. Non-exit justifies the subsequent
+   use of angular coefficients on the interior.
+4. Define areas with the manuscript's sign (`def-theta`). Prove the
    horizontal lift and joint generator (`skew product unitary`,
-   `horizontal Laplace`). Check the vanishing mixed radial-angular terms
-   and the positive off-diagonal angular covariance rate of one.
+   `horizontal Laplace`). Identify the noises with those in step 3.
 
 **Exit test.** Apply step 3 to the constructed process with only the
 paper's starting hypotheses. This is the first full area theorem.

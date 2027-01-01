@@ -54,3 +54,10 @@ example : metric (direction (0 : Fin 2) 1) (direction 1 0) = 0 := by
 
 example (i : Fin 2) : metric (vertical i) (vertical i) = 1 := by
   simpa [direction] using metric_direction i i i i
+
+-- One pair at the midpoint. The radial variables move in opposite
+-- directions, while the two angles share the same noise.
+example : (edgeData ![(1 : ℝ) / 2, 1 / 2]).rr 0 1 = -1 ∧
+    (edgeData ![(1 : ℝ) / 2, 1 / 2]).aa 0 1 = 1 := by
+  rw [edgeData_eq (by intro i; refine Fin.cases ?_ (fun j => ?_) i <;> simp) (by norm_num [Fin.sum_univ_two])]
+  norm_num [jointData]
