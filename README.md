@@ -195,6 +195,9 @@ in speed, time, both endpoints and winding.
 at fixed endpoints, with the angular variable measured in turns.
 [Periodization](FlagAreas/Period/Series.lean) gives a continuous Fourier
 representative for the density with angles taken modulo one turn.
+[The midpoint argument](FlagAreas/Period/Pointwise.lean) gives pointwise
+equality of this representative with the sum over lifts, including at the
+return point. The resulting loop weights are nonnegative and sum to one.
 
 **Winding extension.** [`angular_limit`](FlagAreas/Winding.lean) allows
 arbitrary deterministic starting angles and a fixed matrix of corrections

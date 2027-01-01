@@ -481,3 +481,10 @@ import FlagAreas
 #print axioms FlagAreas.Period.unique
 #print axioms FlagAreas.Period.series_coeff
 #print axioms FlagAreas.Period.wrapped_ae
+#print axioms FlagAreas.Period.lattice_ae
+#print axioms FlagAreas.Period.angular_sum
+#print axioms FlagAreas.Period.coefficient_comp
+#print axioms FlagAreas.Period.middle_integral
+#print axioms FlagAreas.Period.pointwise
+#print axioms FlagAreas.Period.kernel_pos
+#print axioms FlagAreas.Period.loop_probability

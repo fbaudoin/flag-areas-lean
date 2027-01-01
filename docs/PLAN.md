@@ -618,8 +618,26 @@ the Gaussian bound. [Series](../FlagAreas/Period/Series.lean) identifies
 the periodization almost everywhere with the continuous Fourier sum,
 using density of characters in the continuous functions.
 
+**Fixed-point periodization.** [Angular](../FlagAreas/Period/Angular.lean)
+sums the lifted midpoint formula in the winding index. For a fixed final
+displacement the second angular factor is evaluated at that displacement
+minus the integration variable. This makes the almost-everywhere
+periodization applicable. Fourier expansion gives the product of the
+two coefficients. [Composition](../FlagAreas/Period/Composition.lean)
+integrates over the intermediate radius. The resulting coefficients are
+those at the sum of the two times. Hence [Pointwise](../FlagAreas/Period/Pointwise.lean)
+proves, for every interior pair and every displacement in turns,
+
+$$
+p_t(x,y,v)=\sum_{k\in\mathbb Z^n}\widetilde p_t(x,y,v+k).
+$$
+
+At zero displacement the zero-index summand is strictly positive.
+Consequently the loop weights $\widetilde p_t(x,x,k)/p_t(x,x,0)$ define
+a probability mass function.
+
 **Further extensions.** Track the Euclidean time change and the loop winding formula as separate
-extensions. The bridge formula needs a fixed-endpoint lift argument.
+extensions. The remaining bridge step is to identify these weights as conditional probabilities.
 
 ## Construction of a frame law
 
