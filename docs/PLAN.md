@@ -355,7 +355,16 @@ continuous conditional transform and joint limit. The construction also
 proves existence for the shifted Jacobi moment problem at any interior
 starting point.
 
-**Remaining geometry.** Identify the ambient sphere generator and prove
+**Ambient generator checked.** Contract the real Hessian against the row
+covariances. At unit speed the second-order part is half the Euclidean
+trace with the radial second derivative removed. The drift is the radial
+derivative times $-(2n-1)/2$. At speed $b$ the additional term is
+$(b^2-1)/2$ times the second derivative along common rotation.
+`Berger.Model.diffusion` transfers all smooth tests and
+`Berger.sphere_diffusion` supplies the resulting process from an initial
+sphere point. The generator is specified extrinsically.
+
+**Remaining geometry.** Prove uniqueness of the sphere path law,
 the independent common rotation and process-level representation.
 Track the Euclidean time change and the loop winding formula as separate
 extensions. The bridge formula needs a fixed-endpoint lift argument.

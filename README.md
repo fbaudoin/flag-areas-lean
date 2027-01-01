@@ -156,6 +156,11 @@ hyperplane and has continuous lifted arguments. Lean proves the continuous
 conditional formula with scalar correction
 $\sum_j u_j^2 + (b^2-2)(\sum_j u_j)^2/2$ and the joint Cauchy limit.
 
+[`Berger.sphere_diffusion`](FlagAreas/Berger/Sphere.lean) gives these results
+for a solution of the sphere martingale problem on arbitrary ambient
+$C^2$ tests. Its generator is half the round Laplacian plus
+$(b^2-1)T^2/2$, where $T$ generates common phase rotation.
+
 **Flag geometry.** [Flags.lean](FlagAreas/Geometry/Flags.lean) identifies
 nested full flags with unitary frames modulo diagonal phases as sets.
 [Torus.lean](FlagAreas/Geometry/Torus.lean) gives a homeomorphism of the open

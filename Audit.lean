@@ -328,3 +328,11 @@ import FlagAreas
 #print axioms FlagAreas.Berger.solution
 #print axioms FlagAreas.Berger.sphere_winding
 #print axioms FlagAreas.Berger.jacobi_exists
+#print axioms FlagAreas.Berger.trace_eq
+#print axioms FlagAreas.Berger.hessian_sum
+#print axioms FlagAreas.Berger.acceleration
+#print axioms FlagAreas.Berger.row_generator
+#print axioms FlagAreas.Berger.vertical_eq
+#print axioms FlagAreas.Berger.Model.diffusion
+#print axioms FlagAreas.Berger.Diffusion.bounded
+#print axioms FlagAreas.Berger.sphere_diffusion
