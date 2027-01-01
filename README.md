@@ -458,6 +458,10 @@ semigroup with joint continuity in time and starting flag.
 Markov transition identity for every finite stopping time and every
 event known by that time. The time need not be bounded.
 
+[Normal/Balance.lean](FlagAreas/Normal/Balance.lean) proves detailed
+balance and equality in law of a stationary pair of observations with
+the swapped pair.
+
 [Normal/Chart.lean](FlagAreas/Normal/Chart.lean) derives non-exit and
 the explicit affine martingale problem for every such diffusion started
 in the chart. The theorem `Normal.area_limit` gives a continuous adapted

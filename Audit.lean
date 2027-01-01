@@ -704,3 +704,7 @@ import FlagAreas
 #print axioms FlagAreas.Normal.Diffusion.markov
 #print axioms FlagAreas.Normal.Diffusion.strong_markov
 #print axioms FlagAreas.Normal.Diffusion.strong_transition
+#print axioms FlagAreas.Normal.inverse_operator
+#print axioms FlagAreas.Normal.inverse_law
+#print axioms FlagAreas.Normal.detailed_balance
+#print axioms FlagAreas.Normal.Diffusion.reversible

@@ -21,7 +21,7 @@ lake exe cache get \
   Mathlib.MeasureTheory.Measure.Haar.Basic Mathlib.MeasureTheory.Measure.Haar.Unique Mathlib.MeasureTheory.Constructions.Polish.Basic Mathlib.MeasureTheory.Group.Integral \
   Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable \
   Mathlib.Analysis.Calculus.FDeriv.Symmetric \
-  Mathlib.Analysis.Normed.Algebra.MatrixExponential Mathlib.MeasureTheory.Function.ConvergenceInDistribution \
+  Mathlib.Analysis.Calculus.Deriv.Shift Mathlib.Analysis.Normed.Algebra.MatrixExponential Mathlib.MeasureTheory.Function.ConvergenceInDistribution \
   Mathlib.Probability.Martingale.Basic Mathlib.Analysis.Calculus.ParametricIntegral \
   Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus \
   Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.Analysis.SpecialFunctions.ExpDeriv \

@@ -1106,6 +1106,12 @@ slice is measurable at its grid point. [Strong](../FlagAreas/Normal/Strong.lean)
 takes limits by path continuity and dominated convergence, then uses
 projector tests to identify the entire conditional transition measure.
 
+[Inverse](../FlagAreas/Normal/Inverse.lean) shows that inversion preserves
+the full matrix generator. Matrix uniqueness then gives inversion symmetry
+of motion from the identity. [Balance](../FlagAreas/Normal/Balance.lean)
+combines it with volume invariance to obtain detailed balance on arbitrary
+Borel rectangles and symmetry in law of stationary pairs.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
