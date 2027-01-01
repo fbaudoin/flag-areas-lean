@@ -12,26 +12,32 @@ open scoped NNReal Matrix.Norms.Operator ComplexConjugate
 
 namespace FlagAreas.SkewProduct
 
-variable {n : ℕ}
+section
+
+variable {E : Type*} [TopologicalSpace E]
 
 
 variable {Ω : Type*} [m : MeasurableSpace Ω] {P : Measure Ω}
-    {ℱ : Filtration ℝ≥0 m} {U : ℝ → Ω → Frame n}
-    {F G : Frame n → ℂ} {s t : ℝ}
+    {ℱ : Filtration ℝ≥0 m} {U : ℝ → Ω → E}
+    {F G : E → ℂ} {s t : ℝ}
 
-def eval (U : ℝ → Ω → Frame n) (F : Frame n → ℂ) (t : ℝ) (x : Ω) := F (U t x)
+structure Regular (P : Measure Ω) (ℱ : Filtration ℝ≥0 m) (U : ℝ → Ω → E) : Prop where
+  seen : ∀ F : E → ℂ, Continuous F → ∀ t : ℝ≥0, Measurable[ℱ t] fun x => F (U t x)
+  paths : ∀ᵐ x ∂P, ContinuousOn (fun t => U t x) (Ici 0)
 
-theorem eval_adapted (p : ContinuousFrame P ℱ U) (hf : Continuous F)
+def eval (U : ℝ → Ω → E) (F : E → ℂ) (t : ℝ) (x : Ω) := F (U t x)
+
+theorem eval_adapted (p : Regular P ℱ U) (hf : Continuous F)
     (ht : 0 ≤ t) (hs : t ≤ s) : Measurable[ℱ s.toNNReal] (eval U F t) := by
-  have H := p.entry t.toNNReal
+  have H := p.seen F hf t.toNNReal
   rw [Real.coe_toNNReal _ ht] at H
-  exact (@frame_eval n Ω (ℱ t.toNNReal) (U t) H _ hf).mono
+  exact H.mono
     (ℱ.mono (Real.toNNReal_mono hs)) le_rfl
 
-theorem eval_meas (p : ContinuousFrame P ℱ U) (hf : Continuous F) (ht : 0 ≤ t) :
+theorem eval_meas (p : Regular P ℱ U) (hf : Continuous F) (ht : 0 ≤ t) :
     Measurable (eval U F t) := (eval_adapted p hf ht le_rfl).mono (ℱ.le _) le_rfl
 
-theorem comp_meas (p : ContinuousFrame P ℱ U) (h : ∀ x, ContinuousOn (fun r => U r x) (Ici 0))
+theorem comp_meas (p : Regular P ℱ U) (h : ∀ x, ContinuousOn (fun r => U r x) (Ici 0))
     (hf : Continuous F) (hg : Continuous G) (t : ℝ≥0) :
     StronglyMeasurable[ℱ t] (compensated (eval U F) (eval U G) t) := by
   let c (u : ℝ) := min (max u 0) (t:ℝ)
@@ -60,9 +66,9 @@ theorem comp_meas (p : ContinuousFrame P ℱ U) (h : ∀ x, ContinuousOn (fun r 
   exact ht.stronglyMeasurable.sub
     (H.stronglyMeasurable.integral_prod_left' (μ := volume.restrict (Ioc 0 (t:ℝ))))
 
-variable [IsProbabilityMeasure P]
+variable [CompactSpace E] [IsProbabilityMeasure P]
 
-theorem mean_cont (p : ContinuousFrame P ℱ U) (hf : Continuous F) (A : Set Ω) :
+theorem mean_cont (p : Regular P ℱ U) (hf : Continuous F) (A : Set Ω) :
     ContinuousOn (fun t => ∫ x in A, eval U F t x ∂P) (Ici 0) := by
   obtain ⟨C,hC⟩ := isCompact_univ.exists_bound_of_continuousOn hf.continuousOn
   exact continuousOn_of_dominated (bound := fun _ => C) (F := eval U F)
@@ -70,7 +76,7 @@ theorem mean_cont (p : ContinuousFrame P ℱ U) (hf : Continuous F) (A : Set Ω)
     (fun _ _ => Eventually.of_forall fun _ => hC _ (mem_univ _))
     (integrable_const _) (ae_restrict_of_ae (p.paths.mono fun _ hx => hf.comp_continuousOn hx))
 
-theorem comp_int (p : ContinuousFrame P ℱ U) (h : ∀ x, ContinuousOn (fun r => U r x) (Ici 0))
+theorem comp_int (p : Regular P ℱ U) (h : ∀ x, ContinuousOn (fun r => U r x) (Ici 0))
     (hf : Continuous F) (hg : Continuous G) (ht : 0 ≤ t) (A : Set Ω) :
     Integrable (compensated (eval U F) (eval U G) t) (P.restrict A) ∧
     (∫ x in A, compensated (eval U F) (eval U G) t x ∂P) =
@@ -100,7 +106,7 @@ theorem comp_int (p : ContinuousFrame P ℱ U) (h : ∀ x, ContinuousOn (fun r =
   intro u hu
   simp only [f,max_eq_left hu.1.le]
 
-theorem fair (p : ContinuousFrame P ℱ U) (h : ∀ x, ContinuousOn (fun r => U r x) (Ici 0))
+theorem fair (p : Regular P ℱ U) (h : ∀ x, ContinuousOn (fun r => U r x) (Ici 0))
     (hf : Continuous F) (hg : Continuous G)
     (hd : ∀ s : ℝ≥0, ∀ A, MeasurableSet[ℱ s] A → ∀ r : ℝ, s < r →
       HasDerivAt (fun u => ∫ x in A, eval U F u x ∂P) (∫ x in A, eval U G r x ∂P) r) :
@@ -125,7 +131,15 @@ theorem fair (p : ContinuousFrame P ℱ U) (h : ∀ x, ContinuousOn (fun r => U 
   rw [← intervalIntegral.integral_add_adjacent_intervals (H _ _ le_rfl hs) (H _ _ hs hst'),E]
   abel
 
-variable {Γ : Type*} [k : MeasurableSpace Γ] {Q : Measure Γ} [IsProbabilityMeasure Q]
+end
+
+variable {n : ℕ} {Ω : Type*} [m : MeasurableSpace Ω] {P : Measure Ω}
+    {ℱ : Filtration ℝ≥0 m} {U : ℝ → Ω → Frame n}
+
+theorem frame_regular (p : ContinuousFrame P ℱ U) : Regular P ℱ U :=
+  ⟨fun F hf t => @frame_eval n Ω (ℱ t) (U t) (p.entry t) F hf,p.paths⟩
+
+variable [IsProbabilityMeasure P] {Γ : Type*} [k : MeasurableSpace Γ] {Q : Measure Γ} [IsProbabilityMeasure Q]
     {𝒢 : Filtration ℝ≥0 k} {V : ℝ → Γ → Frame 1}
     {S : Finset (Fin n)} {i : Fin n}
 
@@ -143,7 +157,7 @@ theorem turned_problem (p : ContinuousFrame P ℱ U) (q : ContinuousFrame Q 𝒢
     MatrixProblem (partialDir (Insert.insert i S)) (P.prod Q) (together ℱ 𝒢) (turned i U V) := by
   intro f hf
   apply Fair.localTest
-  refine fair (turned_cont p q) (turned_paths i hu hv) (hf.continuous.comp continuous_subtypeVal)
+  refine fair (frame_regular (turned_cont p q)) (turned_paths i hu hv) (hf.continuous.comp continuous_subtypeVal)
     (matrixOperator_continuous _ hf) ?_
   intro s A ha t ht
   exact turn_deriv p q hp hq hi hf (s := ↑s) s.val_nonneg (by rw [Real.toNNReal_coe]; exact ha) ht

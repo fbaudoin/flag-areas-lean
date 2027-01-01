@@ -447,6 +447,11 @@ unitary motion run for $t-s$ from the identity.
 [Normal/Law.lean](FlagAreas/Normal/Law.lean) proves uniqueness in path law
 for **arbitrary initial distributions** when $n\ge 1$.
 
+[Normal/Start.lean](FlagAreas/Normal/Start.lean) constructs such a
+solution for every initial distribution using an independent unitary path.
+[Normal/Stationary.lean](FlagAreas/Normal/Stationary.lean) shows that the
+normalized quotient volume is invariant at every time.
+
 [Normal/Chart.lean](FlagAreas/Normal/Chart.lean) derives non-exit and
 the explicit affine martingale problem for every such diffusion started
 in the chart. The theorem `Normal.area_limit` gives a continuous adapted

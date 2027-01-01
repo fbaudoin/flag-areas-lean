@@ -1090,6 +1090,14 @@ characteristic functions of the projector entries and obtains the transition
 law on every past event. [Law](../FlagAreas/Normal/Law.lean) iterates this
 identity on cylinders for any two solutions with the same initial law.
 
+[Start](../FlagAreas/Normal/Start.lean) adjoins an independent random
+initial flag. It checks the generator identities on sections of every event
+in the enlarged filtration and uses the compact-state martingale criterion
+in [Fair](../FlagAreas/SkewProduct/Fair.lean). This gives existence for
+arbitrary initial laws. [Stationary](../FlagAreas/Normal/Stationary.lean)
+pushes Haar invariance through the action to prove invariance of the
+one-time marginals under the normalized quotient volume.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

@@ -693,3 +693,8 @@ import FlagAreas
 #print axioms FlagAreas.Normal.backward
 #print axioms FlagAreas.Normal.Diffusion.transition
 #print axioms FlagAreas.Normal.Diffusion.law
+#print axioms FlagAreas.Normal.start_problem
+#print axioms FlagAreas.Normal.exists_start
+#print axioms FlagAreas.Normal.volume_act
+#print axioms FlagAreas.Normal.invariant
+#print axioms FlagAreas.Normal.Diffusion.stationary
