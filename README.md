@@ -80,6 +80,14 @@ gives the joint area limit for the full equation. `gaussian_flag_sde`
 gives the horizontal equation, reconstruction of its frame from the
 flag and areas, and the conditional laws on the same probability space.
 
+**Affine SDE (§3.2).** [Driver/Ratios.lean](FlagAreas/Driver/Ratios.lean)
+proves `Solution.affine` for both matrix models from a deterministic
+interior frame with $n\ge2$. The Itô coefficient of driver $(i,l)$ in
+coordinate $(k,j)$ is
+$((U D_{il})_{kj}-w_{kj}(U D_{il})_{rj})/U_{rj}$, where $D_{il}$ is
+the full trace basis direction. The drift is zero. The same drivers
+appear in the frame and affine equations.
+
 **Horizontal area.** [Area/Partitions.lean](FlagAreas/Area/Partitions.lean)
 specializes the result to horizontal frames in `horizontal_partition_limit`.
 At each fixed $T\ge0$, the left-endpoint sums in §4.1 converge in

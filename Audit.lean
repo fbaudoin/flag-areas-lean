@@ -610,3 +610,10 @@ import FlagAreas
 #print axioms FlagAreas.Driver.exists_solution
 #print axioms FlagAreas.Driver.projected
 #print axioms FlagAreas.gaussian_flag_sde
+#print axioms FlagAreas.Driver.safe_prob
+#print axioms FlagAreas.Driver.local_zero
+#print axioms FlagAreas.Driver.Developed.harmonic
+#print axioms FlagAreas.Driver.ratio_field
+#print axioms FlagAreas.Driver.ratio_jet
+#print axioms FlagAreas.Driver.Developed.affine
+#print axioms FlagAreas.Driver.Solution.affine

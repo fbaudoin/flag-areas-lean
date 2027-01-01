@@ -914,6 +914,15 @@ drivers are recovered on the original filtered space.
 with `projected_flag_theorem`. [GaussianArea](../FlagAreas/GaussianArea.lean)
 retains the horizontal equation and the lift in `gaussian_flag_sde`.
 
+[Local](../FlagAreas/Driver/Local.lean) removes a pivot cutoff using
+compactness of each finite piece of an interior trajectory.
+[Harmonic](../FlagAreas/Driver/Harmonic.lean) applies a second, smaller
+cutoff to the observable so that near each active left endpoint the
+original directional derivatives are unchanged. The resulting local
+Itô equation applies to observables with zero generator in the chart.
+[Ratios](../FlagAreas/Driver/Ratios.lean) specializes it to affine
+coordinates using the vanishing sum of accelerations in §3.2.
+
 ## Uniqueness of the matrix law
 
 **Complete for fixed skew directions.** [Event](../FlagAreas/Uniqueness/Event.lean)
