@@ -576,6 +576,11 @@ left and symmetric sums for the Itô and Stratonovich equations.
 
 `Projective.dependent` proves that every pair of distinct projective columns is dependent at every strictly positive time for any global initial flag law. `Projective.full_support` gives full support of each row of squared moduli on the closed simplex.
 
+The Berger transition law is a measurable Markov kernel on the regular sphere.
+`Doob.propagate` handles events in the original filtration, and
+`Doob.path_markov` handles the entire observed position history of the lifted path.
+`Doob.semigroup` includes zero time.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

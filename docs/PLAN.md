@@ -1294,6 +1294,17 @@ The converse direction must preserve tests on every past event in the supplied f
 
 For a fixed row, each column has positive probability of carrying more than one half of the total mass at positive time. Two distinct columns cannot do this together. The proof uses the support of Jacobi laws and the horizontal mixture, restarting after half the elapsed time to admit initial distributions on the chart boundary. The squared mass is a measurable function of its own affine column on the full-measure chart, so the contradiction to independence passes to those columns.
 
+## Markov property for the Berger sphere
+
+For nonzero Berger speed and dimension at least two, `Doob.transition` uses
+the spherical density on regular starting points at positive times and the
+Dirac law at time zero. Its extension off the regular sphere is only a
+measurability convention. `Doob.propagate` requires regularity almost surely
+at the observation time. Averaging the deterministic-start moment equations
+over the law on a past event gives the same evolution and initial moments as
+the original process. `Doob.path_markov` then transfers the identity to the
+continuous path model used for the pinned loop.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

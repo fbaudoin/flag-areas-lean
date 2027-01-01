@@ -864,3 +864,10 @@ import FlagAreas
 #print axioms FlagAreas.Projective.large
 #print axioms FlagAreas.Projective.dependent_weights
 #print axioms FlagAreas.Projective.dependent
+#print axioms FlagAreas.Doob.transition_meas
+#print axioms FlagAreas.Doob.probability
+#print axioms FlagAreas.Doob.support
+#print axioms FlagAreas.Doob.evolves
+#print axioms FlagAreas.Doob.propagate
+#print axioms FlagAreas.Doob.path_markov
+#print axioms FlagAreas.Doob.semigroup
