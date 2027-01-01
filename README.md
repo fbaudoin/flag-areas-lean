@@ -379,7 +379,11 @@ Gaussian law are proved separately.
 is strictly positive almost surely. [Its martingale property](FlagAreas/Change/Martingale.lean)
 gives equivalent, consistent probabilities on every finite horizon.
 [The tilted endpoint law](FlagAreas/Change/Jacobi.lean) at any earlier
-time is exactly $Q_t^u$. [The change-of-measure identity](FlagAreas/Change/Transform.lean)
+time is exactly $Q_t^u$. For $n\ge 2$, [the Markov property](FlagAreas/Change/Events.lean)
+holds for the original filtration under the tilted law. Given the past at
+$s<t\le T$, the density at $y$ is $p^u_{t-s}(Y_s,y)$ relative to the
+Dirichlet law with parameters $1+|u_j|$.
+[The change-of-measure identity](FlagAreas/Change/Transform.lean)
 applies to path functionals, with the horizontal density expressed in
 terms of the diagonal potential from the paper.
 

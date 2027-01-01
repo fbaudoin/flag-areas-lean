@@ -484,6 +484,12 @@ of the tilted probability measures. [Jacobi](../FlagAreas/Change/Jacobi.lean)
 identifies the marginals at every earlier time with the shifted Jacobi law.
 [Transform](../FlagAreas/Change/Transform.lean) gives the expectation identity
 and separates the constant off-diagonal term for the horizontal process.
+[Flow](../FlagAreas/Change/Flow.lean) treats the Jacobi moments as
+measurable functions of the initial state. [Evolution](../FlagAreas/Change/Evolution.lean)
+integrates their triangular equations against the distribution restricted to
+any past event. [Events](../FlagAreas/Change/Events.lean) uses uniqueness
+and the simplex approximation argument to prove the conditional transition
+formula for all Borel sets and every horizon covering the observation times.
 Identification of individual shifted Brownian drivers by Girsanov remains open.
 
 ## 6. Transfer to windings (§5)

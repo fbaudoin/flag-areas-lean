@@ -565,3 +565,6 @@ import FlagAreas
 #print axioms FlagAreas.Change.Model.change
 #print axioms FlagAreas.Change.Model.horizontal_formula
 #print axioms FlagAreas.Change.horizontal
+#print axioms FlagAreas.Change.flow_jacobi
+#print axioms FlagAreas.Change.Model.conditional_moments
+#print axioms FlagAreas.Change.Model.markov
