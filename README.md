@@ -3,9 +3,9 @@
 Lean 4 project for the paper by Fabrice Baudoin, Nizar Demni, Teije Kuijper and Jing Wang.
 References follow the revised manuscript EJP2504-019.
 
-**First goal.** For a flag Brownian motion started in the affine chart, show that the
+**Joint area limit.** For a flag Brownian motion started in the affine chart, show that the
 joint law of the stochastic areas divided by time converges to the product of
-$n$ centered Cauchy laws of scale $n-1$, for $n\ge 2$. At frequency $u$ the predicted limit is
+$n$ centered Cauchy laws of scale $n-1$, for $n\ge 2$. At frequency $u$ the limiting characteristic function is
 
 $$
 \lim_{t\to\infty}\mathbb E\exp\left(i\langle u,\theta(t)\rangle/t\right)
@@ -16,10 +16,12 @@ $$
 
 ## What Lean proves so far
 
-**Main theorem.** [`projected_flag_theorem`](FlagAreas/Projection.lean)
-starts with a continuous adapted frame solving either the full unitary
-or the horizontal matrix martingale problem, with a fixed starting frame
-and no zero entries in row $r$. For $n\ge2$ Lean proves three conclusions.
+**Main theorem.** [`flag_area_existence`](FlagAreas/Existence.lean) starts
+from $n\ge2$, a unitary frame with no zero entries in row $r$, and a choice
+of full unitary or horizontal directions. Lean constructs a probability law,
+a filtration and a continuous adapted frame solving the corresponding
+matrix martingale problem. [`projected_flag_theorem`](FlagAreas/Projection.lean)
+applies to every such solution and gives three conclusions.
 
 1. The projected nested flags stay in the chart almost surely and solve
    the affine martingale problem of §3 for compactly supported $C^2$ tests.
@@ -91,8 +93,9 @@ or a polar Itô formula.
 The [matrix martingale problem](FlagAreas/MatrixProblem.lean) tests
 globally $C^2$ complex functions of matrix entries with generator
 $\frac12\sum_H \frac{d^2}{ds^2}\big|_{s=0} F(U\exp(sH))$.
-The matrix process is an input. Constructing a solution, proving
-uniqueness in law for the affine problem and deriving the intrinsic
+[Solution.lean](FlagAreas/Construction/Solution.lean) constructs such a
+process for any array of skew-Hermitian directions. Uniqueness in law
+for the affine problem and the intrinsic
 Laplace–Beltrami description from the quotient metric remain open.
 The full unitary construction gives fixed-time measurable area variables.
 Continuity of that version is still open. The horizontal area has a
@@ -160,7 +163,7 @@ stochastic differential equation still require further work.
 | [Angular](FlagAreas/Angular.lean) | Computes the perturbed eigenvalue and the Berger correction. | Complete. |
 | [Winding](FlagAreas/Winding.lean) | Transfers the Cauchy limit to the angular generator family. | The full unitary case is verified. |
 
-**Towards existence.** [Fourth.modification](FlagAreas/Construction/Modification.lean)
+**Construction.** [Fourth.modification](FlagAreas/Construction/Modification.lean)
 constructs a version continuous on the nonnegative half-line from the bound
 $\mathbb E[d(X_s,X_t)^4]\le C(t-s)^2$ in a complete separable metric space.
 [Limit](FlagAreas/Construction/Limit.lean) constructs a limiting law for finite
@@ -169,7 +172,9 @@ the fourth-moment bound from two uniform one-step estimates. [Compensation](Flag
 compensated increments have mean zero against continuous tests of the past
 when the rescaled one-step generator converges uniformly. [Limit.complex_test](FlagAreas/Construction/Complex.lean) extends this
 identity to the filtration of past events and gives the localized martingale
-test for complex observables. The matrix jump estimates remain open.
+test for complex observables. [FrameControl](FlagAreas/Construction/FrameControl.lean)
+verifies the estimates for symmetric exponential jumps using a smooth
+squared distance that dominates squared operator distance.
 
 ## Build and check
 

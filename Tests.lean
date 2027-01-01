@@ -134,5 +134,17 @@ theorem check_projection {Ω : Type*} [m : MeasurableSpace Ω] {ℱ : Filtration
       Tendsto (fun t => P.map (fun ω => t⁻¹ • A t ω)) atTop (𝓝 (limitLaw 2)) :=
   projected_flag_theorem (by decide) rotation_in_chart P p h (Or.inl q)
 
+-- No input process or law. Check the horizontal construction at this rotation.
+theorem check_existence :
+    ∃ (P : ProbabilityMeasure (Construction.Sample 2))
+      (U : ℝ → Construction.Sample 2 → Frame 2)
+      (A : ℝ → Construction.Sample 2 → State 2),
+      (∀ᵐ ω ∂(P : Measure _), U 0 ω = start) ∧
+      AllSums P 1 (flagCoordinates (projection U) 1) A ∧
+      Tendsto (fun t => P.map (fun ω => t⁻¹ • A t ω)) atTop (𝓝 (limitLaw 2)) := by
+  obtain ⟨P,_,U,A,_,init,_,_,_,sums,lim⟩ :=
+    flag_area_existence (by decide) rotation_in_chart horizontalDir (Or.inr rfl)
+  exact ⟨P,U,A,init,sums,lim⟩
+
 end
 end TwoDimensionalExample

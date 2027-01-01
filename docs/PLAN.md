@@ -1,9 +1,10 @@
 # Formalization plan
 
-The first release should prove the joint area limit in §4.4 for an explicit
-class of radial and angular processes. The next release should show that the
-Brownian motion constructed in §§2–4 belongs to that class. Keep the two
-theorem statements distinct until the construction is complete.
+The joint area limit in §4.4 now has both a theorem for every solution of
+the specified matrix problem and an existence theorem constructing such
+solutions. The construction section below records the route through finite
+walks and compactness. Uniqueness and the exact conditional law are separate
+questions.
 
 Use $n\ge2$, real time, $u\in\mathbb R^n$ and $x_j=\lambda_j(0)>0$ with
 $\sum_j x_j=1$. Index coordinates by `Fin n` and use `State n` for the
@@ -154,7 +155,7 @@ these steps for a manifold.
    proves the operator identity in `Laplacian full flag`.
    [Projection.lean](../FlagAreas/Projection.lean) projects both matrix
    problems to the same chart martingale problem on full flags.
-   The remaining steps include constructing a unitary solution, verifying
+   The remaining geometric steps include verifying
    the driving stochastic differential equation in `lemma:expression_wt`
    and identifying the operator intrinsically from the quotient metric.
 3. **Pairwise covariance and operator reduction complete.**
@@ -245,8 +246,10 @@ these steps for a manifold.
     fixed choices of endpoint weights, including symmetric sums. Continuity
     of this version for the full unitary case is a separate question.
 
-**Exit test.** Apply step 3 to the constructed process with only the
-paper's starting hypotheses. This is the first full area theorem.
+**Exit test passed.** [flag_area_existence](../FlagAreas/Existence.lean)
+constructs the processes and proves the scaled joint limit from dimension,
+starting frame in the chart and choice of full or horizontal directions.
+[Tests](../Tests.lean) checks a specific rotation without any assumed process.
 
 ## 5. Recover the exact conditional law (§§2.2, 4.2–4.3)
 
@@ -320,7 +323,22 @@ proves adaptedness of the accumulated drift and the martingale property.
 [Complex](../FlagAreas/Construction/Complex.lean) combines real and imaginary
 parts and yields the local test used by the matrix problem.
 
-Next verify consistency and the one-step bounds for the matrix exponential walks.
+**Matrix walks complete.** Choose a uniform pair of indices and a fair
+sign at each step of duration $d=2^{-k}$. Multiply the frame on the right
+by $\exp(\pm n\sqrt{d}\,D_{ij})$. [Taylor](../FlagAreas/Construction/Taylor.lean)
+controls the remainder uniformly on compact parameter spaces. Averaging the
+two signs cancels the first-order term. The factor $n^2$ in the second-order
+term cancels the uniform choice of indices. [Jump](../FlagAreas/Construction/Jump.lean)
+verifies consistency, including for a frozen reference frame.
+
+[FrameControl](../FlagAreas/Construction/FrameControl.lean) chooses scaled
+Euclidean coordinates so their squared distance dominates squared operator
+distance. Consistency and compactness bound the expected one-step change of
+this test by $C d$. [Distance](../FlagAreas/Construction/Distance.lean)
+uses the fixed finite number of equally likely jumps to bound each squared
+displacement by $2n^2 C d$, then deduces the fourth-moment inequality.
+[Solution](../FlagAreas/Construction/Solution.lean) assembles the solution
+for any skew-Hermitian family and any deterministic frame.
 
 ## Review standard
 

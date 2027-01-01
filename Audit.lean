@@ -210,3 +210,11 @@ import FlagAreas
 #print axioms FlagAreas.Construction.Fair.localTest
 #print axioms FlagAreas.Construction.Limit.fair
 #print axioms FlagAreas.Construction.Limit.complex_test
+#print axioms FlagAreas.Construction.Curves.symmetric
+#print axioms FlagAreas.Construction.pair_accuracy
+#print axioms FlagAreas.Construction.jump_consistent
+#print axioms FlagAreas.Construction.distance_control
+#print axioms FlagAreas.Construction.frame_control
+#print axioms FlagAreas.Construction.solution
+#print axioms FlagAreas.Construction.matrix_solution
+#print axioms FlagAreas.flag_area_existence
