@@ -223,6 +223,8 @@ Its pathwise winding divided by $A_t$ converges jointly to independent
 Cauchy variables of scale $n-1$. Multiplication by $2/\log t$ instead
 gives independent standard Cauchys. [Lamperti.fair](FlagAreas/Lamperti/Fair.lean)
 proves the polynomial martingale identities in spherical time.
+[Lamperti.fourier_fair](FlagAreas/Lamperti/Fourier.lean) extends
+these identities to plane waves by stopping at a radius threshold.
 Identification of the skew product
 as Euclidean Brownian motion remains open.
 

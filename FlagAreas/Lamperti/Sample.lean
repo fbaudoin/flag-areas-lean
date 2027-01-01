@@ -69,16 +69,33 @@ def Dominated (P : Measure Ω) (M : ℝ → Ω → ℂ) :=
   ∀ T : ℝ, 0 ≤ T → ∃ D : Ω → ℝ, Integrable D P ∧
     ∀ᵐ w ∂P, ∀ s ∈ Icc 0 T, ‖M s w‖ ≤ D w
 
+def MeanZero (P : Measure Ω) (f : Ω → ℂ) :=
+  Integrable f P ∧ ∫ w, f w ∂P = 0
+
+theorem MeanZero.limit {F : ℕ → Ω → ℂ} {f : Ω → ℂ} {D : Ω → ℝ}
+    (h : ∀ N, MeanZero P (F N)) (hd : Integrable D P)
+    (hb : ∀ N, ∀ᵐ w ∂P, ‖F N w‖ ≤ D w)
+    (hl : ∀ᵐ w ∂P, Tendsto (fun N => F N w) atTop (𝓝 (f w))) :
+    MeanZero P f := by
+  have hm := fun N => (h N).1.aestronglyMeasurable
+  refine ⟨hd.mono' (aestronglyMeasurable_of_tendsto_ae atTop hm hl) ?_,
+    tendsto_nhds_unique (tendsto_integral_of_dominated_convergence D hm hd hb hl) ?_⟩
+  · filter_upwards [hl,ae_all_iff.mpr hb] with w hw hw'
+    exact le_of_tendsto hw.norm (.of_forall hw')
+  exact tendsto_const_nhds.congr' (.of_forall fun N => (h N).2.symm)
+
+def gain (A : Set Ω) (U V : Ω → ℝ) (M : ℝ → Ω → ℂ) :=
+  A.indicator (fun x => M (V x) x - M (U x) x)
+
 theorem Fair.sample (h : Fair P ℱ M) (hd : Dominated P M) (ha : Active P ℱ A U V)
     (hu : ∀ w, 0 ≤ U w) (hv : ∀ w, U w ≤ V w) (ht : 0 ≤ T) :
-    ∫ w, A.indicator (fun x => M (min T (V x)) x - M (min T (U x)) x) w ∂P = 0 := by
+    MeanZero P (gain A (fun x => min T (U x)) (fun x => min T (V x)) M) := by
+  unfold gain
   obtain ⟨D,hD,he⟩ := hd T ht
   have H := h.discrete ha hu hv ht
   have H' := fun w => (hu w).trans (hv w)
-  refine tendsto_nhds_unique
-    (tendsto_integral_of_dominated_convergence (fun w => D w + D w)
-      (F := fun N => stepGain M A U V T N N)
-      (fun N => (H N N).1.aestronglyMeasurable) (hD.add hD) ?_ ?_) ?_
+  refine MeanZero.limit (F := fun N => stepGain M A U V T N N)
+    (fun N => H N N) (D := fun w => D w + D w) (hD.add hD) ?_ ?_
   · intro N
     filter_upwards [he] with w hw
     unfold stepGain
@@ -96,7 +113,5 @@ theorem Fair.sample (h : Fair P ℱ M) (hd : Dominated P M) (ha : Active P ℱ A
         ((h.cont w).continuousAt.tendsto.comp (round_limit ht (hu w)))
     simp only [stepGain,indicator_of_notMem hw]
     exact tendsto_const_nhds
-  simpa only [(fun N => (H N N).2)] using
-    (tendsto_const_nhds (x := (0 : ℂ)) (f := (atTop : Filter ℕ)))
 
 end FlagAreas.Lamperti

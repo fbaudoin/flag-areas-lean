@@ -528,3 +528,9 @@ import FlagAreas
 #print axioms FlagAreas.Lamperti.radial_envelope
 #print axioms FlagAreas.Lamperti.Fair.sample
 #print axioms FlagAreas.Lamperti.dominated
+#print axioms FlagAreas.Lamperti.stop_past
+#print axioms FlagAreas.Lamperti.drift_sum
+#print axioms FlagAreas.Lamperti.approx_zero
+#print axioms FlagAreas.Lamperti.stopped
+#print axioms FlagAreas.Lamperti.fourier_fair
+#print axioms FlagAreas.Lamperti.fourier_dominated

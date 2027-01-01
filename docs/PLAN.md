@@ -706,6 +706,18 @@ polynomials, allowing [Sample](../FlagAreas/Lamperti/Sample.lean) to
 pass from deterministic grids to bounded stopping times. The sampling
 lemma allows almost sure versions of past events.
 
+**Fourier tests in spherical time.**
+[Hit](../FlagAreas/Lamperti/Hit.lean) stops at the first time the
+radius reaches a level, capped at a fixed horizon.
+[Taylor](../FlagAreas/Lamperti/Taylor.lean) computes the flat Laplacian
+of rectangular Taylor sums for $\exp(i\operatorname{Re}Lz)$.
+[Series](../FlagAreas/Lamperti/Series.lean) applies bounded sampling
+to these sums. [Approx](../FlagAreas/Lamperti/Approx.lean) passes
+to the exponential on the stopped interval and
+[Fourier](../FlagAreas/Lamperti/Fourier.lean) removes the cutoff using
+the integrable envelope for the squared radius. This avoids any
+assumption of exponential integrability for a lognormal radius.
+
 **Further extensions.** Prove the Gaussian increment law for the constructed
 skew product and identify the polar reference law with normalized sphere volume.
 
