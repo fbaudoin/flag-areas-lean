@@ -76,3 +76,4 @@ public import FlagAreas.Polar.Radial
 public import FlagAreas.PolarArea
 public import FlagAreas.Girsanov.Tilt
 public import FlagAreas.Girsanov.Brownian
+public import FlagAreas.Girsanov.Flag

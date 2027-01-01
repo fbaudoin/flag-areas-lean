@@ -128,6 +128,13 @@ drivers gives Brownian motion under the tilted law through any fixed
 horizon. The lower triangular drivers are unchanged. The joint
 increment law holds on every event in the original past filtration.
 
+[tilted_flag_sde](FlagAreas/Girsanov/Flag.lean) realizes these changes
+of measure on one flag diffusion for all frequencies $u$ and horizons.
+Writing $x_k=|U_{rk}|^2$, the new radial drift is
+$2(1+|u_k|-(n+\sum_j |u_j|)x_k)$. The angular equation retains its
+original coefficients. The Brownian assertion under each tilted law
+ends at that law's horizon.
+
 **Horizontal area.** [Area/Partitions.lean](FlagAreas/Area/Partitions.lean)
 specializes the result to horizontal frames in `horizontal_partition_limit`.
 At each fixed $T\ge0$, the left-endpoint sums in §4.1 converge in

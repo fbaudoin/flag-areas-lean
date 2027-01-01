@@ -651,3 +651,9 @@ import FlagAreas
 #print axioms FlagAreas.Girsanov.mart_interval
 #print axioms FlagAreas.Girsanov.characteristic
 #print axioms FlagAreas.Girsanov.brownian
+#print axioms FlagAreas.Girsanov.drift_eq
+#print axioms FlagAreas.Girsanov.transport
+#print axioms FlagAreas.Girsanov.shifted
+#print axioms FlagAreas.Girsanov.unchanged
+#print axioms FlagAreas.Girsanov.system
+#print axioms FlagAreas.tilted_flag_sde

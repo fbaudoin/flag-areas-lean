@@ -523,6 +523,16 @@ shifted drivers up to the chosen horizon by uniqueness of characteristic
 functions. The integrated shifts have adapted versions on the original
 filtration via limits of past sums.
 
+[Variation](../FlagAreas/Girsanov/Variation.lean) transports Itô sums
+under absolutely continuous changes of measure, by a subsequence
+argument and direct integration of the predictable finite variation
+term. [Drift](../FlagAreas/Girsanov/Drift.lean) pairs the upper triangular
+edges and sums their drift contributions using the simplex constraint.
+[Equations](../FlagAreas/Girsanov/Equations.lean) also proves that the
+angular correction vanishes term by term. [tilted_flag_sde](../FlagAreas/Girsanov/Flag.lean)
+constructs the simultaneous realization, including the conditional area
+formula and the change-of-measure model used in the Markov theorem.
+
 ## 6. Transfer to windings (§5)
 
 **Generator-level limit complete.** [Angular.lean](../FlagAreas/Angular.lean)
