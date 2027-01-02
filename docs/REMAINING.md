@@ -98,6 +98,11 @@ Line links refer to the supplied TeX revision. Lean names omit the common
   stopped horizontal frame and its independent multiplicative increments.
   [The stopped value](../FlagAreas/Manuscript/Stopping.lean) uses left
   approximations, so no right continuity of the filtration is required.
+  [The mass–area process](../FlagAreas/Manuscript/PolarStopping.lean)
+  is also strong Markov. Its state determines the pivot row by multiplying
+  the square roots of the masses by the phases from the areas. Completing
+  that row to any unitary frame gives the same future row for the same
+  matrix increments.
   [The polar transition](../FlagAreas/Manuscript/Markov.lean) is explicit
   at deterministic times. First sample the final masses from the Jacobi
   kernel at twice the elapsed time. Then add an increment with the law in

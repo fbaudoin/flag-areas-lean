@@ -1,6 +1,6 @@
 module
 
-public import FlagAreas.Manuscript.Flow
+public import FlagAreas.Manuscript.PolarStopping
 public import FlagAreas.Manuscript.Joint
 public import FlagAreas.Manuscript.Markov
 
@@ -91,12 +91,14 @@ theorem WithArea.cylindrical (h : WithArea P ℱ r X A) (hn : 0 < n) :
   filter_upwards [(h.diffusion.random_affine h.initial).paths,h.continuous] with ω hx ha
   exact ((omitRow r).continuous.comp_continuousOn hx).prodMk ha
 
-/-- Line 872. A continuous Markov process with the joint generator,
+/-- Line 872. A continuous strong Markov process with the joint generator,
 the explicit transition and the conditional Gaussian law. -/
 theorem WithArea.polar (h : WithArea P ℱ r X A) (hn : 0 < n) :
     let Y := flagWeights X r
     let Z := polarPath r X A
     (∀ᵐ ω ∂P, ContinuousOn (fun s => Z s ω) (Ici 0)) ∧
+    (∃ K : ℝ≥0 → Kernel (PolarState n) (PolarState n),
+      (∀ t, IsMarkovKernel (K t)) ∧ StrongTransition P ℱ Z K) ∧
     (∀ (s : ℝ≥0) (t : ℝ) (ht : 0 < t) (B : Set Ω), MeasurableSet[ℱ s] B →
       (P.restrict B).map (Z (s+t)) = ((P.restrict B).map (Z s)).bind (polarTransition hn ht)) ∧
     (∀ f : Coord (n+1) → Coord (n+1) → ℂ,
@@ -106,7 +108,7 @@ theorem WithArea.polar (h : WithArea P ℱ r X A) (hn : 0 < n) :
     ∀ T : ℝ≥0, 0 < T → ∀ᵐ ω ∂P,
       Gaussian.Centered (Gaussian.kernel P Y A T ω) (sigma Y T ω) ∧
       Variation.Definite (sigma Y T ω) := by
-  refine ⟨?_,fun s _ ht _ hb => h.markov hn s ht hb,h.radial_area hn⟩
+  refine ⟨?_,h.strong_polar hn,fun s _ ht _ hb => h.markov hn s ht hb,h.radial_area hn⟩
   filter_upwards [h.diffusion.paths,h.continuous] with ω hx ha
   exact ((JacobiProcess.mass_cont r).comp_continuousOn hx).prodMk ha
 

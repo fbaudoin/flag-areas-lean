@@ -1856,3 +1856,9 @@ import FlagAreas
 #print axioms FlagAreas.Manuscript.density_pair
 #print axioms FlagAreas.Manuscript.radial_probability
 #print axioms FlagAreas.Manuscript.sphere_densities
+
+#print axioms FlagAreas.Manuscript.projected_transition
+#print axioms FlagAreas.Manuscript.polarView_meas
+#print axioms FlagAreas.Manuscript.polarFrame_meas
+#print axioms FlagAreas.Manuscript.polar_flow
+#print axioms FlagAreas.Manuscript.WithArea.strong_polar

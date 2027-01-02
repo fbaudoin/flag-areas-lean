@@ -294,19 +294,20 @@ FlagAreas.Manuscript.WithArea.polar.{u_1} {n : ℕ} {Ω : Type u_1} [m : Measura
   have Y := flagWeights X r;
   have Z := Manuscript.polarPath r X A;
   (∀ᵐ (ω : Ω) ∂P, ContinuousOn (fun s => Z s ω) (Set.Ici 0)) ∧
-    (∀ (s : NNReal) (t : ℝ) (ht : 0 < t) (B : Set Ω),
-        MeasurableSet B →
-          MeasureTheory.Measure.map (Z (↑s + t)) (P.restrict B) =
-            (MeasureTheory.Measure.map (Z ↑s) (P.restrict B)).bind ⇑(Manuscript.polarTransition hn ht)) ∧
-      (∀ (f : Coord (n + 1) → Coord (n + 1) → ℂ),
-          (∀ z ∈ Gaussian.orthant (n + 1), ContDiffAt ℝ 2 (Function.uncurry f) z) →
-            Manuscript.GeneratorTest P ℱ (fun t ω => f (Y t ω) (A t ω).ofLp) fun t ω =>
-              jointGenerator f (Y t ω) (A t ω).ofLp) ∧
-        ∀ (T : NNReal),
-          0 < T →
-            ∀ᵐ (ω : Ω) ∂P,
-              Gaussian.Centered ((Gaussian.kernel P Y A T) ω) (Manuscript.sigma Y (↑T) ω) ∧
-                Variation.Definite (Manuscript.sigma Y (↑T) ω)
+    (∃ K, (∀ (t : NNReal), ProbabilityTheory.IsMarkovKernel (K t)) ∧ Manuscript.StrongTransition P ℱ Z K) ∧
+      (∀ (s : NNReal) (t : ℝ) (ht : 0 < t) (B : Set Ω),
+          MeasurableSet B →
+            MeasureTheory.Measure.map (Z (↑s + t)) (P.restrict B) =
+              (MeasureTheory.Measure.map (Z ↑s) (P.restrict B)).bind ⇑(Manuscript.polarTransition hn ht)) ∧
+        (∀ (f : Coord (n + 1) → Coord (n + 1) → ℂ),
+            (∀ z ∈ Gaussian.orthant (n + 1), ContDiffAt ℝ 2 (Function.uncurry f) z) →
+              Manuscript.GeneratorTest P ℱ (fun t ω => f (Y t ω) (A t ω).ofLp) fun t ω =>
+                jointGenerator f (Y t ω) (A t ω).ofLp) ∧
+          ∀ (T : NNReal),
+            0 < T →
+              ∀ᵐ (ω : Ω) ∂P,
+                Gaussian.Centered ((Gaussian.kernel P Y A T) ω) (Manuscript.sigma Y (↑T) ω) ∧
+                  Variation.Definite (Manuscript.sigma Y (↑T) ω)
 def FlagAreas.jointGenerator : {n : ℕ} → (Coord n → Coord n → ℂ) → Coord n → Coord n → ℂ :=
 fun {n} f x a =>
   ∑ j,

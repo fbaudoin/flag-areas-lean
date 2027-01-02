@@ -64,7 +64,7 @@ def StrongTransition (P : Measure Ω) (ℱ : Filtration ℝ≥0 m) (Z : ℝ → 
     (P.restrict D).map (fun ω => Z (τ ω+t) ω) =
       ((P.restrict D).map (fun ω => Z (τ ω) ω)).bind (K t)
 
-theorem flow_transition [NeZero n] (p : ContinuousFrame P ℱ U)
+theorem projected_transition [NeZero n] (p : ContinuousFrame P ℱ U)
     (q : MatrixProblem horizontalDir P ℱ U)
     (hi : ∀ᵐ ω ∂P, ∀ u, 0 ≤ u → InChart (U u ω) r)
     (he : ∀ᵐ ω ∂P, ∀ u, 0 ≤ u → A u ω = wind (rowPath U r) u ω)
@@ -72,7 +72,8 @@ theorem flow_transition [NeZero n] (p : ContinuousFrame P ℱ U)
     (hc : ∀ᵐ ω ∂P, ContinuousOn (fun s => A s ω) (Ici 0))
     {Z : ℝ → Ω → E} {f : Lifted n → E} {g : E → Lifted n}
     (hf : Measurable f) (hg : Measurable g)
-    (hz : ∀ᵐ ω ∂P, ∀ s, 0 ≤ s → f (U s ω,A s ω) = Z s ω ∧ g (Z s ω) = (U s ω,A s ω)) :
+    (hz : ∀ᵐ ω ∂P, ∀ s, 0 ≤ s → f (U s ω,A s ω) = Z s ω ∧ ∀ t w,
+      f (flow r t (g (Z s ω),w)) = f (flow r t ((U s ω,A s ω),w))) :
     ∃ K : ℝ≥0 → Kernel E E, (∀ t, IsMarkovKernel (K t)) ∧ StrongTransition P ℱ Z K := by
   obtain ⟨B,h⟩ := Driver.horizontal p q
   let R := Strong.joint (Strong.relative U 0) (Strong.future 0 B)
@@ -118,8 +119,22 @@ theorem flow_transition [NeZero n] (p : ContinuousFrame P ℱ U)
   rw [Measure.map_congr e] at eq
   refine (Measure.map_congr (ae_restrict_of_ae ?_)).trans eq
   filter_upwards [hz,hi,he,p.paths] with ω hω hw ew cw
-  simp only [Function.comp_apply,readFlow,(hω _ (τ ω).coe_nonneg).1,(hω _ (τ ω).coe_nonneg).2,
+  simp only [Function.comp_apply,readFlow,(hω _ (τ ω).coe_nonneg).1,(hω _ (τ ω).coe_nonneg).2 t (Strong.shifted U B (τ ω) ω),
     flow_eq r (τ ω) t ω cw hw ew B]
   exact (hω _ (add_nonneg (τ ω).coe_nonneg t.coe_nonneg)).1.symm
+
+theorem flow_transition [NeZero n] (p : ContinuousFrame P ℱ U)
+    (q : MatrixProblem horizontalDir P ℱ U)
+    (hi : ∀ᵐ ω ∂P, ∀ u, 0 ≤ u → InChart (U u ω) r)
+    (he : ∀ᵐ ω ∂P, ∀ u, 0 ≤ u → A u ω = wind (rowPath U r) u ω)
+    (ha : ∀ s : ℝ≥0, Measurable[ℱ s] (A s))
+    (hc : ∀ᵐ ω ∂P, ContinuousOn (fun s => A s ω) (Ici 0))
+    {Z : ℝ → Ω → E} {f : Lifted n → E} {g : E → Lifted n}
+    (hf : Measurable f) (hg : Measurable g)
+    (hz : ∀ᵐ ω ∂P, ∀ s, 0 ≤ s → f (U s ω,A s ω) = Z s ω ∧ g (Z s ω) = (U s ω,A s ω)) :
+    ∃ K : ℝ≥0 → Kernel E E, (∀ t, IsMarkovKernel (K t)) ∧ StrongTransition P ℱ Z K := by
+  apply projected_transition p q hi he ha hc hf hg
+  filter_upwards [hz] with ω hw s hs
+  exact ⟨(hw s hs).1,fun t w => by rw [(hw s hs).2]⟩
 
 end FlagAreas.Manuscript
