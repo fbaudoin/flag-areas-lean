@@ -1166,3 +1166,14 @@ import FlagAreas
 #print axioms FlagAreas.BergerMetric.kernel
 #print axioms FlagAreas.BergerMetric.submersion
 #print axioms FlagAreas.BergerMetric.totally_geodesic
+#print axioms FlagAreas.BergerMetric.rotate_smooth
+#print axioms FlagAreas.BergerMetric.rotated
+#print axioms FlagAreas.BergerMetric.invariant
+#print axioms FlagAreas.BergerMetric.norm_rotate
+#print axioms FlagAreas.BergerMetric.lengths
+#print axioms FlagAreas.BergerMetric.isometry
+#print axioms FlagAreas.BergerMetric.hausdorff_finite
+#print axioms FlagAreas.BergerMetric.hausdorff_pos
+#print axioms FlagAreas.BergerMetric.hausdorff_rotate
+#print axioms FlagAreas.BergerMetric.normalized
+#print axioms FlagAreas.BergerMetric.probability_eq

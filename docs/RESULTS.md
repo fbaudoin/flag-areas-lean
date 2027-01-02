@@ -124,6 +124,10 @@ identity with this unnormalized measure as well.
 
 [BergerMetric.Submersion](../FlagAreas/BergerMetric/Submersion.lean) proves that the analytic row map has surjective manifold differential. At speed $\sqrt{2}$ the differential preserves inner products on the orthogonal complement of its kernel, and the fibers are totally geodesic.
 
+### Berger volume
+
+[BergerMetric.Distance](../FlagAreas/BergerMetric/Distance.lean) proves that unitary rotations are isometries of the Riemannian length distance for every nonzero speed. [BergerMetric.Normalized](../FlagAreas/BergerMetric/Normalized.lean) proves that normalized $(2n-1)$-dimensional Hausdorff measure for that distance equals the normalized spherical measure used in §5, independently of speed. The proof uses transitivity and Haar averaging.
+
 ## Matrix construction and strong solutions
 
 **Construction.** [Fourth.modification](../FlagAreas/Construction/Modification.lean)

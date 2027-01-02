@@ -1658,6 +1658,10 @@ The family of nondegenerate Berger metrics on the sphere is constructed using st
 
 The row submersion and fiber statements are now available directly with mathlib's manifold differential and Berger tangent inner product.
 
+## Berger volume
+
+Normalized Hausdorff volume is the same at every nonzero Berger speed. This identifies the reference measure in the sphere kernel with the probability volume of each metric.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
