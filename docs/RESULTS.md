@@ -739,6 +739,12 @@ remaining return density divided by the full diagonal density.
 `Doob.Dual.move` and `Doob.Dual.observe` propagate a common density for
 forward and reversed observations.
 
+For every $s<T$, [Return.history_limit](../FlagAreas/Return/History.lean)
+proves convergence of conditional probabilities for every measurable
+event of the position history through $s$. The endpoint at $T$ is
+conditioned to lie in shrinking sets of positive spherical volume around
+the starting point. The limit is the pinned loop law.
+
 ## Euclidean Brownian motion and Spitzer limits
 
 **Exponential clock.** [The clock](../FlagAreas/Clock/Adapted.lean)

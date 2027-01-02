@@ -1504,6 +1504,17 @@ sums at each time. Uniqueness of the limit in probability lets one replace
 the lifted angles in the inverse-clock and logarithmic limit theorems by
 any such version.
 
+## Conditioning on shrinking return sets
+
+For a fixed event of the position history through $s<T$, the endpoint
+law at $T$ restricted to the event has a density continuous on the
+sphere by compactness, the global kernel and dominated convergence.
+Averaging over shrinking sets gives the density at the initial point.
+The same argument for the whole space gives a strictly positive
+denominator. Their ratio equals the loop event probability by
+`Doob.history_formula`. This yields setwise convergence on each
+strictly shorter interval, including for ordinary metric balls.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

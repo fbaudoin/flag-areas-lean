@@ -990,3 +990,10 @@ import FlagAreas
 #print axioms FlagAreas.Planar.winding
 #print axioms FlagAreas.Planar.joint
 #print axioms FlagAreas.Planar.limits
+#print axioms FlagAreas.Return.density
+#print axioms FlagAreas.Return.num_cont
+#print axioms FlagAreas.Return.scaled
+#print axioms FlagAreas.Return.denominator
+#print axioms FlagAreas.Return.history_limit
+#print axioms FlagAreas.Return.eventual_return
+#print axioms FlagAreas.Return.balls
