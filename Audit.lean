@@ -1447,3 +1447,13 @@ import FlagAreas
 #print axioms FlagAreas.StrongAngle.Solution.endpoint
 #print axioms FlagAreas.StrongAngle.Solution.past_zero
 #print axioms FlagAreas.StrongAngle.Solution.past
+#print axioms FlagAreas.Variation.within_prob
+#print axioms FlagAreas.Variation.localize
+#print axioms FlagAreas.Variation.covariation
+#print axioms FlagAreas.Variation.ratio_direction
+#print axioms FlagAreas.Variation.real_limit
+#print axioms FlagAreas.Variation.expand_sum
+#print axioms FlagAreas.Variation.complex_limit
+#print axioms FlagAreas.Variation.identify
+#print axioms FlagAreas.Variation.flag
+#print axioms FlagAreas.Variation.after

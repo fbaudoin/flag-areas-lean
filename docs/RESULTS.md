@@ -427,6 +427,14 @@ blocks, proves non-exit using only radial tests, and then identifies the
 joint generator. The constructed horizontal solution also satisfies the pairwise
 stochastic integral equations by `polar_flag_sde`.
 
+**Affine quadratic covariations.** [Variation/Flag.lean](../FlagAreas/Variation/Flag.lean)
+proves all three complex bracket identities of §3 as limits in probability
+of products of actual coordinate increments along every deterministic mesh
+sequence. The densities are twice the mixed, pure and conjugate pure
+coefficients of the affine generator. The result holds on the original
+flag space for any random start in the chart, or after a positive delay
+for an arbitrary initial law.
+
 ## Connection and stochastic areas
 
 **Connection form.** [Bundle](../FlagAreas/Bundle/Vertical.lean) proves

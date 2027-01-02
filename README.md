@@ -55,6 +55,7 @@ All theorem names below are in the `FlagAreas` namespace. The
 | §2.1 | [Projective.global_lagrangian](FlagAreas/Projective/Global.lean) | Lagrangian tangent spaces in the product of projective spaces |
 | §2.2 | [Koornwinder.jacobi_expansion](FlagAreas/Koornwinder/Expansion.lean) | Spectral expansion on the closed simplex for the parameters used in the transforms |
 | §3 | [Normal.exists_start](FlagAreas/Normal/Start.lean) | Global flag diffusion from an arbitrary initial probability law |
+| §3 | [Variation.flag](FlagAreas/Variation/Flag.lean) | Three complex quadratic covariations as limits of affine increment sums |
 | §§3–4 | [Immersion.realize](FlagAreas/Immersion/System.lean) | Horizontal reconstruction on the original filtration for a random start in the chart |
 | §4.2 | [Projective.area_increment](FlagAreas/Projective/Sum.lean) | Sum of the stochastic areas as a lifted determinant phase |
 | §4.2 | [StrongRadial.horizontal](FlagAreas/StrongRadial/Main.lean) | Strong radial solution for prescribed Brownian drivers and random interior masses |
