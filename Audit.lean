@@ -1360,3 +1360,12 @@ import FlagAreas
 #print axioms FlagAreas.Projective.global_lagrangian
 #print axioms FlagAreas.Projective.line_derivative
 #print axioms FlagAreas.Projective.affine_pair
+#print axioms FlagAreas.Projective.det_deriv
+#print axioms FlagAreas.Projective.log_det
+#print axioms FlagAreas.Projective.section_trace
+#print axioms FlagAreas.Projective.det_op
+#print axioms FlagAreas.Projective.det_cond
+#print axioms FlagAreas.Projective.det_constant
+#print axioms FlagAreas.Projective.det_lift
+#print axioms FlagAreas.Projective.area_sum
+#print axioms FlagAreas.Projective.area_increment

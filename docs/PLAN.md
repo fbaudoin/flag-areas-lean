@@ -1777,6 +1777,15 @@ converse, test a matrix against the skew matrix obtained by multiplying
 its Hermitian part by $i$. Use the intrinsic horizontal lift for the global
 statement.
 
+## Section determinant and total area
+
+Differentiate the determinant at the identity by eliminating all nonidentity
+permutations, then translate by a unitary frame. The section has real pivot
+entries, so the trace gives the sum of the area forms. For the stochastic
+identity use the zero horizontal generator of the determinant and the unit
+norm of its values to get constancy. Apply the reconstruction and uniqueness
+of the continuous lift of an argument.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

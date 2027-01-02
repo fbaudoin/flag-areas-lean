@@ -520,6 +520,15 @@ identifies the conditional product measure given the radial history through
 any later finite horizon. This also applies to [Berger windings](../FlagAreas/Winding/Independent.lean)
 at every speed.
 
+**Determinant phase.** [Determinant.lean](../FlagAreas/Projective/Determinant.lean)
+proves the logarithmic derivative formula for the sum of the chart forms.
+[Special.lean](../FlagAreas/Projective/Special.lean) proves conservation of
+determinant for horizontal matrix diffusions with arbitrary starting law.
+[Sum.lean](../FlagAreas/Projective/Sum.lean) shows that the sum of the stochastic
+areas of any global flag diffusion starting in the chart is the continuous
+argument increment of the ratio of the initial to current section determinants.
+The equality holds simultaneously for all times for any continuous version.
+
 ## Radial laws and Jacobi expansions
 
 **Dirichlet reference laws.** [The simplex construction](../FlagAreas/Simplex/Reference.lean)
