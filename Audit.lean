@@ -1872,3 +1872,81 @@ import FlagAreas
 #print axioms FlagAreas.Manuscript.transform_sign
 #print axioms FlagAreas.Manuscript.winding_transform
 #print axioms FlagAreas.Manuscript.round_sign
+
+#print axioms FlagAreas.firstDiff_lt
+#print axioms FlagAreas.firstDiff_stopping
+#print axioms FlagAreas.before_firstDiff
+#print axioms FlagAreas.LocalTest.localizing
+#print axioms FlagAreas.localizing_mono
+#print axioms FlagAreas.LocalTest.localizing_of_paths
+
+#print axioms FlagAreas.Speeds.speed_skew
+#print axioms FlagAreas.Speeds.speed_zero
+#print axioms FlagAreas.Speeds.speed_one
+#print axioms FlagAreas.Speeds.flow_scale
+#print axioms FlagAreas.Speeds.twice_scale
+#print axioms FlagAreas.Speeds.second_scale
+#print axioms FlagAreas.Speeds.second_zero
+#print axioms FlagAreas.Speeds.scale_sq
+#print axioms FlagAreas.Speeds.diagonal_scale
+#print axioms FlagAreas.Speeds.second_diagonal
+#print axioms FlagAreas.Speeds.speed_op
+#print axioms FlagAreas.Speeds.speed_step
+#print axioms FlagAreas.Speeds.speed_translate
+#print axioms FlagAreas.Speeds.turn_speed
+
+#print axioms FlagAreas.Speeds.speed_deriv
+#print axioms FlagAreas.Speeds.speed_turned
+
+#print axioms FlagAreas.Speeds.wrapped_meas
+#print axioms FlagAreas.Speeds.circle_model
+#print axioms FlagAreas.Speeds.wrapped_law
+#print axioms FlagAreas.Speeds.stage_meas
+#print axioms FlagAreas.Speeds.stage_step
+#print axioms FlagAreas.Speeds.stage_empty
+#print axioms FlagAreas.Speeds.stage_solution
+#print axioms FlagAreas.Speeds.combine_meas
+#print axioms FlagAreas.Speeds.stage_combine
+#print axioms FlagAreas.Speeds.speed_solution
+
+#print axioms FlagAreas.Speeds.upTo_meas
+#print axioms FlagAreas.Speeds.natural_read
+#print axioms FlagAreas.Speeds.natural_event
+#print axioms FlagAreas.Speeds.frame_law
+#print axioms FlagAreas.Speeds.cost_mean
+#print axioms FlagAreas.Speeds.problem_transfer
+
+#print axioms FlagAreas.Speeds.spun_entry
+#print axioms FlagAreas.Speeds.spun_trace
+#print axioms FlagAreas.Speeds.spun_entry_meas
+#print axioms FlagAreas.Speeds.spun_paths
+#print axioms FlagAreas.Speeds.spun_problem
+
+#print axioms FlagAreas.Speeds.speed_entry
+#print axioms FlagAreas.Speeds.speed_products
+#print axioms FlagAreas.Speeds.speed_sq
+#print axioms FlagAreas.Speeds.speed_data
+#print axioms FlagAreas.Speeds.positive_phase
+#print axioms FlagAreas.Speeds.positive_model
+#print axioms FlagAreas.Speeds.angular_continuous
+#print axioms FlagAreas.Speeds.angular_increments
+
+#print axioms FlagAreas.Speeds.vertical_row
+#print axioms FlagAreas.Speeds.unitary_speed
+#print axioms FlagAreas.Speeds.speed_row
+#print axioms FlagAreas.Speeds.same_speed
+#print axioms FlagAreas.Speeds.row_diffusion
+
+#print axioms FlagAreas.Speeds.heatOn_cont
+#print axioms FlagAreas.Speeds.continued_cont
+#print axioms FlagAreas.Speeds.continued_problem
+#print axioms FlagAreas.Speeds.later_problem
+#print axioms FlagAreas.Speeds.frame_markov
+#print axioms FlagAreas.Speeds.frame_strong
+#print axioms FlagAreas.Speeds.moveRow_meas
+#print axioms FlagAreas.Speeds.row_transition
+
+#print axioms FlagAreas.Manuscript.WithArea.unequal_speeds
+#print axioms FlagAreas.Manuscript.WithArea.unequal_problem
+#print axioms FlagAreas.Manuscript.WithArea.unequal_limit
+#print axioms FlagAreas.Manuscript.WithArea.polar_local

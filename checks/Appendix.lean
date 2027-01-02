@@ -12,6 +12,12 @@ open FlagAreas
 #check Manuscript.WithArea.partitions
 #check Manuscript.WithArea.unique
 
+-- §4.2, lines 829–842. Localizing stopping times for the generator tests
+#print LocalMartingale
+#check LocalTest.localizing_of_paths
+#check localizing_mono
+#check Manuscript.WithArea.polar_local
+
 -- §4.3, lines 907–921. Fixed-frequency conditioning and the common realization
 #check Manuscript.conditional_transform
 #check Manuscript.transform_sign
@@ -20,6 +26,16 @@ open FlagAreas
 -- §5, lines 1120–1129. Common rotation and cancellation for the round metric
 #check Manuscript.winding_transform
 #check Manuscript.round_sign
+
+-- §5, lines 1144–1148. Independent Brownian motions of arbitrary speeds
+#check Manuscript.WithArea.unequal_speeds
+#print Manuscript.perturbed
+#print Speeds.Diffusion
+#print Speeds.sphereGenerator
+#print Speeds.torusSecond
+#print Speeds.torusCov
+#check Manuscript.WithArea.unequal_problem
+#check Manuscript.WithArea.unequal_limit
 
 -- §5, lines 1202–1211. Densities with respect to uniform mass law and radians
 #check Manuscript.normalized_volume

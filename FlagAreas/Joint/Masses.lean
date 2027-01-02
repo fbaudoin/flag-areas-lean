@@ -27,7 +27,7 @@ theorem orthant_open (n : ℕ) : IsOpen (orthant n) := by
 
 omit [IsProbabilityMeasure P] in
 /-- Use a measurable extension only to define observations off the open domain. -/
-theorem ChartModel.read (p : ChartModel P ℱ U r 0 a)
+theorem ChartModel.read {B : Cov n} (p : ChartModel P ℱ U r B a)
     {f : Coord n × Coord n → ℂ} (hf : ContinuousOn f (orthant n)) :
     ∃ F : ℝ → Ω → ℂ, Observed ℱ F ∧
       ∀ᵐ x ∂P, ContinuousOn (fun t => F t x) (Ici 0) ∧

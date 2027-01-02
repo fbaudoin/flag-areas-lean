@@ -3,6 +3,7 @@ module
 public import FlagAreas.Manuscript.History
 public import FlagAreas.Manuscript.Rotation
 public import FlagAreas.Manuscript.Cylindrical
+public import FlagAreas.Manuscript.Speeds
 
 /-!
 # Stochastic areas on the complete flag manifold

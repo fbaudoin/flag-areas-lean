@@ -9,27 +9,27 @@ for the stochastic integral, mass–area problem, transform and limit.
 
 ## What remains
 
-1. **Independent mathematical review.** Start with §§4.3–5. For each row
-   record the reviewer, revision, Lean commit and either agreement, a change
-   of convention or a missing implication. The comparisons below are by
-   the implementing agent. No row has independent sign-off yet.
+1. **Human review of the statements.** The [review record](REVIEW.md) has one
+   row for each of the thirteen results, for the core definitions and for
+   the passage on unequal speeds. An AI comparison is recorded there.
+   **No row has been signed off by a mathematician yet.** Start with §§4.3–5.
 2. **Check the starting conditions and test classes.** In particular,
    compare fixed starting masses with a fixed starting flag, and the
    choice of continuous conditional version with a formula at one endpoint.
-3. **Check the unequal-speed construction in §5.** The general angular
-   limit takes a martingale problem as a hypothesis. The direct limit
-   for the perturbed angles is checked separately. Connect the explicit
-   coordinatewise Brownian perturbation to the sphere-valued generator in [lines 1144–1148](../paper/EJP2504-019-revised.tex#L1144-L1148).
-4. **Review the surrounding prose.** In particular check the density and
+3. **Review the surrounding prose.** In particular check the density and
    bridge argument after the final lemma against the
    [supporting statements](SUPPLEMENT.md).
+
+The unequal-speed construction in [lines 1144–1148](../paper/EJP2504-019-revised.tex#L1144-L1148)
+is now proved, including the sphere-valued generator. See
+[Unequal coordinate speeds](#other-passages-to-review) below.
 
 The [verification script](../verify.sh) runs the examples, compares the
 printed statements with the review sheet, checks the named results,
 inventories all project declarations and replays the kernel proofs.
 [The source check](../checks/manuscript.py) pins the TeX revision and
 tests the paper and Lean links. [The Lean check](../checks/Appendix.lean)
-resolves each of the 32 names in the imported environment, verifies it is a
+resolves each of the 38 names in the imported environment, verifies it is a
 theorem and locates its source module and line. These checks cannot decide
 whether a definition captures the paper's intended meaning.
 
@@ -98,6 +98,19 @@ Line links refer to the supplied TeX revision. Lean names omit the common
   coordinates with areas, masses, and masses with areas. No support
   restriction is required. At deterministic starts the initial value is
   integrable automatically.
+- **Meaning of local martingale.** [LocalTest](../FlagAreas/Localization.lean)
+  allows arbitrary random times and does not ask for stopping times.
+  [LocalTest.localizing](../FlagAreas/Localizing.lean) shows that this is no
+  weaker when the compensated process N has continuous paths. Let M be the
+  martingale that agrees with N stopped at the random time τ. Let σ be the
+  infimum of the times in a countable dense set at which M and N differ.
+  Then σ ≥ τ, σ is a stopping time of the right-continuous filtration, and
+  N stopped at σ is M itself. No optional stopping theorem is used. These
+  times tend to infinity, and [their running infima](../FlagAreas/Localizing.lean)
+  form a nondecreasing localizing sequence. That N stopped at the running
+  infima is again a martingale follows from optional stopping, which is not
+  formalized here. [WithArea.polar_local](../FlagAreas/Manuscript/Speeds.lean)
+  applies the result to the mass and area tests of §4.2.
 - **Markov properties.** [The cylindrical process](../FlagAreas/Manuscript/Cylindrical.lean)
   is continuous and strong Markov with respect to the given filtration.
   [The proof](../FlagAreas/Manuscript/Flow.lean) reads the future from the
@@ -231,14 +244,27 @@ give two checks that do not require evaluating a heat kernel numerically.
   The [angular generator](../FlagAreas/Angular.lean) takes a matrix B of
   coefficients of second derivatives. Relative to the area generator use
   B = diag(μⱼ²/2). Relative to the speed √2 construction the difference
-  is diag((μⱼ² − 2)/2). [angular_limit](../FlagAreas/Winding.lean)
-  proves the limit under the assumed angular martingale problem.
-  The [unequal-speed example](../Tests.lean#L194) proves the limit
-  directly for θⱼ(t) + μⱼ Bⱼ(t). Brownian sublinear growth and Slutsky’s
-  theorem suffice for any real speeds, even without independence. The
-  generator assertion for independent perturbations is a separate step.
+  is diag((μⱼ² − 2)/2).
+  [Manuscript.WithArea.unequal_speeds](../FlagAreas/Manuscript/Speeds.lean)
+  starts from any flag Brownian motion with its area and independent
+  Brownian motions βⱼ. For all real μⱼ it gives a continuous adapted
+  process on the sphere with squared moduli λⱼ and arguments θⱼ + μⱼβⱼ.
+  This process is strong Markov and solves the martingale problem with
+  generator [sphereGenerator](../FlagAreas/Speeds/Sphere.lean), which is the
+  generator at speed √2 plus ½∑ⱼ(μⱼ² − 2)∂²/∂θⱼ². The pair (λ, θ + μβ)
+  solves the martingale problem for angularGenerator with the stated B.
+  The βⱼ are independent of the flag path only. They need not be adapted to
+  the given filtration, so the theorem uses the filtration generated by the
+  rotated horizontal lift.
+  [unequal_problem](../FlagAreas/Manuscript/Speeds.lean) supplies the
+  hypothesis of [angular_limit](../FlagAreas/Winding.lean) when the starting
+  masses are fixed. [unequal_limit](../FlagAreas/Manuscript/Speeds.lean)
+  proves the Cauchy limit directly and does not use independence.
   A common rotation by one scalar Brownian motion has a different covariance
-  matrix.
+  matrix. The proof multiplies the [horizontal lift](../FlagAreas/Speeds/Prescribed.lean)
+  by independent diagonal rotations. [One column at a time](../FlagAreas/Speeds/Law.lean)
+  this gives a matrix martingale problem with the listed speeds, which is then
+  [transferred](../FlagAreas/Speeds/Transfer.lean) through equality of path laws.
 - [Euclidean windings and Spitzer’s theorem](../paper/EJP2504-019-revised.tex#L1150-L1177).
   [Brownian.windings](../FlagAreas/Lamperti/Windings.lean) treats the
   random clock for a prescribed complex Brownian motion.

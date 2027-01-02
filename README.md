@@ -3,8 +3,9 @@
 Lean 4 project for the paper by Fabrice Baudoin, Nizar Demni, Teije Kuijper and Jing Wang.
 References follow the [revised manuscript EJP2504-019](paper/EJP2504-019-revised.tex).
 Read the [13 Lean statements in paper order](docs/STATEMENTS.md),
-[19 supporting statements](docs/SUPPLEMENT.md), and
-[comparison notes and remaining work](docs/REMAINING.md).
+[25 supporting statements](docs/SUPPLEMENT.md), and
+[comparison notes and remaining work](docs/REMAINING.md). The
+[review record](docs/REVIEW.md) lists what has been compared and by whom.
 
 To use the manuscript theorems directly, import the following module.
 
@@ -95,6 +96,7 @@ All theorem names below are in the `FlagAreas` namespace. The
 | §4.4 | [Mixture.delayed_area](FlagAreas/Mixture/Area.lean) | Joint Cauchy limit from any initial law after any positive delay |
 | §§4.4–5 | [Scaling.flag and Scaling.sphere](FlagAreas/Scaling/Flag.lean) | Independent Cauchy limits for increments on every finite grid |
 | §5 | [SkewProduct.representation](FlagAreas/SkewProduct/Representation.lean) | Winding identities for matching positive initial masses |
+| §5 | [Manuscript.WithArea.unequal_speeds](FlagAreas/Manuscript/Speeds.lean) | Strong Markov diffusion on the sphere with a separate real speed in each angle, and its generator |
 | §5 | [BergerMetric.transition](FlagAreas/BergerMetric/Strong.lean) | Intrinsic Berger heat kernel at stopping times for nonzero speeds |
 | §5 | [Planar.limits](FlagAreas/Planar/Joint.lean) | Joint Euclidean limits with inverse-square clock and logarithmic scaling |
 | §5 | [Yor.formula](FlagAreas/Yor/Atoms.lean) | Conditional probabilities for angle lifts under general polar densities |
@@ -155,7 +157,7 @@ The script builds the project, checks [examples](Tests.lean), prints the
 the order of the numbered statements, the links to the Lean declarations,
 their printed types and their presence in the named audit. It also checks
 the order, printed types and audit entries of the [supporting results](checks/Appendix.lean).
-Lean checks all 32 names against its theorem declarations and resolves the source
+Lean checks all 38 names against its theorem declarations and resolves the source
 locations used for the links. After reviewing a change, refresh the corresponding
 sheet with the appropriate command.
 
@@ -181,5 +183,7 @@ a source under `FlagAreas/` is absent from the root import. The [replay
 check](checks/ReplayFlag.lean) loads only external dependencies into a second
 environment and rechecks the project with Lean's kernel. It lists unsafe or
 partial declarations excluded by replay. These checks do not establish that
-a Lean statement expresses the intended mathematics. See the [review
+a Lean statement expresses the intended mathematics. The separate script
+[formulas.py](checks/formulas.py) compares the displayed generators and the
+transform of §4.3 with direct numerical computations. See the [review
 checklist](docs/REMAINING.md) for that comparison.

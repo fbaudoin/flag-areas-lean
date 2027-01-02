@@ -1190,6 +1190,22 @@ The [vector sums](../FlagAreas/Planar/Joint.lean) converge jointly in
 probability. Every version of the integral has both joint Cauchy limits
 in §5 when all starting coordinates are nonzero and $n\ge2$.
 
+## Separate speeds in §5
+
+[Speeds.speedDir](../FlagAreas/Speeds/Directions.lean) gives column $j$ of the
+unitary noise its own diagonal speed $c_j$. The speeds $0$ and $\sqrt2$
+recover horizontal and unitary Brownian motion.
+[Speeds.spun_problem](../FlagAreas/Speeds/Prescribed.lean) multiplies a
+horizontal motion by independent Brownian rotations $e^{ic_j\beta_j}$ of its
+columns on the same probability space. The product solves the matrix
+martingale problem with these speeds.
+
+[Speeds.row_transition](../FlagAreas/Speeds/Markov.lean) proves the strong
+Markov property of each row, for any skew-Hermitian noise directions.
+[Manuscript.WithArea.unequal_speeds](../FlagAreas/Manuscript/Speeds.lean)
+combines these facts for the process with coordinates
+$\sqrt{\lambda_j}\,e^{i(\theta_j+c_j\beta_j)}$.
+
 ## Finite-dimensional Cauchy limit
 
 [Scaling.flag](../FlagAreas/Scaling/Flag.lean) strengthens the joint limit in §4.4.
@@ -1229,6 +1245,7 @@ initial weights.
 | [Eigenfunction](../FlagAreas/Eigenfunction.lean) | Computes the joint generator on the Fourier modes. |
 | [WeightedIdentity](../FlagAreas/WeightedIdentity.lean) | Derives the integrated formula and area limit. |
 | [Localization](../FlagAreas/Localization.lean) | Removes stopping times and proves the differential Dynkin identity. |
+| [Localizing](../FlagAreas/Localizing.lean) | Replaces the random times in a local test by stopping times of the right-continuous filtration. |
 | [MartingaleLimit](../FlagAreas/MartingaleLimit.lean) | Verifies the bounds and deduces the area limit. |
 | [JointProblem](../FlagAreas/JointProblem.lean) | Obtains both test families from one martingale problem. |
 | [Maximal](../FlagAreas/Maximal.lean) | Proves a maximal inequality for localized martingale tests on a finite horizon. |

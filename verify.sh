@@ -26,7 +26,7 @@ lake exe cache get \
   Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable \
   Mathlib.Analysis.Calculus.FDeriv.Symmetric \
   Mathlib.Analysis.Calculus.Deriv.CompMul Mathlib.Analysis.Calculus.Deriv.Shift Mathlib.Analysis.Normed.Algebra.MatrixExponential Mathlib.MeasureTheory.Function.ConvergenceInDistribution \
-  Mathlib.Probability.Martingale.Basic Mathlib.Analysis.Calculus.ParametricIntegral \
+  Mathlib.Probability.Martingale.Basic Mathlib.Probability.Process.LocalProperty Mathlib.Analysis.Calculus.ParametricIntegral \
   Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus \
   Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.Analysis.SpecialFunctions.ExpDeriv \
   Mathlib.Probability.Distributions.Cauchy Mathlib.Analysis.Fourier.Inversion \

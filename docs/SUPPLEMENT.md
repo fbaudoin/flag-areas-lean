@@ -34,13 +34,50 @@ FlagAreas.Manuscript.WithArea.unique.{u_1} {n : ℕ} {Ω : Type u_1} [m : Measur
   {ℱ : MeasureTheory.Filtration NNReal m} {r : Fin (n + 1)} {X : ℝ → Ω → Geometry.FullFlag (n + 1)}
   {A D : ℝ → Ω → State (n + 1)} [MeasureTheory.IsProbabilityMeasure P] (h : Manuscript.WithArea P ℱ r X A)
   (k : Manuscript.WithArea P ℱ r X D) (hn : 0 < n) : ∀ᵐ (ω : Ω) ∂P, ∀ (t : ℝ), 0 ≤ t → A t ω = D t ω
+def FlagAreas.LocalMartingale.{u_1, u_2} : {Ω : Type u_1} →
+  {E : Type u_2} →
+    [m : MeasurableSpace Ω] →
+      [inst : NormedAddCommGroup E] →
+        [NormedSpace ℝ E] →
+          MeasureTheory.Measure Ω → MeasureTheory.Filtration NNReal m → (ℝ → Ω → E) → (ℝ → Ω → E) → Prop :=
+fun {Ω} {E} [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E] P ℱ F G =>
+  ∃ N σ M,
+    (∀ (t : NNReal), MeasureTheory.StronglyMeasurable (N t)) ∧
+      (∀ᵐ (ω : Ω) ∂P, (Continuous fun t => N t ω) ∧ ∀ (t : NNReal), N t ω = compensated F G (↑t) ω) ∧
+        ProbabilityTheory.IsPreLocalizingSequence ℱ.rightCont σ P ∧
+          (∀ (k : ℕ), MeasureTheory.Martingale (M k) ℱ P) ∧
+            ∀ᵐ (ω : Ω) ∂P, ∀ (k : ℕ) (t : NNReal), MeasureTheory.stoppedProcess N (σ k) t ω = M k t ω
+~~~
+
+## §4.2 · Localizing stopping times for the generator tests
+
+[TeX lines 829–842](../paper/EJP2504-019-revised.tex#L829-L842)
+
+[LocalTest.localizing_of_paths](../FlagAreas/Localizing.lean#L167) · [localizing_mono](../FlagAreas/Localizing.lean#L161) · [Manuscript.WithArea.polar_local](../FlagAreas/Manuscript/Speeds.lean#L213)
+
+~~~lean
+FlagAreas.LocalTest.localizing_of_paths.{u_1} {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration NNReal m} {F G : ℝ → Ω → ℂ} (h : LocalTest P ℱ F G)
+  (hf : ∀ᵐ (ω : Ω) ∂P, ContinuousOn (fun t => F t ω) (Set.Ici 0))
+  (hg : ∀ᵐ (ω : Ω) ∂P, ContinuousOn (fun t => G t ω) (Set.Ici 0)) : LocalMartingale P ℱ F G
+FlagAreas.localizing_mono.{u_1} {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration NNReal m} {σ : ℕ → Ω → WithTop NNReal}
+  (h : ProbabilityTheory.IsPreLocalizingSequence ℱ.rightCont σ P) :
+  ProbabilityTheory.IsLocalizingSequence ℱ.rightCont (fun k ω => ⨅ j, ⨅ (_ : j ≥ k), σ j ω) P
+FlagAreas.Manuscript.WithArea.polar_local.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω]
+  {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {ℱ : MeasureTheory.Filtration NNReal m}
+  {r : Fin (n + 1)} {X : ℝ → Ω → Geometry.FullFlag (n + 1)} {A : ℝ → Ω → State (n + 1)}
+  (h : Manuscript.WithArea P ℱ r X A) (hn : 0 < n) (f : Coord (n + 1) → Coord (n + 1) → ℂ)
+  (hf : ∀ z ∈ Gaussian.orthant (n + 1), ContDiffAt ℝ 2 (Function.uncurry f) z) :
+  LocalMartingale P ℱ (Patching.increment fun t ω => f (flagWeights X r t ω) (A t ω).ofLp) fun t ω =>
+    jointGenerator f (flagWeights X r t ω) (A t ω).ofLp
 ~~~
 
 ## §4.3 · Fixed-frequency conditioning and the common realization
 
 [TeX lines 907–921](../paper/EJP2504-019-revised.tex#L907-L921)
 
-[Manuscript.conditional_transform](../FlagAreas/Manuscript/Transform.lean#L70) · [Manuscript.transform_sign](../FlagAreas/Manuscript/Rotation.lean#L36) · [Manuscript.realization](../FlagAreas/Manuscript.lean#L28)
+[Manuscript.conditional_transform](../FlagAreas/Manuscript/Transform.lean#L70) · [Manuscript.transform_sign](../FlagAreas/Manuscript/Rotation.lean#L36) · [Manuscript.realization](../FlagAreas/Manuscript.lean#L29)
 
 ~~~lean
 FlagAreas.Manuscript.conditional_transform.{u_1} {n : ℕ} {x : Coord (n + 1)} {t : ℝ} {Ω : Type u_1}
@@ -105,6 +142,83 @@ FlagAreas.Manuscript.round_sign {n : ℕ} {x y : Coord (n + 1)} {t : ℝ} (hn : 
   (h : ∀ (i : Fin (n + 1)), |u.ofLp i| = |v.ofLp i|) :
   have K := Manuscript.windingKernel hn ⋯ ht hx;
   MeasureTheory.charFun (K y) u = MeasureTheory.charFun (K y) v
+~~~
+
+## §5 · Independent Brownian motions of arbitrary speeds
+
+[TeX lines 1144–1148](../paper/EJP2504-019-revised.tex#L1144-L1148)
+
+[Manuscript.WithArea.unequal_speeds](../FlagAreas/Manuscript/Speeds.lean#L41) · [Manuscript.WithArea.unequal_problem](../FlagAreas/Manuscript/Speeds.lean#L148) · [Manuscript.WithArea.unequal_limit](../FlagAreas/Manuscript/Speeds.lean#L172)
+
+~~~lean
+FlagAreas.Manuscript.WithArea.unequal_speeds.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω]
+  {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {ℱ : MeasureTheory.Filtration NNReal m}
+  {r : Fin (n + 1)} {X : ℝ → Ω → Geometry.FullFlag (n + 1)} {A : ℝ → Ω → State (n + 1)}
+  {β : Fin (n + 1) → NNReal → Ω → ℝ} (h : Manuscript.WithArea P ℱ r X A) (hn : 0 < n) (c : Coord (n + 1))
+  (hβ : ∀ (i : Fin (n + 1)), ProbabilityTheory.IsBrownianReal (β i) P)
+  (hm : ∀ (i : Fin (n + 1)) (t : NNReal), Measurable (β i t))
+  (hind : ProbabilityTheory.iIndepFun (fun i => SkewProduct.realPath (β i)) P)
+  (hx : ProbabilityTheory.IndepFun (Affine.flags X) (SkewProduct.inputPaths β) P) :
+  ∃ 𝒢 V,
+    Speeds.Diffusion c P 𝒢 V ∧
+      (∃ K, (∀ (t : NNReal), ProbabilityTheory.IsMarkovKernel (K t)) ∧ Manuscript.StrongTransition P 𝒢 V K) ∧
+        (∀ᵐ (ω : Ω) ∂P,
+            ∀ (t : ℝ),
+              0 ≤ t →
+                ∀ (j : Fin (n + 1)),
+                  V t ω j =
+                    ↑√((X t ω).weights r j) * Complex.exp (↑((Manuscript.perturbed c A β t ω).ofLp j) * Complex.I)) ∧
+          ∀ (f : Coord (n + 1) → Coord (n + 1) → ℂ),
+            (∀ z ∈ Gaussian.orthant (n + 1), ContDiffAt ℝ 2 (Function.uncurry f) z) →
+              Manuscript.GeneratorTest P 𝒢 (fun t ω => f (flagWeights X r t ω) (Manuscript.perturbed c A β t ω).ofLp)
+                fun t ω =>
+                angularGenerator (Speeds.torusCov c) f (flagWeights X r t ω) (Manuscript.perturbed c A β t ω).ofLp
+def FlagAreas.Manuscript.perturbed.{u_1} : {n : ℕ} →
+  {Ω : Type u_1} → Coord (n + 1) → (ℝ → Ω → State (n + 1)) → (Fin (n + 1) → NNReal → Ω → ℝ) → ℝ → Ω → State (n + 1) :=
+fun {n} {Ω} c A β t ω => A t ω + WithLp.toLp 2 fun i => c i * β i t.toNNReal ω
+structure FlagAreas.Speeds.Diffusion.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω] (c : Coord n)
+  (P : MeasureTheory.Measure Ω) (ℱ : MeasureTheory.Filtration NNReal m) (V : ℝ → Ω → Geometry.Row n) : Prop
+number of parameters: 7
+fields:
+  FlagAreas.Speeds.Diffusion.observed : ∀ (t : NNReal), Measurable (V ↑t)
+  FlagAreas.Speeds.Diffusion.paths : ∀ᵐ (ω : Ω) ∂P, ContinuousOn (fun t => V t ω) (Set.Ici 0)
+  FlagAreas.Speeds.Diffusion.sphere : ∀ (t : ℝ) (ω : Ω), Berger.OnSphere (V t ω)
+  FlagAreas.Speeds.Diffusion.tests : ∀ (f : Geometry.Row n → ℂ),
+      ContDiff ℝ 2 f → LocalTest P ℱ (fun t ω => f (V t ω)) fun t ω => Speeds.sphereGenerator c f (V t ω)
+constructor:
+  FlagAreas.Speeds.Diffusion.mk.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω] {c : Coord n}
+    {P : MeasureTheory.Measure Ω} {ℱ : MeasureTheory.Filtration NNReal m} {V : ℝ → Ω → Geometry.Row n}
+    (observed : ∀ (t : NNReal), Measurable (V ↑t)) (paths : ∀ᵐ (ω : Ω) ∂P, ContinuousOn (fun t => V t ω) (Set.Ici 0))
+    (sphere : ∀ (t : ℝ) (ω : Ω), Berger.OnSphere (V t ω))
+    (tests :
+      ∀ (f : Geometry.Row n → ℂ),
+        ContDiff ℝ 2 f → LocalTest P ℱ (fun t ω => f (V t ω)) fun t ω => Speeds.sphereGenerator c f (V t ω)) :
+    Speeds.Diffusion c P ℱ V
+def FlagAreas.Speeds.sphereGenerator : {n : ℕ} → Coord n → (Geometry.Row n → ℂ) → Geometry.Row n → ℂ :=
+fun {n} c f z => Berger.generator (√2) f z + ∑ i, (↑(c i) ^ 2 - 2) / 2 * Speeds.torusSecond i f z
+def FlagAreas.Speeds.torusSecond : {n : ℕ} → Fin n → (Geometry.Row n → ℂ) → Geometry.Row n → ℂ :=
+fun {n} i f z => deriv (deriv fun s => f (Speeds.turnAt i z s)) 0
+def FlagAreas.Speeds.torusCov : {n : ℕ} → Coord n → Cov n :=
+fun {n} c j k => if j = k then c j ^ 2 / 2 else 0
+FlagAreas.Manuscript.WithArea.unequal_problem.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω]
+  {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {ℱ : MeasureTheory.Filtration NNReal m}
+  {r : Fin (n + 1)} {X : ℝ → Ω → Geometry.FullFlag (n + 1)} {A : ℝ → Ω → State (n + 1)}
+  {β : Fin (n + 1) → NNReal → Ω → ℝ} (h : Manuscript.WithArea P ℱ r X A) (hn : 0 < n) (c : Coord (n + 1))
+  (hβ : ∀ (i : Fin (n + 1)), ProbabilityTheory.IsBrownianReal (β i) P)
+  (hm : ∀ (i : Fin (n + 1)) (t : NNReal), Measurable (β i t))
+  (hind : ProbabilityTheory.iIndepFun (fun i => SkewProduct.realPath (β i)) P)
+  (hx : ProbabilityTheory.IndepFun (Affine.flags X) (SkewProduct.inputPaths β) P) {x : Coord (n + 1)}
+  (hi : ∀ᵐ (ω : Ω) ∂P, (X 0 ω).weights r = x) :
+  ∃ 𝒢, AngularProblem (Speeds.torusCov c) P 𝒢 (flagWeights X r) (Manuscript.perturbed c A β)
+FlagAreas.Manuscript.WithArea.unequal_limit.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω]
+  {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {ℱ : MeasureTheory.Filtration NNReal m}
+  {r : Fin (n + 1)} {X : ℝ → Ω → Geometry.FullFlag (n + 1)} {A : ℝ → Ω → State (n + 1)}
+  {β : Fin (n + 1) → NNReal → Ω → ℝ} (h : Manuscript.WithArea P ℱ r X A) (hn : 0 < n) (c : Coord (n + 1))
+  (hβ : ∀ (i : Fin (n + 1)), ProbabilityTheory.IsBrownianReal (β i) P)
+  (hm : ∀ (i : Fin (n + 1)) (t : NNReal), Measurable (β i t)) :
+  Filter.Tendsto (fun t => P.toProbabilityMeasure.map fun ω => t⁻¹ • Manuscript.perturbed c A β t ω) Filter.atTop
+      (nhds (limitLaw (n + 1))) ∧
+    Manuscript.IndependentCauchy (limitLaw (n + 1))
 ~~~
 
 ## §5 · Densities with respect to uniform mass law and radians
