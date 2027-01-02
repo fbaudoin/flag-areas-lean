@@ -146,3 +146,4 @@ public import FlagAreas.Unitary.Tangent
 public import FlagAreas.Unitary.Invariant
 public import FlagAreas.Unitary.Submersion
 public import FlagAreas.Unitary.Fiber
+public import FlagAreas.Unitary.Laplacian

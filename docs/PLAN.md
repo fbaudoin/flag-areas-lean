@@ -1634,6 +1634,10 @@ The Riemannian submersion property is verified in tangent spaces.
 
 The matrix exponential solves the geodesic initial value problem for the induced half-trace metric, using ambient normal acceleration. The diagonal exponential preserves each line, proving the fiber assertion of §3.1.
 
+## Geodesic trace
+
+The projected off-diagonal exponentials are geodesics in the projector embedding. Their initial velocities span the tangent space orthonormally and give the geodesic trace formula for the generator in the global martingale problem.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

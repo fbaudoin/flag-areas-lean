@@ -100,6 +100,10 @@ identity with this unnormalized measure as well.
 
 [Unitary.Geodesic](../FlagAreas/Unitary/Geodesic.lean) uses the normal-acceleration characterization for the induced metric. A twice differentiable frame curve with acceleration orthogonal to all tangent vectors has constant moving-frame velocity and is a matrix exponential. Conversely, every such exponential is geodesic. [Unitary.Fiber](../FlagAreas/Unitary/Fiber.lean) proves global existence and uniqueness for every initial tangent and shows that a geodesic with vertical initial tangent stays in its initial fiber at every real time.
 
+### Geodesic formula for the flag generator
+
+[Unitary.Projected](../FlagAreas/Unitary/Projected.lean) gives a geodesic through every tangent vector by projecting the exponential of its horizontal lift. The ambient acceleration of the tuple of line projectors is orthogonal to the embedded tangent space for the sum of trace pairings. [Unitary.Laplacian](../FlagAreas/Unitary/Laplacian.lean) proves that the off-diagonal directions give an orthonormal basis at each flag. For every smooth test, `geodesic_trace` identifies the weak Laplacian with the sum of second derivatives along those geodesics.
+
 ## Matrix construction and strong solutions
 
 **Construction.** [Fourth.modification](../FlagAreas/Construction/Modification.lean)

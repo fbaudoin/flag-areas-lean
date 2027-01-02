@@ -1106,3 +1106,13 @@ import FlagAreas
 #print axioms FlagAreas.Unitary.geodesic_initial
 #print axioms FlagAreas.Unitary.flow_flag
 #print axioms FlagAreas.Unitary.totally_geodesic
+#print axioms FlagAreas.Unitary.second_normal
+#print axioms FlagAreas.Unitary.projected_geodesic
+#print axioms FlagAreas.Unitary.through_geodesic
+#print axioms FlagAreas.Unitary.through_initial
+#print axioms FlagAreas.Unitary.generator_geodesic
+#print axioms FlagAreas.Unitary.laplacian
+#print axioms FlagAreas.Unitary.initial_speed
+#print axioms FlagAreas.Unitary.axes_orthonormal
+#print axioms FlagAreas.Unitary.axes_span
+#print axioms FlagAreas.Unitary.geodesic_trace
