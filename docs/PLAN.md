@@ -1923,6 +1923,14 @@ of logarithmic overlap phases via their two derivatives.
 intermediate phases. [Transport.pathwise](../FlagAreas/Transport/Convergence.lean)
 uses the resulting convergence and a countable dense set of times.
 
+The chart-free lift is now constructed from the global section.
+[Selection](../FlagAreas/Transport/Selection.lean) takes almost sure
+subsequences at dyadic times under a reference law, then extends from
+the left. [Transfer](../FlagAreas/Transport/Transfer.lean) transports
+path regularity and the compensated tests to the original filtration.
+[Canonical](../FlagAreas/Transport/Canonical.lean) chooses the reference
+law by mixing the identity-start matrix process over initial flags.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

@@ -342,6 +342,14 @@ mesh, including singular initial flags. Consequently two horizontal
 solutions with the same initial frame and flags at each fixed time are
 indistinguishable. Their filtrations can differ.
 
+### Global lift on the given probability space
+
+[Transport.canonical](../FlagAreas/Transport/Canonical.lean) starts a horizontal
+frame over any solution of the global flag problem from the measurable
+representative of its initial flag. Its projection agrees with the given
+path simultaneously at every nonnegative time almost surely. The construction
+uses only the observed past, even when the initial law charges chart boundaries.
+
 ## Generators and stochastic equations
 
 **Affine generator.** [AffineNoise.lean](../FlagAreas/Geometry/AffineNoise.lean)

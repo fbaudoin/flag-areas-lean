@@ -1558,3 +1558,13 @@ import FlagAreas
 #print axioms FlagAreas.Transport.subsequence
 #print axioms FlagAreas.Transport.limit
 #print axioms FlagAreas.Transport.pathwise
+#print axioms FlagAreas.Transport.raw_meas
+#print axioms FlagAreas.Transport.lift_meas
+#print axioms FlagAreas.Transport.lift_past
+#print axioms FlagAreas.Transport.select
+#print axioms FlagAreas.Transport.continuous
+#print axioms FlagAreas.Transport.test
+#print axioms FlagAreas.Transport.reads
+#print axioms FlagAreas.Transport.transfer
+#print axioms FlagAreas.Transport.projection_eq
+#print axioms FlagAreas.Transport.canonical
