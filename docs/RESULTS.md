@@ -379,6 +379,16 @@ converges to $2(n-1)t$ on every vanishing mesh. The alternative
 `logarithmic_criterion` only requires the projection and vanishing
 sums of local overlap arguments.
 
+### Mixed affine and area covariation (§4.2)
+
+[Variation.flag_cross](../FlagAreas/Variation/Cross.lean) gives convergence
+in probability of complex affine increments multiplied by area increments
+and summed along any deterministic vanishing mesh. For row $k$ away
+from the pivot, column $m$ and area $j$, the limiting integral has density
+$-i(1+|w_j|^2)w_{kj}$ if $m=j$ and $i(w_{kj}-w_{km})$ otherwise.
+The proof applies to any almost surely continuous area version from a
+random start in the chart.
+
 ## Generators and stochastic equations
 
 **Affine generator.** [AffineNoise.lean](../FlagAreas/Geometry/AffineNoise.lean)

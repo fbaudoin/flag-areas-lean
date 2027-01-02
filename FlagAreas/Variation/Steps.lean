@@ -84,8 +84,8 @@ theorem angle_steps (p : ContinuousFrame P ℱ U) (hi : Inside P U r) (ht : 0 �
 
 variable {r} {f g : Mat n × Mat n → ℝ} {X Y : ℝ → Ω → ℝ}
 
-theorem steps_limit (p : ContinuousFrame P ℱ U) (ht : 0 ≤ T)
-    (hf : LocalPair r f) (hg : LocalPair r g)
+theorem steps_limit_of_meas (ht : 0 ≤ T)
+    (hc : ∀ N, Measurable (meshSum (view (fun z => f z * g z)) U M N))
     (hx : ∀ s, 0 ≤ s → Measurable (X s)) (hy : ∀ s, 0 ≤ s → Measurable (Y s))
     (hX : Steps P U M X f) (hY : Steps P U M Y g) {Z : Ω → ℝ}
     (h : TendstoInMeasure P (meshSum (view (fun z => f z * g z)) U M) atTop Z) :
@@ -97,10 +97,6 @@ theorem steps_limit (p : ContinuousFrame P ℱ U) (ht : 0 ≤ T)
     intro l _
     exact ((hx _ (M.nonneg ht N _)).sub (hx _ (M.nonneg ht N _))).mul
       ((hy _ (M.nonneg ht N _)).sub (hy _ (M.nonneg ht N _)))
-  have H : LocalPair r (fun z => f z * g z) := ⟨fun z hz =>
-    (hf.smooth z hz).mul (hg.smooth z hz),fun z hz => by rw [hf.outside z hz,zero_mul],
-    fun V => by rw [hf.diag V,zero_mul]⟩
-  have hc (N : ℕ) : Measurable (C N) := (H.meas p ht M N).mono (ℱ.le _) le_rfl
   have hz : Tendsto (fun N => P.real {x | B N x = C N x}ᶜ) atTop (𝓝 0) := by
     apply rare (fun N => (measurableSet_eq_fun (hb N) (hc N)).compl)
     filter_upwards [hX,hY] with x h₁ h₂
@@ -121,5 +117,17 @@ theorem steps_limit (p : ContinuousFrame P ℱ U) (ht : 0 ≤ T)
     change ε ≤ ‖C N x - Z x‖
     rwa [← he]
   exact Or.inl he
+
+theorem steps_limit (p : ContinuousFrame P ℱ U) (ht : 0 ≤ T)
+    (hf : LocalPair r f) (hg : LocalPair r g)
+    (hx : ∀ s, 0 ≤ s → Measurable (X s)) (hy : ∀ s, 0 ≤ s → Measurable (Y s))
+    (hX : Steps P U M X f) (hY : Steps P U M Y g) {Z : Ω → ℝ}
+    (h : TendstoInMeasure P (meshSum (view (fun z => f z * g z)) U M) atTop Z) :
+    TendstoInMeasure P (Stratonovich.bracket X Y M) atTop Z := by
+  have H : LocalPair r (fun z => f z * g z) := ⟨fun z hz =>
+    (hf.smooth z hz).mul (hg.smooth z hz),fun z hz => by rw [hf.outside z hz,zero_mul],
+    fun V => by rw [hf.diag V,zero_mul]⟩
+  exact steps_limit_of_meas ht (fun N => (H.meas p ht M N).mono (ℱ.le _) le_rfl)
+    hx hy hX hY h
 
 end FlagAreas.Variation

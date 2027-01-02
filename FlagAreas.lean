@@ -197,3 +197,4 @@ public import FlagAreas.Transport.Canonical
 public import FlagAreas.Transport.Main
 public import FlagAreas.Transport.Split
 public import FlagAreas.Transport.Criterion
+public import FlagAreas.Variation.Cross

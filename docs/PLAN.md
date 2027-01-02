@@ -1956,6 +1956,12 @@ small multiple of that energy on fine meshes. The
 [converse](../FlagAreas/Transport/Criterion.lean) compares subsequences
 with the unique lift. It needs no prior matrix equation.
 
+[Mixed](../FlagAreas/Variation/Mixed.lean) combines a chart cutoff at both
+endpoints of an affine increment with a cutoff at the left endpoint of
+a local phase increment. [Cross](../FlagAreas/Variation/Cross.lean)
+identifies the resulting directional product using the joint generator,
+then recombines real and imaginary parts and passes to the original flags.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

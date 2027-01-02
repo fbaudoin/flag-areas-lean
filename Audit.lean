@@ -1607,3 +1607,11 @@ import FlagAreas
 #print axioms FlagAreas.Transport.criterion
 #print axioms FlagAreas.Transport.logarithmic_criterion
 #print axioms FlagAreas.Transport.column_variation
+#print axioms FlagAreas.Variation.steps_limit_of_meas
+#print axioms FlagAreas.Variation.mixed_limit
+#print axioms FlagAreas.Variation.mixed_steps
+#print axioms FlagAreas.Variation.cross_energy
+#print axioms FlagAreas.Variation.real_cross
+#print axioms FlagAreas.Variation.real_flag_cross
+#print axioms FlagAreas.Variation.cross_cont
+#print axioms FlagAreas.Variation.flag_cross
