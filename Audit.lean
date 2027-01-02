@@ -1062,3 +1062,13 @@ import FlagAreas
 #print axioms FlagAreas.Riemann.closed_le
 #print axioms FlagAreas.Riemann.volume_isometry
 #print axioms FlagAreas.Riemann.volume_iff
+#print axioms FlagAreas.Riemann.inverse_lipschitz
+#print axioms FlagAreas.Riemann.chart_length
+#print axioms FlagAreas.Riemann.chart_lipschitz
+#print axioms FlagAreas.Riemann.finite_near
+#print axioms FlagAreas.Riemann.positive_near
+#print axioms FlagAreas.Riemann.hausdorff_finite
+#print axioms FlagAreas.Riemann.hausdorff_pos
+#print axioms FlagAreas.Riemann.hausdorff_eq
+#print axioms FlagAreas.Riemann.normalized
+#print axioms FlagAreas.Riemann.green_hausdorff

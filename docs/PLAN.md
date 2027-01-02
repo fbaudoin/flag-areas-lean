@@ -1605,6 +1605,19 @@ the order bounds the mass of that set by the other probability of its
 closed thickening. Let the radius tend to zero. This proves invariance
 even under isometries not presented as unitary actions.
 
+**Normalized Hausdorff volume proved.** For a Riemannian manifold without
+boundary, [Upper](../FlagAreas/Riemann/Upper.lean) bounds the length of the
+inverse image of a short segment by the segment length times a local
+derivative bound. [Lower](../FlagAreas/Riemann/Lower.lean) controls the
+chart on a small ball. Any two points in it can be joined by an almost
+minimizing smooth path that stays within a larger ball of derivative
+control. Integrate the derivative along that path. These two Lipschitz
+bounds give [local finiteness and positivity](../FlagAreas/Riemann/Hausdorff.lean)
+for Hausdorff measure in the model dimension. On flags, compactness
+and unitary isometries then identify the [normalized measure](../FlagAreas/Riemann/Normalized.lean)
+with the pushforward of Haar probability. This uses the metric definition
+of normalized volume and requires no choice of density constant.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

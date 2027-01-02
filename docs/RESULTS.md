@@ -72,8 +72,11 @@ for all tests $g$. Here the tests are functions on nested flags whose
 pullback to frames admits a $C^2$ ambient extension, and the pairing is
 extended complex bilinearly. $L$ pulls back to twice the horizontal or
 full matrix generator. This is a weak characterization using quotient
-volume. Identifying this volume with normalized Riemannian volume
-is a separate question.
+volume. [Riemann.normalized](../FlagAreas/Riemann/Normalized.lean)
+identifies that volume with the normalized $n(n-1)$-dimensional Hausdorff
+measure of the Riemannian distance. Its total mass before normalization
+is positive and finite. `Riemann.green_hausdorff` gives the real-test Green
+identity with this unnormalized measure as well.
 
 `Projective.velocities` characterizes actual velocities of curves in the affine flag locus by the linearized orthogonality relations. `Projective.tangent_iff` gives their unique horizontal lifts. `Projective.isometry` identifies the trace metric with half the product Fubini–Study metric, including the normalization in the second remark after §3.2.
 

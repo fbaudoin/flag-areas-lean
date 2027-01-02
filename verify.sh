@@ -2,6 +2,7 @@
 set -euo pipefail
 
 lake exe cache get \
+  Mathlib.MeasureTheory.Measure.Hausdorff Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff \
   Mathlib.Geometry.Manifold.Riemannian.Basic Mathlib.Geometry.Manifold.ContMDiffMFDeriv \
   Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff Mathlib.Geometry.Manifold.ContMDiff.Basic Mathlib.Geometry.Manifold.PartitionOfUnity \
   Mathlib.LinearAlgebra.Complex.FiniteDimensional Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace \

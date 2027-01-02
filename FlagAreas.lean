@@ -141,3 +141,4 @@ public import FlagAreas.Atlas.Tests
 public import FlagAreas.Atlas.Velocity
 public import FlagAreas.Riemann.Metric
 public import FlagAreas.Riemann.Volume
+public import FlagAreas.Riemann.Normalized

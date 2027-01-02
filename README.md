@@ -76,7 +76,8 @@ All theorem names below are in the `FlagAreas` namespace. The
   [Atlas.problem_iff](FlagAreas/Atlas/Tests.lean) gives the equivalent
   intrinsic $C^2$ martingale problem.
   The [smooth normal metric](FlagAreas/Riemann/Metric.lean) is obtained from
-  derivatives of the line projectors. Use the scopes `FlagAreas.Normal`,
+  derivatives of the line projectors. Its [normalized Hausdorff volume](FlagAreas/Riemann/Normalized.lean)
+  equals the pushforward of unitary Haar probability. Use the scopes `FlagAreas.Normal`,
   `FlagAreas.Atlas`, `FlagAreas.Riemann`, `Matrix.Norms.Operator` and `Bundle` together.
 * The [Jacobi expansion](FlagAreas/Koornwinder/Expansion.lean) covers
   $\kappa_j=1/2+|u_j|$. The full parameter range of the background theory
