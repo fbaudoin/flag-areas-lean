@@ -557,6 +557,8 @@ The finite [multinomial kernels](../FlagAreas/SimplexJacobi/Kernel.lean) are non
 
 For all positive shapes, [Block](../FlagAreas/SimplexJacobi/Block.lean) bounds the diagonal degree sums by the finite multinomial kernels. [Series](../FlagAreas/SimplexJacobi/Series.lean) gives a summable bound uniform on the closed simplex for times bounded away from zero. [Positive](../FlagAreas/SimplexJacobi/Positive.lean) proves strict positivity by rescaling the finite pure-death equations, and [Expansion](../FlagAreas/SimplexJacobi/Expansion.lean) sums unconditionally over all multi-indices.
 
+The [Jacobi semigroup](../FlagAreas/SimplexJacobi/Semigroup.lean) preserves probability, acts diagonally on normalized eigenfunctions and composes pointwise at all positive times. Its density relative to the Dirichlet probability is [jointly continuous](../FlagAreas/SimplexJacobi/Continuity.lean) in all positive shapes, both simplex endpoints and positive time.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

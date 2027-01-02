@@ -1690,6 +1690,10 @@ The multinomial average of the Dirichlet moment ratios converges to evaluation a
 
 For small shapes the first positive eigenvalue may fall below one. Rescaling time by twice the reciprocal of the smaller of one and the sum of the shapes gives the quadratic lower bound needed by the pure-death comparison theorem. The limit is strictly positive even on the boundary.
 
+## Jacobi transition probabilities
+
+Integrate the absolutely convergent degree series against any integrable test using the uniform spatial bound. Orthogonal projection gives the action on each block and then composition. Continuity in the shapes follows by recovering each block recursively from the multinomial kernels.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

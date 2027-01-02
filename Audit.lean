@@ -1240,3 +1240,10 @@ import FlagAreas
 #print axioms FlagAreas.SimplexJacobi.transition_pos
 #print axioms FlagAreas.SimplexJacobi.absolute
 #print axioms FlagAreas.SimplexJacobi.transition_series
+#print axioms FlagAreas.SimplexJacobi.projection
+#print axioms FlagAreas.SimplexJacobi.integrate_series
+#print axioms FlagAreas.SimplexJacobi.integrable
+#print axioms FlagAreas.SimplexJacobi.mass_one
+#print axioms FlagAreas.SimplexJacobi.eigenfunction
+#print axioms FlagAreas.SimplexJacobi.semigroup
+#print axioms FlagAreas.SimplexJacobi.transition_cont
