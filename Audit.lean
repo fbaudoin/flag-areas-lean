@@ -1026,3 +1026,9 @@ import FlagAreas
 #print axioms FlagAreas.Atlas.center_zero
 #print axioms FlagAreas.Atlas.overlap_smooth
 #print axioms FlagAreas.Atlas.analytic
+#print axioms FlagAreas.Atlas.ambient_smooth
+#print axioms FlagAreas.Atlas.intrinsic
+#print axioms FlagAreas.Atlas.extend_near
+#print axioms FlagAreas.Atlas.extrinsic
+#print axioms FlagAreas.Atlas.smooth_iff
+#print axioms FlagAreas.Atlas.problem_iff

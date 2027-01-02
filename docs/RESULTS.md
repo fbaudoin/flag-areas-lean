@@ -32,6 +32,11 @@ Every unitary frame gives a chart centered at its flag. The preferred chart
 uses the representative chosen by `Normal.rep`. The topology is the one
 induced by the ordered line projectors.
 
+[Atlas.smooth_iff](../FlagAreas/Atlas/Tests.lean) identifies the intrinsic
+$C^2$ complex-valued functions with exactly those admitting an ambient
+$C^2$ extension after pullback to frames. `Atlas.problem_iff` restates the
+global martingale problem using the intrinsic tests.
+
 **Normal homogeneous Laplacian (§§2.1, 3.2).** [Normal/Gradient.lean](../FlagAreas/Normal/Gradient.lean)
 constructs the unique horizontal gradient dual to the derivatives along
 projected exponential curves in the trace metric. The integral of the

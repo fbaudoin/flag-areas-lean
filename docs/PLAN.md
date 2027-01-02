@@ -1558,6 +1558,16 @@ transition maps using matrix multiplication, the local inverse and
 phase normalization. [Manifold](../FlagAreas/Atlas/Manifold.lean) proves
 analyticity on overlaps and registers the scoped manifold instance.
 
+**Intrinsic tests proved equivalent.** [Tests](../FlagAreas/Atlas/Tests.lean)
+restricts an ambient extension to the analytic section in each preferred
+chart. Conversely the coordinate formula extends to an open neighborhood
+in the real matrix space. Compose with the intrinsic function in coordinates
+to obtain a local extension near each unitary frame. The allowed value at
+each matrix is a singleton on the unitary group and the whole complex plane
+elsewhere. Smooth selection by partition of unity for this convex constraint
+gives a global $C^2$ extension. The two formulations of the martingale
+problem therefore use exactly the same tests.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

@@ -137,3 +137,4 @@ public import FlagAreas.Return.Tail
 public import FlagAreas.Return.Weak
 public import FlagAreas.Return.Sectors
 public import FlagAreas.Atlas.Manifold
+public import FlagAreas.Atlas.Tests

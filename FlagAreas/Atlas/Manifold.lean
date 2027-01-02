@@ -94,3 +94,4 @@ scoped instance analytic (n : ℕ) :
   apply isManifold_of_contDiffOn
   rintro _ _ ⟨U,rfl⟩ ⟨V,rfl⟩ x hx
   exact (overlap_smooth U V hx.1.1 hx.1.2).contDiffWithinAt
+end FlagAreas.Atlas
