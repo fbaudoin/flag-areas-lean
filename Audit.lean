@@ -1177,3 +1177,13 @@ import FlagAreas
 #print axioms FlagAreas.BergerMetric.hausdorff_rotate
 #print axioms FlagAreas.BergerMetric.normalized
 #print axioms FlagAreas.BergerMetric.probability_eq
+#print axioms FlagAreas.BergerMetric.extension
+#print axioms FlagAreas.BergerMetric.restrict
+#print axioms FlagAreas.BergerMetric.differential
+#print axioms FlagAreas.BergerMetric.gradient_dual
+#print axioms FlagAreas.BergerMetric.gradient_velocity
+#print axioms FlagAreas.BergerMetric.integral_energy
+#print axioms FlagAreas.BergerMetric.weak_iff
+#print axioms FlagAreas.BergerMetric.weak_lap
+#print axioms FlagAreas.BergerMetric.unique
+#print axioms FlagAreas.BergerMetric.exists_unique

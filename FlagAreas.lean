@@ -154,3 +154,4 @@ public import FlagAreas.Hopf.Brownian
 public import FlagAreas.BergerMetric.Metric
 public import FlagAreas.BergerMetric.Submersion
 public import FlagAreas.BergerMetric.Normalized
+public import FlagAreas.BergerMetric.Unique

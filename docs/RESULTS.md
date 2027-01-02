@@ -128,6 +128,10 @@ identity with this unnormalized measure as well.
 
 [BergerMetric.Distance](../FlagAreas/BergerMetric/Distance.lean) proves that unitary rotations are isometries of the Riemannian length distance for every nonzero speed. [BergerMetric.Normalized](../FlagAreas/BergerMetric/Normalized.lean) proves that normalized $(2n-1)$-dimensional Hausdorff measure for that distance equals the normalized spherical measure used in §5, independently of speed. The proof uses transitivity and Haar averaging.
 
+### Intrinsic Laplace–Beltrami operator on Berger spheres
+
+[BergerMetric.Tests](../FlagAreas/BergerMetric/Tests.lean) extends intrinsic real $C^2$ tests using stereographic charts. [BergerMetric.Gradient](../FlagAreas/BergerMetric/Gradient.lean) lifts the explicit gradient to the sphere tangent space and proves its duality with the manifold differential. For every nonzero speed, [BergerMetric.exists_unique](../FlagAreas/BergerMetric/Unique.lean) proves that a unique continuous function satisfies the weak Laplace–Beltrami identity with these gradients and normalized Hausdorff volume. The function is twice the real diffusion generator applied to any ambient extension.
+
 ## Matrix construction and strong solutions
 
 **Construction.** [Fourth.modification](../FlagAreas/Construction/Modification.lean)

@@ -1662,6 +1662,10 @@ The row submersion and fiber statements are now available directly with mathlib'
 
 Normalized Hausdorff volume is the same at every nonzero Berger speed. This identifies the reference measure in the sphere kernel with the probability volume of each metric.
 
+## Intrinsic Berger Laplacian
+
+The weak operator now quantifies over intrinsic sphere functions and uses manifold gradients and normalized Hausdorff measure. Uniqueness holds among all continuous functions on the sphere.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
