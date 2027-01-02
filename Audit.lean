@@ -1418,3 +1418,16 @@ import FlagAreas
 #print axioms FlagAreas.Gaussian.ConditionalIncrements.whole
 #print axioms FlagAreas.Gaussian.flag_whole
 #print axioms FlagAreas.Gaussian.sphere_whole
+#print axioms FlagAreas.StrongRadial.reference_polar
+#print axioms FlagAreas.StrongAngle.pack_law
+#print axioms FlagAreas.StrongAngle.eval_sums
+#print axioms FlagAreas.StrongAngle.of_polar
+#print axioms FlagAreas.StrongAngle.adapted
+#print axioms FlagAreas.StrongAngle.select
+#print axioms FlagAreas.StrongAngle.transfer_sum
+#print axioms FlagAreas.StrongAngle.transfer
+#print axioms FlagAreas.StrongAngle.unique
+#print axioms FlagAreas.StrongAngle.Solution.law
+#print axioms FlagAreas.StrongAngle.pathwise
+#print axioms FlagAreas.StrongAngle.angular
+#print axioms FlagAreas.StrongAngle.horizontal

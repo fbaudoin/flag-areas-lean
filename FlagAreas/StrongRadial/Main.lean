@@ -49,10 +49,11 @@ theorem start_spec (r : Fin n) {x : Coord n} (hx : Dirichlet.inside x) :
     rw [he,hx.2]
   exact (congrArg masses (Spherical.section_spec r hz)).trans he
 
-theorem reference [NeZero n] (r : Fin n) (hw : Measurable[ℱ 0] W)
+theorem reference_polar [NeZero n] (r : Fin n) (hw : Measurable[ℱ 0] W)
     (hi : ∀ᵐ x ∂P, Dirichlet.inside (W x)) (b : Brownian P ℱ B (off n)) :
     ∃ U Y, Normal.Diffusion P ℱ (Geometry.projection U) ∧
-      Solution P ℱ (massPath (rowPath U r)) Y (off n) ∧
+      ContinuousFrame P ℱ U ∧ MatrixProblem horizontalDir P ℱ U ∧
+      Polar.Equations P ℱ r U Y (off n) ∧
       massPath (rowPath U r) 0 =ᵐ[P] W := by
   obtain ⟨U,p,h₀,_⟩ := Strong.horizontal ((start_meas r).comp hw) b
   have hp := (Strong.converse horizontalDir_skew (horizontal_diagonal n)
@@ -76,7 +77,15 @@ theorem reference [NeZero n] (r : Fin n) (hw : Measurable[ℱ 0] W)
     simp [e] at H
   obtain ⟨_,Y,hy⟩ := Polar.equations r p (Polar.symmetric_off n) hp hin
     (standard_horizontal n) (fun V => horizontal_data V r)
-  exact ⟨U,Y,q,of_polar p.continuous hy,he⟩
+  exact ⟨U,Y,q,p.continuous,hp,hy,he⟩
+
+theorem reference [NeZero n] (r : Fin n) (hw : Measurable[ℱ 0] W)
+    (hi : ∀ᵐ x ∂P, Dirichlet.inside (W x)) (b : Brownian P ℱ B (off n)) :
+    ∃ U Y, Normal.Diffusion P ℱ (Geometry.projection U) ∧
+      Solution P ℱ (massPath (rowPath U r)) Y (off n) ∧
+      massPath (rowPath U r) 0 =ᵐ[P] W := by
+  obtain ⟨U,Y,q,p,_,hy,he⟩ := reference_polar r hw hi b
+  exact ⟨U,Y,q,of_polar p hy,he⟩
 
 theorem horizontal [NeZero n] (hw : Measurable[ℱ 0] W)
     (hi : ∀ᵐ x ∂P, Dirichlet.inside (W x)) (b : Brownian P ℱ B (off n)) :

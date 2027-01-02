@@ -667,6 +667,12 @@ applies this to flag areas and Berger windings. For each fixed finite grid
 the increments remain conditionally independent centered Gaussian vectors,
 with the same covariance differences, even given all future masses.
 
+**Strong angular reconstruction.** [StrongAngle/Main.lean](../FlagAreas/StrongAngle/Main.lean)
+constructs the radial and angular processes on a prescribed Brownian space
+from any time-zero measurable interior mass vector. The angular sums
+converge in probability along every deterministic mesh sequence. The pair
+is pathwise unique and its path law depends only on the initial mass law.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)
