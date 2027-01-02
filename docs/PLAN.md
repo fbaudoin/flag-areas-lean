@@ -2,6 +2,10 @@
 
 [Theorem guide](RESULTS.md) · [Project overview](../README.md)
 
+For the revised manuscript, start with the [single Lean import](../FlagAreas/Manuscript.lean),
+[13 numbered statements](STATEMENTS.md), [supporting statements](SUPPLEMENT.md)
+and [comparison notes](REMAINING.md).
+
 The proof of the joint area limit combines a generator calculation, a
 boundary estimate and a construction of the flag process. Sections 1–6
 trace these arguments in dependency order. Later sections develop the

@@ -1862,3 +1862,9 @@ import FlagAreas
 #print axioms FlagAreas.Manuscript.polarFrame_meas
 #print axioms FlagAreas.Manuscript.polar_flow
 #print axioms FlagAreas.Manuscript.WithArea.strong_polar
+
+#print axioms FlagAreas.Manuscript.history_transfer
+#print axioms FlagAreas.Manuscript.read_history
+#print axioms FlagAreas.Manuscript.damping_eq
+#print axioms FlagAreas.Manuscript.radial_transform
+#print axioms FlagAreas.Manuscript.sphere_history

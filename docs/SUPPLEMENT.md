@@ -1,0 +1,180 @@
+# Supporting statements
+
+Generated from [Appendix.lean](../checks/Appendix.lean). See also the [numbered statements](STATEMENTS.md) and [comparison notes](REMAINING.md).
+
+The common realization combines several sections of the paper. The last two groups cover the prose following the final lemma.
+
+## §4.2 · Signed area, all partitions and uniqueness
+
+[TeX lines 777–792](../paper/EJP2504-019-revised.tex#L777-L792)
+
+~~~lean
+FlagAreas.Manuscript.areaStep_complex {n : ℕ} (j : Fin (n + 1)) (z w : Affine.Chart n) :
+  ↑(Manuscript.areaStep j z w) =
+    (∑ i, (z (i, j) * (starRingEnd ℂ) (w (i, j) - z (i, j)) - (starRingEnd ℂ) (z (i, j)) * (w (i, j) - z (i, j)))) /
+        (2 * Complex.I) /
+      ↑(1 + Affine.radius z j)
+FlagAreas.Manuscript.area_iff.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration NNReal m} {r : Fin (n + 1)} {X : ℝ → Ω → Geometry.FullFlag (n + 1)}
+  {A : ℝ → Ω → State (n + 1)} [MeasureTheory.IsProbabilityMeasure P] (hn : 0 < n) (p : Normal.Diffusion P ℱ X)
+  (hi : ∀ᵐ (ω : Ω) ∂P, X 0 ω ∈ Normal.interior r) (a : ℝ) :
+  Manuscript.AreaLimit P r X A a ↔ Area.IsArea P r (Area.flagCoordinates X r) A
+FlagAreas.Manuscript.area_exists.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration NNReal m} {r : Fin (n + 1)} {X : ℝ → Ω → Geometry.FullFlag (n + 1)}
+  [MeasureTheory.IsProbabilityMeasure P] (hn : 0 < n) (p : Normal.Diffusion P ℱ X)
+  (hi : ∀ᵐ (ω : Ω) ∂P, X 0 ω ∈ Normal.interior r) : ∃ A, Manuscript.WithArea P ℱ r X A
+FlagAreas.Manuscript.WithArea.partitions.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω]
+  {P : MeasureTheory.Measure Ω} {ℱ : MeasureTheory.Filtration NNReal m} {r : Fin (n + 1)}
+  {X : ℝ → Ω → Geometry.FullFlag (n + 1)} {A : ℝ → Ω → State (n + 1)} [MeasureTheory.IsProbabilityMeasure P]
+  (h : Manuscript.WithArea P ℱ r X A) (hn : 0 < n) (a T : ℝ) (ht : 0 ≤ T) (M : Area.Mesh T) (j : Fin (n + 1)) :
+  MeasureTheory.TendstoInMeasure P (Manuscript.areaSum a r j X M) Filter.atTop fun ω => (A T ω).ofLp j
+FlagAreas.Manuscript.WithArea.unique.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration NNReal m} {r : Fin (n + 1)} {X : ℝ → Ω → Geometry.FullFlag (n + 1)}
+  {A D : ℝ → Ω → State (n + 1)} [MeasureTheory.IsProbabilityMeasure P] (h : Manuscript.WithArea P ℱ r X A)
+  (k : Manuscript.WithArea P ℱ r X D) (hn : 0 < n) : ∀ᵐ (ω : Ω) ∂P, ∀ (t : ℝ), 0 ≤ t → A t ω = D t ω
+~~~
+
+## §4.3 · Fixed-frequency conditioning and the common realization
+
+[TeX lines 907–921](../paper/EJP2504-019-revised.tex#L907-L921)
+
+~~~lean
+FlagAreas.Manuscript.conditional_transform.{u_1} {n : ℕ} {x : Coord (n + 1)} {t : ℝ} {Ω : Type u_1}
+  [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]
+  {ℱ : MeasureTheory.Filtration NNReal m} {r : Fin (n + 1)} {X : ℝ → Ω → Geometry.FullFlag (n + 1)}
+  {A : ℝ → Ω → State (n + 1)} (hn : 0 < n) (p : Normal.Diffusion P ℱ X) (hx : Dirichlet.inside x)
+  (hi : ∀ᵐ (ω : Ω) ∂P, (X 0 ω).weights r = x) (h : Manuscript.AreaLimit P r X A (1 / 2)) (ht : 0 < t)
+  (u : Coord (n + 1)) :
+  have Y := flagWeights X r t;
+  have version := fun f =>
+    Measurable f ∧
+      ContinuousOn f {y | Dirichlet.inside y} ∧
+        P[fun ω => Endpoint.phase u (A t ω) | Endpoint.given Y] =ᵐ[P] fun ω => f (Y ω);
+  (∃ f, version f) ∧
+    ∀ (f : Coord (n + 1) → ℂ),
+      version f →
+        ∀ (y : Coord (n + 1)),
+          Dirichlet.inside y →
+            f y = ↑(Manuscript.transform u x y t) ∧ 0 < Manuscript.transform u x y t ∧ Manuscript.transform u x y t ≤ 1
+FlagAreas.Manuscript.realization {n : ℕ} {r : Fin (n + 1)} {W : Geometry.FullFlag (n + 1)} (hn : 0 < n)
+  (hw : W ∈ Normal.interior r) :
+  ∃ μ X A,
+    have P := ↑μ;
+    have ℱ := Construction.history P;
+    (∀ᵐ (ω : Construction.Sample (n + 1)) ∂P, X 0 ω = W) ∧
+      Manuscript.WithArea P ℱ r X A ∧
+        (∀ (D : ℝ → Construction.Sample (n + 1) → State (n + 1)),
+            Manuscript.WithArea P ℱ r X D → ∀ᵐ (ω : Construction.Sample (n + 1)) ∂P, ∀ (t : ℝ), 0 ≤ t → A t ω = D t ω) ∧
+          (∀ (a T : ℝ),
+              0 ≤ T →
+                ∀ (M : Area.Mesh T) (j : Fin (n + 1)),
+                  MeasureTheory.TendstoInMeasure P (Manuscript.areaSum a r j X M) Filter.atTop fun ω =>
+                    (A T ω).ofLp j) ∧
+            JointProblem P ℱ (flagWeights X r) A ∧
+              (∀ (t : ℝ),
+                  0 < t →
+                    ∀ (u : Coord (n + 1)),
+                      have Y := flagWeights X r t;
+                      P[fun ω => Endpoint.phase u (A t ω) | Endpoint.given Y] =ᵐ[P] fun ω =>
+                        ↑(Manuscript.transform u (W.weights r) (Y ω) t)) ∧
+                Filter.Tendsto (fun t => μ.map fun ω => t⁻¹ • A t ω) Filter.atTop (nhds (limitLaw (n + 1))) ∧
+                  Manuscript.IndependentCauchy (limitLaw (n + 1))
+~~~
+
+## §5 · Densities with respect to uniform mass law and radians
+
+[TeX lines 1202–1211](../paper/EJP2504-019-revised.tex#L1202-L1211)
+
+~~~lean
+FlagAreas.Manuscript.normalized_volume {n : ℕ} {b : ℝ} (hb : 0 < b) :
+  MeasureTheory.Measure.map BergerMetric.position (BergerMetric.probability (n + 1) ⋯) = Surface.normalized (n + 1) ∧
+    MeasureTheory.Measure.map Geometry.masses (Surface.normalized (n + 1)) = Yor.uniform n
+FlagAreas.Manuscript.sphere_history.{u_1} {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {n : ℕ} {b : ℝ} {ℱ : MeasureTheory.Filtration NNReal m}
+  {Y : ℝ → Ω → ↑(Surface.Sphere (n + 1))} {z : ↑(Surface.Sphere (n + 1))} {η : ℝ → Ω → State (n + 1)} (hn : 0 < n)
+  (hb : 0 < b) (hne : ∀ (i : Fin (n + 1)), BergerMetric.position z i ≠ 0) (p : Manuscript.SphereBM b ⋯ P ℱ Y)
+  (hi : ∀ᵐ (ω : Ω) ∂P, Y 0 ω = z) (e : Berger.Arguments P (BergerMetric.ambientPath Y) η) (T : NNReal)
+  (u : Coord (n + 1)) :
+  have L := Geometry.massPath (BergerMetric.ambientPath Y);
+  P[fun ω => Complex.exp (↑(∑ j, ((η (↑T) ω).ofLp j - (η 0 ω).ofLp j) * u j) * Complex.I) | Gaussian.history L T] =ᵐ[P]
+    fun ω => ↑(Real.exp (-∫ (s : ℝ) in 0..↑T, (∑ i, u i ^ 2 / L s ω i + (b ^ 2 - 1) * (∑ i, u i) ^ 2) / 2))
+FlagAreas.Manuscript.sphere_densities.{u_1} {n : ℕ} {b t : ℝ} {Ω : Type u_1} [m : MeasurableSpace Ω]
+  {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {ℱ : MeasureTheory.Filtration NNReal m}
+  {z : ↑(Surface.Sphere (n + 1))} {Y : ℝ → Ω → ↑(Surface.Sphere (n + 1))} {η : ℝ → Ω → State (n + 1)} (hn : 0 < n)
+  (hb : 0 < b) (ht : 0 < t) (hne : ∀ (i : Fin (n + 1)), BergerMetric.position z i ≠ 0)
+  (p : Manuscript.SphereBM b ⋯ P ℱ Y) (hi : ∀ᵐ (ω : Ω) ∂P, Y 0 ω = z)
+  (e : Berger.Arguments P (BergerMetric.ambientPath Y) η) :
+  have x := Geometry.masses (BergerMetric.position z);
+  have L := fun ω => Geometry.masses (BergerMetric.position (Y t ω));
+  have Z := fun ω => η t ω - η 0 ω;
+  have U := (Yor.uniform n).withDensity fun y => ENNReal.ofReal (Manuscript.radialDensity t x y);
+  have V := Manuscript.windingKernel hn hb ht ⋯;
+  MeasureTheory.Measure.map (fun ω => (L ω, Z ω)) P = U.compProd V ∧
+    MeasureTheory.Measure.map L P = U ∧
+      ⇑(ProbabilityTheory.condDistrib Z L P) =ᵐ[U] ⇑V ∧
+        ∀ (y : Coord (n + 1)),
+          Dirichlet.inside y → V y = MeasureTheory.volume.withDensity fun a => ENNReal.ofReal (Bridge.pdf b t x y a)
+def FlagAreas.Manuscript.radialDensity : {n : ℕ} → ℝ → Coord (n + 1) → Coord (n + 1) → ℝ :=
+fun {n} t x y => Reduced.heat (JacobiProcess.shapes 0) (Reduced.drop x) (Reduced.drop y) (2 * t)
+def FlagAreas.Bridge.pdf : {n : ℕ} → ℝ → ℝ → Coord n → Coord n → State n → ℝ :=
+fun {n} b t x y => Inversion.inverse (Bridge.phi b t x y)
+def FlagAreas.Bridge.phi : {n : ℕ} → ℝ → ℝ → Coord n → Coord n → State n → ℂ :=
+fun {n} b t x y v => ↑(Bridge.ratio v.ofLp x y (rate v.ofLp + Berger.correction b v.ofLp) t)
+FlagAreas.Manuscript.winding_characteristic {n : ℕ} {b t : ℝ} {x y : Coord (n + 1)} (hn : 0 < n) (hb : 0 < b)
+  (ht : 0 < t) (hx : Dirichlet.inside x) (hy : Dirichlet.inside y) (v : State (n + 1)) :
+  have K := Manuscript.windingKernel hn hb ht hx;
+  MeasureTheory.charFun (K y) v = Bridge.phi b t x y v ∧
+    ‖MeasureTheory.charFun (K y) v‖ ≤ Real.exp (-(t * ((min 1 (b ^ 2) * ∑ i, v.ofLp i ^ 2) / 2)))
+FlagAreas.Bridge.density_cont {n : ℕ} (hn : 2 ≤ n) :
+  ContinuousOn (fun p => Bridge.pdf p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2)
+    {p | p.1 ≠ 0 ∧ 0 < p.2.1 ∧ Dirichlet.inside p.2.2.1 ∧ Dirichlet.inside p.2.2.2.1}
+FlagAreas.Manuscript.windingLaw_cont {n : ℕ} {b t : ℝ} {x : Coord (n + 1)} (hn : 0 < n) (hb : 0 < b) (ht : 0 < t)
+  (hx : Dirichlet.inside x) : Continuous (Manuscript.windingLaw hn hb ht hx)
+~~~
+
+## §5 · Conditioning a return bridge at a fixed point
+
+[TeX lines 1213–1235](../paper/EJP2504-019-revised.tex#L1213-L1235)
+
+~~~lean
+FlagAreas.Manuscript.bridge_exists {n : ℕ} {z : ↑(Surface.Sphere (n + 1))} {b t : ℝ} (hn : 0 < n) (hb : 0 < b)
+  (ht : 0 < t) (hne : ∀ (i : Fin (n + 1)), BergerMetric.position z i ≠ 0) :
+  ∃ R Q,
+    Pinned.Source b (BergerMetric.position z) ↑R ∧
+      Pinned.LoopLaw (↑Q) b t (BergerMetric.position z) ∧
+        (∀ (s : ℝ),
+            0 ≤ s →
+              s < t →
+                MeasureTheory.Measure.map (Doob.observed (t / 2) s) ↑Q =
+                  MeasureTheory.Measure.map (Doob.history s) (Doob.weighted b t s (BergerMetric.position z) ↑R)) ∧
+          ∀ (k : Period.WindingIndex (n + 1)),
+            (↑Q).real {ω | Geometry.wind (Pinned.loop (t / 2)) t ω = Manuscript.angle k} =
+              Manuscript.bridgeProbability b t z k
+FlagAreas.Manuscript.bridge_winding.{u_1} {n : ℕ} {z : ↑(Surface.Sphere (n + 1))} {b t : ℝ} {Ω : Type u_1}
+  [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]
+  {R : MeasureTheory.Measure (Pinned.Path (n + 1))} [MeasureTheory.IsProbabilityMeasure R]
+  {X : ℝ → Ω → Geometry.Row (n + 1)} (hn : 0 < n) (hb : 0 < b) (ht : 0 < t)
+  (hne : ∀ (i : Fin (n + 1)), BergerMetric.position z i ≠ 0) (p : Pinned.Source b (BergerMetric.position z) R)
+  (hx : ∀ᵐ (ω : Ω) ∂P, X t ω = BergerMetric.position z) (hm : ∀ (s : ℝ), 0 ≤ s → s ≤ t → Measurable (X s))
+  (he :
+    ∀ (s : ℝ),
+      0 ≤ s →
+        s < t →
+          MeasureTheory.Measure.map (Doob.segment X s) P =
+            MeasureTheory.Measure.map (Doob.history s) (Doob.weighted b t s (BergerMetric.position z) R))
+  (k : Period.WindingIndex (n + 1)) :
+  P.real {ω | Geometry.wind X t ω = Manuscript.angle k} = Manuscript.bridgeProbability b t z k
+def FlagAreas.Manuscript.angle : {n : ℕ} → Period.WindingIndex n → State n :=
+fun {n} k => WithLp.toLp 2 fun i => 2 * Real.pi * ↑(k i)
+def FlagAreas.Manuscript.bridgeProbability : {n : ℕ} →
+  ℝ → ℝ → ↑(Surface.Sphere (n + 1)) → Period.WindingIndex (n + 1) → ℝ :=
+fun {n} b t z k =>
+  have x := Geometry.masses (BergerMetric.position z);
+  (2 * Real.pi) ^ (n + 1) * Manuscript.radialDensity t x x * Bridge.pdf b t x x (Manuscript.angle k) /
+    BergerMetric.heat b t z z
+FlagAreas.Manuscript.bridge_probability {n : ℕ} {z : ↑(Surface.Sphere (n + 1))} {b t : ℝ} (hn : 0 < n) (hb : 0 < b)
+  (ht : 0 < t) (hne : ∀ (i : Fin (n + 1)), BergerMetric.position z i ≠ 0) :
+  0 < BergerMetric.heat b t z z ∧
+    (∀ (k : Period.WindingIndex (n + 1)), 0 ≤ Manuscript.bridgeProbability b t z k) ∧
+      HasSum (Manuscript.bridgeProbability b t z) 1
+~~~

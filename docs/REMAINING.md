@@ -18,7 +18,7 @@ for the stochastic integral, mass–area problem, transform and limit.
    choice of continuous conditional version with a formula at one endpoint.
 3. **Review the surrounding prose.** The thirteen numbered results do not
    exhaust the claims. In particular check the density and bridge argument
-   after the final lemma against the [additional statements](../checks/Appendix.lean).
+   after the final lemma against the [supporting statements](SUPPLEMENT.md).
 
 The [verification script](../verify.sh) runs the examples, compares the
 printed statements with the review sheet, checks the named results,
@@ -176,6 +176,12 @@ remains open.
   U is the reduced Jacobi kernel at 2t relative to uniform probability.
   The conditional density V of the argument increment uses Lebesgue measure
   in radians. The joint law disintegrates as U times this conditional law.
+  [Manuscript.sphere_history](../FlagAreas/Manuscript/History.lean)
+  conditions on all radial observations through time t. The exponent is
+  minus half the time integral of ∑ⱼ uⱼ²/λⱼ + (μ² − 1)(∑ⱼ uⱼ)².
+  The identity holds almost surely for each fixed time and frequency.
+  The proof transfers the conditional expectation through equality of
+  path laws by testing events in the radial history.
   The Fourier inversion formula gives a continuous version at every interior
   mass vector. The absolute characteristic function is bounded by
   exp(−t min(1, μ²) ∑ⱼ uⱼ² / 2).

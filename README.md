@@ -3,7 +3,7 @@
 Lean 4 project for the paper by Fabrice Baudoin, Nizar Demni, Teije Kuijper and Jing Wang.
 References follow the [revised manuscript EJP2504-019](paper/EJP2504-019-revised.tex).
 Read the [13 Lean statements in paper order](docs/STATEMENTS.md),
-[additional §5 density and bridge checks](checks/Appendix.lean), and
+[16 supporting statements](docs/SUPPLEMENT.md), and
 [comparison notes and remaining work](docs/REMAINING.md).
 
 To use the manuscript theorems directly, import the following module.
@@ -153,9 +153,14 @@ The script builds the project, checks [examples](Tests.lean), prints the
 [manuscript statements](Manuscript.lean) and runs the [named audit](Audit.lean).
 [The correspondence check](checks/manuscript.py) verifies the TeX digest,
 the order of the numbered statements, the links to the Lean declarations,
-their printed types and their presence in the named audit. To refresh the
-[review sheet](docs/STATEMENTS.md) after reviewing a change, run
-`lake env lean Manuscript.lean | python3 checks/manuscript.py --write`.
+their printed types and their presence in the named audit. It also checks
+the order, printed types and audit entries of the [supporting results](checks/Appendix.lean).
+After reviewing a change, refresh the corresponding sheet with the appropriate command.
+
+```sh
+lake env lean Manuscript.lean | python3 checks/manuscript.py --write
+lake env lean checks/Appendix.lean | python3 checks/manuscript.py --appendix --write
+```
 
 The cache command fetches only the modules used here and their dependencies.
 Use `lake exe cache get` for the whole library.

@@ -70,14 +70,53 @@ def render(output):
     return "\n".join(sheet)
 
 
+def supplement(output):
+    """Render the supporting statements, grouped by the relevant passage."""
+    require(hashlib.sha256(TEX.read_bytes()).hexdigest() == DIGEST,
+            f"Review the changed {TEX} before updating the supplement.")
+    source = Path("checks/Appendix.lean").read_text()
+    groups = list(re.finditer(r"^-- (§[\d.]+), lines (\d+)–(\d+)\. (.+)$", source, re.M))
+    ranges = [(int(g[2]), int(g[3])) for g in groups]
+    require(ranges == [(777, 792), (907, 921), (1202, 1211), (1213, 1235)],
+            "Unexpected supporting passages in checks/Appendix.lean.")
+    names = re.findall(r"^#check (.+)$", source, re.M)
+    heads = list(re.finditer(r"^FlagAreas\.([\w.]+?)(?=\.\{| )", output, re.M))
+    require(len(names) == len(set(names)) == 16 and
+            names == [h[1] for h in heads] and heads[0].start() == 0,
+            "Expected the 16 supporting results in order.")
+    audit = set(re.findall(r"^#print axioms FlagAreas\.(.+)$", Path("Audit.lean").read_text(), re.M))
+    require(set(names) <= audit, f"Missing supporting axiom checks for {set(names) - audit}")
+    sheet = ["# Supporting statements", "",
+             "Generated from [Appendix.lean](../checks/Appendix.lean). "
+             "See also the [numbered statements](STATEMENTS.md) and [comparison notes](REMAINING.md).",
+             "", "The common realization combines several sections of the paper. "
+             "The last two groups cover the prose following the final lemma.", ""]
+    start = 0
+    for i, g in enumerate(groups):
+        end = groups[i+1].start() if i+1 < len(groups) else len(source)
+        count = len(re.findall(r"^#check ", source[g.end():end], re.M))
+        require(count > 0, f"Empty group for {g[4]}")
+        stop = start + count
+        block_end = heads[stop].start() if stop < len(heads) else len(output)
+        sheet.extend([f"## {g[1]} · {g[4]}", "",
+                      f"[TeX lines {g[2]}–{g[3]}](../{TEX}#L{g[2]}-L{g[3]})",
+                      "", "~~~lean", output[heads[start].start():block_end].rstrip(), "~~~", ""])
+        start = stop
+    require(start == len(names), "A supporting statement is outside its group.")
+    return "\n".join(sheet)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--appendix", action="store_true", help="Read Lean output for checks/Appendix.lean")
     args = parser.parse_args()
-    result = render(sys.stdin.read())
+    sheet = Path("docs/SUPPLEMENT.md") if args.appendix else SHEET
+    result = (supplement if args.appendix else render)(sys.stdin.read())
     if args.write:
-        SHEET.write_text(result)
+        sheet.write_text(result)
     else:
-        require(SHEET.read_text() == result,
-                f"Stale {SHEET}. Review the changes, then regenerate with --write.")
-    print("Verified 13 manuscript anchors, Lean links, printed statements and named audit entries.")
+        require(sheet.read_text() == result,
+                f"Stale {sheet}. Review the changes, then regenerate with --write.")
+    print("Verified 16 supporting statements and named audit entries." if args.appendix else
+          "Verified 13 manuscript anchors, Lean links, printed statements and named audit entries.")

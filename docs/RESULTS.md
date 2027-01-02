@@ -2,6 +2,10 @@
 
 [Main theorem](../README.md) · [Proof plan](PLAN.md) · [Axiom audit](../Audit.lean)
 
+For the revised manuscript, start with the [single Lean import](../FlagAreas/Manuscript.lean),
+[13 numbered statements](STATEMENTS.md), [supporting statements](SUPPLEMENT.md)
+and [comparison notes](REMAINING.md).
+
 1. [Flag geometry and the normal metric](#flag-geometry-and-the-normal-metric)
 2. [Matrix construction and strong solutions](#matrix-construction-and-strong-solutions)
 3. [Global flag diffusion and reconstruction](#global-flag-diffusion-and-reconstruction)

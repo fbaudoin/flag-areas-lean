@@ -2,12 +2,24 @@ module
 
 import FlagAreas.Manuscript
 
-/-! Additional displays in the prose after the final numbered result. -/
+/-! Supporting results for the definition of area, the common model and the final displays. -/
 
 open FlagAreas
 
+-- §4.2, lines 777–792. Signed area, all partitions and uniqueness
+#check Manuscript.areaStep_complex
+#check Manuscript.area_iff
+#check Manuscript.area_exists
+#check Manuscript.WithArea.partitions
+#check Manuscript.WithArea.unique
+
+-- §4.3, lines 907–921. Fixed-frequency conditioning and the common realization
+#check Manuscript.conditional_transform
+#check Manuscript.realization
+
 -- §5, lines 1202–1211. Densities with respect to uniform mass law and radians
 #check Manuscript.normalized_volume
+#check Manuscript.sphere_history
 #check Manuscript.sphere_densities
 #print Manuscript.radialDensity
 #print Bridge.pdf
