@@ -60,6 +60,7 @@ All theorem names below are in the `FlagAreas` namespace. The
 | §4.2 | [StrongRadial.horizontal](FlagAreas/StrongRadial/Main.lean) | Strong radial solution for prescribed Brownian drivers and random interior masses |
 | §4.2 | [StrongRadial.flag_independent](FlagAreas/StrongRadial/Independence.lean) | Independence of radial history and angular Brownian drivers |
 | §§4–5 | [Gaussian.flag_whole and sphere_whole](FlagAreas/Gaussian/Whole.lean) | Gaussian increments conditional on the entire radial path, including future masses |
+| §§4.2–4.4 | [StrongAngle.horizontal](FlagAreas/StrongAngle/Main.lean) | Prescribed-driver mass and angle system with [Gaussian increments](FlagAreas/StrongAngle/Condition.lean), [endpoint transform](FlagAreas/StrongAngle/Endpoint.lean) and [Cauchy limit](FlagAreas/StrongAngle/Flag.lean) |
 | §4.3 | [TwoPoint.past](FlagAreas/TwoPoint/Past.lean) | Area increment transform given the past and final radial weights |
 | §4.4 | [Mixture.delayed_area](FlagAreas/Mixture/Area.lean) | Joint Cauchy limit from any initial law after any positive delay |
 | §5 | [SkewProduct.representation](FlagAreas/SkewProduct/Representation.lean) | Winding identities for matching positive initial masses |

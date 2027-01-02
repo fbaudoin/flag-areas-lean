@@ -680,6 +680,11 @@ law. It gives the product Cauchy limit. [Condition.lean](../FlagAreas/StrongAngl
 transfers the conditional Gaussian increment laws for both finite and
 infinite radial observation horizons.
 
+**Endpoint transforms for strong solutions.** [Endpoint.lean](../FlagAreas/StrongAngle/Endpoint.lean)
+proves the two-point Fourier ratio for random starts. Given the full
+filtration at time $s$ and the final masses at time $s+t$, the transform
+of the angular increment is the same ratio evaluated at those masses.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

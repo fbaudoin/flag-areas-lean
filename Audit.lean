@@ -1440,3 +1440,10 @@ import FlagAreas
 #print axioms FlagAreas.StrongAngle.mesh_law
 #print axioms FlagAreas.StrongAngle.Solution.mesh
 #print axioms FlagAreas.StrongAngle.Solution.gaussian
+#print axioms FlagAreas.StrongAngle.sums_eq
+#print axioms FlagAreas.StrongAngle.append
+#print axioms FlagAreas.StrongAngle.Solution.restart
+#print axioms FlagAreas.StrongAngle.Solution.condition
+#print axioms FlagAreas.StrongAngle.Solution.endpoint
+#print axioms FlagAreas.StrongAngle.Solution.past_zero
+#print axioms FlagAreas.StrongAngle.Solution.past
