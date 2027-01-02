@@ -561,6 +561,8 @@ The [Jacobi semigroup](../FlagAreas/SimplexJacobi/Semigroup.lean) preserves prob
 
 In the paper’s coordinates, [Reduced.weight_eq](../FlagAreas/Reduced/Weight.lean) gives the gamma-normalized density with the last coordinate replaced by one minus the sum of the others. [Reduced.density](../FlagAreas/Reduced/Density.lean) identifies the projected stick-breaking law with this density times Lebesgue measure on the open simplex, and `lift_law` restores the full barycentric law.
 
+The [independent-coordinate generator](../FlagAreas/Reduced/Operator.lean) intertwines with the barycentric generator. [Restriction](../FlagAreas/Reduced/Restriction.lean) shows that the choice of polynomial extension does not affect the answer. [Reduced.Heat](../FlagAreas/Reduced/Heat.lean) gives symmetry, orthonormality, the heat series and the mass and composition identities for the independent coordinates.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

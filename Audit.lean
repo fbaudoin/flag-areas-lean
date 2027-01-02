@@ -1254,3 +1254,13 @@ import FlagAreas
 #print axioms FlagAreas.Reduced.integral_density
 #print axioms FlagAreas.Reduced.density
 #print axioms FlagAreas.Reduced.lift_law
+#print axioms FlagAreas.Reduced.project
+#print axioms FlagAreas.Reduced.congr_generator
+#print axioms FlagAreas.Reduced.restrict_generator
+#print axioms FlagAreas.Reduced.eigen
+#print axioms FlagAreas.Reduced.symmetric
+#print axioms FlagAreas.Reduced.orthonormal
+#print axioms FlagAreas.Reduced.expansion
+#print axioms FlagAreas.Reduced.heat_pos
+#print axioms FlagAreas.Reduced.mass_one
+#print axioms FlagAreas.Reduced.semigroup

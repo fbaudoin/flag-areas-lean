@@ -163,3 +163,4 @@ public import FlagAreas.SimplexJacobi.Multiplier
 public import FlagAreas.SimplexJacobi.Expansion
 public import FlagAreas.SimplexJacobi.Continuity
 public import FlagAreas.Reduced.Density
+public import FlagAreas.Reduced.Heat

@@ -1698,6 +1698,10 @@ Integrate the absolutely convergent degree series against any integrable test us
 
 The change of variables splits off the first coordinate and scales the remaining region by its complement. The Lebesgue Jacobian cancels the extra power from the remaining Dirichlet exponents. The proof includes the zero-dimensional base case and all positive shapes.
 
+## Independent-coordinate Jacobi operator
+
+Dropping the last coordinate kills the corresponding partial derivatives. In the reverse direction, reconstruct polynomials from the orthogonal family to prove the generator depends only on the restriction to the simplex.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
