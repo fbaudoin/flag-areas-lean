@@ -1676,3 +1676,13 @@ import FlagAreas
 #print axioms FlagAreas.Normal.Diffusion.affine_test
 #print axioms FlagAreas.Polar.mass_only
 #print axioms FlagAreas.Normal.Diffusion.mass_test
+#print axioms FlagAreas.cauchy_marginal
+#print axioms FlagAreas.cauchy_independent
+#print axioms FlagAreas.Area.IsArea.all_sums
+#print axioms FlagAreas.Area.IsArea.cauchy
+#print axioms FlagAreas.SkewProduct.replace_input
+#print axioms FlagAreas.SkewProduct.brownian_projective
+#print axioms FlagAreas.SkewProduct.inputPaths_law
+#print axioms FlagAreas.SkewProduct.independent_columns
+#print axioms FlagAreas.SkewProduct.independent_common
+#print axioms FlagAreas.SkewProduct.process_laws

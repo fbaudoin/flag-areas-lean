@@ -210,3 +210,4 @@ public import FlagAreas.Joint.Manuscript
 public import FlagAreas.Joint.Masses
 public import FlagAreas.Joint.Unbounded
 public import FlagAreas.Joint.Marginals
+public import FlagAreas.SkewProduct.Independent

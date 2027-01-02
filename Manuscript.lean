@@ -71,11 +71,16 @@ open FlagAreas
 -- §4.4, line 1029. Joint area limit
 #check polar_flag_sde
 #check TwoPoint.area_limit
+#check Area.IsArea.all_sums
+#check Area.IsArea.cauchy
+#check cauchy_marginal
+#check cauchy_independent
 #check charFun_limitLaw
 
 -- §5, line 1082. Joint process laws
 #check SkewProduct.sphere_nonexit
 #check SkewProduct.universal
+#check SkewProduct.process_laws
 
 -- §5, line 1131. Winding limit
 #check Berger.sphere_diffusion
