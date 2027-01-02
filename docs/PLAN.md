@@ -1452,6 +1452,18 @@ defined. Theorems `mass`, `convolution` and `strong` use the density
 relative to normalized volume. These results assume nonzero speed, positive
 elapsed time and complex dimension at least two.
 
+## Uniform convergence to spherical volume
+
+Compactness gives a time-one lower bound $c$ strictly between zero and one.
+In the convolution identity subtract $c$ from the first factor and one
+from the second. The first factor now has mass $1-c$, giving a contraction
+in the uniform norm. The time-one upper bound handles the fractional
+remainder. In `GlobalHeat.mixing`, for a stopping time $T$, past event $A$
+and Borel target $E$, the error in replacing
+$P(A\cap\{Z_{T+t}\in E\})$ by $P(A)\sigma(E)$ is bounded by
+$P(A)\sigma(E)Cq^k$ when $t\ge k+1$. The constants depend on the dimension
+and nonzero Berger speed. No optimal rate is asserted.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

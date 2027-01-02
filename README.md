@@ -664,6 +664,11 @@ time, symmetric and invariant under simultaneous unitary rotations. It gives
 the transition law after any finite stopping time and satisfies pointwise
 convolution on the entire sphere.
 
+The [mixing estimate](FlagAreas/GlobalHeat/Events.lean) is uniform over
+sphere points and target events. For some $C>0$ and $0<q<1$ the relative
+density error is at most $Cq^k$ at every time $t\ge k+1$. The estimate
+also applies after any finite stopping time.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

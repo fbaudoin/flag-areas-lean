@@ -962,3 +962,10 @@ import FlagAreas
 #print axioms FlagAreas.GlobalHeat.strong
 #print axioms FlagAreas.GlobalHeat.mass
 #print axioms FlagAreas.GlobalHeat.convolution
+#print axioms FlagAreas.GlobalHeat.bounds
+#print axioms FlagAreas.GlobalHeat.integral
+#print axioms FlagAreas.GlobalHeat.compose
+#print axioms FlagAreas.GlobalHeat.contraction
+#print axioms FlagAreas.GlobalHeat.geometric
+#print axioms FlagAreas.GlobalHeat.estimate
+#print axioms FlagAreas.GlobalHeat.mixing

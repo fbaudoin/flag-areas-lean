@@ -128,3 +128,4 @@ public import FlagAreas.Spherical.Support
 public import FlagAreas.Spherical.Future
 public import FlagAreas.Spherical.Strong
 public import FlagAreas.GlobalHeat.Law
+public import FlagAreas.GlobalHeat.Events
