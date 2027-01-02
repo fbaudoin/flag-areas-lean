@@ -161,3 +161,16 @@ theorem check_continuous :
 
 end
 end TwoDimensionalExample
+
+section
+open scoped FlagAreas.Normal FlagAreas.Atlas ContDiff Matrix.Norms.Operator
+
+-- The atlas uses the original topology on nested flags.
+example (n : ℕ) :
+    IsManifold (modelWithCornersSelf ℝ (Atlas.Space n)) ∞ (Geometry.FullFlag n) :=
+  inferInstance
+
+example (n : ℕ) (W : Geometry.FullFlag n) : chartAt (Atlas.Space n) W W = 0 := by
+  change Atlas.localChart (Normal.rep W) W = 0
+  simpa using Atlas.center_zero (Normal.rep W)
+end

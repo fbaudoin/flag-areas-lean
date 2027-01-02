@@ -23,7 +23,14 @@ nested full flags with unitary frames modulo diagonal phases as sets.
 frame chart with its affine image times the torus. [Metric.lean](../FlagAreas/Geometry/Metric.lean)
 proves orthonormality and expansion for the trace metric, its invariance
 under conjugation, the column norm and horizontality identities, and
-the algebraic Itô correction $-nU$. The matrix stochastic equations are proved above.
+the algebraic Itô correction $-nU$. The matrix stochastic equations are described below.
+
+**Analytic manifold.** [Atlas.analytic](../FlagAreas/Atlas/Manifold.lean)
+makes the space of nested flags a real analytic manifold modeled on the
+real vector space of skew-Hermitian matrices with zero diagonal.
+Every unitary frame gives a chart centered at its flag. The preferred chart
+uses the representative chosen by `Normal.rep`. The topology is the one
+induced by the ordered line projectors.
 
 **Normal homogeneous Laplacian (§§2.1, 3.2).** [Normal/Gradient.lean](../FlagAreas/Normal/Gradient.lean)
 constructs the unique horizontal gradient dual to the derivatives along
@@ -38,8 +45,8 @@ for all tests $g$. Here the tests are functions on nested flags whose
 pullback to frames admits a $C^2$ ambient extension, and the pairing is
 extended complex bilinearly. $L$ pulls back to twice the horizontal or
 full matrix generator. This is a weak characterization using quotient
-volume. A comparison with a separate smooth manifold construction and
-its Riemannian volume is outside this result.
+volume. Identifying this volume with normalized Riemannian volume
+is a separate question.
 
 `Projective.velocities` characterizes actual velocities of curves in the affine flag locus by the linearized orthogonality relations. `Projective.tangent_iff` gives their unique horizontal lifts. `Projective.isometry` identifies the trace metric with half the product Fubini–Study metric, including the normalization in the second remark after §3.2.
 

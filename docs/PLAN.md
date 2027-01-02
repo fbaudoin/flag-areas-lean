@@ -1288,7 +1288,7 @@ The converse direction must preserve tests on every past event in the supplied f
 
 `Projective.fs` is the affine squared speed with numerator given by the Hermitian Gram determinant. `Projective.pullback` evaluates it on the chart differential, subtracting the component along the unit column. `Projective.metric_split` splits the trace metric into half the sum of those speeds and the vertical contribution. In particular `Projective.isometry` applies to every horizontal generator.
 
-`Projective.Tangent` fixes the pivot and linearizes the off-diagonal entries of the column Gram matrix. Removing the diagonal part of the body velocity gives an explicit inverse to the horizontal differential. `Projective.velocities` proves that every such velocity is realized by a curve and conversely. This identifies the metric on the affine locus directly, without a separate abstract smooth-manifold instance.
+`Projective.Tangent` fixes the pivot and linearizes the off-diagonal entries of the column Gram matrix. Removing the diagonal part of the body velocity gives an explicit inverse to the horizontal differential. `Projective.velocities` proves that every such velocity is realized by a curve and conversely. This identifies the metric on the affine locus directly, independently of the analytic atlas below.
 
 ## Projective Brownian columns in §3.2
 
@@ -1544,6 +1544,19 @@ density average to obtain the pointwise limit for every winding vector.
 The coordinatewise minimum of these probabilities and the pinned weights
 is dominated by the summable pinned weights. Its sum tends to one, proving
 convergence in total variation for arbitrary shrinking endpoint sets.
+
+**Analytic manifold structure on nested flags.** For a displacement $A$
+from the identity frame set $q(A)=A+A^*A/2$. Then $q(A)+q(A)^*$
+is exactly the defect $(1+A)^*(1+A)-1$. Since $Dq(0)$ is the identity,
+[Straighten](../FlagAreas/Atlas/Straighten.lean) gives analytic inverse
+coordinates near zero. For unitary $1+A$, the diagonal of $q(A)$ vanishes
+precisely when the diagonal entries of $1+A$ are real.
+[Align](../FlagAreas/Atlas/Align.lean) uses the projectors to choose phases
+making these entries positive. [Slice](../FlagAreas/Atlas/Slice.lean)
+checks both inverse identities. Translate by all frames and write the
+transition maps using matrix multiplication, the local inverse and
+phase normalization. [Manifold](../FlagAreas/Atlas/Manifold.lean) proves
+analyticity on overlaps and registers the scoped manifold instance.
 
 ## Uniqueness for the standalone affine equation
 

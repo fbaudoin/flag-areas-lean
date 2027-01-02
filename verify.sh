@@ -2,6 +2,7 @@
 set -euo pipefail
 
 lake exe cache get \
+  Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff Mathlib.Geometry.Manifold.ContMDiff.Basic \
   Mathlib.LinearAlgebra.Complex.FiniteDimensional Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace \
   Mathlib.MeasureTheory.Constructions.HaarToSphere Mathlib.MeasureTheory.Integral.Gamma \
   Mathlib.Analysis.Complex.Circle Mathlib.Analysis.Fourier.AddCircleMulti Mathlib.Analysis.Normed.Group.Tannery \

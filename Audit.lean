@@ -1015,3 +1015,14 @@ import FlagAreas
 #print axioms FlagAreas.Return.class_sum
 #print axioms FlagAreas.Return.discrete_limit
 #print axioms FlagAreas.Return.variation
+#print axioms FlagAreas.Atlas.straighten_deriv
+#print axioms FlagAreas.Atlas.straighten_skew
+#print axioms FlagAreas.Atlas.horizontal_iff
+#print axioms FlagAreas.Atlas.inverse_smooth
+#print axioms FlagAreas.Atlas.section_cont
+#print axioms FlagAreas.Atlas.align_smooth
+#print axioms FlagAreas.Atlas.frame_coord
+#print axioms FlagAreas.Atlas.coord_frame
+#print axioms FlagAreas.Atlas.center_zero
+#print axioms FlagAreas.Atlas.overlap_smooth
+#print axioms FlagAreas.Atlas.analytic

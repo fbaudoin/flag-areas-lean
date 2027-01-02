@@ -71,8 +71,9 @@ All theorem names below are in the `FlagAreas` namespace. The
   chart simultaneously for all strictly positive times almost surely.
 * The global flag martingale problem uses smooth tests lifted to unitary
   frames. The geometry is expressed through projectors, horizontal lifts
-  and integration by parts. An abstract smooth manifold instance for
-  nested flags is still open.
+  and integration by parts. The [real analytic atlas](FlagAreas/Atlas/Manifold.lean)
+  gives nested flags a mathlib manifold structure in the quotient topology.
+  Use `open scoped FlagAreas.Normal FlagAreas.Atlas Matrix.Norms.Operator`.
 * The [Jacobi expansion](FlagAreas/Koornwinder/Expansion.lean) covers
   $\kappa_j=1/2+|u_j|$. The full parameter range of the background theory
   is a separate extension.
