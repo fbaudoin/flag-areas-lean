@@ -1618,6 +1618,10 @@ and unitary isometries then identify the [normalized measure](../FlagAreas/Riema
 with the pushforward of Haar probability. This uses the metric definition
 of normalized volume and requires no choice of density constant.
 
+## Unitary geometry
+
+The analytic frame charts, group operations and tangent basis are verified. Next identify the smooth trace metric and the differential of the projection to nested flags.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

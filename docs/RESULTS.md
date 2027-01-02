@@ -84,6 +84,10 @@ identity with this unnormalized measure as well.
 
 `Projective.dependent` proves that every pair of distinct projective columns is dependent at every strictly positive time for any global initial flag law. `Projective.full_support` gives full support of each row of squared moduli on the closed simplex.
 
+### Analytic unitary group
+
+[Unitary.Group](../FlagAreas/Unitary/Group.lean) gives the unitary frames a real analytic Lie group structure in their matrix topology. [Unitary.Tangent](../FlagAreas/Unitary/Tangent.lean) identifies the inclusion differential with left translation of a skew-Hermitian matrix. The model has real dimension $n^2$, and the half-trace metric is the Euclidean dot product in the paper’s noise basis.
+
 ## Matrix construction and strong solutions
 
 **Construction.** [Fourth.modification](../FlagAreas/Construction/Modification.lean)

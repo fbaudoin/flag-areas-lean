@@ -1072,3 +1072,12 @@ import FlagAreas
 #print axioms FlagAreas.Riemann.hausdorff_eq
 #print axioms FlagAreas.Riemann.normalized
 #print axioms FlagAreas.Riemann.green_hausdorff
+#print axioms FlagAreas.Unitary.analytic
+#print axioms FlagAreas.Unitary.analytic_matrix
+#print axioms FlagAreas.Unitary.group
+#print axioms FlagAreas.Unitary.velocity_eq
+#print axioms FlagAreas.Unitary.velocity_injective
+#print axioms FlagAreas.Unitary.ambient_pair
+#print axioms FlagAreas.Unitary.dimension
+#print axioms FlagAreas.Unitary.pairing_sum
+#print axioms FlagAreas.Unitary.positive
