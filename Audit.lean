@@ -1126,3 +1126,14 @@ import FlagAreas
 #print axioms FlagAreas.Unitary.Problem.project
 #print axioms FlagAreas.Unitary.brownian
 #print axioms FlagAreas.Unitary.Problem.law
+#print axioms FlagAreas.Unitary.lengths
+#print axioms FlagAreas.Unitary.isometry
+#print axioms FlagAreas.Unitary.pythagoras
+#print axioms FlagAreas.Unitary.norm_projectT
+#print axioms FlagAreas.Unitary.projected_length
+#print axioms FlagAreas.Unitary.distance_le
+#print axioms FlagAreas.Unitary.hausdorff_finite
+#print axioms FlagAreas.Unitary.hausdorff_pos
+#print axioms FlagAreas.Unitary.hausdorff_eq
+#print axioms FlagAreas.Unitary.normalized
+#print axioms FlagAreas.Unitary.projection_volume

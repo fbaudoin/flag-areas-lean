@@ -1642,6 +1642,10 @@ The projected off-diagonal exponentials are geodesics in the projector embedding
 
 The frame martingale problem now has a formulation by intrinsic tests and orthonormal geodesic traces. The extension theorem connects it to the verified matrix construction and uniqueness proof.
 
+## Normalized volume under projection
+
+Top-dimensional Hausdorff volumes for the two length metrics agree after normalization and pushforward. The projection is a contraction.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

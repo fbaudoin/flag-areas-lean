@@ -108,6 +108,10 @@ identity with this unnormalized measure as well.
 
 [Unitary.Tests](../FlagAreas/Unitary/Tests.lean) extends intrinsic $C^2$ tests to the matrix space by local charts and a smooth partition of unity. [Unitary.Problem](../FlagAreas/Unitary/Problem.lean) uses the geodesic trace in an orthonormal basis to define the intrinsic martingale problem. It proves equivalence with the matrix problem, existence from each initial frame and uniqueness in path law for a prescribed starting distribution when $n>0$. The trace Laplacian intertwines with the flag Laplacian under projection.
 
+### Distance and volume of the projection
+
+[Unitary.Contraction](../FlagAreas/Unitary/Contraction.lean) proves the Pythagorean identity for the horizontal and vertical components. Projection decreases path length and is one-Lipschitz for the Riemannian length distances. [Unitary.Volume](../FlagAreas/Unitary/Volume.lean) proves that normalized $n^2$-dimensional Hausdorff measure for the frame length distance is Haar probability. Its image under the projection is normalized $n(n-1)$-dimensional Hausdorff measure on flags. The length metric instances are local to preserve the ambient metric elsewhere.
+
 ## Matrix construction and strong solutions
 
 **Construction.** [Fourth.modification](../FlagAreas/Construction/Modification.lean)
