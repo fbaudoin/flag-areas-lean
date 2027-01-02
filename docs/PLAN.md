@@ -1931,6 +1931,13 @@ path regularity and the compensated tests to the original filtration.
 [Canonical](../FlagAreas/Transport/Canonical.lean) chooses the reference
 law by mixing the identity-start matrix process over initial flags.
 
+[Compensation](../FlagAreas/Transport/Compensation.lean) constructs adapted
+versions from dyadic samples when continuity holds only almost surely.
+[Rotation](../FlagAreas/Transport/Rotation.lean) freezes an initial random
+torus element in compensated increments on each past event, preserving
+both matrix problems. [Transport.exists_lift](../FlagAreas/Transport/Main.lean)
+therefore covers arbitrary initial frames without independence assumptions.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

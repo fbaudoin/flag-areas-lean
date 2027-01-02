@@ -57,6 +57,7 @@ All theorem names below are in the `FlagAreas` namespace. The
 | §3 | [Normal.exists_start](FlagAreas/Normal/Start.lean) | Global flag diffusion from an arbitrary initial probability law |
 | §3 | [Variation.flag](FlagAreas/Variation/Flag.lean) | Three complex quadratic covariations as limits of affine increment sums |
 | §§3–4 | [Immersion.realize](FlagAreas/Immersion/System.lean) | Horizontal reconstruction on the original filtration for a random start in the chart |
+| §4.1 | [Transport.exists_lift](FlagAreas/Transport/Main.lean) | Unique global horizontal transport from any compatible frame known at time zero |
 | §4.2 | [Projective.area_increment](FlagAreas/Projective/Sum.lean) | Sum of the stochastic areas as a lifted determinant phase |
 | §4.2 | [Variation.flag_polar](FlagAreas/Variation/Polar.lean) | Mass and stochastic area brackets on arbitrary vanishing meshes |
 | §4.2 | [Variation.flag_joint](FlagAreas/Variation/Joint.lean) | Lebesgue null sets of area increments jointly with radial observations |

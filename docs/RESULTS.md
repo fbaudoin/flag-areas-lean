@@ -350,6 +350,14 @@ representative of its initial flag. Its projection agrees with the given
 path simultaneously at every nonnegative time almost surely. The construction
 uses only the observed past, even when the initial law charges chart boundaries.
 
+[Transport.exists_lift](../FlagAreas/Transport/Main.lean) allows **any**
+initial frame measurable at time zero over the given flag. The lift solves
+the intrinsic horizontal martingale problem and is unique up to
+indistinguishability, even across filtrations on the same space. For every
+deterministic vanishing mesh the transport converges in probability, every
+fixed weighted endpoint sum of the connection tends to zero, and the
+determinant stays equal to the initial determinant.
+
 ## Generators and stochastic equations
 
 **Affine generator.** [AffineNoise.lean](../FlagAreas/Geometry/AffineNoise.lean)

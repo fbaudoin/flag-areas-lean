@@ -1568,3 +1568,16 @@ import FlagAreas
 #print axioms FlagAreas.Transport.transfer
 #print axioms FlagAreas.Transport.projection_eq
 #print axioms FlagAreas.Transport.canonical
+#print axioms FlagAreas.Transport.adapted_cost
+#print axioms FlagAreas.Transport.cost_bound
+#print axioms FlagAreas.Transport.local_of_cost
+#print axioms FlagAreas.Transport.gauge_borel
+#print axioms FlagAreas.Transport.rotated
+#print axioms FlagAreas.Transport.cost_cont
+#print axioms FlagAreas.Transport.rotate_problem
+#print axioms FlagAreas.Transport.exists_lift
+#print axioms FlagAreas.Transport.Lift.matrix
+#print axioms FlagAreas.Transport.Lift.unique
+#print axioms FlagAreas.Transport.Lift.converges
+#print axioms FlagAreas.Transport.Lift.connection
+#print axioms FlagAreas.Transport.Lift.determinant
