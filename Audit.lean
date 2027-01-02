@@ -1247,3 +1247,10 @@ import FlagAreas
 #print axioms FlagAreas.SimplexJacobi.eigenfunction
 #print axioms FlagAreas.SimplexJacobi.semigroup
 #print axioms FlagAreas.SimplexJacobi.transition_cont
+#print axioms FlagAreas.Reduced.lift_drop
+#print axioms FlagAreas.Reduced.weight_eq
+#print axioms FlagAreas.Reduced.weight_step
+#print axioms FlagAreas.Reduced.region_integral
+#print axioms FlagAreas.Reduced.integral_density
+#print axioms FlagAreas.Reduced.density
+#print axioms FlagAreas.Reduced.lift_law

@@ -1694,6 +1694,10 @@ For small shapes the first positive eigenvalue may fall below one. Rescaling tim
 
 Integrate the absolutely convergent degree series against any integrable test using the uniform spatial bound. Orthogonal projection gives the action on each block and then composition. Continuity in the shapes follows by recovering each block recursively from the multinomial kernels.
 
+## Dirichlet measure in independent coordinates
+
+The change of variables splits off the first coordinate and scales the remaining region by its complement. The Lebesgue Jacobian cancels the extra power from the remaining Dirichlet exponents. The proof includes the zero-dimensional base case and all positive shapes.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

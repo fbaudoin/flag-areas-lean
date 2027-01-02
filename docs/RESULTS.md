@@ -559,6 +559,8 @@ For all positive shapes, [Block](../FlagAreas/SimplexJacobi/Block.lean) bounds t
 
 The [Jacobi semigroup](../FlagAreas/SimplexJacobi/Semigroup.lean) preserves probability, acts diagonally on normalized eigenfunctions and composes pointwise at all positive times. Its density relative to the Dirichlet probability is [jointly continuous](../FlagAreas/SimplexJacobi/Continuity.lean) in all positive shapes, both simplex endpoints and positive time.
 
+In the paper’s coordinates, [Reduced.weight_eq](../FlagAreas/Reduced/Weight.lean) gives the gamma-normalized density with the last coordinate replaced by one minus the sum of the others. [Reduced.density](../FlagAreas/Reduced/Density.lean) identifies the projected stick-breaking law with this density times Lebesgue measure on the open simplex, and `lift_law` restores the full barycentric law.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

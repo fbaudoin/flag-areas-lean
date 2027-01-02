@@ -162,3 +162,4 @@ public import FlagAreas.SimplexJacobi.Eigen
 public import FlagAreas.SimplexJacobi.Multiplier
 public import FlagAreas.SimplexJacobi.Expansion
 public import FlagAreas.SimplexJacobi.Continuity
+public import FlagAreas.Reduced.Density
