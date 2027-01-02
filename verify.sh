@@ -44,7 +44,7 @@ lake exe cache get \
   Mathlib.MeasureTheory.Integral.Bochner.Basic Mathlib.Analysis.Complex.Basic
 lake build
 lake env lean Tests.lean
-lake env lean Manuscript.lean
+lake env lean Manuscript.lean | tee >(cat >&2) | python3 checks/manuscript.py
 audit=$(lake env lean Audit.lean)
 printf '%s\n' "$audit"
 if grep -Fq 'sorryAx' <<< "$audit"; then

@@ -2,7 +2,24 @@
 
 Lean 4 project for the paper by Fabrice Baudoin, Nizar Demni, Teije Kuijper and Jing Wang.
 References follow the [revised manuscript EJP2504-019](paper/EJP2504-019-revised.tex).
-See [remaining work and the 13-statement review checklist](docs/REMAINING.md).
+Read the [13 Lean statements in paper order](docs/STATEMENTS.md) and
+[comparison notes and remaining work](docs/REMAINING.md).
+
+To use the manuscript theorems directly, import the following module.
+
+```lean
+import FlagAreas.Manuscript
+
+#check FlagAreas.Manuscript.realization
+#check FlagAreas.Manuscript.conditional_transform
+#check FlagAreas.Manuscript.area_limit
+#check FlagAreas.Manuscript.WithArea.process_laws
+```
+
+[The realization theorem](FlagAreas/Manuscript.lean) gives one probability
+space and a continuous adapted area process, unique up to indistinguishability.
+For a diffusion on a prescribed space, use
+[`Manuscript.area_exists`](FlagAreas/Manuscript/Area.lean).
 
 **Joint area limit.** For a flag Brownian motion started in the affine chart, the
 joint law of the stochastic areas divided by time converges to the product of
@@ -122,7 +139,7 @@ All theorem names below are in the `FlagAreas` namespace. The
 
 ## Build and check
 
-Install [elan](https://github.com/leanprover/elan). Lean and mathlib are pinned to v4.37.1.
+Install [elan](https://github.com/leanprover/elan) and Python 3. Lean and mathlib are pinned to v4.37.1.
 From this directory run
 
 ```sh
@@ -131,7 +148,13 @@ From this directory run
 
 The script builds the project, checks [examples](Tests.lean), prints the
 [manuscript statements](Manuscript.lean) and runs the [named audit](Audit.lean).
-Its cache command fetches only the modules used here and their dependencies.
+[The correspondence check](checks/manuscript.py) verifies the TeX digest,
+the order of the numbered statements, the links to the Lean declarations,
+their printed types and their presence in the named audit. To refresh the
+[review sheet](docs/STATEMENTS.md) after reviewing a change, run
+`lake env lean Manuscript.lean | python3 checks/manuscript.py --write`.
+
+The cache command fetches only the modules used here and their dependencies.
 Use `lake exe cache get` for the whole library.
 
 After `lake build`, you can also run the two full checks individually from the

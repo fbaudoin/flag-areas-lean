@@ -26,6 +26,10 @@ variable {n : ℕ} {Ω Γ Δ : Type*}
     {r : Fin (n+1)} {X : ℝ → Ω → FullFlag (n+1)} {A : ℝ → Ω → State (n+1)}
     {z : Sphere (n+1)} {Y : ℝ → Γ → Sphere (n+1)} {V : ℝ → Δ → Sphere (n+1)}
 
+/-- Keep the speed visible when printing the intrinsic martingale problem. -/
+abbrev SphereBM (b : ℝ) (hb : b ≠ 0) (P : Measure Ω) (ℱ : Filtration ℝ≥0 m)
+    (X : ℝ → Ω → Sphere (n+1)) := Problem hb P ℱ X
+
 omit [IsProbabilityMeasure P] in
 theorem start_position {Y : ℝ → Ω → Sphere (n+1)}
     (hi : ∀ᵐ ω ∂P, Y 0 ω = z) : ∀ᵐ ω ∂P, ambientPath Y 0 ω = position z :=
@@ -35,8 +39,8 @@ theorem start_position {Y : ℝ → Ω → Sphere (n+1)}
 time evaluations, for the supplied independent Brownian paths. -/
 theorem WithArea.process_laws (h : WithArea P ℱ r X A) (hn : 0 < n)
     (hne : ∀ j, position z j ≠ 0) (hx0 : ∀ᵐ ω ∂P, (X 0 ω).weights r = masses (position z))
-    (q : Problem (by positivity : Real.sqrt 2 ≠ 0) Q 𝒢 Y) (hj : ∀ᵐ y ∂Q, Y 0 y = z)
-    (d : Problem (one_ne_zero : (1:ℝ) ≠ 0) R ℋ V) (hk : ∀ᵐ v ∂R, V 0 v = z)
+    (q : SphereBM (Real.sqrt 2) (by positivity : Real.sqrt 2 ≠ 0) Q 𝒢 Y) (hj : ∀ᵐ y ∂Q, Y 0 y = z)
+    (d : SphereBM 1 (one_ne_zero : (1:ℝ) ≠ 0) R ℋ V) (hk : ∀ᵐ v ∂R, V 0 v = z)
     {η : ℝ → Γ → State (n+1)} {ξ : ℝ → Δ → State (n+1)}
     (hy : Berger.Arguments Q (ambientPath Y) η) (hv : Berger.Arguments R (ambientPath V) ξ)
     {β : Fin (n+1) → ℝ≥0 → Ω → ℝ} (hβ : ∀ i, IsBrownianReal (β i) P)
@@ -58,7 +62,7 @@ theorem WithArea.process_laws (h : WithArea P ℱ r X A) (hn : 0 < n)
 /-- Line 1131. Every fixed choice of initial arguments is allowed.
 The path stays away from every coordinate hyperplane at all times. -/
 theorem winding_limit (hn : 0 < n) {b : ℝ} (hb : 0 < b)
-    (p : Problem hb.ne' Q 𝒢 Y) (hi : ∀ᵐ ω ∂Q, Y 0 ω = z)
+    (p : SphereBM b hb.ne' Q 𝒢 Y) (hi : ∀ᵐ ω ∂Q, Y 0 ω = z)
     (hne : ∀ j, position z j ≠ 0) {a : State (n+1)}
     (ha : ∀ j, (‖position z j‖ : ℂ) * Complex.exp (↑(a j) * Complex.I) = position z j) :
     let arguments := fun η : ℝ → Γ → State (n+1) =>
