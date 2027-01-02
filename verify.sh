@@ -44,9 +44,12 @@ lake exe cache get \
   Mathlib.MeasureTheory.Integral.Bochner.Basic Mathlib.Analysis.Complex.Basic
 lake build
 lake env lean Tests.lean
+lake env lean Manuscript.lean
 audit=$(lake env lean Audit.lean)
 printf '%s\n' "$audit"
 if grep -Fq 'sorryAx' <<< "$audit"; then
   echo 'An audited result uses sorryAx.' >&2
   exit 1
 fi
+lake env lean checks/FullInventory.lean
+lake env lean --run checks/ReplayFlag.lean

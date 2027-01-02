@@ -19,16 +19,18 @@ covered 780 modules and found only `propext`, `Classical.choice` and
    a justified change of convention or a concrete missing implication.
    Check the proofs against the linked revision, including the statements
    in prose surrounding the numbered results.
-2. **Close any gaps in Lean.** Where several results together imply a paper
-   statement, add a short theorem with the paper's hypotheses and conclusion.
-   In particular, check how to transfer the §5 representation from the
-   constructed processes to arbitrary realizations. Add any necessary
-   transfer lemmas and include the final statements in [Audit.lean](../Audit.lean).
-3. **Make the review reproducible.** Add a small Lean file importing the
-   public entry point and checking the 13 reviewed statements together.
-   Run it in [verify.sh](../verify.sh). Bring the separate full inventory
-   and kernel replay scripts into the repository or document a reproducible
-   release check. The current workflow runs the named audit on each push.
+2. **Check the new §5 proofs.** The [universal representation](../FlagAreas/SkewProduct/Universal.lean)
+   now compares prescribed diffusions on three arbitrary probability spaces.
+   A horizontal lift with the required initial row recovers the continuous
+   area at every time almost surely. Sphere path-law uniqueness transfers
+   nonvanishing from the reference model. The two independent noise inputs
+   are realized by product measures. Review the identification with noises
+   already supplied on an arbitrary common space.
+3. **Review the formal statements together.** [Manuscript.lean](../Manuscript.lean)
+   prints them in paper order. Replace groups of supporting results with
+   single theorems where a mathematical implication is still implicit.
+   [verify.sh](../verify.sh) runs this file, the named audit, a full axiom
+   inventory with import coverage and a kernel replay on every push.
 
 ## Statement checklist
 
@@ -47,8 +49,8 @@ Line links refer to the supplied TeX revision. Lean names omit the common
 | [§4.2 · masses and areas](../paper/EJP2504-019-revised.tex#L872) | [Geometry.horizontal_squares](../FlagAreas/SquaresProblem.lean), [Variation.flag_polar](../FlagAreas/Variation/Polar.lean), [Gaussian.flag_whole](../FlagAreas/Gaussian/Whole.lean) | Is the full test class covered, and does conditioning on radial history through the horizon give the claimed covariance? |
 | [§4.3 · endpoint transform](../paper/EJP2504-019-revised.tex#L907) | [conditional_flag_area](../FlagAreas/ConditionalArea.lean), [TwoPoint.flag_formula](../FlagAreas/TwoPoint/Flag.lean), [JacobiProcess.matrix_time](../FlagAreas/JacobiProcess/Specialize.lean) | Check the almost-sure conditional identity against its continuous version at every interior endpoint. Verify the density ratio, time change and shape conversion from κ to κ + 1/2. |
 | [§4.4 · joint area limit](../paper/EJP2504-019-revised.tex#L1029) | [polar_flag_sde](../FlagAreas/PolarArea.lean), [TwoPoint.area_limit](../FlagAreas/TwoPoint/Stable.lean) | Does the limit law have independent coordinates of scale n − 1 under precisely the stated starting assumptions? |
-| [§5 · process identities](../paper/EJP2504-019-revised.tex#L1082) | [SkewProduct.representation](../FlagAreas/SkewProduct/Representation.lean) | The theorem constructs matching laws. Check the quantifiers for arbitrary realizations, noise independence, equal initial masses and subtraction of initial angles. |
-| [§5 · winding limit](../paper/EJP2504-019-revised.tex#L1131) | [Berger.sphere_diffusion](../FlagAreas/Berger/Sphere.lean), [Scaling.sphere](../FlagAreas/Scaling/Flag.lean) | Check all positive speeds and the passage from winding increments to the paper’s chosen starting angles. |
+| [§5 · process identities](../paper/EJP2504-019-revised.tex#L1082) | [SkewProduct.universal](../FlagAreas/SkewProduct/Universal.lean) | Check the product-space realization of independent noises. The theorem uses equal initial masses and continuous winding increments. |
+| [§5 · winding limit](../paper/EJP2504-019-revised.tex#L1131) | [Berger.Diffusion.winding_limit](../FlagAreas/SkewProduct/WindingLimit.lean) | Any fixed vector of initial arguments is allowed. Check the speed convention against the Berger metric. |
 | [§5 · conditional winding probabilities](../paper/EJP2504-019-revised.tex#L1181) | [Yor.formula](../FlagAreas/Yor/Atoms.lean) | Verify the angular representatives, normalized volume, factor of (2π)ⁿ and almost-everywhere qualification at positive density. |
 
 ## Scope

@@ -129,6 +129,24 @@ From this directory run
 ./verify.sh
 ```
 
-The script builds the project, checks [examples](Tests.lean) and runs the audit. Its cache command fetches only the modules used here and their dependencies.
-Use `lake exe cache get` for the whole library. Check that the audit lists only
-`propext`, `Classical.choice` and `Quot.sound`. Add new public milestones to the audit.
+The script builds the project, checks [examples](Tests.lean), prints the
+[manuscript statements](Manuscript.lean) and runs the [named audit](Audit.lean).
+Its cache command fetches only the modules used here and their dependencies.
+Use `lake exe cache get` for the whole library.
+
+After `lake build`, you can also run the two full checks individually from the
+repository root.
+
+```sh
+lake env lean checks/FullInventory.lean
+lake env lean --run checks/ReplayFlag.lean
+```
+
+The [inventory](checks/FullInventory.lean) fails if any project declaration
+depends on axioms outside `propext`, `Classical.choice` and `Quot.sound`, or if
+a source under `FlagAreas/` is absent from the root import. The [replay
+check](checks/ReplayFlag.lean) loads only external dependencies into a second
+environment and rechecks the project with Lean's kernel. It lists unsafe or
+partial declarations excluded by replay. These checks do not establish that
+a Lean statement expresses the intended mathematics. See the [review
+checklist](docs/REMAINING.md) for that comparison.

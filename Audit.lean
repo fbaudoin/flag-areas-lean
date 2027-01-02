@@ -1632,3 +1632,8 @@ import FlagAreas
 #print axioms FlagAreas.Polar.chart_limit
 #print axioms FlagAreas.Polar.area_limit
 #print axioms FlagAreas.Polar.coupled
+
+#print axioms FlagAreas.SkewProduct.lift_area
+#print axioms FlagAreas.SkewProduct.universal
+#print axioms FlagAreas.SkewProduct.sphere_nonexit
+#print axioms FlagAreas.Berger.Diffusion.winding_limit

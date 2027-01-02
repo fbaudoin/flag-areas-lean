@@ -1,0 +1,69 @@
+module
+
+import FlagAreas
+
+/-!
+# EJP2504-019, revised manuscript
+
+Run `lake env lean Manuscript.lean` to print the formal statements in paper
+order. Several results use more than one declaration. See docs/REMAINING.md
+for the conventions and the scope of the comparison.
+-/
+
+open FlagAreas
+
+-- §3.2, line 479. Affine stochastic equation
+#check Driver.Solution.affine
+
+-- §3.2, line 505. Quadratic covariations
+#check Variation.flag
+
+-- §3.2, line 543. Flag Laplacian
+#check Geometry.unitary_affine_generator
+#check Atlas.problem_iff
+
+-- §3.3, line 589. Radial diffusion and Jacobi time change
+#check Polar.radial_equation
+#check JacobiProcess.flag_radial
+
+-- §4.1, line 684. Connection form
+#check Bundle.invariant
+#check Bundle.angular
+#check Bundle.kernel
+
+-- §4.2, line 794. Horizontal lift
+#check Joint.flag_area
+#check Transport.exists_lift
+#check SkewProduct.lift_area
+
+-- §4.2, line 829. Joint generator
+#check Joint.generator_eq
+#check Polar.coupled
+#check Variation.flag_cross
+
+-- §4.2, line 872. Radial process and Gaussian conditional law
+#check Geometry.horizontal_squares
+#check Variation.flag_polar
+#check Gaussian.flag_whole
+
+-- §4.3, line 907. Conditional transform
+#check conditional_flag_area
+#check TwoPoint.flag_formula
+#check JacobiProcess.matrix_time
+
+-- §4.4, line 1029. Joint area limit
+#check polar_flag_sde
+#check TwoPoint.area_limit
+#check charFun_limitLaw
+
+-- §5, line 1082. Joint process laws
+#check SkewProduct.sphere_nonexit
+#check SkewProduct.universal
+
+-- §5, line 1131. Winding limit
+#check Berger.sphere_diffusion
+#check Berger.Diffusion.winding_limit
+#check Scaling.sphere
+
+-- §5, line 1181. Conditional probabilities on the angular lattice
+#check Yor.formula
