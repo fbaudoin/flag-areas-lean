@@ -17,9 +17,9 @@ for the stochastic integral, mass–area problem, transform and limit.
    compare fixed starting masses with a fixed starting flag, and the
    choice of continuous conditional version with a formula at one endpoint.
 3. **Check the unequal-speed construction in §5.** The general angular
-   limit takes a martingale problem as a hypothesis. Connect the explicit
-   coordinatewise Brownian perturbation to that problem and to the
-   sphere-valued generator in [lines 1144–1148](../paper/EJP2504-019-revised.tex#L1144-L1148).
+   limit takes a martingale problem as a hypothesis. The direct limit
+   for the perturbed angles is checked separately. Connect the explicit
+   coordinatewise Brownian perturbation to the sphere-valued generator in [lines 1144–1148](../paper/EJP2504-019-revised.tex#L1144-L1148).
 4. **Review the surrounding prose.** In particular check the density and
    bridge argument after the final lemma against the
    [supporting statements](SUPPLEMENT.md).
@@ -232,10 +232,13 @@ give two checks that do not require evaluating a heat kernel numerically.
   coefficients of second derivatives. Relative to the area generator use
   B = diag(μⱼ²/2). Relative to the speed √2 construction the difference
   is diag((μⱼ² − 2)/2). [angular_limit](../FlagAreas/Winding.lean)
-  proves the limit under the assumed angular martingale problem. The
-  separate step to verify is that the explicitly perturbed process solves
-  it. A common rotation by one scalar Brownian motion has a different
-  covariance matrix.
+  proves the limit under the assumed angular martingale problem.
+  The [unequal-speed example](../Tests.lean#L194) proves the limit
+  directly for θⱼ(t) + μⱼ Bⱼ(t). Brownian sublinear growth and Slutsky’s
+  theorem suffice for any real speeds, even without independence. The
+  generator assertion for independent perturbations is a separate step.
+  A common rotation by one scalar Brownian motion has a different covariance
+  matrix.
 - [Euclidean windings and Spitzer’s theorem](../paper/EJP2504-019-revised.tex#L1150-L1177).
   [Brownian.windings](../FlagAreas/Lamperti/Windings.lean) treats the
   random clock for a prescribed complex Brownian motion.

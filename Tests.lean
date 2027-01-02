@@ -186,3 +186,54 @@ example (n : ℕ) :
     IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ (Atlas.Space n)) ∞ (Atlas.Space n)
       (fun W : Geometry.FullFlag n => Atlas.Tangent W) := inferInstance
 end
+
+section
+open Filter Topology ProbabilityTheory Geometry Manuscript
+open scoped FlagAreas.Normal Matrix.Norms.Operator
+
+-- §5, lines 1144–1148. Arbitrary coordinate speeds give the same limit.
+-- Sublinear growth suffices even without independence from the flag.
+example {n : ℕ} {Ω : Type*} [m : MeasurableSpace Ω] {P : Measure Ω}
+    [IsProbabilityMeasure P] {ℱ : Filtration ℝ≥0 m} {r : Fin (n+1)}
+    {X : ℝ → Ω → FullFlag (n+1)} {A : ℝ → Ω → State (n+1)}
+    (h : WithArea P ℱ r X A) (hn : 0 < n) (c : Coord (n+1))
+    (B : Fin (n+1) → ℝ≥0 → Ω → ℝ) (hb : ∀ i, IsBrownianReal (B i) P)
+    (hm : ∀ i s, Measurable (B i s)) :
+    Tendsto (fun t : ℝ => P.toProbabilityMeasure.map (fun ω => t⁻¹ •
+      (A t ω + WithLp.toLp 2 (fun i => c i * B i t.toNNReal ω))))
+      atTop (𝓝 (limitLaw (n+1))) := by
+  let Z (t : ℝ) (ω : Ω) : State (n+1) := t⁻¹ • A t.toNNReal ω
+  apply Area.transfer_limit P.toProbabilityMeasure (X := Z)
+  · exact fun t => (h.meas t.toNNReal).const_smul t⁻¹
+  · intro t ht
+    have H : Measurable (A t) := by simpa [Real.coe_toNNReal _ ht] using h.meas t.toNNReal
+    have G : Measurable (fun ω => (WithLp.toLp 2 fun i => c i * B i t.toNNReal ω : State (n+1))) :=
+      (PiLp.continuous_toLp 2 _).measurable.comp
+        (Measurable.of_eval fun i => measurable_const.mul (hm i _))
+    exact ((H.add G).const_smul t⁻¹).aemeasurable
+  · refine (area_limit hn h.diffusion h.initial h.integral).1.congr' ?_
+    filter_upwards [eventually_ge_atTop (0:ℝ)] with t ht
+    simp only [Z,Real.coe_toNNReal _ ht]
+  intro j
+  let D (t : ℝ) (ω : Ω) := c j * (B j t.toNNReal ω / t)
+  have hd : TendstoInMeasure P D atTop (fun _ => 0) := by
+    intro ε hε
+    apply tendsto_iff_seq_tendsto.mpr
+    intro a ha
+    have i : TendstoInMeasure P (D ∘ a) atTop (fun _ => 0) := by
+      apply tendstoInMeasure_of_tendsto_ae
+      · exact fun _ => (measurable_const.mul ((hm j _).div_const _)).aestronglyMeasurable
+      filter_upwards [Clock.strong_law (hb j) (hm j)] with ω hw
+      simpa only [D,Function.comp_apply,mul_zero] using! (hw.comp ha).const_mul (c j)
+    exact i ε hε
+  intro ε hε
+  refine (hd ε hε).congr' ?_
+  filter_upwards [eventually_ge_atTop (0:ℝ)] with t ht
+  have E (ω : Ω) : D t ω = (t⁻¹ • (A t ω +
+      WithLp.toLp 2 (fun i => c i * B i t.toNNReal ω))) j - Z t ω j := by
+    simp only [D,Z,Real.coe_toNNReal _ ht,PiLp.smul_apply,PiLp.add_apply,
+      smul_eq_mul]
+    ring
+  simp only [E]
+  rfl
+end
