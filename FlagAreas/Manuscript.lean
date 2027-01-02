@@ -1,6 +1,6 @@
 module
 
-public import FlagAreas.Manuscript.Sphere
+public import FlagAreas.Manuscript.Density
 public import FlagAreas.Manuscript.Cylindrical
 
 /-!

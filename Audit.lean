@@ -1841,3 +1841,18 @@ import FlagAreas
 #print axioms FlagAreas.Manuscript.WithArea.strong_markov
 #print axioms FlagAreas.Manuscript.WithArea.cylindrical
 #print axioms FlagAreas.Manuscript.WithArea.polar
+
+#print axioms FlagAreas.Manuscript.radialDensity_eq
+#print axioms FlagAreas.Manuscript.angle_eq
+#print axioms FlagAreas.Manuscript.initial_inside
+#print axioms FlagAreas.Manuscript.bridgeProbability_eq
+#print axioms FlagAreas.Manuscript.bridge_probability
+#print axioms FlagAreas.Manuscript.bridge_exists
+#print axioms FlagAreas.Manuscript.bridge_winding
+#print axioms FlagAreas.Manuscript.windingLaw_cont
+#print axioms FlagAreas.Manuscript.windingKernel_apply
+#print axioms FlagAreas.Manuscript.winding_characteristic
+#print axioms FlagAreas.Manuscript.radial_density
+#print axioms FlagAreas.Manuscript.density_pair
+#print axioms FlagAreas.Manuscript.radial_probability
+#print axioms FlagAreas.Manuscript.sphere_densities

@@ -18,7 +18,7 @@ for the stochastic integral, mass–area problem, transform and limit.
    choice of continuous conditional version with a formula at one endpoint.
 3. **Review the surrounding prose.** The thirteen numbered results do not
    exhaust the claims. In particular check the density and bridge argument
-   after the final lemma against the [supporting results](RESULTS.md).
+   after the final lemma against the [additional statements](../checks/Appendix.lean).
 
 The [verification script](../verify.sh) runs the examples, compares the
 printed statements with the review sheet, checks the named results,
@@ -161,6 +161,29 @@ remains open.
   (2π) raised to the number of masses. On one full-measure set the formula
   holds simultaneously for all indices, and at positive density the atom
   probabilities sum to one.
+
+### After the final lemma
+
+- [Lines 1202–1211](../paper/EJP2504-019-revised.tex#L1202).
+  [Manuscript.sphere_densities](../FlagAreas/Manuscript/Density.lean) starts
+  with any solution of the intrinsic Berger martingale problem at a fixed
+  regular point and any continuous choice of arguments. The radial density
+  U is the reduced Jacobi kernel at 2t relative to uniform probability.
+  The conditional density V of the argument increment uses Lebesgue measure
+  in radians. The joint law disintegrates as U times this conditional law.
+  The Fourier inversion formula gives a continuous version at every interior
+  mass vector. The absolute characteristic function is bounded by
+  exp(−t min(1, μ²) ∑ⱼ uⱼ² / 2).
+- [Lines 1213–1235](../paper/EJP2504-019-revised.tex#L1213).
+  [Manuscript.bridge_exists and bridge_winding](../FlagAreas/Manuscript/Loop.lean)
+  construct a return bridge and give the same answer for any measurable
+  process with the prescribed Doob laws on all proper initial segments
+  and the specified final point. In the paper’s dimension n, the probability
+  of winding 2πk is (2π)ⁿ U(λ⁰) V(λ⁰, 2πk) / p(t, x, x). The denominator
+  is the heat kernel relative to normalized Berger volume. The proof of
+  `bridge_probability` gives its strict positivity, nonnegativity of the
+  atoms and their sum of one. This argument treats a fixed return point
+  directly, where an almost-everywhere conditional law alone would not suffice.
 
 ## Scope
 
