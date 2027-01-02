@@ -42,11 +42,11 @@ Line links refer to the supplied TeX revision. Lean names omit the common
 | [§3.2 · affine SDE](../paper/EJP2504-019-revised.tex#L479) | [Driver.affine_entries](../FlagAreas/Driver/Entries.lean) | Check the skew-Hermitian basis against the convention in the paper. The entry sums now use one common Brownian family. |
 | [§3.2 · covariations](../paper/EJP2504-019-revised.tex#L505) | [Variation.affine_entries](../FlagAreas/Affine/Manuscript.lean) | The three formulas include equal and distinct columns. Check the factor two built into HasBracket. |
 | [§3.2 · flag Laplacian](../paper/EJP2504-019-revised.tex#L543) | [Normal.Diffusion.affine_laplacian](../FlagAreas/Affine/Manuscript.lean) | The proof treats arbitrary local C² extensions of smooth flag functions. Verify the redundant pivot row convention. |
-| [§3.3 · radial motion](../paper/EJP2504-019-revised.tex#L589) | [Polar.prescribed_radial](../FlagAreas/Polar/Manuscript.lean) | The stochastic equation uses the antisymmetric increments directly. The generator statement uses polynomial tests. |
+| [§3.3 · radial motion](../paper/EJP2504-019-revised.tex#L589) | [Polar.prescribed_radial](../FlagAreas/Polar/Manuscript.lean) | Check the signed increments and [the C² generator](../FlagAreas/Joint/Marginals.lean) for fixed initial masses. |
 | [§4.1 · connection](../paper/EJP2504-019-revised.tex#L684) | [Bundle.connection](../FlagAreas/Joint/Manuscript.lean) | Check the tangent convention U A for skew-Hermitian A. |
 | [§4.2 · horizontal lift](../paper/EJP2504-019-revised.tex#L794) | [Joint.prescribed_lift](../FlagAreas/Joint/Manuscript.lean) | Check the zero initial angles and the positive pivot in the explicit matrix. |
-| [§4.2 · cylindrical generator](../paper/EJP2504-019-revised.tex#L829) | [Joint.prescribed_generator](../FlagAreas/Joint/Manuscript.lean) | The formula is proved for compactly supported C² tests. Review the scope of localization. |
-| [§4.2 · masses and areas](../paper/EJP2504-019-revised.tex#L872) | [Geometry.horizontal_squares](../FlagAreas/SquaresProblem.lean), [Variation.flag_polar](../FlagAreas/Variation/Polar.lean), [Gaussian.flag_whole](../FlagAreas/Gaussian/Whole.lean) | Is the full test class covered, and does conditioning on radial history through the horizon give the claimed covariance? |
+| [§4.2 · cylindrical generator](../paper/EJP2504-019-revised.tex#L829) | [Joint.cylindrical](../FlagAreas/Joint/Unbounded.lean) | Review the explicit mixed coefficients. For a fixed flag the C² tests need no support restriction. |
+| [§4.2 · masses and areas](../paper/EJP2504-019-revised.tex#L872) | [Gaussian.masses_and_areas](../FlagAreas/Joint/Masses.lean) | Compare the conditional covariance on radial history. The full positive-orthant C² test class is proved for fixed initial masses. |
 | [§4.3 · endpoint transform](../paper/EJP2504-019-revised.tex#L907) | [TwoPoint.conditional_transform](../FlagAreas/TwoPoint/Display.lean) | Review the explicit display and the continuous-version interpretation below. |
 | [§4.4 · joint area limit](../paper/EJP2504-019-revised.tex#L1029) | [polar_flag_sde](../FlagAreas/PolarArea.lean), [TwoPoint.area_limit](../FlagAreas/TwoPoint/Stable.lean) | Does the limit law have independent coordinates of scale n − 1 under precisely the stated starting assumptions? |
 | [§5 · process identities](../paper/EJP2504-019-revised.tex#L1082) | [SkewProduct.universal](../FlagAreas/SkewProduct/Universal.lean) | Check the product-space realization of independent noises. The theorem uses equal initial masses and continuous winding increments. |
@@ -74,6 +74,17 @@ Line links refer to the supplied TeX revision. Lean names omit the common
   column m and angle j is i(wₖⱼ − wₖₘ) for m ≠ j and −i(1 + |wⱼ|²)wₖⱼ
   for m = j. Its conjugate multiplies the conjugate Wirtinger derivative.
   The angular covariance is one off the diagonal and |wⱼ|² on the diagonal.
+
+- **Test classes.** [The stopping proof](../FlagAreas/Patching/Unbounded.lean)
+  bounds the compensated test up to a sequence of exit times tending to
+  infinity. This permits unbounded C² functions and derivatives. It applies
+  to a fixed starting flag for the cylindrical and affine formulas, and to
+  fixed starting masses for the radial and mass–area formulas. For arbitrary
+  random chart starts the compactly supported joint tests remain valid.
+- **Conditional Gaussian law.** The kernel given the mass history through T
+  is centered. Its covariance is T off the diagonal and the time integral
+  of (1 − λⱼ)/λⱼ on the diagonal, as checked by
+  [horizontal_covariance](../FlagAreas/Gaussian/Fourier.lean).
 
 ## Comparison of §§4.3–5
 

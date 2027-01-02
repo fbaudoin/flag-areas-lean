@@ -207,3 +207,6 @@ public import FlagAreas.Driver.Entries
 public import FlagAreas.Affine.Manuscript
 public import FlagAreas.Polar.Manuscript
 public import FlagAreas.Joint.Manuscript
+public import FlagAreas.Joint.Masses
+public import FlagAreas.Joint.Unbounded
+public import FlagAreas.Joint.Marginals

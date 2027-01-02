@@ -22,11 +22,14 @@ open FlagAreas
 
 -- §3.2, line 543. Flag Laplacian
 #check Normal.Diffusion.affine_laplacian
+#check Normal.Diffusion.affine_test
 #check Geometry.unitary_affine_generator
 #check Atlas.problem_iff
 
 -- §3.3, line 589. Radial diffusion and Jacobi time change
 #check Polar.prescribed_radial
+#check Normal.Diffusion.mass_test
+#print Polar.massGenerator
 #check Polar.radial_equation
 #check JacobiProcess.flag_radial
 
@@ -43,12 +46,16 @@ open FlagAreas
 #check SkewProduct.lift_area
 
 -- §4.2, line 829. Joint generator
+#check Joint.cylindrical
 #check Joint.prescribed_generator
 #check Joint.generator_eq
 #check Polar.coupled
 #check Variation.flag_cross
 
 -- §4.2, line 872. Radial process and Gaussian conditional law
+#check Gaussian.masses_and_areas
+#check Gaussian.horizontal_covariance
+#print jointGenerator
 #check Geometry.horizontal_squares
 #check Variation.flag_polar
 #check Gaussian.flag_whole
