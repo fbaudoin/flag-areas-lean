@@ -553,6 +553,8 @@ the relative interior.
 
 For arbitrary positive shapes, [SimplexJacobi.Operator](../FlagAreas/SimplexJacobi/Operator.lean) computes the barycentric differential operator on monomials. [Symmetry](../FlagAreas/SimplexJacobi/Symmetry.lean) proves its symmetry on polynomials using the Dirichlet moment recurrence. [Eigen](../FlagAreas/SimplexJacobi/Eigen.lean) proves the eigenvalue $-d(d+\sum_j a_j-1)$ for every normalized polynomial of total degree $d$, including at boundary points.
 
+The finite [multinomial kernels](../FlagAreas/SimplexJacobi/Kernel.lean) are nonnegative and converge to the identity on polynomial tests. [Multiplier](../FlagAreas/SimplexJacobi/Multiplier.lean) diagonalizes each kernel by solving the recurrence for its projection on a single eigenfunction. The limit at infinity fixes the normalization.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

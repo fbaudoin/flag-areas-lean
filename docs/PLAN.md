@@ -1682,6 +1682,10 @@ The orthonormal Koornwinder family and polynomial reconstruction now cover the f
 
 Combine the degree filtration with symmetry under the Dirichlet probability. The shifted operator lowers the degree and all its lower-degree coefficients vanish by orthogonality. This proves the differential equation on the closed simplex.
 
+## Finite Jacobi kernels
+
+The multinomial average of the Dirichlet moment ratios converges to evaluation at the starting point. The coefficient recurrence and this limit identify the spectral multiplier as a product of falling and rising factorials.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

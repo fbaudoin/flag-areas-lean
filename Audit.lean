@@ -1221,3 +1221,11 @@ import FlagAreas
 #print axioms FlagAreas.SimplexJacobi.symmetric
 #print axioms FlagAreas.SimplexJacobi.raw_eigen
 #print axioms FlagAreas.SimplexJacobi.eigen
+#print axioms FlagAreas.SimplexJacobi.average_limit
+#print axioms FlagAreas.SimplexJacobi.kernel_nonneg
+#print axioms FlagAreas.SimplexJacobi.kernel_limit
+#print axioms FlagAreas.SimplexJacobi.component_generator
+#print axioms FlagAreas.SimplexJacobi.recurrence
+#print axioms FlagAreas.SimplexJacobi.factor_step
+#print axioms FlagAreas.SimplexJacobi.multiplier_eq
+#print axioms FlagAreas.SimplexJacobi.finite_expansion
