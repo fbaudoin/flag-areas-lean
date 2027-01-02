@@ -96,6 +96,10 @@ identity with this unnormalized measure as well.
 
 [Unitary.Projection](../FlagAreas/Unitary/Projection.lean) computes the differential of the analytic map from frames to nested flags by differentiating each line projector. [Unitary.Kernel](../FlagAreas/Unitary/Kernel.lean) shows that the kernel consists exactly of diagonal skew-Hermitian directions in the moving frame. [Unitary.submersion](../FlagAreas/Unitary/Submersion.lean) proves surjectivity of the differential and preservation of inner products on the orthogonal complement of the kernel. The linear map `inverseH` gives the unique horizontal lift of each flag tangent vector.
 
+### Frame geodesics and torus fibers
+
+[Unitary.Geodesic](../FlagAreas/Unitary/Geodesic.lean) uses the normal-acceleration characterization for the induced metric. A twice differentiable frame curve with acceleration orthogonal to all tangent vectors has constant moving-frame velocity and is a matrix exponential. Conversely, every such exponential is geodesic. [Unitary.Fiber](../FlagAreas/Unitary/Fiber.lean) proves global existence and uniqueness for every initial tangent and shows that a geodesic with vertical initial tangent stays in its initial fiber at every real time.
+
 ## Matrix construction and strong solutions
 
 **Construction.** [Fourth.modification](../FlagAreas/Construction/Modification.lean)

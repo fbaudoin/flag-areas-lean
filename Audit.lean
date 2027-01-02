@@ -1098,3 +1098,11 @@ import FlagAreas
 #print axioms FlagAreas.Unitary.unique_lift
 #print axioms FlagAreas.Unitary.lift_inner
 #print axioms FlagAreas.Unitary.submersion
+#print axioms FlagAreas.Unitary.rate_skew
+#print axioms FlagAreas.Unitary.Geodesic.rate_zero
+#print axioms FlagAreas.Unitary.Geodesic.constant
+#print axioms FlagAreas.Unitary.Geodesic.solution
+#print axioms FlagAreas.Unitary.geodesic_exp
+#print axioms FlagAreas.Unitary.geodesic_initial
+#print axioms FlagAreas.Unitary.flow_flag
+#print axioms FlagAreas.Unitary.totally_geodesic

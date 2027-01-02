@@ -1628,7 +1628,11 @@ Smoothness and bi-invariance of the unitary metric are proved using the differen
 
 ## Differential of the flag projection
 
-The Riemannian submersion property is verified in tangent spaces. The remaining fiber geometry concerns geodesics with diagonal initial velocity.
+The Riemannian submersion property is verified in tangent spaces.
+
+## Totally geodesic fibers
+
+The matrix exponential solves the geodesic initial value problem for the induced half-trace metric, using ambient normal acceleration. The diagonal exponential preserves each line, proving the fiber assertion of §3.1.
 
 ## Uniqueness for the standalone affine equation
 
