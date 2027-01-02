@@ -14,6 +14,11 @@ open FlagAreas
 
 -- §3.2, line 479. Affine stochastic equation
 #check Driver.affine_entries
+#check Driver.Brownian.full
+#check Driver.matrixEntry_upper
+#check Driver.matrixEntry_diag
+#check Algebra.entry_brackets
+#check Driver.Brownian.estimate
 #check Driver.Solution.affine
 
 -- §3.2, line 505. Quadratic covariations
@@ -32,6 +37,7 @@ open FlagAreas
 
 -- §3.3, line 589. Radial diffusion and Jacobi time change
 #check Polar.prescribed_radial
+#check Driver.Brownian.upper
 #check Normal.Diffusion.mass_test
 #print Polar.massGenerator
 #check Polar.radial_equation

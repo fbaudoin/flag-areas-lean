@@ -57,6 +57,13 @@ Line links refer to the supplied TeX revision. Lean names omit the common
   [Omitting the pivot](../FlagAreas/Affine/Omit.lean) gives exactly the
   remaining rows, in order. With n + 1 columns the reduced chart has n rows.
   The complex Itô sums are proved by testing their real and imaginary parts.
+  The [driver entries](../FlagAreas/Driver/Coordinates.lean) above the
+  diagonal are Bᵢⱼ + iBⱼᵢ. A diagonal entry is i√2 Bᵢᵢ. Lean checks
+  [independence of the entire paths](../FlagAreas/Driver/Independence.lean)
+  and identifies every active coordinate with a standard real Brownian
+  motion. The [increment estimate](../FlagAreas/Driver/Estimate.lean)
+  bounds the variance of real bracket sums by a constant times elapsed
+  time times mesh size.
   The negative product of coordinate differences in the pure bracket
   vanishes for equal columns. The mixed bracket vanishes for distinct columns.
 - **Laplacian.** The proof uses local agreement on the chart image in a ball.

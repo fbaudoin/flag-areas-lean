@@ -215,3 +215,5 @@ public import FlagAreas.SkewProduct.Arguments
 public import FlagAreas.TwoPoint.Masses
 public import FlagAreas.Yor.Density
 public import FlagAreas.Joint.Reduced
+public import FlagAreas.Driver.Coordinates
+public import FlagAreas.Driver.Estimate
