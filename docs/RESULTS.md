@@ -140,6 +140,10 @@ identity with this unnormalized measure as well.
 
 [BergerMetric.Kernel](../FlagAreas/BergerMetric/Kernel.lean) transfers strict positivity, symmetry, joint continuity in the two spatial variables, unit mass and convolution to the actual sphere with normalized Hausdorff volume. [BergerMetric.transition](../FlagAreas/BergerMetric/Strong.lean) proves that the density gives the transition law after every finite stopping time, on each event known at that time, for any intrinsic Brownian solution when $n\ge2$ and $b\ne0$.
 
+### Full range of simplex Jacobi parameters
+
+[SimplexJacobi.Integration](../FlagAreas/SimplexJacobi/Integration.lean) constructs the stick-breaking Dirichlet law for arbitrary positive shapes $a_j=\kappa_j+1/2$. [SimplexJacobi.Family](../FlagAreas/SimplexJacobi/Family.lean) verifies orthonormality and the product normalization constant throughout this range. [SimplexJacobi.Polynomial](../FlagAreas/SimplexJacobi/Polynomial.lean) proves finite reconstruction of polynomials on the closed simplex.
+
 ## Matrix construction and strong solutions
 
 **Construction.** [Fourth.modification](../FlagAreas/Construction/Modification.lean)

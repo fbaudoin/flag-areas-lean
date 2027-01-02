@@ -1674,6 +1674,10 @@ Existence and uniqueness in path law for the intrinsic martingale problem work f
 
 The global density now acts on the sphere itself with its normalized metric volume, including the transition identity at stopping times.
 
+## Positive Dirichlet shapes
+
+The orthonormal Koornwinder family and polynomial reconstruction now cover the full parameter range of §2.2. The earlier heat expansion remains available for the application-specific shapes.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

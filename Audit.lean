@@ -1198,3 +1198,14 @@ import FlagAreas
 #print axioms FlagAreas.BergerMetric.convolution
 #print axioms FlagAreas.BergerMetric.Problem.ambient
 #print axioms FlagAreas.BergerMetric.transition
+#print axioms FlagAreas.SimplexJacobi.segment_prob
+#print axioms FlagAreas.SimplexJacobi.probability
+#print axioms FlagAreas.SimplexJacobi.interior
+#print axioms FlagAreas.SimplexJacobi.split_avg
+#print axioms FlagAreas.SimplexJacobi.raw_poly
+#print axioms FlagAreas.SimplexJacobi.orthonormal
+#print axioms FlagAreas.SimplexJacobi.constant_eq
+#print axioms FlagAreas.SimplexJacobi.normalized_eq
+#print axioms FlagAreas.SimplexJacobi.coefficient_zero
+#print axioms FlagAreas.SimplexJacobi.reconstruction
+#print axioms FlagAreas.SimplexJacobi.poly_expansion
