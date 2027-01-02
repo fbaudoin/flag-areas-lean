@@ -1377,3 +1377,9 @@ import FlagAreas
 #print axioms FlagAreas.StrongRadial.improve
 #print axioms FlagAreas.StrongRadial.local_unique
 #print axioms FlagAreas.StrongRadial.pathwise
+#print axioms FlagAreas.StrongRadial.predict
+#print axioms FlagAreas.StrongRadial.local_version
+#print axioms FlagAreas.StrongRadial.localized
+#print axioms FlagAreas.StrongRadial.version
+#print axioms FlagAreas.StrongRadial.factor
+#print axioms FlagAreas.StrongRadial.solution_map

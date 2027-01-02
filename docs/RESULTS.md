@@ -632,6 +632,12 @@ of continuous interior solutions on a common filtered probability space with
 the same initial masses and the same upper-triangle Brownian motions.
 No agreement is required for the lower triangle or diagonal.
 
+**Recovery from the radial drivers.** [Input.lean](../FlagAreas/StrongRadial/Input.lean)
+proves `StrongRadial.solution_map`. A measurable function of the initial
+masses and the upper triangle of the drivers stopped at time $t$ recovers
+the mass vector at $t$. The equality holds simultaneously for all $t\ge0$
+almost surely.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

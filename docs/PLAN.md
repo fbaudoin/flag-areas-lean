@@ -1795,6 +1795,15 @@ by the Brownian isometry and drift bounds. The weighted second moments
 contract geometrically. Remove the threshold by compactness of each
 positive path on a finite interval, then use continuity.
 
+## Recover the radial process from its drivers
+
+Iterate the localized mean square contraction in a smaller filtration.
+At each fixed time pass to a subsequence on paths above the cutoff, then
+let the cutoff tend to zero. Factor the resulting measurable versions
+through the initial masses and the stopped upper-triangle paths. Use
+dyadic times from the left to get simultaneous recovery without access
+to future values.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
