@@ -1718,6 +1718,10 @@ Use Parseval to evaluate the integral kernel on each square-integrable input. Ma
 
 The general heat kernel recovers the shifted radial laws. The eigenvalues differ by a factor of two, and the normalization constants and Dirichlet probabilities agree term by term. The polynomial backward equation yields existence of the matrix-time moment laws on the entire closed simplex.
 
+## Compact path laws
+
+An arbitrary finite set of times can be handled by induction on its maximum. The filter of all finite sets simultaneously preserves the eigenfunction identities between every two times. The construction uses the full Borel space of raw paths.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

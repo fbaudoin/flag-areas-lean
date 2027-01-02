@@ -571,6 +571,8 @@ The [symmetric contraction semigroup](../FlagAreas/SimplexJacobi/EvolutionL2.lea
 
 The [specialization](../FlagAreas/JacobiProcess/Specialize.lean) identifies the earlier radial densities with the general expansion at shapes $1+|u_j|$ and time $2t$. [Moments](../FlagAreas/JacobiProcess/Moments.lean) proves the backward heat equation on polynomial tests starting at time zero. [Radial](../FlagAreas/JacobiProcess/Radial.lean) constructs and identifies the endpoint law even for boundary starts.
 
+For a compact metric state space, [Skeleton](../FlagAreas/Skeleton/Limit.lean) constructs a path law preserving every continuous eigenfunction identity of the transition kernels. It appends one transition at a time on finite grids and takes a compact limit over all grids. [Past](../FlagAreas/Skeleton/Past.lean) extends the identities to arbitrary history events. Path continuity is a separate step.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

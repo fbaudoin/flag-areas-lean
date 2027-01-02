@@ -1296,3 +1296,9 @@ import FlagAreas
 #print axioms FlagAreas.JacobiProcess.backward
 #print axioms FlagAreas.JacobiProcess.radial_law
 #print axioms FlagAreas.JacobiProcess.identify
+#print axioms FlagAreas.Skeleton.step_integral
+#print axioms FlagAreas.Skeleton.Grid.enlarge
+#print axioms FlagAreas.Skeleton.finite
+#print axioms FlagAreas.Skeleton.exists_law
+#print axioms FlagAreas.Skeleton.Law.initial
+#print axioms FlagAreas.Skeleton.Law.on_event
