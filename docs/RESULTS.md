@@ -551,6 +551,8 @@ identifies a centered Gaussian conditional law given the radial path, and
 the endpoint transform by $\exp(-t\min(1,b^2)\|u\|^2/2)$ throughout
 the relative interior.
 
+For arbitrary positive shapes, [SimplexJacobi.Operator](../FlagAreas/SimplexJacobi/Operator.lean) computes the barycentric differential operator on monomials. [Symmetry](../FlagAreas/SimplexJacobi/Symmetry.lean) proves its symmetry on polynomials using the Dirichlet moment recurrence. [Eigen](../FlagAreas/SimplexJacobi/Eigen.lean) proves the eigenvalue $-d(d+\sum_j a_j-1)$ for every normalized polynomial of total degree $d$, including at boundary points.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

@@ -1209,3 +1209,15 @@ import FlagAreas
 #print axioms FlagAreas.SimplexJacobi.coefficient_zero
 #print axioms FlagAreas.SimplexJacobi.reconstruction
 #print axioms FlagAreas.SimplexJacobi.poly_expansion
+#print axioms FlagAreas.SimplexJacobi.moment
+#print axioms FlagAreas.SimplexJacobi.mass_raise
+#print axioms FlagAreas.SimplexJacobi.lower_balance
+#print axioms FlagAreas.SimplexJacobi.partial_power
+#print axioms FlagAreas.SimplexJacobi.euler
+#print axioms FlagAreas.SimplexJacobi.on_power
+#print axioms FlagAreas.SimplexJacobi.balance
+#print axioms FlagAreas.SimplexJacobi.preserves
+#print axioms FlagAreas.SimplexJacobi.triangular
+#print axioms FlagAreas.SimplexJacobi.symmetric
+#print axioms FlagAreas.SimplexJacobi.raw_eigen
+#print axioms FlagAreas.SimplexJacobi.eigen

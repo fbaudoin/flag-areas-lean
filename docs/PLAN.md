@@ -1678,6 +1678,10 @@ The global density now acts on the sphere itself with its normalized metric volu
 
 The orthonormal Koornwinder family and polynomial reconstruction now cover the full parameter range of §2.2. The earlier heat expansion remains available for the application-specific shapes.
 
+## Jacobi eigenfunctions for arbitrary shapes
+
+Combine the degree filtration with symmetry under the Dirichlet probability. The shifted operator lowers the degree and all its lower-degree coefficients vanish by orthogonality. This proves the differential equation on the closed simplex.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

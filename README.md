@@ -84,8 +84,8 @@ All theorem names below are in the `FlagAreas` namespace. The
   [geodesic trace formula](FlagAreas/Unitary/Laplacian.lean). Use the scopes `FlagAreas.Normal`,
   `FlagAreas.Atlas`, `FlagAreas.Riemann`, `Matrix.Norms.Operator` and `Bundle` together.
 * The [Jacobi expansion](FlagAreas/Koornwinder/Expansion.lean) covers
-  $\kappa_j=1/2+|u_j|$. The full parameter range of the background theory
-  is a separate extension.
+  $\kappa_j=1/2+|u_j|$. The [eigenfunction equation](FlagAreas/SimplexJacobi/Eigen.lean)
+  holds for every $\kappa_j>-1/2$.
 * [Intrinsic unitary Brownian motion](FlagAreas/Unitary/Problem.lean)
   projects onto both flags and the [Berger sphere](FlagAreas/BergerMetric/Start.lean)
   at speed $\sqrt{2}$. The [intrinsic heat kernel](FlagAreas/BergerMetric/Strong.lean)
