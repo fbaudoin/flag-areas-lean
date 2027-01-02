@@ -1187,3 +1187,7 @@ import FlagAreas
 #print axioms FlagAreas.BergerMetric.weak_lap
 #print axioms FlagAreas.BergerMetric.unique
 #print axioms FlagAreas.BergerMetric.exists_unique
+#print axioms FlagAreas.BergerMetric.iff
+#print axioms FlagAreas.BergerMetric.Problem.law
+#print axioms FlagAreas.BergerMetric.start
+#print axioms FlagAreas.BergerMetric.row_brownian

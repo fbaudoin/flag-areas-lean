@@ -132,6 +132,10 @@ identity with this unnormalized measure as well.
 
 [BergerMetric.Tests](../FlagAreas/BergerMetric/Tests.lean) extends intrinsic real $C^2$ tests using stereographic charts. [BergerMetric.Gradient](../FlagAreas/BergerMetric/Gradient.lean) lifts the explicit gradient to the sphere tangent space and proves its duality with the manifold differential. For every nonzero speed, [BergerMetric.exists_unique](../FlagAreas/BergerMetric/Unique.lean) proves that a unique continuous function satisfies the weak Laplace–Beltrami identity with these gradients and normalized Hausdorff volume. The function is twice the real diffusion generator applied to any ambient extension.
 
+### Sphere-valued Brownian motion
+
+[BergerMetric.Problem](../FlagAreas/BergerMetric/Problem.lean) defines the martingale problem on the sphere using intrinsic $C^2$ tests and the unique weak Laplacian. It proves equivalence to the ambient problem and uniqueness of the sphere-valued path law for a prescribed initial law. [BergerMetric.Start](../FlagAreas/BergerMetric/Start.lean) constructs such a solution from any initial probability for every nonzero speed, including starts on coordinate hyperplanes. At speed $\sqrt{2}$, the projection of any unitary Brownian motion is a solution.
+
 ## Matrix construction and strong solutions
 
 **Construction.** [Fourth.modification](../FlagAreas/Construction/Modification.lean)

@@ -1666,6 +1666,10 @@ Normalized Hausdorff volume is the same at every nonzero Berger speed. This iden
 
 The weak operator now quantifies over intrinsic sphere functions and uses manifold gradients and normalized Hausdorff measure. Uniqueness holds among all continuous functions on the sphere.
 
+## Intrinsic Berger Brownian motion
+
+Existence and uniqueness in path law for the intrinsic martingale problem work from arbitrary starting distributions. At speed $\sqrt{2}$ the row projection connects the two intrinsic Brownian problems directly.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
