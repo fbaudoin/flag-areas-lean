@@ -1578,6 +1578,19 @@ horizontal differential in its preferred frame. Transporting the gradient
 through the tangent space identification gives its metric dual identity
 and the weak Green formula on tangent spaces.
 
+**Smooth Riemannian metric proved.** Write $P_j(U)=UE_{jj}U^*$.
+[Projection](../FlagAreas/Riemann/Projection.lean) computes the sum of
+traces of products of commutators with $E_{jj}$. For horizontal $X,Y$
+it is $-2\operatorname{tr}(XY)$, so the real part divided by four is
+the normal metric. [Derivative](../FlagAreas/Riemann/Derivative.lean)
+identifies the conjugated commutators with the manifold derivatives of
+the global line projectors. [Pair](../FlagAreas/Riemann/Pair.lean) sums
+their pullbacks and uses the finite parameter coordinates to bound the
+open unit ball in each tangent space. [Coordinates](../FlagAreas/Riemann/Coordinates.lean)
+checks smoothness in bundle trivializations. [Metric](../FlagAreas/Riemann/Metric.lean)
+constructs the Riemannian metric and the associated extended distance and
+expresses the Green formula using the resulting inner products.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

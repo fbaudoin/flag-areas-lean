@@ -32,6 +32,15 @@ expresses mathlib’s manifold differential in the preferred frame as the
 horizontal derivative. `Atlas.gradient_dual` and `Atlas.green` give the
 gradient identity and integration by parts on tangent spaces.
 
+**Smooth Riemannian metric.** [Riemann.normalMetric](../FlagAreas/Riemann/Metric.lean)
+constructs a smooth positive definite metric on the tangent bundle.
+For the ordered orthogonal projectors $P_j$ the formula is
+$g(v,w)=\tfrac14\sum_j\operatorname{Re}\operatorname{tr}(dP_j(v)dP_j(w))$.
+It agrees with the trace metric in centered coordinates. The scoped
+`Riemann.flagRiemannian` instance uses the associated path length distance,
+with the original quotient topology. `Riemann.integration_by_parts`
+uses this metric and the pushforward of normalized Haar measure.
+
 **Analytic manifold.** [Atlas.analytic](../FlagAreas/Atlas/Manifold.lean)
 makes the space of nested flags a real analytic manifold modeled on the
 real vector space of skew-Hermitian matrices with zero diagonal.

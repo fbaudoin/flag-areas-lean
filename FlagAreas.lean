@@ -139,3 +139,4 @@ public import FlagAreas.Return.Sectors
 public import FlagAreas.Atlas.Manifold
 public import FlagAreas.Atlas.Tests
 public import FlagAreas.Atlas.Velocity
+public import FlagAreas.Riemann.Metric

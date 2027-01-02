@@ -174,3 +174,15 @@ example (n : ℕ) (W : Geometry.FullFlag n) : chartAt (Atlas.Space n) W W = 0 :=
   change Atlas.localChart (Normal.rep W) W = 0
   simpa using Atlas.center_zero (Normal.rep W)
 end
+
+section
+open scoped FlagAreas.Normal FlagAreas.Atlas FlagAreas.Riemann Matrix.Norms.Operator ContDiff Bundle
+
+example (n : ℕ) :
+    IsRiemannianManifold (modelWithCornersSelf ℝ (Atlas.Space n)) (Geometry.FullFlag n) :=
+  inferInstance
+
+example (n : ℕ) :
+    IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ (Atlas.Space n)) ∞ (Atlas.Space n)
+      (fun W : Geometry.FullFlag n => Atlas.Tangent W) := inferInstance
+end

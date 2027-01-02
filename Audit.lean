@@ -1041,3 +1041,14 @@ import FlagAreas
 #print axioms FlagAreas.Atlas.pairing_pos
 #print axioms FlagAreas.Atlas.gradient_dual
 #print axioms FlagAreas.Atlas.green
+#print axioms FlagAreas.Riemann.speed_metric
+#print axioms FlagAreas.Riemann.line_smooth
+#print axioms FlagAreas.Riemann.dLine_eq
+#print axioms FlagAreas.Riemann.form_apply
+#print axioms FlagAreas.Riemann.form_bounded
+#print axioms FlagAreas.Riemann.coordinates_smooth
+#print axioms FlagAreas.Riemann.normalMetric
+#print axioms FlagAreas.Riemann.smoothBundle
+#print axioms FlagAreas.Riemann.inner_eq
+#print axioms FlagAreas.Riemann.flagRiemannian
+#print axioms FlagAreas.Riemann.integration_by_parts

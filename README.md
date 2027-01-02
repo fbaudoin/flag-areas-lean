@@ -75,7 +75,9 @@ All theorem names below are in the `FlagAreas` namespace. The
   gives nested flags a mathlib manifold structure in the quotient topology.
   [Atlas.problem_iff](FlagAreas/Atlas/Tests.lean) gives the equivalent
   intrinsic $C^2$ martingale problem.
-  Use `open scoped FlagAreas.Normal FlagAreas.Atlas Matrix.Norms.Operator`.
+  The [smooth normal metric](FlagAreas/Riemann/Metric.lean) is obtained from
+  derivatives of the line projectors. Use the scopes `FlagAreas.Normal`,
+  `FlagAreas.Atlas`, `FlagAreas.Riemann`, `Matrix.Norms.Operator` and `Bundle` together.
 * The [Jacobi expansion](FlagAreas/Koornwinder/Expansion.lean) covers
   $\kappa_j=1/2+|u_j|$. The full parameter range of the background theory
   is a separate extension.
