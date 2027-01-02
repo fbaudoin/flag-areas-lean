@@ -42,13 +42,15 @@ open FlagAreas
 #print Manuscript.WithArea
 
 -- §4.2, line 829. Joint generator
-#check Manuscript.WithArea.joint_generator
+#check Manuscript.WithArea.cylindrical
 #print Joint.smallGenerator
+#print Manuscript.StrongTransition
 
 -- §4.2, line 872. Radial process and Gaussian conditional law
-#check Manuscript.WithArea.radial_area
+#check Manuscript.WithArea.polar
 #print jointGenerator
 #print Manuscript.sigma
+#print Manuscript.polarTransition
 
 -- §4.3, line 907. Conditional transform
 #check Manuscript.WithArea.endpoint_distribution

@@ -244,15 +244,20 @@ constructor:
 
 ## §4.2 · Joint generator
 
-[TeX line 829](../paper/EJP2504-019-revised.tex#L829) · [Manuscript.WithArea.joint_generator](../FlagAreas/Manuscript/Joint.lean#L38)
+[TeX line 829](../paper/EJP2504-019-revised.tex#L829) · [Manuscript.WithArea.cylindrical](../FlagAreas/Manuscript/Cylindrical.lean#L82)
 
 ```lean
-FlagAreas.Manuscript.WithArea.joint_generator.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω]
+FlagAreas.Manuscript.WithArea.cylindrical.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω]
   {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {ℱ : MeasureTheory.Filtration NNReal m}
   {r : Fin (n + 1)} {X : ℝ → Ω → Geometry.FullFlag (n + 1)} {A : ℝ → Ω → State (n + 1)}
-  (h : Manuscript.WithArea P ℱ r X A) (hn : 0 < n) (F : Joint.SmallSpace n → ℂ) (hf : ContDiff ℝ 2 F) :
-  Manuscript.GeneratorTest P ℱ (fun t ω => F (Affine.small r (X t ω), (A t ω).ofLp)) fun t ω =>
-    Joint.smallGenerator F (Affine.small r (X t ω)) (A t ω).ofLp
+  (h : Manuscript.WithArea P ℱ r X A) (hn : 0 < n) :
+  have Z := Manuscript.cylinderPath r X A;
+  (∀ᵐ (ω : Ω) ∂P, ContinuousOn (fun s => Z s ω) (Set.Ici 0)) ∧
+    (∃ K, (∀ (t : NNReal), ProbabilityTheory.IsMarkovKernel (K t)) ∧ Manuscript.StrongTransition P ℱ Z K) ∧
+      ∀ (F : Joint.SmallSpace n → ℂ),
+        ContDiff ℝ 2 F →
+          Manuscript.GeneratorTest P ℱ (fun t ω => F (Affine.small r (X t ω), (A t ω).ofLp)) fun t ω =>
+            Joint.smallGenerator F (Affine.small r (X t ω)) (A t ω).ofLp
 def FlagAreas.Joint.smallGenerator : {n : ℕ} → (Joint.SmallSpace n → ℂ) → Affine.Chart n → Coord (n + 1) → ℂ :=
 fun {n} F z a =>
   have H := fderiv ℝ (fderiv ℝ F) (z, a);
@@ -263,27 +268,45 @@ fun {n} F z a =>
       ∑ p,
         have b := if p.2 = j then -Complex.I * (1 + ↑(Affine.radius z j)) * z p else Complex.I * (z (p.1, j) - z p);
         b * Geometry.Wirtinger.dz L p + (starRingEnd ℂ) b * Geometry.Wirtinger.db L p
+def FlagAreas.Manuscript.StrongTransition.{u_1, u_2} : {Ω : Type u_1} →
+  {E : Type u_2} →
+    [m : MeasurableSpace Ω] →
+      [inst : MeasurableSpace E] →
+        MeasureTheory.Measure Ω →
+          MeasureTheory.Filtration NNReal m → (ℝ → Ω → E) → (NNReal → ProbabilityTheory.Kernel E E) → Prop :=
+fun {Ω} {E} [MeasurableSpace Ω] [MeasurableSpace E] P ℱ Z K =>
+  ∀ (τ : Ω → NNReal) (D : Set Ω),
+    Normal.Known ℱ τ Set.univ →
+      Normal.Known ℱ τ D →
+        ∀ (t : NNReal),
+          MeasureTheory.Measure.map (fun ω => Z (↑(τ ω) + ↑t) ω) (P.restrict D) =
+            (MeasureTheory.Measure.map (fun ω => Z (↑(τ ω)) ω) (P.restrict D)).bind ⇑(K t)
 ```
 
 ## §4.2 · Radial process and Gaussian conditional law
 
-[TeX line 872](../paper/EJP2504-019-revised.tex#L872) · [Manuscript.WithArea.radial_area](../FlagAreas/Manuscript/Joint.lean#L49)
+[TeX line 872](../paper/EJP2504-019-revised.tex#L872) · [Manuscript.WithArea.polar](../FlagAreas/Manuscript/Cylindrical.lean#L96)
 
 ```lean
-FlagAreas.Manuscript.WithArea.radial_area.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω]
-  {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {ℱ : MeasureTheory.Filtration NNReal m}
-  {r : Fin (n + 1)} {X : ℝ → Ω → Geometry.FullFlag (n + 1)} {A : ℝ → Ω → State (n + 1)}
-  (h : Manuscript.WithArea P ℱ r X A) (hn : 0 < n) :
+FlagAreas.Manuscript.WithArea.polar.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {ℱ : MeasureTheory.Filtration NNReal m} {r : Fin (n + 1)}
+  {X : ℝ → Ω → Geometry.FullFlag (n + 1)} {A : ℝ → Ω → State (n + 1)} (h : Manuscript.WithArea P ℱ r X A) (hn : 0 < n) :
   have Y := flagWeights X r;
-  (∀ (f : Coord (n + 1) → Coord (n + 1) → ℂ),
-      (∀ z ∈ Gaussian.orthant (n + 1), ContDiffAt ℝ 2 (Function.uncurry f) z) →
-        Manuscript.GeneratorTest P ℱ (fun t ω => f (Y t ω) (A t ω).ofLp) fun t ω =>
-          jointGenerator f (Y t ω) (A t ω).ofLp) ∧
-    ∀ (T : NNReal),
-      0 < T →
-        ∀ᵐ (ω : Ω) ∂P,
-          Gaussian.Centered ((Gaussian.kernel P Y A T) ω) (Manuscript.sigma Y (↑T) ω) ∧
-            Variation.Definite (Manuscript.sigma Y (↑T) ω)
+  have Z := Manuscript.polarPath r X A;
+  (∀ᵐ (ω : Ω) ∂P, ContinuousOn (fun s => Z s ω) (Set.Ici 0)) ∧
+    (∀ (s : NNReal) (t : ℝ) (ht : 0 < t) (B : Set Ω),
+        MeasurableSet B →
+          MeasureTheory.Measure.map (Z (↑s + t)) (P.restrict B) =
+            (MeasureTheory.Measure.map (Z ↑s) (P.restrict B)).bind ⇑(Manuscript.polarTransition hn ht)) ∧
+      (∀ (f : Coord (n + 1) → Coord (n + 1) → ℂ),
+          (∀ z ∈ Gaussian.orthant (n + 1), ContDiffAt ℝ 2 (Function.uncurry f) z) →
+            Manuscript.GeneratorTest P ℱ (fun t ω => f (Y t ω) (A t ω).ofLp) fun t ω =>
+              jointGenerator f (Y t ω) (A t ω).ofLp) ∧
+        ∀ (T : NNReal),
+          0 < T →
+            ∀ᵐ (ω : Ω) ∂P,
+              Gaussian.Centered ((Gaussian.kernel P Y A T) ω) (Manuscript.sigma Y (↑T) ω) ∧
+                Variation.Definite (Manuscript.sigma Y (↑T) ω)
 def FlagAreas.jointGenerator : {n : ℕ} → (Coord n → Coord n → ℂ) → Coord n → Coord n → ℂ :=
 fun {n} f x a =>
   ∑ j,
@@ -292,6 +315,10 @@ fun {n} f x a =>
     ∑ j, ∑ k ∈ Finset.univ.erase j, (↑(-2 * x j * x k) * D k (D j fun y => f y a) x + 1 / 2 * D k (D j (f x)) a)
 def FlagAreas.Manuscript.sigma.{u_1} : {n : ℕ} → {Ω : Type u_1} → (ℝ → Ω → Coord n) → ℝ → Ω → Fin n → Fin n → ℝ :=
 fun {n} {Ω} Y T ω i j => if i = j then ∫ (s : ℝ) in 0..T, (1 - Y s ω i) / Y s ω i else T
+def FlagAreas.Manuscript.polarTransition : {n : ℕ} →
+  {t : ℝ} → 0 < n → 0 < t → ProbabilityTheory.Kernel (Manuscript.PolarState n) (Manuscript.PolarState n) :=
+fun {n} {t} hn ht =>
+  Manuscript.update ((Manuscript.massStep n t).compProd (Manuscript.angleStep hn ht)) Manuscript.advance ⋯
 ```
 
 ## §4.3 · Conditional transform

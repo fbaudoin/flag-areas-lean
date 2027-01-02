@@ -1,7 +1,7 @@
 module
 
 public import FlagAreas.Manuscript.Sphere
-public import FlagAreas.Manuscript.Kernel
+public import FlagAreas.Manuscript.Cylindrical
 
 /-!
 # Stochastic areas on the complete flag manifold

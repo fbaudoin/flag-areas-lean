@@ -40,8 +40,8 @@ Line links refer to the supplied TeX revision. Lean names omit the common
 | [§3.3 · radial motion](../paper/EJP2504-019-revised.tex#L589) | [Manuscript.radial](../FlagAreas/Manuscript/Flag.lean#L93) | Check the signed increments, Jacobi time and drift for random initial masses. |
 | [§4.1 · connection](../paper/EJP2504-019-revised.tex#L684) | [Bundle.connection](../FlagAreas/Joint/Manuscript.lean#L20) | Check the tangent convention U A for skew-Hermitian A. |
 | [§4.2 · horizontal lift](../paper/EJP2504-019-revised.tex#L794) | [Manuscript.WithArea.horizontal_lift](../FlagAreas/Manuscript/Joint.lean#L25) | Check the zero initial angles and the positive pivot in the explicit matrix. |
-| [§4.2 · cylindrical generator](../paper/EJP2504-019-revised.tex#L829) | [Manuscript.WithArea.joint_generator](../FlagAreas/Manuscript/Joint.lean#L38) | Review the explicit mixed coefficients. Check centering for unbounded C² tests at random starts. |
-| [§4.2 · masses and areas](../paper/EJP2504-019-revised.tex#L872) | [Manuscript.WithArea.radial_area](../FlagAreas/Manuscript/Joint.lean#L49) | Compare the conditional covariance on radial history. The positive-orthant tests allow random initial masses. |
+| [§4.2 · cylindrical generator](../paper/EJP2504-019-revised.tex#L829) | [Manuscript.WithArea.cylindrical](../FlagAreas/Manuscript/Cylindrical.lean#L82) | Review the explicit mixed coefficients. Check centering for unbounded C² tests at random starts. |
+| [§4.2 · masses and areas](../paper/EJP2504-019-revised.tex#L872) | [Manuscript.WithArea.polar](../FlagAreas/Manuscript/Cylindrical.lean#L96) | Compare the conditional covariance on radial history. The positive-orthant tests allow random initial masses. |
 | [§4.3 · endpoint transform](../paper/EJP2504-019-revised.tex#L907) | [Manuscript.WithArea.endpoint_distribution](../FlagAreas/Manuscript/Kernel.lean#L131) | Review the explicit display and the continuous-version interpretation below. |
 | [§4.4 · joint area limit](../paper/EJP2504-019-revised.tex#L1029) | [Manuscript.area_limit](../FlagAreas/Manuscript/Joint.lean#L84) | Does the limit law have independent coordinates of scale n − 1 under precisely the stated starting assumptions? |
 | [§5 · process identities](../paper/EJP2504-019-revised.tex#L1082) | [Manuscript.WithArea.process_laws](../FlagAreas/Manuscript/Sphere.lean#L40) | Review the reduction from random initial flags to deterministic rows and the two independence assumptions. |
@@ -92,6 +92,17 @@ Line links refer to the supplied TeX revision. Lean names omit the common
   coordinates with areas, masses, and masses with areas. No support
   restriction is required. At deterministic starts the initial value is
   integrable automatically.
+- **Markov properties.** [The cylindrical process](../FlagAreas/Manuscript/Cylindrical.lean)
+  is continuous and strong Markov with respect to the given filtration.
+  [The proof](../FlagAreas/Manuscript/Flow.lean) reads the future from the
+  stopped horizontal frame and its independent multiplicative increments.
+  [The stopped value](../FlagAreas/Manuscript/Stopping.lean) uses left
+  approximations, so no right continuity of the filtration is required.
+  [The polar transition](../FlagAreas/Manuscript/Markov.lean) is explicit
+  at deterministic times. First sample the final masses from the Jacobi
+  kernel at twice the elapsed time. Then add an increment with the law in
+  §4.3 for the two masses. The [conditional law](../FlagAreas/Manuscript/Past.lean)
+  remains valid given the entire past and the final masses.
 - **Conditional Gaussian law.** The kernel given the mass history through T
   is centered. Its covariance is T off the diagonal and the time integral
   of (1 − λⱼ)/λⱼ on the diagonal, as checked by
