@@ -1,0 +1,1351 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                               %%
+%% This is the sample.tex file for the ejpecp document class.    %%
+%% This file is for ejpecp version 1.0                           %%
+%% Please be sure that you are using the lastest version:        %%
+%% https://www.ctan.org/pkg/ejpecp                               %%
+%%                                                               %%
+%% The ejpecp class works *only* with a pdflatex engine.         %%
+%% You need the ejpecp.cls in your current directory or in any   %%
+%% directory scanned for cls files by your pdflatex engine.      %%
+%%                                                               %%
+%% Manual inclusion of page layout commands is useless.          %%
+%%                                                               %%
+%% Note that any complex file will produce delayed publication!  %%
+%%                                                               %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                               %%
+%% Journal selection: ECP or EJP.                                %%
+%%                                                               %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[EJP]{ejpecp} % replace ECP by EJP if needed.
+% add preprint option to remove journal information and logos
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                               %%
+%% Please uncomment and adapt to your encoding if needed:        %%
+%%                                                               %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\usepackage[T1]{fontenc}
+%\usepackage[utf8]{inputenc}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                               %%
+%% Please add here your own packages (be minimalistic please!):  %%
+%% Please avoid using exotic packages and keep things simple.    %%
+%% It is not necessary to include ams* and graphicx packages     %%
+%% since they are automatically included by the ejpecp class.    %%
+%%                                                               %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{enumerate}  % uncomment to use this package
+\usepackage{tikz-cd}
+\providecommand{\orcid}[1]{\href{https://orcid.org/#1}{\textsuperscript{\scriptsize iD}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                               %%
+%% Shorttitle (please edit and customize for running heading):   %%
+%% Title (please edit and customize):                            %%
+%%                                                               %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\SHORTTITLE{Brownian motion on flag manifolds}
+
+\TITLE{Brownian motion and stochastic areas on complex full flag manifolds}
+
+%\thanks{F.B research was partially supported by grant 10.46540/4283-00175B from Independent Research Fund Denmark\\ J.W, research was supported in part by NSF Grant DMS-2246817}
+%    \thanks{Current maintainer of class file is
+%      \href{https://vtex.lt}{VTeX, Lithuania}. Please send all queries to
+%      \href{mailto:latex-support@vtex.lt}{\texttt{latex-support@vtex.lt}}.}} % \thanks is optional. Insert line breaks with \\
+%
+%\DEDICATORY{Dedicated to the memory of ...} % Optional
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                               %%
+%% Authors (please edit and customize):                          %%
+%%                                                               %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\AUTHORS{%
+  Fabrice~Baudoin\footnote{Aarhus University, Denmark. Research partially supported by grant 10.46540/4283-00175B from Independent Research Fund Denmark, the Villum Investigator grant Stochastic Analysis in Aarhus and the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (RanGe project, Grant Agreement No. 101199772).
+    \EMAIL{fbaudoin@math.au.dk}}\orcid{0000-0001-5645-1060}
+  \and
+  Nizar~Demni\footnote{NYU Abu Dhabi, Emirates. \EMAIL{nd2889@nyu.edu} }
+    \and
+    Teije~Kuijper\footnote{Aarhus University, Denmark. \EMAIL{t.kuijper@math.au.dk} }\orcid{0009-0000-0111-6740}
+    \and
+    Jing~Wang\footnote{Purdue University, USA. Research was supported in part by NSF Grant DMS-2246817.  \EMAIL{jingwang@purdue.edu}}
+    }%AUTHORS
+%% Type \and between all consecutive authors (not only before the last author).
+%% Note: you may use \BEMAIL to force a line break before e-mail display.
+%% Another note: place \orcid right after \footnote.
+
+%% Here is a compact example with two authors with same affiliation
+%% \AUTHORS{%
+%%  Michael~First\footnote{Some University. \EMAIL{mf,js@uni.edu}
+%%  \and
+%%  John~Second\footnotemark[2]}%AUTHORS
+%% Note: The \footnotemark is the footnote number that you wish to reuse. Here
+%% it is [2] (we took into account the footnote generated by \thanks in title).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                               %%
+%% Please edit and customize the following items:                %%
+%%                                                               %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\KEYWORDS{Brownian motion; Flag manifolds; Unitary group} % Separate items with ;
+
+\AMSSUBJ{60J60;58J65;60B20} % Edit. Separate items with ;
+%\AMSSUBJSECONDARY{FIXME:} % Optional, separate items with ;
+
+\SUBMITTED{April 14, 2025} % Edit.
+\ACCEPTED{} % Edit.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                               %%
+%% Please uncomment and edit if you have an arXiv ID:            %%
+%%                                                               %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\ARXIVID{NNNN.NNNNvn} % Edit.
+%\HALID{hal-NNN} % Edit.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                               %%
+%% The following items will be set by the Managing Editor.       %%
+%%                                                               %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\VOLUME{0}
+\YEAR{2025}
+\PAPERNUM{0}
+\DOI{10.1214/YY-TN}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                               %%
+%% Please edit and customize the abstract:                       %%
+%%                                                               %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\ABSTRACT{We show that the Brownian motion on the complex full flag manifold can be represented by a matrix-valued diffusion obtained from the unitary Brownian motion. This representation actually leads to an explicit formula for the characteristic function of the  joint distribution of the  stochastic areas on the full flag manifold.  We show that the rescaled stochastic areas converge in distribution to independent and identically distributed Cauchy random variables. Using an identity relating these areas to the windings of Brownian motion on a Berger sphere, we obtain the joint asymptotic law of the windings on the round sphere and on Berger spheres. As a byproduct, our work also unveils a new probabilistic interpretation of the Jacobi operators and polynomials on simplices.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                               %%
+%% Please add your own macros and environments below:            %%
+%%                                                               %%
+%% If possible, avoid using \def and use instead \newcommand     %%
+%% If possible, avoid defining your own environments, and use    %%
+%% instead the environments already defined by ejpecp:           %%
+%%  assumption, assumptions, claim, condition, conjecture,       %%
+%%  corollary, definition, definitions, example, exercise, fact, %%
+%%  facts, heuristics, hypothesis, hypotheses, lemma, notation,  %%
+%%  notations, problem, proposition, remark, theorem             %%
+%%                                                               %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\ABS}[1]{\left(#1\right)} % example of author macro
+\newcommand{\veps}{\varepsilon} % another example of author macro
+
+\newcommand{\cj}{\bar}
+\newcommand{\cw}{\bar{w}}
+\newcommand{\cU}{\bar{U}}
+\newcommand{\R}{\mathbb{R}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                               %%
+%% No macro definitions below this line please!                  %%
+%%                                                               %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                               %%
+%% No need for \maketitle.                                       %%
+%%                                                               %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                               %%
+%% Please replace what follows by the body of your article       %%
+%% (up to the bibliography):                                     %%
+%%                                                               %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\tableofcontents
+
+\section{Introduction}
+
+The study of stochastic area functionals has deep roots in both probability and geometry, tracing back to Paul L\'evy's foundational work \cite{Levy} on planar Brownian motion. Over the years, this subject has evolved into a rich and extensive theory; see \cite{book} for a recent survey. One of the main motivations of this paper is to extend this theory to the setting of flag manifolds.
+
+Flag manifolds play key roles in differential geometry \cite{MR2264399}, representation theory \cite{MR1491979}, algebraic geometry \cite{Brion2005}, physics \cite{MR4117041}, and numerical analysis \cite{MR4445465}. Among them, the complex full flag manifold $F_{1,2,\ldots,n-1}(\mathbb{C}^n)$ parametrizes nested sequences of complex subspaces:
+\[
+\{0\} \subsetneq W_1 \subsetneq \cdots \subsetneq W_{n-1} \subsetneq \mathbb{C}^n.
+\]
+The importance of this space stems from the fact that any complex partial flag manifold can be obtained from it via a submersion \cite[\textsection 1.2]{Brion2005}. It also admits a homogeneous Riemannian structure as $\mathbf{U}(n)/\mathbf{U}(1)^n$, where $\mathbf{U}(n)$ is the unitary group and $\mathbf{U}(1)^n$ its maximal torus of diagonal unitary matrices. The full flag manifold admits invariant K\"ahler metrics \cite{MR77878}. In this paper we use the normal homogeneous metric induced by the trace inner product on $\mathfrak{u}(n)$.
+
+Brownian motion on Lie groups and homogeneous spaces has long been a cornerstone of stochastic differential geometry \cite{MR1284654,Dyn61,MR0359023}. A key contribution of this paper is the construction of Brownian motion on the full flag manifold via projection from unitary Brownian motion. Expressing this process in local affine coordinates derived from the quotient structure allows us to explicitly compute its generator, which governs the radial dynamics of the process. In
+particular, these dynamics will be identified with Jacobi diffusions on simplices.
+
+Then, building on the general theory developed in \cite{book}, we associate to each of the $n$ projections of the full flag manifold onto $\mathbb{C}P^{n-1}$ the stochastic area of the corresponding projective Brownian motion. There are very few examples for which the characteristic function of a stochastic area can be computed explicitly, see \cite[Chapters 4--9]{book}. The examples treated there arise from symmetric spaces. To our knowledge, the full flag manifold for $n\geq 3$ provides the first example of a nonsymmetric Riemannian homogeneous space for which such a joint characteristic function can be computed explicitly.
+
+The Riemannian fibration
+\[
+\mathbf{U}(1)^n \to \mathbf{U}(n) \to \mathbf{U}(n)/\mathbf{U}(1)^n
+\]
+allows us to interpret these $n$ stochastic areas as the changes of the fiber coordinates of the horizontal lift of Brownian motion, in a suitable local trivialization. Using a skew-product decomposition and a change of probability measure, we derive their joint characteristic function and establish that, as $t\to +\infty$, the rescaled areas converge in distribution to independent Cauchy random variables.
+
+An application concerns simultaneous Brownian windings on the complex sphere $\mathbb{S}^{2n-1} \subset \mathbb{C}^n$, generalizing a result in \cite{baudoin2024lawindexbrownianloops}. We relate the stochastic areas of the flag manifold to the windings of Brownian motion on a Berger sphere. This identity yields the joint asymptotic law of the windings both for the round metric and for the Berger metrics.
+
+The paper is organized as follows: Section \ref{sec:preliminaries} reviews complex flag manifolds and Jacobi polynomials on simplices; Section \ref{sec:BM-on-FF} constructs the Brownian motion on the full flag manifold as a suitable projection of the unitary Brownian motion and analyzes its radial dynamics; Section \ref{sec:SAF-and-skew-product} introduces stochastic area functionals, derives the corresponding characteristic functions, and contains a proof of convergence of said functionals to a vector of independent Cauchy random variables; and finally, Section \ref{sec:Brownian-winding-on-spheres} applies these results to simultaneous Brownian windings on complex spheres, establishing asymptotic laws and connections to Euclidean Brownian motion.
+
+\section{Preliminaries}\label{sec:preliminaries}
+This section is devoted to recalling some geometric and analytic preliminaries that will be used in the subsequent analysis. We begin by reviewing basic geometric facts about the flag manifold and the Riemannian submersion structure it carries. We then turn to a brief overview of the Jacobi operator and Jacobi polynomials on simplices, which will play a key role in the later sections. Throughout the paper, let $n \ge 2$ be an integer. Brownian motions have generator one half of the Laplace--Beltrami operator and start from fixed points unless otherwise specified.
+
+\subsection{Complex full flag manifolds}\label{sec-full-flag}
+In this section, we review the geometric structure of complex full flag manifolds, including their realization as homogeneous spaces and the associated Riemannian submersion structure.
+
+\begin{definition}\label{def-flag}
+A \emph{flag} $(W_1,\dots,W_{k})$ of $\mathbb C^n$ is a sequence
+\begin{align*}
+    \{ 0 \} =W_0\subsetneq W_1\subsetneq\dots\subsetneq W_{k}\subsetneq W_{k+1} = \mathbb C^n
+\end{align*}
+of complex subspaces of $\mathbb C^n$.
+The number $k$ is called the \emph{length} of the flag and the $k$-tuple
+\begin{align*}
+    (\dim (W_1),\dots ,\dim (W_k))
+\end{align*}
+the \emph{signature} of the flag.
+\end{definition}
+
+\begin{definition}
+    The \emph{(complex) partial flag manifold} $F_{d_1,\dots ,d_k}(\mathbb C^n)$ \emph{of signature $(d_1,\dots ,d_k)$} is the collection of flags of $\mathbb C^n$ of signature $(d_1,\dots ,d_k)$. The \emph{(complex) full flag manifold} is the flag manifold $F_{1,2,\dots ,n-1}(\mathbb C^n)$.
+\end{definition}
+
+To study and define the smooth structure on $F_{1,2,\dots ,n-1}(\mathbb C^n)$ we will make a first identification.
+The subgroup $T^n(\mathbb C)$ of invertible upper triangular matrices acts freely and properly on $\mathrm{GL}_n(\mathbb C)$ by right multiplication. Let $e_1,\dots,e_n$ be the canonical basis of $\mathbb C^n$ and consider the surjective map
+\begin{align*}
+\begin{array}{ccc}
+   \mathrm{GL}_n(\mathbb C)&  \to &  F_{1,2,\dots ,n-1}(\mathbb C^n)\\
+   M & \mapsto &  (W_1,\dots, W_{n-1})
+\end{array}
+\end{align*}
+with $W_j:=\mathrm{span}(Me_1,Me_2,\dots,Me_j)$. Two matrices determine the same flag if and only if they differ by right multiplication by an element of $T^n(\mathbb C)$. Thus the action is transitive on each fiber and we have the identification
+\begin{align*}
+    \mathrm{GL}_n(\mathbb C) /T^n(\mathbb{C}) \cong F_{1,2,\dots ,n-1}(\mathbb C^n),
+\end{align*}
+and the smooth structure is the unique one turning the canonical projection into a smooth submersion. In particular, the complex dimension of $F_{1,2,\dots ,n-1}(\mathbb C^n)$ is given by:
+\begin{equation*}
+n^2-\frac{n(n+1)}{2}=\frac{n(n-1)}{2}.
+\end{equation*}
+In order to define a Riemannian metric on $F_{1,2,\dots ,n-1}(\mathbb C^n)$, we appeal to its compact realization, which can be obtained either by considering orthonormal bases of the flags or equivalently via the Iwasawa decomposition:
+\begin{align*}
+    F_{1,2,\dots ,n-1}(\mathbb C^n)\cong \mathbf{U}(n)/ \mathbf{U}(1)^n,
+\end{align*}
+where $\mathbf U(n)$ is the \emph{unitary group}:
+\begin{align*}
+    \mathbf{U}(n) :=\{ M\in \mathbb{C}^{n\times n}\mid M^*M =I_{n}\} .
+\end{align*}
+This realization is actually obtained in a similar fashion as the one above and the action is given by right multiplication from $\mathbf{U}(1)^n$, identified with the set of diagonal matrices in $\mathbf{U}(n)$.
+The Riemannian metric on $F_{1,2,\dots ,n-1}(\mathbb C^n)$ is then the unique one making the canonical projection $\pi: \mathbf{U}(n) \to \mathbf{U}(n)/ \mathbf{U}(1)^n$ a Riemannian submersion, where $\mathbf{U}(n)$ is equipped with its bi-invariant metric induced by the inner product $B(A_1,A_2)=-\frac12\mathrm{tr}(A_1A_2)$ on $\mathfrak u(n)$. This Riemannian submersion $\pi$ has totally geodesic fibers isometric to $\mathbf{U}(1)^n$ with its induced metric, since it is a Bérard--Bergery fibration \cite[Theorem 9.80]{Besse2007-xr}.
+
+One can also see $F_{1,2,\dots ,n-1}(\mathbb C^n)$ as the real submanifold of $(\mathbb C P^{n-1})^n$ consisting of $n$ mutually orthogonal complex lines in $\mathbb C^n$. Indeed, the embedding is given by
+\[
+(W_1,\dots,W_{n-1}) \mapsto (W_1,W_2 \cap W_1^{\perp} ,\dots, W_{n-1} \cap W_{n-2}^\perp, W_{n-1}^\perp ) .
+\]
+We equip both products in the first row of the following commutative diagram with one half of the product metric, using the unit round spheres and the corresponding Fubini--Study metrics.
+
+\[
+  \begin{tikzcd}
+        (\mathbb{S}^{2n-1})^n \arrow[r, "\tilde{\pi}"] & (\mathbb{C}P^{n-1})^n \\
+        \mathbf{U}(n) \arrow[r,"\pi" below] \arrow[u,"\iota"] & F_{1,2,\dots ,n-1}(\mathbb{C}^n) \arrow[u]
+  \end{tikzcd} .
+\]
+Here $\iota$ maps a unitary matrix to its columns and $\tilde{\pi}$ is the product of the Hopf submersions. For $M\in\mathbf U(n)$ and $A\in\mathfrak u(n)$,
+\[
+\frac12\sum_{j=1}^n |MAe_j|^2=-\frac12\mathrm{tr}(A^2)=B(A,A).
+\]
+Thus $\iota$ is isometric. Moreover, $MA$ is horizontal for $\pi$ precisely when $A$ has zero diagonal, in which case every $MAe_j$ is horizontal for the Hopf submersion at $Me_j$. The embedding of the flag manifold is therefore isometric as well.
+
+We will parametrize (a dense subset of) $F_{1,2,\dots ,n-1}(\mathbb C^n)$ using  \emph{local affine} coordinates as follows. Let
+\[
+\mathcal{D} :=\left\{ \left(\begin{matrix}
+        a_{11} & \dots & a_{1n} \\
+        \vdots & \ddots &\vdots \\
+        a_{n1} & \dots & a_{nn}
+    \end{matrix} \right) \in \mathbf{U}(n) \biggm| a_{n1} \neq 0, \dots, a_{nn} \neq 0   \right\}
+\]
+and consider the smooth map $p: \mathcal{D} \to \mathbb{C}^{n-1} \times \dots \times  \mathbb{C}^{n-1}$ defined by
+\begin{align}\label{submersion p}
+p\left(\begin{matrix}
+        a_{11} & \dots & a_{1n} \\
+        \vdots & \ddots &\vdots \\
+        a_{n1} & \dots & a_{nn}
+    \end{matrix} \right)
+    :=\left( \left(\begin{matrix}
+        a_{11}/a_{n1} \\
+        \vdots \\
+        a_{(n-1)1}/a_{n1}
+        \end{matrix}
+        \right), \dots, \left(\begin{matrix}
+        a_{1n}/a_{nn} \\
+        \vdots \\
+        a_{(n-1)n}/a_{nn}
+        \end{matrix}
+        \right) \right).
+\end{align}
+It is not difficult to see that for every $M_1,M_2 \in \mathcal{D}$, $p(M_1)=p(M_2)$ is equivalent to $M_2=M_1g$ for some $g \in \mathbf{U}(1)^n$ (any two such matrices differ by a diagonal unitary matrix). Since $p$ is a submersion from $\mathcal{D}$ onto its image $\mathcal{O}:=p(\mathcal{D})$, it follows that there exists a diffeomorphism $\Psi$ between an open dense subset of $\mathbf{U}(n)/ \mathbf{U}(1)^n$ and $p(\mathcal{D})$ such that $\Psi \circ \pi =p$. Recall the quotient metric on $F_{1,2,\dots ,n-1}(\mathbb C^n)$ induced by the bi-invariant Riemannian metric on $\mathbf{U}(n)$. With respect to this metric, the projection $\pi$ is a Riemannian submersion, and therefore $p=\Psi\circ\pi$ induces a Riemannian metric on $\mathcal{O}$. This gives rise to a local set of coordinates on $F_{1,2,\dots ,n-1}(\mathbb C^n)$. These coordinates are compatible with the metric in the sense that $\Psi$ is an isometry. Notice that $\mathcal{O}$ can explicitly be described as
+\[
+\mathcal{O}=\left\{ w=(w_1,\dots,w_{n-1},w_n) \in \mathbb{C}^{n-1} \times \dots \times \mathbb{C}^{n-1}  \mid w_j^* w_\ell =-1,\,  1 \le j <\ell \le n \right\},
+\]
+which yields a nice parametrization of a dense open subset of $F_{1,2,\dots ,n-1}(\mathbb C^n)$ by the real submanifold $\mathcal{O}$. This parametrization will be extensively used in the sequel.
+
+We finally recall the area form on the affine chart of $\mathbb{C}P^{n-1}$ studied in \cite{MR3719061}, see also \cite[Section 5.1]{book}. In the local affine coordinates $w=(w_1,\dots,w_{n-1})$ it is given by
+\begin{equation}\label{eq-area-form}
+\alpha=\frac{i}{2}\sum_{k=1}^{n-1}\frac{w_k d\overline{w}_k-\overline{w}_k dw_k}{1+|w|^2}.
+\end{equation}
+With our normalization, $d\alpha$ is twice the Fubini--Study K\"ahler form. Pulling back $\alpha$ by the $j$-th projection of $\mathcal{O}$, we obtain
+\[
+\alpha_j:=\frac{i}{2(1+|w_j|^2)}\sum_{k=1}^{n-1}(w_{kj}d\overline{w}_{kj}-\overline{w}_{kj}dw_{kj}).
+\]
+Let $s(w)$ be the unitary matrix whose $j$-th column is $(w_j^T,1)^T/\sqrt{1+|w_j|^2}$. Then $\alpha_j=-i(s^*ds)_{jj}$, so that
+\[
+\sum_{j=1}^n\alpha_j=-i\,\mathrm{tr}(s^*ds)=-i\,\frac{d(\det s)}{\det s},
+\qquad \sum_{j=1}^n d\alpha_j=0.
+\]
+By density and the dimension count, the above embedding is Lagrangian, see also \cite[Appendix C.2]{Bykov}. It is the individual forms $\alpha_j$ that we shall integrate along Brownian paths on the flag manifold.
+
+\subsection{Jacobi polynomials on simplices}\label{section Jacobi}
+This section recalls the Jacobi operator on the simplex and describes its spectral resolution. The latter consists of a discrete spectrum and a family of eigenfunctions given by a multivariable extension of Jacobi polynomials, referred to as Jacobi polynomials in the simplex. These polynomials were constructed by T. Koornwinder in the two-variable setting and his construction reflects the right-neutrality of the Dirichlet distribution. We refer the reader to the monograph \cite{MR3289583},
+and the papers \cite{aktacs2013sobolev} and \cite{MR2817619} for further details.
+
+Consider the simplex
+\begin{equation*}
+ \Sigma_{n-1} :=    \{ \lambda \in \mathbb{R}^{n-1} \mid  \lambda_j \geq 0, \, 1 \leq j \leq n-1, \quad \lambda_1 + \dots +
+    \lambda_{n-1} \leq 1\}.
+\end{equation*}
+The Jacobi operator in $\Sigma_{n-1}$ is then defined by
+\begin{equation}\label{JacSim}
+\mathcal{G}_\kappa :=\sum_{j=1}^{n-1} \lambda_j(1-\lambda_j) \frac{\partial^2}{\partial \lambda_{j}^2}
+ + \sum_{j=1}^{n-1}\left[\left(\kappa_j+\frac{1}{2}\right)
+ - \left(|\kappa| +\frac{n}{2}\right)\lambda_j\right] \frac{\partial}{\partial \lambda_{j}}
+ -\sum_{1 \leq j \neq \ell \leq n-1}\lambda_j\lambda_{\ell}  \frac{\partial^2}{\partial \lambda_{j}\partial\lambda_{\ell}} .
+ \end{equation}
+ Here, $\kappa = (\kappa_1, \dots, \kappa_n)$ is a parameter set such that $\kappa_j > -1/2$ for any $1 \leq j \leq n$ and  $|\kappa| = \kappa_1 + \dots + \kappa_n$. The operator $\mathcal{G}_\kappa$ is symmetric with respect to the Dirichlet measure on $\Sigma_{n-1}$ whose density is given by:
+\begin{multline}\label{DenDirich}
+W^{(\kappa)}(\lambda_1, \dots, \lambda_{n-1}) := \frac{\Gamma(|\kappa|+(n/2))}{\prod_{j=1}^n\Gamma(\kappa_j+(1/2))}  \lambda_1^{\kappa_1-(1/2)}\cdots
+\lambda_{n-1}^{\kappa_{n-1}-(1/2)}
+\\ (1-\lambda_1-\cdots-\lambda_{n-1})^{\kappa_n-(1/2)}.
+\end{multline}
+The spectrum of $\mathcal{G}_\kappa$ is discrete and is given by
+\begin{equation}\label{eq-eigenv-prelim}
+-j\left( j+|\kappa| +\frac{n-2}{2}\right), \quad j \geq 0.
+\end{equation}
+The corresponding set of orthonormal eigenfunctions consists of the so-called Jacobi polynomials in the simplex. Given a multi-index $\tau \in \mathbb{N}^{n-1}$
+with total weight
+\begin{equation*}
+|\tau| := \tau_1 + \dots + \tau_{n-1},
+\end{equation*}
+the corresponding Jacobi polynomial has total degree $|\tau|$ and admits the following explicit formula, see \cite[Proposition 2.1]{IlievXu} with parameters $\kappa_i-1/2$ and $d=n-1$. Here we include $0$ in $\mathbb N$.
+\begin{align*}
+    P_{\tau}^{(\kappa)}(\lambda_1,\dots ,\lambda_{n-1}):=\frac{1}{\sqrt{C_{\tau}(\kappa)}}
+    \prod_{j=1}^{n-1}\left(1-\sum_{u=1}^{j-1}\lambda_u\right)^{\tau_j}
+    P^{(a_j,\kappa_j-(1/2))}_{\tau_j}\left(\frac{2\lambda_j}{1-\sum_{u=1}^{j-1}\lambda_u} -1\right) ,
+\end{align*}
+where $P^{(\alpha ,\beta)}_m$ stands for the $m^{\textrm{th}}$ Jacobi polynomial of index $(\alpha ,\beta)$,
+$$a_j :=2\sum_{i=j+1}^{n-1}\tau_i +\sum_{i=j+1}^{n}\kappa_i +\frac{1}{2}(n-j-2),$$
+and
+\begin{align*}
+    C_{\tau}(\kappa) := \frac{1}{(|\kappa| + (n/2))_{2|\tau|}}
+    \prod_{j=1}^{n-1}\frac{(a_j+\kappa_j+(1/2)+\tau_j)_{\tau_j}(a_j+1)_{\tau_j}(\kappa_j+(1/2))_{\tau_j}}{\tau_j!} .
+ \end{align*}
+Here $(a)_m=a(a+1)\cdots(a+m-1)$ for $m\geq 1$ and $(a)_0=1$. In particular, when $n=2$ we have $a_1=\kappa_2-1/2$.
+As such, the density with respect to the Dirichlet measure $W^{(\kappa)}$ of the heat semi-group $e^{t\mathcal{G}_\kappa}$ reads
+
+\begin{equation}\label{kernel jacobi simplex}
+q^{(\kappa_1,\dots ,\kappa_{n-1},\kappa_n)}_t(x,y) =\sum_{\tau\in\mathbb{N}^{n-1}}
+e^{-|\tau |(|\tau |+|\kappa |+(n-2)/2)t} P_{\tau}^{(\kappa)}(x)P_{\tau}^{(\kappa)}(y).
+\end{equation}
+ A diffusion with generator $\mathcal{G}_\kappa$ is called a Jacobi diffusion in the simplex $\Sigma_{n-1}$.
+
+For symmetry reasons, it will sometimes be useful to lift Jacobi diffusions in $\Sigma_{n-1}$ to diffusions in the $n-1$ simplex of $\mathbb{R}^n$.  More precisely, define
+\begin{align}\label{eq-simplex}
+    \mathcal{T}_n :=\{\lambda\in\mathbb{R}^{n}\mid\lambda_j\geq 0, \, 1\leq j\leq n,\, \lambda_1 +\dots +\lambda_n =1\}.
+\end{align}
+It is easy to check that if $(\lambda_1(t),\dots,\lambda_{n-1}(t))_{t\geq 0}$ is a diffusion with generator $\mathcal{G}_\kappa$, then $(\lambda_1(t),\dots,\lambda_{n}(t))_{t\geq 0}$, where $\lambda_n(t):=1-\sum_{k=1}^{n-1} \lambda_k(t)$, is a diffusion in $\mathcal{T}_n$ with generator
+\begin{equation}\label{GenJacSim1}
+\widehat{\mathcal{G}}_\kappa:=\sum_{j=1}^{n} \lambda_j(1-\lambda_j) \frac{\partial^2}{\partial \lambda_{j}^2}
+ + \sum_{j=1}^{n}\left[\left(\kappa_j+\frac{1}{2}\right)
+ - \left(|\kappa| +\frac{n}{2}\right)\lambda_j\right] \frac{\partial}{\partial \lambda_{j}}
+ -\sum_{1 \leq j \neq \ell \leq n}\lambda_j\lambda_{\ell}  \frac{\partial^2}{\partial \lambda_{j}\partial \lambda_{\ell}} .
+ \end{equation}
+
+The operator $\widehat{\mathcal{G}}_\kappa$ will be called the lift of $\mathcal{G}_\kappa$ to $\mathcal{T}_n$ and a diffusion with generator $\widehat{\mathcal{G}}_\kappa$ will be referred to as a Jacobi diffusion in $ \mathcal{T}_n$.
+
+\section{Brownian motion on the full flag manifold}\label{sec:BM-on-FF}
+In this section, we study Brownian motion processes on the full flag manifold $F_{1,2,\dots ,n-1}(\mathbb{C}^n)$. We begin by recalling the unitary Brownian motion, then introduce Brownian motion on the full flag manifold using the parametrization developed in Section \ref{sec-full-flag}. Finally, we study the associated radial processes and establish connections to Jacobi processes on the simplex.
+
+\subsection{Unitary Brownian motion}
+In this paragraph, we recall the definition of the (left) Brownian motion on the unitary group $\mathbf{U}(n)$. For further details we refer to \cite[Section 3.5]{book}. The unitary group
+\begin{align*}
+    \mathbf{U}(n) =\left\{ M \in \mathbb C^{n\times n} \mid M^*M={I}_n \right\}
+\end{align*}\index{unitary group}
+is a compact connected subgroup of the general linear group and its Lie algebra
+\begin{align*}
+    \mathfrak{u}(n)=\left\{ A \in \mathbb C^{n\times n} \mid A^*+A=0 \right\}
+\end{align*}
+is the vector space of skew-Hermitian matrices.
+We equip $\mathfrak{u}(n)$ with the trace inner product
+\[
+B(A_1,A_2)=-\frac{1}{2}\textrm{tr}(A_1A_2), \quad A_1, A_2\in \mathfrak{u}(n),
+\]
+which induces on $\mathbf{U}(n)$ a bi-invariant Riemannian metric.
+
+An orthonormal basis of $\mathfrak{u}(n)$ with respect to $B$ is given by
+\[
+\{E_{\ell j}-E_{j \ell}, i(E_{\ell j}+E_{j\ell})\mid 1\le \ell <j \le n\}\cup\{T_j\mid 1\le j\le n\},
+\]
+where $E_{\ell j} =(\delta_{(\ell, j)}(k,m))_{1 \le k , m \le n}$, and $T_\ell=\sqrt{2}iE_{\ell\ell}$. Therefore the Brownian motion $(A(t))_{t \ge 0}$ on $\mathfrak{u}(n)$ is  of the form
+\begin{align}\label{eq-At}
+A(t) =\sum_{1\le \ell<j\le n}(E_{\ell j}-E_{j\ell})B_{\ell j}(t)+i\sum_{1\le \ell<j\le n}(E_{\ell j}+E_{j\ell})\tilde{B}_{\ell j}(t)+\sum_{j=1}^n T_{j}{B}_j(t),\quad t\ge0,
+\end{align}
+where $B_{\ell j}$, $\tilde{B}_{\ell j}$, ${B}_j$ are  independent standard real Brownian motions. Denote
+\begin{equation}\label{eq-At-ij}
+A(t) =\sum_{1\le \ell,j\le n}A_{\ell j}(t)E_{\ell j},\quad t\ge 0.
+\end{equation}
+Then, for any $1\le \ell \not= j\le n$ the quadratic variations of its off diagonal entries are given by
+\begin{equation}
+\label{Brack1}
+dA_{\ell j}(t)\, d\overline{A}_{\ell j}(t)=2dt,\quad dA_{\ell j}(t)\, d{A}_{\ell j}(t) =0 ,
+\end{equation}
+while for any $1\le \ell\le n$, we have:
+\begin{equation}\label{Brack2}
+dA_{\ell \ell}(t)\, d\overline{A}_{\ell \ell}(t)=2dt, \quad dA_{\ell \ell}(t)\, d{A}_{\ell \ell}(t)=-2dt.
+\end{equation}
+
+The Brownian motion on $\mathbf{U}(n)$ thus satisfies the stochastic differential equation in Stratonovich form:
+
+\begin{equation}\label{eq-UBM-SDE}
+dU(t)=U(t)\circ dA(t).
+\end{equation}
+
+Since the sum of the squares of the above basis matrices is $-2nI_n$, this equation reads in It\^o's form
+\begin{align}\label{eq-sde-U}
+  dU(t)=U(t) dA(t)-nU(t) dt.
+\end{align}
+
+\subsection{Generator of the Brownian motion on the full flag manifold}
+
+In this section, we compute the generator of the Brownian motion on the full flag manifold $F_{1,2,\dots ,n-1}(\mathbb{C}^n) \cong
+\mathbf{U}(n)/\mathbf{U}(1)^n$. We use the parametrization explained in Section \ref{sec:preliminaries}.
+Let $U(t)=(U_{ij}(t))_{1\le i,j\le n}$, $t\ge0$, be a Brownian motion on $\mathbf{U}(n)$ started from $U(0)\in\mathcal D$. We first check that $U(t)$ almost surely never leaves $\mathcal D$. Fix $j$ and put $Y=|U_{nj}|^2$. By \eqref{eq-sde-U} and \eqref{eq-At},
+\[
+dY=2\mathrm{Re}\left(\overline{U}_{nj}\sum_{\ell\ne j}U_{n\ell}\,dA_{\ell j}\right)+2(1-nY)\,dt,
+\qquad dY\,dY=4Y(1-Y)\,dt.
+\]
+It follows that $\log Y(t)+2(n-1)t$ is a local martingale up to the first zero of $Y$. Stopping at $t\wedge\tau_\varepsilon$, where $\tau_\varepsilon=\inf\{s\geq0\mid Y(s)\leq\varepsilon\}$ and $0<\varepsilon<Y(0)$, we obtain, since $Y\leq1$,
+\[
+\mathbb P(\tau_\varepsilon\leq t)\leq
+\frac{-\log Y(0)+2(n-1)t}{\log(1/\varepsilon)}.
+\]
+Letting $\varepsilon$ tend to zero proves the assertion. Since $p:\mathcal D\to\mathcal O$ defined by \eqref{submersion p} is a Riemannian submersion with totally geodesic fibers, the process $w(t)=(w_{kj}(t))_{1\le k\le n-1,\,1\le j\le n}$ defined by
+
+\begin{align}\label{eq-w-def}
+    w_{kj}(t) :=\frac{U_{kj}(t)}{U_{nj}(t)},\quad 1\le k \le n-1, \quad 1\le j \le n,
+\end{align}
+parametrizes a Brownian motion on $F_{1,2,\dots ,n-1}(\mathbb{C}^n)$. We denote the $j$-th column of $w(t)$ by
+\[
+w_j(t):=(w_{1j}(t),\dots, w_{(n-1)j}(t))^{T},\quad 1\le j\le n,
+\]
+and set
+\begin{align}\label{eq-rj}
+ r_j(t):=\sqrt{|w_{1j}(t)|^2+\cdots +|w_{(n-1)j}(t)|^2},
+ \quad 1 \leq j \leq n.
+\end{align}
+In this respect, the orthogonality of $U$ implies that
+\begin{equation}\label{OR1}
+\frac1{|U_{nj}|^2}=1+r_j^2, \quad 1\le j\le n,
+\end{equation}
+and we also recall that for all $1\le j\not=\ell\le n$,
+\begin{align}\label{eq-orth-w}
+\sum_{s=1}^{n-1} w_{sj}\cj{w}_{s\ell}=-1.
+\end{align}
+
+\begin{lemma}\label{lemma:expression_wt}
+Let $(w(t))_{t\geq 0}$ be the Brownian motion on the full flag manifold $F_{1,2,\dots ,n-1}(\mathbb{C}^n)$ as given in \eqref{eq-w-def}. It satisfies the stochastic differential equation
+\begin{align}\label{eq-w-SDE}
+    dw_{kj}=\sum_{s=1}^n\frac{U_{ks}-w_{kj}U_{ns}}{U_{nj}}dA_{sj},\quad 1\le k\le n-1,1\le j\le n,
+\end{align}
+where $(A(t))_{t \ge 0}$  is a Brownian motion on $\mathfrak{u}(n)$ as given in \eqref{eq-At}.
+\end{lemma}
+\begin{proof}
+From \eqref{eq-w-def}  we can deduce the following stochastic differential equation in It\^o's sense:
+    \begin{align}\label{eq-dw-1}
+        dw_{kj}=U_{nj}^{-1}dU_{kj}-\frac{U_{kj}}{U_{nj}^2}dU_{nj}+dU_{kj}dU_{nj}^{-1} +U_{kj}\frac{dU_{nj}dU_{nj}}{U_{nj}^3}.
+    \end{align}
+By rewriting \eqref{eq-sde-U} coordinate-wise, we obtain that
+\[
+dU_{kj}=\sum_{s=1}^{n}U_{ks}dA_{sj}-n U_{kj}dt,\quad \mbox{for all }k=1,\dots,n .
+\]
+Plugging it into \eqref{eq-dw-1} and appealing to \eqref{Brack1} and to \eqref{Brack2}, we then obtain for any $1\le k\le n-1$ and any $1\le j\le n$ that
+\begin{align*}
+    dw_{kj}
+    &=\sum_{s=1}^n\frac{U_{ks}}{U_{nj}}dA_{sj}-\sum_{s=1}^n\frac{w_{kj}U_{ns}}{U_{nj}}dA_{sj}+2w_{kj}dt-2w_{kj}dt\\
+    &=\sum_{s=1}^n\frac{U_{ks}-w_{kj}U_{ns}}{U_{nj}}dA_{sj}.
+\end{align*}
+\end{proof}
+
+Using Lemma \ref{lemma:expression_wt}, we shall compute the quadratic variation of $w(t)$.
+
+\begin{lemma}\label{lemma-qv-dw}
+Consider the  Brownian motion $w(t)= (w_{kj}(t))_{1\le k\le n-1,1\le j \le n}$ on the full flag manifold $F_{1,2,\dots ,n-1}(\mathbb{C}^n)$ as in Lemma \ref{lemma:expression_wt}.
+Then the quadratic variations of its entries are given by:
+    \begin{align}
+       &dw_{kj}d\cj{w}_{m\ell}=\delta_{j\ell} (1+r_j^2)\left( \delta_{km}+w_{kj}\cj{w}_{mj} \right)(2dt), \label{eq-dw-quad-1}\\
+       &dw_{kj}d{w}_{m\ell}=-(w_{k\ell}-w_{kj})(w_{mj}-w_{m\ell})(2dt) , \label{eq-dw-quad-2}\\
+        &d\cj{w}_{kj}d{\cw}_{m\ell}=-(\cw_{k\ell}-\cw_{kj})(\cw_{mj}-\cw_{m\ell})(2dt)  \label{eq-dw-quad-3}
+    \end{align}
+   for any $1\le k,m\le n-1$, $1\le j,\ell\le n$, where $r_j$ is defined as in \eqref{eq-rj}.
+\end{lemma}
+\begin{proof}
+    Using \eqref{eq-w-SDE} we have
+    \begin{align}\label{eq-dw-mid1}
+    dw_{kj}d\cj{w}_{m\ell}=\sum_{s,p=1}^n\frac{U_{ks}-w_{kj}U_{ns}}{U_{nj}}\frac{\cj{U}_{mp}-\cj{w}_{m\ell}\cj{U}_{np}}{\cj{U}_{n\ell}}dA_{sj}d\cj{A}_{p\ell}.
+\end{align}
+Using \eqref{eq-At} we can easily compute that
+\[
+dA_{sj}d\cj{A}_{p\ell}=\delta_{sp}\delta_{j\ell}\,(2dt).
+\]
+Plugging it into \eqref{eq-dw-mid1} we then obtain
+    \begin{align*}
+    dw_{kj}d\cj{w}_{m\ell}
+    &=\delta_{j\ell}(2dt) \sum_{s=1}^n\frac{U_{ks}-w_{kj}U_{ns}}{U_{nj}}\frac{\cj{U}_{ms}-\cj{w}_{mj}\cj{U}_{ns}}{\cj{U}_{nj}}\\
+    &=\frac{\delta_{j\ell} }{|U_{nj}|^2}\left( \delta_{km}+w_{kj}\cj{w}_{mj} \right)(2dt),
+\end{align*}
+which yields \eqref{eq-dw-quad-1}, after using the relation \eqref{OR1}. Similarly for \eqref{eq-dw-quad-2}, we compute
+\begin{align*}
+    dw_{kj}d{w}_{m\ell}
+    &=\sum_{s,p=1}^n\frac{U_{ks}-w_{kj}U_{ns}}{U_{nj}}\frac{{U}_{mp}-{w}_{m\ell}{U}_{np}}{{U}_{n\ell}}dA_{sj}d{A}_{p\ell}\\
+    &=-(2dt) \frac{U_{k\ell}-w_{kj}U_{n\ell}}{U_{nj}}\frac{{U}_{mj}-{w}_{m\ell}{U}_{nj}}{{U}_{n\ell}}\\
+    &=-(2dt)(w_{k\ell}-w_{kj})(w_{mj}-w_{m\ell}),
+\end{align*}
+where the second equality follows from
+$dA_{sj}d{A}_{p\ell}=-dA_{sj}d\overline{A}_{\ell p} =-\delta_{s\ell}\delta_{jp}\,(2dt)$.
+Finally, the identity \eqref{eq-dw-quad-3} follows readily by taking the complex conjugate of \eqref{eq-dw-quad-2}.
+\end{proof}
+
+We are now ready to compute the generator of $w(t)$.
+\begin{proposition}\label{Laplacian full flag}
+    The stochastic process $w(t)$, $t\ge0$, given in \eqref{eq-w-def} is a diffusion with generator $\frac{1}{2}\Delta$. For a smooth function on $\mathcal O$, $\Delta$ is computed by applying the following operator to any smooth local extension to $(\mathbb C^{n-1})^n$ and restricting the result to $\mathcal O$.
+    \begin{align}
+        \Delta=&4\sum_{j=1}^{n}(1+r_j^2)\sum_{k,m=1}^{n-1}(\delta_{km}+w_{kj}\cj{w}_{mj}) \frac{\partial^2 }{\partial w_{kj}\partial \cw_{mj}} \notag \\
+         &-2\sum_{1\leq j\neq \ell\leq n} \sum_{k,m=1}^{n-1} (w_{k\ell}-w_{kj})(w_{mj}-w_{m\ell}) \frac{\partial^2 }{\partial w_{kj}\partial w_{m\ell}} \notag \\
+         & -2\sum_{1\leq j\neq\ell\leq n} \sum_{k,m=1}^{n-1} (\cw_{k\ell}-\cw_{kj})(\cw_{mj}-\cw_{m\ell}) \frac{\partial^2 }{\partial \cw_{kj}\partial \cw_{m\ell}},\label{eq-Del-n-1}
+\end{align}
+where we recall $r_j=\sqrt{|w_{1j}|^2+\cdots +|w_{(n-1)j}|^2}$.
+\end{proposition}
+\begin{proof}
+   Recall that for a continuous complex semimartingale $Z=(Z_1,\dots,Z_N)$ and a $C^2$ function $f$, It\^o's formula reads
+    \begin{align*}
+    df(Z)&=\sum_{j=1}^N(f_{z_j}\,dZ_j+f_{\bar z_j}\,d\bar Z_j)\\
+    &\quad+\frac12\sum_{j,\ell=1}^N
+    \left(f_{z_jz_\ell}\,dZ_jdZ_\ell+2f_{z_j\bar z_\ell}\,dZ_jd\bar Z_\ell
+    +f_{\bar z_j\bar z_\ell}\,d\bar Z_jd\bar Z_\ell\right),
+    \end{align*}
+where the derivatives are evaluated at $Z$. Applying this formula to $(w_{kj})_{1\le k\le n-1,\,1\le j\le n}$ and using Lemma \ref{lemma-qv-dw} gives \eqref{eq-Del-n-1}. Since $w(t)$ remains in $\mathcal O$ for every starting point in $\mathcal O$, the result is independent of the extension.
+\end{proof}
+\begin{remark}
+    Note that the restriction of $\Delta/2$ to functions depending only on the $j$-th column yields the infinitesimal generator of the $j$-th column diffusion $w_j(t):=(w_{1j}(t),\dots, w_{(n-1)j}(t))^{T}$, $t\ge0$:
+    \[
+    2(1+r_j^2)\sum_{k,m=1}^{n-1}(\delta_{km}+w_{kj}\cj{w}_{mj}) \frac{\partial^2 }{\partial w_{kj}\partial \cw_{mj}}.
+    \]
+    This is indeed the generator in local affine coordinates of a Brownian motion on the complex projective space
+    \begin{equation*}
+    \mathbb{C}P^{n-1}=\frac{\mathbf{U}(n)}{\mathbf{U}(1)\times\mathbf{U}(n-1)},
+    \end{equation*}
+    see \cite[Section 5.1]{book}. Therefore the columns of $w(t)$ are Brownian motions on $\mathbb{C}P^{n-1}$. However, they are of course not independent as can be seen from the cross terms  $\frac{\partial^2 }{\partial w_{kj}\partial w_{m\ell}}$ and $\frac{\partial^2 }{\partial \cw_{kj}\partial \cw_{m\ell}}$ in formula \eqref{eq-Del-n-1}.
+
+\end{remark}
+
+\begin{remark}
+Since $w(t)=(w_{kj}(t))_{1\leq k\leq n-1,\,1\leq j\leq n}$ is a Brownian motion, its generator is given by one half of the Laplace--Beltrami operator associated with the Riemannian metric on the full flag manifold. In principle, this metric and the corresponding Laplace--Beltrami operator can be computed using the fact that $\mathcal{O}$ is a Riemannian submanifold of $\mathbb{C}P^{n-1}\times\cdots\times\mathbb{C}P^{n-1}$ endowed with one half of the product Fubini--Study metric and characterized by the algebraic relations
+\[
+\mathcal{O}=\left\{ w=(w_1,\ldots,w_{n-1},w_n)\in\mathbb{C}^{n-1}\times\cdots\times\mathbb{C}^{n-1} \;\middle|\; w_j^*w_\ell=-1,\,1\leq j<\ell\leq n \right\}.
+\]
+However, there does not appear to be a simple direct approach to carrying out these computations and the probabilistic method we use here is more suited since we are interested in stochastic processes.
+\end{remark}
+
+\subsection{Radial motions}
+The main object of study in this section is the Jacobi process that is associated with the radial processes. Recall the Brownian motion $(w(t))_{t\geq 0}$ on $F_{1,2,\dots ,n-1}(\mathbb{C}^n)$ and its $j$-th column radial process $r_j(t)$, $t\ge0$, as defined in \eqref{eq-rj}. Consider the process
+\begin{align}\label{eq-lambda}
+\lambda(t):=\left(\frac{1}{1+r_1(t)^2},\dots,\frac{1}{1+r_{n}(t)^2} \right), \quad t \ge 0.
+\end{align}
+In the theorem below we compute the SDE satisfied by $(\lambda(t))_{t\geq0}$ and its generator.
+\begin{theorem}\label{Th1}
+Let $\mathcal{T}_n$ be the simplex as in \eqref{eq-simplex}.
+The process $(\lambda (t))_{t\geq 0}$, given as in \eqref{eq-lambda}, satisfies the stochastic differential equation
+    \begin{align*}
+        d\lambda_j =2(1-n\lambda_j) dt+2 \sum_{\ell=1, \ell \neq j}^n  \sqrt{ \lambda_{\ell }\lambda_j} d\gamma_{\ell j}, \quad 1 \le j \le n,
+    \end{align*}
+    where $(\gamma_{\ell j}(t))_{\ell < j}$, $t\geq 0$, is a Brownian motion on $\mathbb{R}^{\frac{1}{2}n(n-1)}$ and $\gamma_{\ell j} :=-\gamma_{j\ell}$ for $n\geq \ell > j\geq1$.
+Consequently, $(\lambda (t))_{t\geq 0}$ is a diffusion in the simplex $\mathcal{T}_n$ with generator $2\widehat{\mathcal{G}}_{1/2,\dots,1/2}$, where
+
+\begin{align}\label{Gen2}
+\widehat{\mathcal{G}}_{1/2,\dots,1/2}  &=
+ \sum_{j=1}^{n} \lambda_j(1-\lambda_j) \frac{\partial^2}{\partial \lambda_{j}^2}
+ + \sum_{j=1}^{n}\left(1 - n\lambda_j\right) \frac{\partial}{\partial \lambda_{j}}
+ -\sum_{1 \leq j \neq \ell \leq n}\lambda_j\lambda_{\ell}  \frac{\partial^2}{\partial \lambda_{j}\partial\lambda_{\ell}}
+\end{align}
+is the Jacobi operator in $\mathcal{T}_n$ with parameter $\kappa=(1/2,\dots,1/2)$.
+
+\end{theorem}
+\begin{proof}
+    Applying Itô's formula to \eqref{eq-lambda} we obtain
+    \begin{align}\label{Formula w: proof lambda}
+        d\lambda_j =d\left(\frac{1}{1+w_j^*w_j}\right)
+        =-\frac{dw_j^*w_j + w_j^*dw_j +dw_j^*dw_j}{(1+w_j^* w_j )^2}+\frac{(dw_j^*w_j + w_j^*dw_j)^2 }{(1+w_j^* w_j )^3} .
+    \end{align}
+
+    By Lemma \ref{lemma:expression_wt} and \eqref{eq-orth-w},
+    \begin{align*}
+    w_j^*dw_j &=\sum_{\ell\ne j}(w_j^*w_\ell-r_j^2)\frac{U_{n\ell}}{U_{nj}}\,dA_{\ell j}
+    =-(1+r_j^2)\sum_{\ell\ne j}\frac{U_{n\ell}}{U_{nj}}\,dA_{\ell j}.
+    \end{align*}
+    From \eqref{OR1} and \eqref{eq-lambda}, $|U_{nj}|^2=\lambda_j$. Write $U_{nj}=e^{i\varphi_j}\sqrt{\lambda_j}$ with continuous arguments $\varphi_j$. For $\ell\ne j$, define real processes starting at zero by
+    \begin{equation*}
+    d\gamma_{\ell j}+i\,d\xi_{\ell j}=e^{i(\varphi_\ell-\varphi_j)}dA_{\ell j}.
+    \end{equation*}
+    Since $A_{\ell j}=-\overline{A}_{j\ell}$, we have $\gamma_{\ell j}=-\gamma_{j\ell}$ and $\xi_{\ell j}=\xi_{j\ell}$. For $\ell<j$ this amounts to rotating $(dB_{\ell j},d\tilde B_{\ell j})$ through the angle $\varphi_\ell-\varphi_j$. By L\'evy's characterization theorem, the processes $\gamma_{\ell j}$ and $\xi_{\ell j}$, $\ell<j$, are independent standard real Brownian motions. We thus obtain
+     \begin{align}\label{eq-dwdw*-1}
+          dw_j^*w_j + w_j^*dw_j  =- 2 \sum_{\ell=1, \ell \neq j}^n  \sqrt{\frac{\lambda_{\ell }}{\lambda_{j}^3}} d\gamma_{\ell j}
+     \end{align}
+     for $1\leq j\leq n$.
+     Consequently,
+     \begin{align}\label{eq-dwdw*-2}
+     (dw_j^*w_j + w_j^*dw_j)^2  =4 \sum_{\ell=1, \ell \neq j}^n  \frac{\lambda_{\ell }}{\lambda_{j}^3} dt=4  \frac{1-\lambda_j}{\lambda_{j}^3} dt .
+      \end{align}
+     On the other hand, from Lemma \ref{lemma-qv-dw} we have
+     \begin{align}\label{eq-dwdw*-3}
+     dw_j^*dw_j=\sum_{k=1}^{n-1} d\bar{w}_{kj}dw_{kj}=2(1+r_j^2)(n-1+r_j^2)dt=\frac{2}{\lambda_j} \left(n-2+\frac{1}{\lambda_j}\right)dt.
+      \end{align}
+    Substituting \eqref{eq-dwdw*-1}--\eqref{eq-dwdw*-3} into \eqref{Formula w: proof lambda} gives
+       \begin{align*}
+        d\lambda_j
+         &=2 \sum_{\ell=1, \ell \neq j}^n  \sqrt{ \lambda_{\ell }\lambda_j} d\gamma_{\ell j}-2 \left((n-2)\lambda_j+1 \right)dt+4  (1-\lambda_j)dt \\
+         &=2(1-n\lambda_j) dt+2 \sum_{\ell=1, \ell \neq j}^n  \sqrt{ \lambda_{\ell }\lambda_j} d\gamma_{\ell j}, \quad 1\leq  j\leq n.
+    \end{align*}
+Since $\sum_{j=1}^n\lambda_j=\sum_{j=1}^n |U_{nj}|^2=1$, the process $\lambda(t)$ takes values in $\mathcal T_n$. Moreover, the antisymmetry of $\gamma$ yields
+\[
+d\lambda_j\,d\lambda_k=4(\delta_{jk}\lambda_j-\lambda_j\lambda_k)\,dt,
+\]
+which gives the generator $2\widehat{\mathcal G}_{1/2,\dots,1/2}$.
+     \end{proof}
+
+     \begin{remark}
+         Since
+         \begin{equation*}
+          1+r_j^2 = \frac{1}{|U_{nj}|^2}, \quad 1\leq j\leq n,
+         \end{equation*}
+one has $\lambda(t) = (|U_{n1}(t)|^2, \dots, |U_{nn}(t)|^2)$.
+As we shall see in Section \ref{sec:Brownian-winding-on-spheres}, the last row of $U(t)$ is Brownian motion on a Berger sphere. Its squared moduli have the same law as those of Brownian motion on the round sphere. The distributions of the first $k$ squared moduli were studied in \cite{MR3322612} using unitary spherical harmonics. Theorem \ref{Th1} gives a direct derivation of the generator, which is $2\widehat{\mathcal{G}}_{1/2,\dots,1/2}$ with our time normalization.
+\end{remark}
+
+\section{Stochastic area functionals and skew-product decompositions}\label{sec:SAF-and-skew-product}
+In this section, we introduce the stochastic area functionals associated with Brownian motion on the full flag manifold. We then derive explicit expressions for their characteristic functions and prove that the rescaled functionals converge in distribution to a vector of independent Cauchy random variables.
+\subsection{The unitary group as a torus bundle}
+
+Recall that one can see the complex full flag manifold $F_{1,2,\dots ,n-1}(\mathbb C^n)$ as the Riemannian homogeneous space $\mathbf U(n)/\mathbf{U}(1)^n$, where the action is the one by right multiplication from $\mathbf{U}(1)^n$, identified with the set of diagonal matrices in
+$\mathbf{U}(n)$. This yields a fibration
+\begin{align}\label{torus bundle}
+\mathbf{U}(1)^n \to \mathbf U(n) \to F_{1,2,\dots ,n-1}(\mathbb C^n) ,
+\end{align}
+which exhibits $\mathbf U(n)$ as a torus bundle over the full flag manifold. The projection $\pi: \mathbf{U}(n) \to \mathbf{U}(n)/ \mathbf{U}(1)^n$ is a Riemannian submersion with totally geodesic fibers isometric to $\mathbf{U}(1)^n$ with its induced metric. The horizontal space of that submersion is denoted by $\mathcal{H}$, i.e. $\mathcal{H}$ is the orthogonal complement of the kernel of the differential of $\pi$. The vertical space of the submersion, i.e. the kernel of the derivative of $\pi$, will be denoted by $\mathcal{V}$. We will consider the following vector fields on $\mathbf U(n)$ given at $M \in \mathbf U(n)$ by
+\[
+\frac{\partial f }{\partial \theta_j} (M) := \left.\frac{d}{ds} \right|_{ s=0} f \left( Me^{is E_{jj}} \right) ,
+\]
+where we use the same notation as before $E_{j j} =(\delta_{(j, j)}(k,m))_{1 \le k , m \le n}$. This notation is consistent with the fact that if we simply parametrize
+$\mathbf{U}(n)$ as a subset of the set of matrices $$\left\{ \left(\begin{matrix}
+        a_{11} & \dots & a_{1n} \\
+        \vdots & \ddots &\vdots \\
+        a_{n1} & \dots & a_{nn}
+    \end{matrix} \right) \Bigm| a_{ij} \in \mathbb{C} \right\},
+$$
+then it is plain that:
+\[
+\frac{\partial }{\partial \theta_j} =i \sum_{k=1}^n \left(  a_{kj} \frac{\partial}{\partial a_{kj}}-\overline{a}_{kj} \frac{\partial}{\partial \overline{a}_{kj}} \right).
+\]
+Notice that the vector fields $\frac{\partial  }{\partial \theta_j}$, $1\leq j\leq n $, commute and form at any point a basis of the vertical space $\mathcal{V}$.
+
+\begin{lemma}
+Consider the $\mathbb{R}^n$-valued one-form on $\mathbf{U}(n)$ given by
+\[
+\eta=(\eta_1,\dots,\eta_n) ,
+\]
+where
+\begin{align}\label{connection form 3}
+\eta_j :=\frac{1}{2i} \sum_{k=1}^{n}\left(  \overline{a}_{kj} da_{kj} -a_{kj} d\overline{a}_{kj}   \right).
+\end{align}
+Then, $\eta$ is the connection form of the torus bundle \eqref{torus bundle}, that is:
+
+\begin{itemize}
+\item[(i)] for every $g \in \mathbf{U}(1)^n$, $g^*\eta=\eta$ (invariance of $\eta$ with respect to the group action);
+\item[(ii)] $\eta_j \left( \frac{\partial}{\partial \theta_i} \right)=\delta_{ij}$;
+\item[(iii)] $\mathrm{ker} (\eta)=\mathcal{H}$.
+\end{itemize}
+
+\end{lemma}
+
+\begin{proof}
+
+For $M\in\mathbf U(n)$ and $A\in\mathfrak u(n)$, \eqref{connection form 3} gives $\eta_j(MA)=-iA_{jj}$. Right multiplication by a diagonal unitary matrix $g$ replaces $A$ by $g^{-1}Ag$, leaving its diagonal unchanged. This proves (i), and (ii) follows by taking $A=iE_{ii}$. Finally, $MA$ is horizontal if and only if $A$ has zero diagonal, which proves (iii).
+ \end{proof}
+
+ We will consider a convenient local trivialization of $\mathbf{U}(n)$ seen as a torus $\mathbf{U}(1)^n$-bundle over $F_{1,2,\dots ,n-1}(\mathbb C^n)$. To this end, recall the following notations:
+\[
+\mathcal{O}=\left\{ w=(w_1,\dots,w_{n}) \in \mathbb{C}^{n-1} \times \dots \times \mathbb{C}^{n-1}  \mid w_i^* w_j =-1,\,  1 \le i <j \le n \right\},
+\]
+and
+\[
+\mathcal{D}=\left\{ \left(\begin{matrix}
+        a_{11} & \dots & a_{1n} \\
+        \vdots & \ddots &\vdots \\
+        a_{n1} & \dots & a_{nn}
+    \end{matrix} \right) \in \mathbf{U}(n) \Bigm| a_{n1} \neq 0, \dots, a_{nn} \neq 0   \right\} .
+\]
+We will then use the following cylindric parametrization of $\mathcal{D}$ :
+\begin{align}
+\begin{cases}
+\begin{array}{ccccc}
+\mathbb{R}^n &\times & \mathcal{O} & \to & \mathcal{D} \\
+(\theta & , &w) & \mapsto &   \left(\begin{matrix}
+        \frac{e^{i\theta_1}w_{11} }{\sqrt{1+|w_1|^2}} & \dots & \frac{e^{i\theta_n}w_{1n} }{\sqrt{1+|w_n|^2}} \\
+        \vdots & \ddots &\vdots \\
+        \frac{e^{i\theta_1}w_{(n-1)1} }{\sqrt{1+|w_1|^2}} & \dots & \frac{e^{i\theta_n}w_{(n-1)n} }{\sqrt{1+|w_n|^2}} \\
+       \frac{e^{i\theta_1} }{\sqrt{1+|w_1|^2}}  & \dots &  \frac{e^{i\theta_n} }{\sqrt{1+|w_n|^2}}
+    \end{matrix} \right)
+\end{array} .
+\end{cases}
+\end{align}
+
+This is a covering map, with each angle taken modulo $2\pi$ on $\mathcal D$. In this parametrization the connection form \eqref{connection form 3} admits the following decomposition
+
+ \begin{align}\label{eq-contact-eta-sphere}
+\eta_j =  d\theta_j+\frac{i}{2(1+|w_j|^2)}\sum_{k=1}^{n-1}(w_{kj}d\overline{w}_{kj}-\overline{w}_{kj}dw_{kj}).
+\end{align}
+
+\subsection{Horizontal Brownian motion on \texorpdfstring{$\mathbf{U}(n)$}{U(n)}}
+
+Recall the Riemannian submersion $p: \mathcal{D} \to \mathcal{O}$ defined by
+\begin{align}\label{submersion p:eq2}
+p\left(\begin{matrix}
+        a_{11} & \dots & a_{1n} \\
+        \vdots & \ddots &\vdots \\
+        a_{n1} & \dots & a_{nn}
+    \end{matrix} \right)
+    =\left( \left(\begin{matrix}
+        a_{11}/a_{n1} \\
+        \vdots \\
+        a_{(n-1)1}/a_{n1}
+        \end{matrix}
+        \right), \dots, \left(\begin{matrix}
+        a_{1n}/a_{nn} \\
+        \vdots \\
+        a_{(n-1)n}/a_{nn}
+        \end{matrix}
+        \right) \right)
+\end{align}
+and the Laplace--Beltrami operator $\Delta$ on $\mathcal O$ from Proposition \ref{Laplacian full flag}. The vertical fields $\partial/\partial\theta_j$ are orthogonal and have squared norm $1/2$. Since the fibers are totally geodesic, the horizontal Laplacian on $\mathbf U(n)$ is
+\[
+\Delta_{\mathcal H}=\Delta_{\mathbf U(n)}-2\sum_{j=1}^n\frac{\partial^2}{\partial\theta_j^2},
+\]
+and satisfies on $\mathcal D$ the identity \cite[Section 3.1]{book}
+\begin{align}\label{horizontal laplacian}
+\Delta_{\mathcal H}(f\circ p)=(\Delta f)\circ p,\qquad f\in C^\infty(\mathcal O).
+\end{align}
+
+\begin{definition}
+A horizontal Brownian motion on $\mathbf{U}(n)$ is a diffusion on $\mathbf U(n)$ with generator $\frac{1}{2} \Delta_\mathcal{H}$.
+\end{definition}
+
+\begin{definition}\label{def-theta}
+ Let $(w(t))_{t\geq0}$ be a Brownian motion on $F_{1,2,\dots ,n-1}(\mathbb C^n)$ started in $\mathcal O$, i.e. a diffusion process with generator $\frac{1}{2} \Delta$ where $\Delta$  is given by
+     \eqref{eq-Del-n-1}. The stochastic area process is the $\mathbb{R}^n$-valued process
+     \begin{align}\label{eq-theta}
+          \theta(t)=(\theta_1(t),\dots,\theta_n(t)) ,
+     \end{align}
+where
+\[
+\theta_j(t):=-\int_{w_j[0,t]} \alpha=\frac{1}{2i}\sum_{k=1}^{n-1} \int_0^t \frac{w_{kj}(s)  d\overline{w}_{kj}(s)-\overline{w}_{kj}(s) dw_{kj}(s)}{1+|w_j(s)|^2},
+\]
+and $\alpha$ is the area form defined in \eqref{eq-area-form}. The stochastic integrals are understood in the Stratonovich, or equivalently in the It\^o sense. Indeed, the corrections from the two terms in the numerator cancel, and Lemma \ref{lemma-qv-dw} gives
+\[
+d(w_j^*w_j)\,(w_j^*dw_j-dw_j^*w_j)=0.
+\]
+
+\end{definition}
+
+Since $w_j(t)$ is a Brownian motion on $\mathbb{C}P^{n-1}$, the process $\theta_j(t)$ can be interpreted as a stochastic area process on this space. We note that our definition of the stochastic area differs by a sign from that used in \cite{book, MR3719061}.
+
+\begin{theorem}\label{skew product unitary}
+Let $(w(t))_{t\geq0}$ be a Brownian motion on $F_{1,2,\dots ,n-1}(\mathbb C^n)$ started in $\mathcal O$ and let $(\theta(t))_{t\geq0}$ be its stochastic area process as in \eqref{eq-theta}. The process
+\begin{align*}
+X(t)=
+  \left(\begin{matrix}
+        \frac{e^{i\theta_1(t)}w_{11} (t)}{\sqrt{1+|w_1(t)|^2}} & \dots & \frac{e^{i\theta_n(t)}w_{1n}(t) }{\sqrt{1+|w_n(t)|^2}} \\
+        \vdots & \ddots &\vdots \\
+        \frac{e^{i\theta_1(t)}w_{(n-1)1}(t) }{\sqrt{1+|w_1(t)|^2}} & \dots & \frac{e^{i\theta_n(t)}w_{(n-1)n} (t)}{\sqrt{1+|w_n(t)|^2}} \\
+       \frac{e^{i\theta_1(t)} }{\sqrt{1+|w_1(t)|^2}}  & \dots &  \frac{e^{i\theta_n(t)} }{\sqrt{1+|w_n(t)|^2}}
+    \end{matrix} \right)
+\end{align*}
+is a horizontal Brownian motion on the unitary group $\mathbf{U}(n)$.
+\end{theorem}
+
+\begin{proof}
+To prove that $X$ is a horizontal Brownian motion, one needs to prove the following two properties (see \cite[Theorem 3.1.10]{book}):
+\begin{itemize}
+\item[(i)]  it projects down to the Brownian motion on
+$F_{1,2,\dots ,n-1}(\mathbb C^n)$;
+\item[(ii)]  it is a horizontal process.
+\end{itemize}
+The first property follows directly from the definition of the Riemannian submersion
+$p$. By applying equation \eqref{submersion p:eq2}, we obtain:
+\[
+p(X(t))=(w_1(t), \dots, w_n(t)).
+\]
+As for the second property, it follows from the decomposition \eqref{eq-contact-eta-sphere}:
+\begin{align*}
+\int_{X[0,t]} \eta_j&=\theta_j(t)+\frac{i}{2}\int_{X[0,t]}\frac{\sum_{k=1}^{n-1}(w_{kj}d\overline{w}_{kj}-\overline{w}_{kj}dw_{kj})}{(1+|w_j|^2)} \\
+ &=\theta_j(t)-\frac{1}{2i}\sum_{k=1}^{n-1} \int_0^t \frac{w_{kj}(s)  d\overline{w}_{kj}(s)-\overline{w}_{kj}(s) dw_{kj}(s)}{1+|w_j(s)|^2} \\
+  &= 0,
+\end{align*}
+where the last equality holds by the definition of the process $(\theta_j(t))_{t\geq 0}$.
+\end{proof}
+
+\begin{theorem}\label{horizontal Laplace}
+ Let $w(t)$ be a Brownian motion on $F_{1,2,\dots ,n-1}(\mathbb C^n)$ started in $\mathcal O$, and let $\theta(t)$ be its stochastic area process as in Definition \ref{def-theta}. The process $(w(t),\theta(t))$ is a diffusion with generator
+    \begin{align*}
+        &\frac{1}{2}\Delta
+        +\frac{1}{2}\sum_{j=1}^{n}|w_j|^2\frac{\partial^2}{\partial\theta^2_j}
+        +\frac{1}{2}\sum_{1\le j\neq m\le n}\frac{\partial^2}{\partial\theta_j\partial\theta_m}\\
+        &\quad+i\sum_{1\leq j\neq m\leq n}\sum_{k=1}^{n-1}\left((w_{kj}-w_{km})\frac{\partial^2}{\partial w_{km}\partial\theta_j}
+        -(\overline{w}_{kj}-\overline{w}_{km})\frac{\partial^2}{\partial \overline{w}_{km}\partial\theta_j}\right)\\
+        &\quad+i\sum_{j=1}^{n}\sum_{p=1}^{n-1}(1+|w_j|^2 )\left( \overline{w}_{pj}\frac{\partial^2}{\partial\overline{w}_{pj}\partial\theta_j} -w_{pj}\frac{\partial^2}{\partial w_{pj} \partial\theta_j}\right),
+    \end{align*}
+where $\Delta$ acts on $w$ as in \eqref{eq-Del-n-1}.
+\end{theorem}
+\begin{proof}
+Using the Brownian motions introduced in the proof of Theorem \ref{Th1}, we have
+\begin{align*}
+dw_{kj}&=\sum_{\ell\ne j}(w_{k\ell}-w_{kj})
+\sqrt{\frac{\lambda_\ell}{\lambda_j}}\,(d\gamma_{\ell j}+i\,d\xi_{\ell j}),\\
+d\theta_j&=-\lambda_j\,\mathrm{Im}(w_j^*dw_j)
+=\sum_{\ell\ne j}\sqrt{\frac{\lambda_\ell}{\lambda_j}}\,d\xi_{\ell j}.
+\end{align*}
+The first equality follows from \eqref{eq-w-SDE}, and the second from $w_j^*w_\ell=-1$ for $\ell\ne j$. Since $\xi_{\ell j}=\xi_{j\ell}$, it follows that
+\[
+d\theta_j\,d\theta_m=
+\begin{cases}
+(1-\lambda_j)\lambda_j^{-1}\,dt=|w_j|^2\,dt,&j=m,\\
+dt,&j\ne m.
+\end{cases}
+\]
+Moreover, $\sum_{\ell=1}^n\lambda_\ell w_{k\ell}=\sum_{\ell=1}^n U_{k\ell}\overline U_{n\ell}=0$ for $k<n$. Consequently,
+\[
+dw_{km}\,d\theta_j=
+\begin{cases}
+-i(1+|w_j|^2)w_{kj}\,dt,&j=m,\\
+i(w_{kj}-w_{km})\,dt,&j\ne m.
+\end{cases}
+\]
+The result now follows from It\^o's formula and Proposition \ref{Laplacian full flag}.
+\end{proof}
+
+\begin{remark}
+Since the process \((X(t))_{t \ge 0}\) in Theorem~\ref{skew product unitary} is a horizontal Brownian motion, its generator is \(\frac{1}{2} \Delta_\mathcal{H}\), where \(\Delta_\mathcal{H}\) denotes the horizontal Laplacian satisfying~\eqref{horizontal laplacian}. Consequently, the generator computed in Theorem~\ref{horizontal Laplace} represents the expression of \(\frac{1}{2} \Delta_\mathcal{H}\) in the cylindrical parametrization. Moreover, since \(\Delta_\mathcal{H}\) is the horizontal lift of the Laplace--Beltrami operator \(\Delta\) on \(\mathcal{O}\), the generator in Theorem~\ref{horizontal Laplace} can also be derived by lifting the formula obtained in Proposition~\ref{Laplacian full flag}, following an approach similar to that of~\cite[Theorem~5.1.6]{book}.
+\end{remark}
+
+\begin{corollary}\label{skew product}
+Let $(w(t),\theta(t))$ be the diffusion process  as in Theorem \ref{horizontal Laplace}.  Let $\lambda(t)$ be as defined in \eqref{eq-lambda}.
+Then the joint process $(\lambda(t),\theta(t))_{t\geq0}$ is a diffusion with generator
+ \begin{align*}
+  & 2 \sum_{j=1}^{n} \lambda_j(1-\lambda_j) \frac{\partial^2}{\partial \lambda_{j}^2} +2 \sum_{j=1}^{n}(1-n\lambda_j) \frac{\partial}{\partial \lambda_{j}}
+ -2\sum_{1 \le j\not=\ell \le n}\lambda_j\lambda_{\ell}
+\frac{\partial^2}{\partial \lambda_{j}\partial \lambda_\ell}  \\
++&\frac{1}{2}\sum_{j=1}^{n}\frac{1-\lambda_j}{\lambda_j} \frac{\partial^2}{\partial\theta_j^2} +\frac{1}{2}\sum_{1 \le j\neq \ell \le n}\frac{\partial^2}{\partial\theta_j\partial\theta_\ell} .
+\end{align*}
+
+Therefore, for every $t > 0$, conditionally on $(\lambda(s), s \leq t)$, the random vector $\theta(t)$ is Gaussian with mean zero and covariance matrix
+    \begin{align}\label{covariance}
+       \Sigma (t)=\begin{pmatrix}
+            \int_0^t\frac{(1-\lambda_1(s))}{\lambda_1(s)}ds  &\dots & t\\
+            \vdots & \ddots & \vdots\\
+            t &\dots & \int_0^t\frac{(1-\lambda_n(s))}{\lambda_{n}(s)}ds
+        \end{pmatrix}
+    \end{align}
+\end{corollary}
+
+\begin{proof}
+By Theorem \ref{Th1}, $\lambda$ is driven by the Brownian motions $\gamma_{\ell j}$, $\ell<j$, whereas the proof of Theorem \ref{horizontal Laplace} gives
+\[
+\theta_j(t)=\sum_{\ell\ne j}\int_0^t
+\sqrt{\frac{\lambda_\ell(s)}{\lambda_j(s)}}\,d\xi_{\ell j}(s).
+\]
+In particular, $d\lambda_m\,d\theta_j=0$ for all $m,j$. Together with the quadratic variations computed above this gives the stated generator. The coefficients of the equation for $\lambda$ are locally Lipschitz in the relative interior of $\mathcal T_n$, which $\lambda$ never leaves. By pathwise uniqueness, $\lambda$ is a function of the Brownian motions $\gamma_{\ell j}$ and is therefore independent of the family $(\xi_{\ell j})_{\ell<j}$. Conditioning on the path of $\lambda$ gives the centered Gaussian law with covariance \eqref{covariance}.
+\end{proof}
+
+\subsection{Characteristic function of the stochastic area process}
+In this section, we study the stochastic area processes on the full flag manifold $F_{1,2,\dots ,n-1}(\mathbb C^n)$ and compute the characteristic function of their joint distributions. We begin by recalling the simplex
+\begin{align*}
+    \mathcal{T}_n =\{\lambda\in\mathbb{R}^{n}\mid\lambda_j\geq 0, 1\leq j\leq n,\quad\lambda_1 +\dots +\lambda_n =1\}.
+\end{align*}
+
+\begin{theorem}\label{carac area flag}
+   Let $(w(t),\theta(t))_{t\geq0}$ be the diffusion process as in Theorem \ref{horizontal Laplace}, and $(\lambda(t))_{t\geq0}$ be as given in Corollary \ref{skew product}. For any $u=(u_1 ,\dots ,u_{n})\in \mathbb{R}^n$, any $\lambda(0), \lambda$ in the relative interior of $\mathcal{T}_{n}$, and any $t>0$, we have
+    \begin{align*}
+         &\mathbb{E}\left(e^{i\sum_{j=1}^{n} u_j\theta_j(t)}\mid \lambda(t)=\lambda\right)\\
+         &\quad=e^{-(n-1)t\sum_{j=1}^{n}|u_j|-\frac{t}{2}\sum_{j\ne m}(u_j u_m+|u_j u_m|)}
+         \prod_{j=1}^n\left(\frac{\lambda_j(0)}{\lambda_j}\right)^{\frac{|u_j|}{2}}\\
+         &\qquad{}\times\frac{q^{(1/2+|u_1|,\dots,1/2+|u_n|)}_{2t}(\lambda^{(n-1)}(0),\lambda^{(n-1)})}{q^{(1/2,\dots,1/2)}_{2t}(\lambda^{(n-1)}(0),\lambda^{(n-1)})}
+         \frac{W^{(1/2+|u_1|,\dots,1/2+|u_n|)}(\lambda^{(n-1)})}{W^{(1/2,\dots,1/2)}(\lambda^{(n-1)})},
+    \end{align*}
+    where $q_t^{(\kappa_1 ,\dots ,\kappa_{n})}$ and
+    $W^{(\kappa_1 ,\dots ,\kappa_{n})}$ are given by
+    \eqref{kernel jacobi simplex} and \eqref{DenDirich} respectively and $\lambda^{(n-1)}:=(\lambda_1,\cdots,\lambda_{n-1})$.
+\end{theorem}
+\begin{proof}
+From Corollary \ref{skew product} we know that conditioned on
+$(\lambda (s), s \leq t)$ the stochastic area process $\theta(t) =
+(\theta_1(t) ,\dots ,\theta_{n}(t))$ is a  Gaussian variable with mean zero and covariance matrix $\Sigma(t)$ given by \eqref{covariance}. It  follows that:
+\begin{align*}
+        &\mathbb{E}\left(e^{i\sum_{j=1}^n u_j\theta_j(t)}\mid\lambda(t)=\lambda\right)
+        =\mathbb{E}\left(e^{-\frac12 u^T\Sigma(t)u}\mid\lambda(t)=\lambda\right)\\
+        &\quad=e^{-\frac t2\sum_{j\ne\ell}u_ju_\ell}
+        \mathbb{E}\left(\exp\left(-\frac12\sum_{j=1}^n u_j^2\int_0^t
+        \frac{1-\lambda_j(s)}{\lambda_j(s)}\,ds\right)\biggm|\lambda(t)=\lambda\right).
+    \end{align*}
+It only remains to derive the expression of
+\begin{equation}\label{eq-mid-goal}
+    \mathbb{E}\left(\exp\left(-\frac{1}{2}\sum_{j=1}^{n} u_j^2\int_0^t\frac{1-\lambda_j (s)}{\lambda_j (s)}ds \right)\bigg|\lambda (t) =\lambda\right).
+    \end{equation}
+To this end, we define the following function on the relative interior of $\mathcal T_n$:
+\begin{align*}
+    f(\lambda_1 ,\dots ,\lambda_{n}) :=\prod_{j=1}^{n}\lambda_j^{\frac{|u_j|}{2}}.
+\end{align*}
+Let $\widehat{\mathcal{G}}_{1/2,\dots,1/2}$ be a Jacobi operator on $\mathcal T_n$ as in \eqref{GenJacSim1}, with $\kappa=(1/2,\dots,1/2)$. Applying $\widehat{\mathcal{G}}_{1/2,\dots,1/2}$ to $f$ we obtain
+\begin{align*}
+    \widehat{\mathcal{G}}_{1/2,\dots,1/2} f=&\sum_{j=1}^{n} \lambda_j(1-\lambda_j)\frac{\partial^2 f}{\partial\lambda_{j}^2}
+    + \sum_{j=1}^{n}\left( 1
+    - n\lambda_j\right)\frac{\partial f}{\partial\lambda_j}
+    -\sum_{1 \leq j \neq \ell \leq n}\lambda_j\lambda_{\ell} \frac{\partial^2 f}{\partial\lambda_{j}\partial\lambda_{\ell}} \\
+    =&\sum_{j=1}^{n}\frac{|u_j|}{2}\left(\frac{|u_j|}{2} -1\right)\frac{1-\lambda_j }{\lambda_j} f
+    + \sum_{j=1}^{n}\frac{|u_j|}{2}\left( \frac{1}{\lambda_j}
+    - n\right) f
+    -\sum_{1 \leq j \neq \ell \leq n}\frac{|u_j u_{\ell} |}{4} f,
+\end{align*}
+which implies that $f$ is an eigenfunction of the operator
+\begin{equation*}
+\widehat{\mathcal{G}}_{1/2,\dots,1/2} -\frac{1}{4}\sum_{j=1}^{n}u_j^2\frac{1-\lambda_j}{\lambda_j}
+\end{equation*}
+associated with the eigenvalue
+\begin{align*}
+    -\frac{(n-1)}{2}\sum_{j=1}^{n}|u_j| -\frac{1}{4}\sum_{1\leq i\neq j\leq n}|u_i u_j| .
+\end{align*}
+From Theorem \ref{Th1} we know that $(\lambda (t))_{t\geq 0}$ is a Jacobi process in the simplex $\mathcal{T}_n$ with generator $2\widehat{\mathcal{G}}_{1/2,\dots,1/2}$. It\^o's formula shows that the process
+    \begin{align*}
+        D_t^{u} :=e^{(n-1)\sum_{j=1}^{n}|u_j| t +\frac{1}{2}\sum_{1\leq j\neq \ell\leq n} |u_ju_\ell| t}\left(\prod_{j=1}^n\left(\frac{\lambda_j(t)}{\lambda_j(0)}\right)^{\frac{|u_j|}{2}} e^{-\frac{u^2_j}{2}\int_0^t\frac{1-\lambda_j (s)}{\lambda_j (s)}ds}\right)
+    \end{align*}
+is a local martingale. One can easily verify that $$D_t^{u}\leq \frac{e^{(n-1)\sum_{j=1}^{n} |u_j| t +\frac{1}{2}\sum_{j\neq \ell} |u_ju_\ell| t}}{\prod_{j=1}^n\lambda_j(0)^{\frac{|u_j|}{2}}},$$ which implies that $ D_t^{u}$ is in fact a martingale.
+For each $t>0$ we may thus define a probability measure $\mathbb P^u$ on $\mathcal F_t$ by $d\mathbb P^u=D_t^u\,d\mathbb P$.
+We then have for every bounded Borel function $F$ that
+    \begin{align}
+      &  \mathbb{E}\left( F(\lambda_1(t),\dots ,\lambda_{n}(t))e^{-\frac{1}{2}\sum_{j=1}^{n} u^2_j\int_0^t\frac{1-\lambda_j(s)}{\lambda_j (s)}ds}\right)\notag\\
+        =&e^{-(n-1)\sum_{j=1}^{n}|u_j| t -\frac{1}{2}\sum_{1\leq j\neq \ell\leq n}|u_ju_\ell| t} \prod_{j=1}^n\lambda_j(0)^{\frac{|u_j|}{2}}\mathbb{E}^{u}\left(\frac{F(\lambda_1(t),\dots ,\lambda_{n}(t))}{\prod_{j=1}^{n}\lambda_j (t)^{\frac{|u_j|}{2}}}\right) .\label{eq-change-of-measure}
+    \end{align}
+Denote the laws of $\lambda(t)$ under $\mathbb P^u$ and $\mathbb P$ by $s_t^{(u)}(\lambda(0),d\lambda)$ and $\widehat q^{(1/2,\dots,1/2)}_{2t}(\lambda(0),d\lambda)$, respectively. It follows from \eqref{eq-change-of-measure} that
+\begin{align}
+& \mathbb{E}\left( e^{-\frac{1}{2}\sum_{j=1}^{n} u^2_j\int_0^t\frac{1-\lambda_j(s)}{\lambda_j (s)}ds} \biggm|\lambda (t) =\lambda\right)\widehat{q}^{(1/2,\dots,1/2)}_{2t}(\lambda(0),d\lambda) \notag \\
+= &e^{-(n-1)\sum_{j=1}^{n}|u_j| t -\frac{1}{2}\sum_{1\leq j\neq \ell\leq n}|u_ju_\ell| t} \prod_{j=1}^n\left(\frac{\lambda_j(0)}{\lambda_j}\right)^{\frac{|u_j|}{2}} s_t^{(u)}(\lambda(0),d\lambda).\label{law change}
+\end{align}
+It remains to compute $s_t^{(u)}(\lambda(0),d\lambda)$ by Girsanov's theorem. Recall the stochastic differential equation in Theorem \ref{Th1}.
+    By It\^o's formula we have
+\begin{align*}
+    d\ln (\lambda_j (t)) =&\frac{d\lambda_j(t)}{\lambda_j(t)} -\frac{1}{2}\frac{d\lambda_j(t)d\lambda_j (t)}{\lambda_j(t)^2}\\
+    =&\frac{2}{\sqrt{\lambda_j(t)}}\sum_{\ell=1, \ell\neq j}^{n}d\gamma_{\ell j}(t)\sqrt{\lambda_{\ell}(t)} +2\left(\frac{1}{\lambda_j(t)}-n\right) dt -\frac{2}{\lambda_j(t)}\sum_{\ell =1,\ell\neq j}^n\lambda_{\ell} (t)dt .
+\end{align*}
+ Plugging in $1-\lambda_j = \sum_{\ell=1;\ell\neq j}^n\lambda_\ell$ we then obtain that
+ \begin{align*}
+   d\ln (\lambda_j (t)) =\frac{2}{\sqrt{\lambda_j(t)}}\sum_{\ell=1, \ell\neq j}^{n}d\gamma_{\ell j}(t)\sqrt{\lambda_{\ell}(t)} -2(n-1)dt.
+    \end{align*}
+    This gives
+    \begin{multline*}
+    \prod_{j=1}^n\left(\frac{\lambda_j(t)}{\lambda_j(0)}\right)^{\frac{|u_j|}{2}}
+    =e^{-(n-1)t\sum_{j=1}^n |u_j|}\\
+    {}\times\exp\left(\sum_{j=1}^n\sum_{\ell\ne j}|u_j|\int_0^t
+      \sqrt{\frac{\lambda_\ell(s)}{\lambda_j(s)}}\,d\gamma_{\ell j}(s)\right).
+    \end{multline*}
+Now define the stochastic processes $(\tilde{\gamma}_{\ell j}(t))_{t\geq0}$ by
+ \begin{align*}
+        d\tilde{\gamma}_{\ell j}(t) :=d\gamma_{\ell j}(t) -\Theta_{\ell j}(t) dt
+    \end{align*}
+for $1\leq\ell<j\leq n,\ t\geq0$ and set $\tilde{\gamma}_{j\ell}(t)=-\tilde{\gamma}_{\ell j}(t)$, where
+\begin{align*}
+    \Theta_{\ell j}(t) :=
+        \frac{|u_j|}{\sqrt{\lambda_j(t)}}\sqrt{\lambda_{\ell} (t)} -\frac{|u_{\ell}|}{\sqrt{\lambda_{\ell} (t)}}\sqrt{\lambda_{j} (t)} . %\quad  \textrm{ if } \ell < j,
+\end{align*}
+Using $\gamma_{\ell j}=-\gamma_{j\ell}$ and the martingale property of $D^u$, we obtain
+\[
+\frac{dD_t^u}{D_t^u}=\sum_{\ell<j}\Theta_{\ell j}(t)\,d\gamma_{\ell j}(t).
+\]
+By Girsanov's theorem, the processes $\tilde\gamma_{\ell j}$, $\ell<j$, are independent standard Brownian motions under $\mathbb P^u$.
+On each finite time interval the process $\lambda$ thus satisfies under $\mathbb P^u$ the stochastic differential equation
+\begin{align*}
+     d\lambda_j(t) =&2\sqrt{\lambda_j(t)}\sum_{\ell=1, \ell\neq j}^{n}d\tilde{\gamma}_{\ell j}(t)\sqrt{\lambda_{\ell} (t)}
+    +2(1-n\lambda_j(t))dt\\
+    +&2\sum_{1\leq\ell <j}(|u_{j}|\lambda_{\ell} (t) -|u_{\ell}|\lambda_{j} (t))dt
+    -2\sum_{ j <\ell\leq n}(|u_{\ell}|\lambda_j (t) -|u_{j}|\lambda_{\ell} (t))dt\\
+    =&2\sqrt{\lambda_j(t)}\sum_{\ell=1, \ell\neq j}^{n}d\tilde{\gamma}_{\ell j}(t)\sqrt{\lambda_{\ell}(t)}
+    +2(1-n\lambda_j(t) -|u|\lambda_j (t) +|u_j|)dt ,
+\end{align*}
+where we used that $\sum_{\ell =1}^n\lambda_\ell(t)=1$ for $t\geq0$ and the notation $|u|:=\sum_{i=1}^n |u_i|$.
+In particular, the generator of $\lambda$ under $\mathbb P^u$ is the Jacobi operator on $\mathcal T_n$ given by
+\begin{align*}
+    &2\sum_{j=1}^{n} \lambda_j(1-\lambda_j)\frac{\partial^2}{\partial\lambda_{j}^2}
+        +2\sum_{j=1}^{n}\left[\left(1+|u_j|\right)
+        - \left( n+|u|\right)\lambda_j\right]\frac{\partial}{\partial\lambda_j} -2\sum_{1\leq j\neq\ell\leq n}\lambda_j\lambda_{\ell} \frac{\partial^2}{\partial\lambda_{j}\partial\lambda_{\ell}}
+        .
+\end{align*}
+This is $2\widehat{\mathcal G}_{1/2+|u_1|,\dots,1/2+|u_n|}$. The conclusion follows from \eqref{eq-mid-goal}, \eqref{law change} and Section \ref{section Jacobi}. We take the continuous version of the conditional characteristic function in the relative interior of $\mathcal T_n$, where the Jacobi transition densities in the first $n-1$ coordinates are smooth and strictly positive by ellipticity.
+\end{proof}
+
+\subsection{Limit theorem}
+
+We are now ready to prove the limit theorem for the asymptotics of the stochastic area.
+
+\begin{theorem}\label{limit stochastic area}
+Let $(w(t),\theta(t))_{t\geq0}$ be the diffusion process as in Theorem \ref{horizontal Laplace}. Then the following convergence holds in distribution
+ \[
+ \frac{\theta(t)}{t} \to \left( C^1_{n-1},\dots,C^n_{n-1}\right)\textrm{ as }t \to +\infty ,
+ \]
+ where  $C^1_{n-1},\dots,C^n_{n-1}$ are independent Cauchy random variables with parameter $n-1$, i.e. $\mathbb E(e^{ivC^j_{n-1}})=e^{-(n-1)|v|}$ for $v\in\mathbb R$.
+\end{theorem}
+
+\begin{proof}
+Fix $u\in\mathbb R^n$. Multiplying the formula of Theorem \ref{carac area flag} with $u$ replaced by $u/t$ by $\prod_{j=1}^n\lambda_j^{|u_j|/(2t)}$ and integrating with respect to the law of $\lambda(t)$, we obtain
+\begin{align*}
+ &\mathbb E\left(e^{\frac{i}{t}\sum_{j=1}^n u_j\theta_j(t)}
+      \prod_{j=1}^n\lambda_j(t)^{\frac{|u_j|}{2t}}\right)\\
+ &\quad=\exp\left(-(n-1)\sum_{j=1}^n|u_j|
+   -\frac{1}{2t}\sum_{j\ne m}(u_ju_m+|u_ju_m|)\right)
+   \prod_{j=1}^n\lambda_j(0)^{\frac{|u_j|}{2t}},
+\end{align*}
+since the transition density of the new Jacobi process integrates to one.
+
+By \eqref{kernel jacobi simplex}, $\lambda(t)$ converges in distribution to the uniform probability measure on $\mathcal T_n$. Indeed, the convergence holds first for polynomials by orthogonality and then for continuous functions by uniform approximation. The functions $\prod_{j=1}^n\lambda_j^{|u_j|/(2t)}$ are bounded by one and converge uniformly to one on compact subsets of the relative interior. Since the limiting measure gives no mass to the boundary, it follows that
+\[
+\lim_{t\to+\infty}\mathbb E\left(1-\prod_{j=1}^n\lambda_j(t)^{\frac{|u_j|}{2t}}\right)=0.
+\]
+Thus the characteristic function of $\theta(t)/t$ converges to $\exp(-(n-1)\sum_{j=1}^n|u_j|)$, which proves the theorem.
+\end{proof}
+
+\section{Simultaneous Brownian windings on the complex sphere}\label{sec:Brownian-winding-on-spheres}
+
+In this final section we apply our previous results to the study of simultaneous Brownian windings on the complex sphere $\mathbb S^{2n-1}\subset\mathbb C^n$. The group $\mathbf U(1)^n$ acts isometrically on the round sphere by
+\begin{equation}\label{action diagonal to spehere}
+(e^{i\theta_1},\dots,e^{i\theta_n})\cdot(z_1,\dots,z_n)
+=(e^{i\theta_1}z_1,\dots,e^{i\theta_n}z_n).
+\end{equation}
+The corresponding vector fields are orthogonal with squared lengths $|z_j|^2$. The diagonal circle acts freely and gives the Hopf fibration
+\begin{equation}\label{diagonal fibration}
+\mathbf U(1)\longrightarrow\mathbb S^{2n-1}\longrightarrow\mathbb C P^{n-1}.
+\end{equation}
+Its infinitesimal generator $T(z)=iz$ has constant length one. For $\mu>0$, let $\mathbb S^{2n-1}_\mu$ denote the sphere endowed with the Berger metric
+\[
+g_\mu=g_{\mathcal H}\oplus\frac{1}{\mu^2}g_{\mathcal V},
+\]
+where $g_{\mathcal H}$ and $g_{\mathcal V}$ are the restrictions of the round metric to the horizontal and vertical spaces of \eqref{diagonal fibration}. In particular, $\mu=1$ gives the round sphere. With the convention of \cite{baudoin2024lawindexbrownianloops}, the Laplace--Beltrami operator of this metric is
+\begin{equation}\label{berger-laplacian}
+\Delta_{\mathbb S^{2n-1}_\mu}=\Delta_{\mathbb S^{2n-1}}+(\mu^2-1)T^2.
+\end{equation}
+Indeed, the volume form is multiplied by the constant $\mu^{-1}$ and $T$ is divergence free.
+
+Let $X_\mu$ be a Brownian motion on $\mathbb S^{2n-1}_\mu$ started from $x=(x_1,\dots,x_n)$ with $x_j\ne0$ for every $j$. Write
+\[
+ X_\mu^j(t)=\sqrt{\lambda_j^\mu(t)}\,e^{i\eta_\mu^j(t)},\qquad 1\le j\le n,
+\]
+where the arguments are chosen continuously, with fixed initial values. We shall see below that these arguments are almost surely defined for all times. Set $\lambda^\mu=(\lambda_1^\mu,\dots,\lambda_n^\mu)$ and $\eta_\mu=(\eta_\mu^1,\dots,\eta_\mu^n)$.
+
+\begin{theorem}\label{Representation BM sphere}
+Let $w$ be Brownian motion on the complex full flag manifold, with radial process $\lambda$ as in \eqref{eq-lambda} and stochastic area process $\theta$ as in \eqref{eq-theta}. Assume that $\lambda_j(0)=|x_j|^2$ for every $j$. Let $\beta$ be a standard Brownian motion in $\mathbb R^n$ independent of $w$ and $B$ a standard real Brownian motion independent of $X_1$, both started from zero. With $\mathbf 1=(1,\dots,1)$, the following identities hold in law as processes.
+\begin{align*}
+\left(\lambda,\theta+\sqrt{2}\,\beta\right)
+&\overset{\mathrm{law}}{=}
+\left(\lambda^{\sqrt{2}},\eta_{\sqrt{2}}-\eta_{\sqrt{2}}(0)\right)\\
+&\overset{\mathrm{law}}{=}
+\left(\lambda^1,\eta_1-\eta_1(0)+B\mathbf 1\right).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Consider the map from $\mathbf U(n)$ onto $\mathbb S^{2n-1}$ which sends a matrix to its last row. Its fibers are translates of the subgroup $\mathbf U(n-1)$ embedded in the upper left corner and hence are totally geodesic. At the identity, the orthogonal complement of the Lie algebra of this subgroup consists of the matrices
+\[
+ A=\begin{pmatrix}0&-v^*\\ v&ia\end{pmatrix},
+ \qquad v\in\mathbb C^{1\times(n-1)},\quad a\in\mathbb R.
+\]
+The differential of the projection sends $A$ to $(v,ia)$ and
+\[
+ -\frac12\mathrm{tr}(A^2)=|v|^2+\frac{a^2}{2}.
+\]
+At $(0,\dots,0,1)$ the vector $(0,\dots,0,i)$ generates the Hopf circle. By unitary invariance, the last row projection is therefore a Riemannian submersion onto $\mathbb S^{2n-1}_{\sqrt{2}}$.
+
+Let $X$ be the horizontal Brownian motion on $\mathbf U(n)$ of Theorem \ref{skew product unitary}. By independence and invariance of the horizontal Laplacian under right multiplication by diagonal unitary matrices, the process
+\[
+ X(t)\,\mathrm{diag}\left(e^{i(\eta_{\sqrt{2}}^j(0)+\sqrt{2}\,\beta_j(t))}\right)_{1\le j\le n}
+\]
+has generator $\frac12\Delta_{\mathcal H}+\sum_{j=1}^n\partial^2/\partial\theta_j^2
+=\frac12\Delta_{\mathbf U(n)}$. Its last row is thus a Brownian motion on $\mathbb S^{2n-1}_{\sqrt{2}}$ started from $x$. Reading off the squared moduli and the continuous arguments proves the first identity.
+
+More generally, if $0<b\leq c$ and $B$ is a real Brownian motion independent of $X_b$ and started from zero, then
+\begin{equation}\label{common-rotation}
+ \left(e^{i\sqrt{c^2-b^2}\,B(t)} X_b(t)\right)_{t\ge0}
+ \overset{\mathrm{law}}{=}\left(X_c(t)\right)_{t\ge0}.
+\end{equation}
+Indeed, the rotations generated by $T$ are isometries of $g_b$ and the independent rotation adds $(c^2-b^2)T^2/2$ to the generator, by It\^o's formula. The claim follows from \eqref{berger-laplacian}. Thus $\lambda^\mu$ has the same law as $\lambda$ for every $\mu>0$. In particular, almost surely none of the coordinates vanishes. Taking $b=1$ and $c=\sqrt{2}$ proves the second identity.
+\end{proof}
+
+For any starting point $x$ as above, the condition $\lambda_j(0)=|x_j|^2$ can be met by completing $x$ to a unitary matrix with last row $x$ and projecting it onto the flag manifold. With this choice we can compute the conditional characteristic function of the simultaneous windings. For $u\in\mathbb R^n$, $t>0$ and $\lambda$ in the relative interior of $\mathcal T_n$, Theorem \ref{Representation BM sphere} and \eqref{common-rotation} give
+\begin{align}
+ &\mathbb E\left(e^{i\sum_{j=1}^n u_j(\eta_\mu^j(t)-\eta_\mu^j(0))}
+       \mid\lambda^\mu(t)=\lambda\right)\notag\\
+ &\quad=\exp\left(-t\sum_{j=1}^n u_j^2
+       +\frac{(2-\mu^2)t}{2}\left(\sum_{j=1}^n u_j\right)^2\right)
+       \mathbb E\left(e^{i\sum_{j=1}^n u_j\theta_j(t)}
+       \mid\lambda(t)=\lambda\right).\label{winding-transform}
+\end{align}
+The last factor is given by Theorem \ref{carac area flag}. Indeed, for $\mu=\sqrt{2}$ the independent Brownian motions $\sqrt{2}\,\beta_j$ give the factor $\exp(-t\sum_j u_j^2)$. For $\mu<\sqrt{2}$ we divide by the characteristic function of the common rotation in \eqref{common-rotation}, and for $\mu>\sqrt{2}$ we multiply by it.
+
+\begin{corollary}\label{limit simul wind}
+For every $\mu>0$, the following convergence holds in distribution as $t\to+\infty$,
+\[
+ \frac{1}{t}(\eta_\mu^1(t),\dots,\eta_\mu^n(t))
+ \longrightarrow \left(C^1_{n-1},\dots,C^n_{n-1}\right),
+\]
+where $C^1_{n-1},\dots,C^n_{n-1}$ are independent Cauchy random variables with parameter $n-1$.
+\end{corollary}
+
+\begin{proof}
+Integrate \eqref{winding-transform} with respect to the common law of $\lambda^\mu(t)$ and $\lambda(t)$ and replace $u$ by $u/t$. The exponential factor tends to one, so the result follows from Theorem \ref{limit stochastic area}.
+\end{proof}
+
+More generally, one may add independent Brownian motions with arbitrary speeds to the areas. For $\mu_1,\dots,\mu_n>0$, the process with coordinates
+\[
+ \sqrt{\lambda_j(t)}\,e^{i(\theta_j(t)+\mu_j\beta_j(t))},\qquad 1\leq j\leq n,
+\]
+is a diffusion on the sphere and its windings have the same limit after division by $t$. Indeed, by Corollary \ref{skew product} its generator differs from that for $\mu_j=\sqrt{2}$, $1\leq j\leq n$, by
+$\frac12\sum_j(\mu_j^2-2)\partial^2/\partial\theta_j^2$, where the angular fields are those of \eqref{action diagonal to spehere}. The limit follows directly from Theorem \ref{limit stochastic area}.
+
+For the round sphere, Corollary \ref{limit simul wind} also yields a limit theorem for Euclidean Brownian motion and allows us to recover Spitzer's theorem. Let
+    \[
+    Z(t)=(Z_1(t),\dots,Z_n(t))
+    \]
+    be a Brownian motion in $\mathbb C^n$ such that $Z_j(0)\ne0$, $1\le j\le n$. By the skew-product decomposition \cite[Example 2.4.1]{book},
+    \[
+    Z(t)=|Z(t)|X_1(A_t),\qquad A_t=\int_0^t\frac{ds}{|Z(s)|^2},
+    \]
+    where $X_1$ is a Brownian motion on the round sphere started from $Z(0)/|Z(0)|$ and independent of $|Z|$. Hence $\eta_1(A_t)-\eta_1(0)=\zeta(t)$, where $\zeta$ is the simultaneous winding process of $Z$ given by
+    \[
+    \zeta_j(t)=\frac{1}{2i } \int_0^t \frac{\bar{Z}_j(s)dZ_j(s)-Z_j(s) d\bar{Z}_j(s)}{|Z_j(s)|^2} ,
+    \]
+    with $1\le j\le n$. Almost surely, see \cite[Chapter XI]{MR1725357},
+    \[
+    \lim_{t\to+\infty}\frac{A_t}{\log t}=\frac{1}{2(n-1)}.
+    \]
+    Indeed, It\^o's formula gives $\log |Z(t)|=\log |Z(0)|+M_t+(n-1)A_t$ with $\langle M\rangle_t=A_t$. Since $|Z(t)|\to+\infty$ almost surely, $A_t$ tends to infinity. By the Brownian time change, for a standard real Brownian motion $W$,
+    \[
+    A^{-1}_s=|Z(0)|^2\int_0^s e^{2W_v+2(n-1)v}\,dv.
+    \]
+    Since $W_v/v\to0$ almost surely, comparison with exponentials of rates $2(n-1)\pm\varepsilon$ gives $\log(A^{-1}_s)/s\to2(n-1)$, as claimed. Conditioning on the independent clock $A_t$ and applying Corollary \ref{limit simul wind}, we obtain in distribution
+    \[
+    \frac{\zeta(t)}{A_t}\longrightarrow (C^1_{n-1},\dots,C^n_{n-1}),
+    \qquad
+    \frac{2\zeta(t)}{\log t}\longrightarrow (C^1_1,\dots,C^n_1).
+    \]
+    This recovers Spitzer's theorem \cite{Spitzer} for each coordinate.
+
+To finish, we give a formula for the joint distribution of the winding numbers of Brownian loops on spheres, extending \cite[Proposition 2.9 and Theorem 2.11]{baudoin2024lawindexbrownianloops}. We first recall the following form of the argument of \cite[Lemma 6.1]{Yor-lacet}.
+
+\begin{lemma}
+Let $\Lambda$ have density $U$ with respect to the uniform probability measure on $\mathcal T_n$, and let $V(\lambda,\cdot)$ be the conditional density of $\Theta\in\mathbb R^n$ given $\Lambda=\lambda$, with respect to Lebesgue measure. Set
+\[
+ X=(\sqrt{\Lambda_1}e^{i\Theta_1},\dots,\sqrt{\Lambda_n}e^{i\Theta_n})
+\]
+and denote by $p$ its density with respect to normalized spherical volume. For almost every $x=(\sqrt{\lambda_1}e^{i\varphi_1},\dots,\sqrt{\lambda_n}e^{i\varphi_n})$ with $p(x)>0$ and $\varphi\in[0,2\pi)^n$, we have
+\[
+ \mathbb P(\Theta=\varphi+2\pi k\mid X=x)
+ =(2\pi)^n\frac{U(\lambda)V(\lambda,\varphi+2\pi k)}{p(x)},
+ \qquad k\in\mathbb Z^n.
+\]
+\end{lemma}
+
+\begin{proof}
+Under normalized spherical volume the squared moduli are uniformly distributed on $\mathcal T_n$ and the arguments are independent uniform variables on $[0,2\pi)$, independent of the squared moduli. This follows by dividing a standard complex Gaussian vector by its norm. Thus
+\[
+p(x)=(2\pi)^n U(\lambda)\sum_{k\in\mathbb Z^n}V(\lambda,\varphi+2\pi k)
+\]
+almost everywhere, and retaining the $k$-th summand gives the result.
+\end{proof}
+
+Let $p_t^\mu$ be the transition density of $X_\mu$ with respect to normalized volume, which is the same measure for every $\mu>0$. Fix $x=X_\mu(0)$ and write $\lambda^0=(|x_1|^2,\dots,|x_n|^2)$. The density of $\lambda^\mu(t)$ with respect to the uniform probability measure on $\mathcal T_n$ is
+\[
+ U_t(\lambda)=q_{2t}^{(1/2,\dots,1/2)}((\lambda^0)^{(n-1)},\lambda^{(n-1)}).
+\]
+Denote by $V_t^\mu(\lambda,\cdot)$ the conditional density of $\eta_\mu(t)-\eta_\mu(0)$ given $\lambda^\mu(t)=\lambda$. It is obtained by Fourier inversion of \eqref{winding-transform}. Indeed, conditioning instead on the entire radial path, we obtain from Corollary \ref{skew product} by the same argument as for \eqref{winding-transform} the characteristic function
+\[
+ \exp\left(-\frac12\int_0^t\left(\sum_{j=1}^n\frac{u_j^2}{\lambda_j^\mu(s)}
+       +(\mu^2-1)\left(\sum_{j=1}^n u_j\right)^2\right)ds\right).
+\]
+By Cauchy--Schwarz, $(\sum_j u_j)^2\leq\sum_j u_j^2/\lambda_j^\mu(s)$. Hence the absolute value of \eqref{winding-transform} is bounded by $\exp(-\frac t2\min(1,\mu^2)\sum_j u_j^2)$, first almost everywhere and then throughout the relative interior by continuity. Fourier inversion therefore gives a continuous density there.
+
+For the Brownian bridge of duration $t$ from $x$ to $x$ on $\mathbb S_\mu^{2n-1}$, the joint law of the winding numbers is
+\[
+ \mathbb P_{x,x}^{\mu,t}\left(\eta_\mu(t)-\eta_\mu(0)=2\pi k\right)
+ =(2\pi)^n\frac{U_t(\lambda^0)V_t^\mu(\lambda^0,2\pi k)}{p_t^\mu(x,x)},
+ \qquad k\in\mathbb Z^n.
+\]
+To justify the formula at this fixed endpoint, lift the paths to the covering of the set where all coordinates are nonzero, keeping the arguments in $\mathbb R^n$. The bridge stays in this set by absolute continuity on each initial interval of length less than $t$. Write $\tilde p_t^\mu$ for the transition density on the covering with respect to the lift of normalized volume. By the change of variables in the lemma and continuity, for a lift $\tilde x$ of $x$,
+\[
+ \tilde p_t^\mu(\tilde x,\tilde x+2\pi k)
+ =(2\pi)^n U_t(\lambda^0)V_t^\mu(\lambda^0,2\pi k),
+\]
+where the translation acts on the arguments alone. The continuity of the lifted heat kernel follows from local ellipticity.
+
+Given the midpoint $y$ of the bridge, the two halves, the second run backwards, are independent bridges from $x$ to $y$. For almost every $y$, each lift starting at $\tilde x$ ends at $\tilde y+2\pi j$ with probability
+\[
+ \frac{\tilde p_{t/2}^\mu(\tilde x,\tilde y+2\pi j)}{p_{t/2}^\mu(x,y)}.
+\]
+The winding vector is the difference of the two indices. Summing over pairs of indices with difference $k$ and integrating against the midpoint density $p_{t/2}^\mu(x,y)^2/p_t^\mu(x,x)$ gives
+\[
+ \frac{1}{p_t^\mu(x,x)}
+ \int \tilde p_{t/2}^\mu(\tilde x,\tilde y)
+       \tilde p_{t/2}^\mu(\tilde y,\tilde x+2\pi k)\,d\tilde y,
+\]
+by symmetry and translation invariance, with $d\tilde y$ denoting the lifted volume on the whole covering. The semigroup property gives the asserted formula.
+
+\begin{thebibliography}{23}
+
+\bibitem{aktacs2013sobolev}
+Rab\i a Akta\c{s} and Yuan Xu.
+\newblock Sobolev orthogonal polynomials on a simplex.
+\newblock {\em International Mathematics Research Notices}, 2013(13):3087--3131, 2013.
+
+\bibitem{MR1491979}
+D. V. Alekseevsky.
+\newblock Flag manifolds.
+\newblock {\em Zbornik Radova}, (14):3--35, 1997.
+
+\bibitem{MR2264399}
+Andreas Arvanitoyeorgos.
+\newblock Geometry of flag manifolds.
+\newblock {\em Int. J. Geom. Methods Mod. Phys.}, 3(5-6):957--974, 2006.
+
+\bibitem{MR1284654}
+M. Babillot.
+\newblock A probabilistic approach to heat diffusion on symmetric spaces.
+\newblock {\em J. Theoret. Probab.}, 7(3):599--607, 1994.
+
+\bibitem{book}
+Fabrice Baudoin, Nizar Demni, and Jing Wang.
+\newblock {\em Stochastic areas, horizontal Brownian motions, and hypoelliptic heat kernels}, volume 37 of {\em EMS Tracts in Mathematics}.
+\newblock EMS Press, Berlin, [2024] \copyright 2024.
+
+\bibitem{baudoin2024lawindexbrownianloops}
+Fabrice Baudoin and Teije Kuijper.
+\newblock On the law of the index of Brownian loops related to the Hopf and anti-de Sitter fibrations.
+\newblock arXiv:2410.06824, 2024.
+
+\bibitem{MR3719061}
+Fabrice Baudoin and Jing Wang.
+\newblock Stochastic areas, winding numbers and Hopf fibrations.
+\newblock {\em Probab. Theory Related Fields}, 169(3-4):977--1005, 2017.
+
+\bibitem{Besse2007-xr}
+Arthur L Besse.
+\newblock {\em Einstein Manifolds}.
+\newblock Classics in Mathematics. Springer, Berlin, Germany, December 2007.
+
+\bibitem{MR77878}
+Armand Borel.
+\newblock K\"ahlerian coset spaces of semisimple Lie groups.
+\newblock {\em Proc. Nat. Acad. Sci. U.S.A.}, 40:1147--1151, 1954.
+
+\bibitem{Brion2005}
+Michel Brion.
+\newblock {\em Lectures on the Geometry of Flag Varieties}, pages 33--85.
+\newblock Birkh\"auser Basel, Basel, 2005.
+\bibitem{Bykov}
+Dmitri Bykov.
+\newblock Haldane limits via Lagrangian embeddings.
+\newblock {\em Nuclear Phys. B}, 855(1):100--127, 2012.
+\bibitem{MR3322612}
+Nizar Demni.
+\newblock Distributions of truncations of the heat kernel on the complex projective space.
+\newblock {\em Ann. Math. Blaise Pascal}, 21(2):1--20, 2014.
+
+\bibitem{MR3289583}
+Charles F. Dunkl and Yuan Xu.
+\newblock {\em Orthogonal polynomials of several variables}, volume 155 of {\em Encyclopedia of Mathematics and its Applications}.
+\newblock Cambridge University Press, Cambridge, second edition, 2014.
+
+\bibitem{Dyn61}
+E. B. Dynkin.
+\newblock Non-negative eigenfunctions of the Laplace-Beltrami operator and Brownian motion in certain symmetric spaces.
+\newblock {\em Dokl. Akad. Nauk SSSR}, 141:288--291, 1961.
+
+\bibitem{MR2817619}
+Robert C. Griffiths and Dario Spanò.
+\newblock Multivariate Jacobi and Laguerre polynomials, infinite-dimensional extensions, and their probabilistic connections with multivariate Hahn and Meixner polynomials.
+\newblock {\em Bernoulli}, 17(3):1095--1125, 2011.
+\bibitem{IlievXu}
+Plamen Iliev and Yuan Xu.
+\newblock Connection coefficients for classical orthogonal polynomials of several variables.
+\newblock {\em Adv. Math.}, 310:290--326, 2017.
+\bibitem{Levy}
+Paul L\'evy.
+\newblock Wiener's random function, and other Laplacian random functions.
+\newblock In {\em Proceedings of the Second Berkeley Symposium on Mathematical Statistics and Probability, 1950}, pages 171--187. University of California Press, Berkeley-Los Angeles, Calif., 1951.
+
+\bibitem{MR0359023}
+Marie-Paule Malliavin and Paul Malliavin.
+\newblock Factorisations et lois limites de la diffusion horizontale au-dessus d'un espace riemannien sym\'etrique.
+\newblock In Jacques Faraut, editor, {\em Th\'eorie du potentiel et analyse harmonique (Expos\'es des Journ\'ees de la Soc. Math. France, Inst. Recherche Math. Avanc\'ee, Strasbourg, 1973)}, pages 164--217. Lecture Notes in Math., Vol. 404. Springer Berlin Heidelberg, 1974.
+
+\bibitem{MR4117041}
+Kantaro Ohmori, Nathan Seiberg, and Shu-Heng Shao.
+\newblock Sigma models on flags.
+\newblock {\em SciPost Phys.}, 6(2):Paper No. 017, 43, 2019.
+
+\bibitem{MR1725357}
+Daniel Revuz and Marc Yor.
+\newblock {\em Continuous martingales and Brownian motion}, volume 293 of {\em Grundlehren der mathematischen Wissenschaften [Fundamental Principles of Mathematical Sciences]}.
+\newblock Springer-Verlag, Berlin, third edition, 1999.
+\bibitem{Spitzer}
+Frank Spitzer.
+\newblock Some theorems concerning 2-dimensional Brownian motion.
+\newblock {\em Trans. Amer. Math. Soc.}, 87:187--197, 1958.
+\bibitem{MR4445465}
+Ke Ye, Ken Sze-Wai Wong, and Lek-Heng Lim.
+\newblock Optimization on flag manifolds.
+\newblock {\em Math. Program.}, 194(1-2):621--660, 2022.
+
+\bibitem{Yor-lacet}
+Marc Yor.
+\newblock Loi de l'indice du lacet brownien, et distribution de Hartman-Watson.
+\newblock {\em Z. Wahrsch. Verw. Gebiete}, 53(1):71--95, 1980.
+
+\end{thebibliography}
+
+\end{document}

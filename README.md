@@ -1,7 +1,8 @@
 # Brownian motion and stochastic areas on complex full flag manifolds
 
 Lean 4 project for the paper by Fabrice Baudoin, Nizar Demni, Teije Kuijper and Jing Wang.
-References follow the revised manuscript EJP2504-019.
+References follow the [revised manuscript EJP2504-019](paper/EJP2504-019-revised.tex).
+See [remaining work and the 13-statement review checklist](docs/REMAINING.md).
 
 **Joint area limit.** For a flag Brownian motion started in the affine chart, the
 joint law of the stochastic areas divided by time converges to the product of

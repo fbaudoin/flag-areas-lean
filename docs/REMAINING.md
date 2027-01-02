@@ -1,0 +1,64 @@
+# What remains to be done
+
+The [revised manuscript](../paper/EJP2504-019-revised.tex) contains 13 lemmas,
+propositions, theorems and corollaries. Each has related Lean results below.
+**The main outstanding task is to verify the correspondence of the statements.**
+The Lean kernel checks the formal statements and their proofs. A mathematical
+review must still compare their definitions, hypotheses and conclusions with
+the paper. No row below has been marked independently reviewed.
+
+At [9d0ca61](https://github.com/fbaudoin/flag-areas-lean/commit/9d0ca61),
+the build, tests and 1,630 named axiom checks passed. The separate inventory
+covered 780 modules and found only `propext`, `Classical.choice` and
+`Quot.sound`. See the [results guide](RESULTS.md) for supporting proofs.
+
+## Priorities
+
+1. **Review the main results first.** Start with §§4.3–4.4 and §5.
+   For each row, record the reviewer, commit and either an exact match,
+   a justified change of convention or a concrete missing implication.
+   Check the proofs against the linked revision, including the statements
+   in prose surrounding the numbered results.
+2. **Close any gaps in Lean.** Where several results together imply a paper
+   statement, add a short theorem with the paper's hypotheses and conclusion.
+   In particular, check how to transfer the §5 representation from the
+   constructed processes to arbitrary realizations. Add any necessary
+   transfer lemmas and include the final statements in [Audit.lean](../Audit.lean).
+3. **Make the review reproducible.** Add a small Lean file importing the
+   public entry point and checking the 13 reviewed statements together.
+   Run it in [verify.sh](../verify.sh). Bring the separate full inventory
+   and kernel replay scripts into the repository or document a reproducible
+   release check. The current workflow runs the named audit on each push.
+
+## Statement checklist
+
+Line links refer to the supplied TeX revision. Lean names omit the common
+`FlagAreas` namespace. The last column gives the question to resolve in review.
+
+| Manuscript | Lean starting points | Review question |
+| --- | --- | --- |
+| [§3.2 · affine SDE](../paper/EJP2504-019-revised.tex#L479) | [Driver.Solution.affine](../FlagAreas/Driver/Ratios.lean) | Does expansion in the skew-Hermitian basis recover each matrix entry with the paper’s scaling? |
+| [§3.2 · covariations](../paper/EJP2504-019-revised.tex#L505) | [Variation.flag](../FlagAreas/Variation/Flag.lean) | Do the three increment-product limits match the signs and conjugations for equal and distinct columns? |
+| [§3.2 · flag Laplacian](../paper/EJP2504-019-revised.tex#L543) | [Geometry.unitary_affine_generator](../FlagAreas/Geometry/AffineGenerator.lean), [Atlas.problem_iff](../FlagAreas/Atlas/Tests.lean) | How do local smooth extensions and compactly supported tests give the same operator, including the factor of one half? |
+| [§3.3 · radial motion](../paper/EJP2504-019-revised.tex#L589) | [Polar.radial_equation](../FlagAreas/Polar/Radial.lean), [JacobiProcess.flag_radial](../FlagAreas/JacobiProcess/Speed.lean) | Does antisymmetry of the real drivers give the displayed signs and the Jacobi clock at twice the elapsed time? |
+| [§4.1 · connection](../paper/EJP2504-019-revised.tex#L684) | [Bundle.invariant, angular and kernel](../FlagAreas/Bundle/Connection.lean) | Do the vertical normalization, torus action and horizontal kernel agree with the displayed one-form? |
+| [§4.2 · horizontal lift](../paper/EJP2504-019-revised.tex#L794) | [Joint.flag_area](../FlagAreas/Joint/Tests.lean), [Transport.exists_lift](../FlagAreas/Transport/Main.lean) | Does choosing the positive-pivot initial frame give exactly the paper’s zero initial angles? |
+| [§4.2 · cylindrical generator](../paper/EJP2504-019-revised.tex#L829) | [Joint.generator_eq](../FlagAreas/Joint/Generator.lean), [Polar.coupled](../FlagAreas/Polar/Flag.lean), [Variation.flag_cross](../FlagAreas/Variation/Cross.lean) | Do the real Hessian and complex derivative conventions give the same mixed terms? |
+| [§4.2 · masses and areas](../paper/EJP2504-019-revised.tex#L872) | [Geometry.horizontal_squares](../FlagAreas/SquaresProblem.lean), [Variation.flag_polar](../FlagAreas/Variation/Polar.lean), [Gaussian.flag_whole](../FlagAreas/Gaussian/Whole.lean) | Is the full test class covered, and does conditioning on radial history through the horizon give the claimed covariance? |
+| [§4.3 · endpoint transform](../paper/EJP2504-019-revised.tex#L907) | [conditional_flag_area](../FlagAreas/ConditionalArea.lean), [TwoPoint.flag_formula](../FlagAreas/TwoPoint/Flag.lean), [JacobiProcess.matrix_time](../FlagAreas/JacobiProcess/Specialize.lean) | Check the almost-sure conditional identity against its continuous version at every interior endpoint. Verify the density ratio, time change and shape conversion from κ to κ + 1/2. |
+| [§4.4 · joint area limit](../paper/EJP2504-019-revised.tex#L1029) | [polar_flag_sde](../FlagAreas/PolarArea.lean), [TwoPoint.area_limit](../FlagAreas/TwoPoint/Stable.lean) | Does the limit law have independent coordinates of scale n − 1 under precisely the stated starting assumptions? |
+| [§5 · process identities](../paper/EJP2504-019-revised.tex#L1082) | [SkewProduct.representation](../FlagAreas/SkewProduct/Representation.lean) | The theorem constructs matching laws. Check the quantifiers for arbitrary realizations, noise independence, equal initial masses and subtraction of initial angles. |
+| [§5 · winding limit](../paper/EJP2504-019-revised.tex#L1131) | [Berger.sphere_diffusion](../FlagAreas/Berger/Sphere.lean), [Scaling.sphere](../FlagAreas/Scaling/Flag.lean) | Check all positive speeds and the passage from winding increments to the paper’s chosen starting angles. |
+| [§5 · conditional winding probabilities](../paper/EJP2504-019-revised.tex#L1181) | [Yor.formula](../FlagAreas/Yor/Atoms.lean) | Verify the angular representatives, normalized volume, factor of (2π)ⁿ and almost-everywhere qualification at positive density. |
+
+## Scope
+
+The main area construction uses n ≥ 2 and positive initial pivot weights.
+[Mixture.delayed_area](../FlagAreas/Mixture/Area.lean) handles arbitrary starts
+after a fixed positive delay. [Scaling.flag](../FlagAreas/Scaling/Flag.lean)
+extends the Cauchy limit to finite grids. Convergence in a path-space
+topology would be a separate research question.
+
+The TeX source is preserved as supplied. Typesetting it requires pdfLaTeX
+and the [ejpecp class](https://ctan.org/pkg/ejpecp). The Lean build does
+not require TeX.
