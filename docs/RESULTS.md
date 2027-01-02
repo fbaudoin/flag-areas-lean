@@ -653,6 +653,13 @@ Brownian family of the same rates and the same initial mass distribution.
 uniqueness for the horizontal rates and any prescribed time-zero measurable
 initial vector almost surely in the open simplex.
 
+**Standalone Jacobi identification.** [Restart.lean](../FlagAreas/StrongRadial/Restart.lean)
+proves uniqueness in law from the initial distribution and restarts the
+equation on past events. [Jacobi.lean](../FlagAreas/StrongRadial/Jacobi.lean)
+shows preservation of the open simplex and gives the Jacobi transition
+kernel at twice the elapsed time after any finite stopping time, on the
+original filtration. The shape vector consists of ones.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

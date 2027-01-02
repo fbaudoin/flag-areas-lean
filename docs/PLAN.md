@@ -1822,6 +1822,14 @@ map to transfer the equation to the prescribed drivers. Recover continuity
 by dyadic extension. Check positivity on every bounded interval by
 countably many tests on a dense set.
 
+## Identify the autonomous radial equation
+
+Concatenate a uniform partition before a restart time with an arbitrary
+mesh after it. Subtract the initial sums and condition the resulting
+equation on a past event. Uniqueness in law compares each restarted
+solution with a horizontal reference solution. Transfer its Jacobi
+eigenfunction means, then apply the stopping theorem for these modes.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
