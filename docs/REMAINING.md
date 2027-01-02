@@ -47,11 +47,41 @@ Line links refer to the supplied TeX revision. Lean names omit the common
 | [§4.2 · horizontal lift](../paper/EJP2504-019-revised.tex#L794) | [Joint.flag_area](../FlagAreas/Joint/Tests.lean), [Transport.exists_lift](../FlagAreas/Transport/Main.lean) | Does choosing the positive-pivot initial frame give exactly the paper’s zero initial angles? |
 | [§4.2 · cylindrical generator](../paper/EJP2504-019-revised.tex#L829) | [Joint.generator_eq](../FlagAreas/Joint/Generator.lean), [Polar.coupled](../FlagAreas/Polar/Flag.lean), [Variation.flag_cross](../FlagAreas/Variation/Cross.lean) | Do the real Hessian and complex derivative conventions give the same mixed terms? |
 | [§4.2 · masses and areas](../paper/EJP2504-019-revised.tex#L872) | [Geometry.horizontal_squares](../FlagAreas/SquaresProblem.lean), [Variation.flag_polar](../FlagAreas/Variation/Polar.lean), [Gaussian.flag_whole](../FlagAreas/Gaussian/Whole.lean) | Is the full test class covered, and does conditioning on radial history through the horizon give the claimed covariance? |
-| [§4.3 · endpoint transform](../paper/EJP2504-019-revised.tex#L907) | [conditional_flag_area](../FlagAreas/ConditionalArea.lean), [TwoPoint.flag_formula](../FlagAreas/TwoPoint/Flag.lean), [JacobiProcess.matrix_time](../FlagAreas/JacobiProcess/Specialize.lean) | Check the almost-sure conditional identity against its continuous version at every interior endpoint. Verify the density ratio, time change and shape conversion from κ to κ + 1/2. |
+| [§4.3 · endpoint transform](../paper/EJP2504-019-revised.tex#L907) | [TwoPoint.conditional_transform](../FlagAreas/TwoPoint/Display.lean) | Review the explicit display and the continuous-version interpretation below. |
 | [§4.4 · joint area limit](../paper/EJP2504-019-revised.tex#L1029) | [polar_flag_sde](../FlagAreas/PolarArea.lean), [TwoPoint.area_limit](../FlagAreas/TwoPoint/Stable.lean) | Does the limit law have independent coordinates of scale n − 1 under precisely the stated starting assumptions? |
 | [§5 · process identities](../paper/EJP2504-019-revised.tex#L1082) | [SkewProduct.universal](../FlagAreas/SkewProduct/Universal.lean) | Check the product-space realization of independent noises. The theorem uses equal initial masses and continuous winding increments. |
 | [§5 · winding limit](../paper/EJP2504-019-revised.tex#L1131) | [Berger.Diffusion.winding_limit](../FlagAreas/SkewProduct/WindingLimit.lean) | Any fixed vector of initial arguments is allowed. Check the speed convention against the Berger metric. |
-| [§5 · conditional winding probabilities](../paper/EJP2504-019-revised.tex#L1181) | [Yor.formula](../FlagAreas/Yor/Atoms.lean) | Verify the angular representatives, normalized volume, factor of (2π)ⁿ and almost-everywhere qualification at positive density. |
+| [§5 · conditional winding probabilities](../paper/EJP2504-019-revised.tex#L1181) | [Yor.conditional_atoms](../FlagAreas/Yor/Manuscript.lean) | Check the identification of the zero-tilt Dirichlet measure with uniform simplex probability and of the normalized surface measure with spherical volume. |
+
+## Comparison of §§4.3–5
+
+These are source comparisons by the implementing agent. Independent review
+remains open.
+
+- **§4.3.** [The conditional theorem](../FlagAreas/TwoPoint/Display.lean)
+  uses n + 1 masses with n > 0. The final mass is retained as a coordinate,
+  with the sum constrained to one. The Dirichlet shape is κ + 1/2, hence
+  1 + |uᵢ|. The proof expands the gamma normalization, the two Jacobi kernels
+  at 2t, and the exponential with the sum over ordered unequal pairs.
+  [The lift argument](../FlagAreas/TwoPoint/Prescribed.lean) gives a version
+  for a prescribed flag process. [Uniqueness](../FlagAreas/TwoPoint/Unique.lean)
+  uses positive probability in every relative neighborhood. Only the
+  continuous interior version is determined at every interior endpoint.
+- **§4.4.** [TwoPoint.area_limit](../FlagAreas/TwoPoint/Stable.lean) assumes
+  a chart-interior start almost surely, continuous area paths and convergence
+  of the stochastic sums. The starting flag may be random.
+  [limitLaw](../FlagAreas/LimitLaw.lean) is the pushforward of the product
+  of centered Cauchy measures by the Euclidean coordinate identification.
+  Its joint characteristic function is exp(−(n−1)∑ⱼ|uⱼ|).
+- **§5.** The representation uses continuous winding increments. The
+  [limit proof](../FlagAreas/SkewProduct/WindingLimit.lean) adds back any
+  deterministic initial vector before division by time. The resulting shift
+  tends to zero. The [last lemma](../FlagAreas/Yor/Manuscript.lean) takes
+  absolute angles in radians and applies to all representatives of the same
+  point with interior masses, including the paper's half-open cube. One
+  exceptional set for normalized spherical volume suffices for all integer
+  indices. The displayed multiplier is (2π)ⁿ and the denominator must be
+  positive.
 
 ## Scope
 

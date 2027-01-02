@@ -1637,3 +1637,13 @@ import FlagAreas
 #print axioms FlagAreas.SkewProduct.universal
 #print axioms FlagAreas.SkewProduct.sphere_nonexit
 #print axioms FlagAreas.Berger.Diffusion.winding_limit
+#print axioms FlagAreas.TwoPoint.value_continuous
+#print axioms FlagAreas.TwoPoint.unique_version
+#print axioms FlagAreas.TwoPoint.given_congr
+#print axioms FlagAreas.TwoPoint.prescribed
+#print axioms FlagAreas.TwoPoint.shape_eq
+#print axioms FlagAreas.TwoPoint.weight_eq
+#print axioms FlagAreas.TwoPoint.value_display
+#print axioms FlagAreas.TwoPoint.conditional_transform
+#print axioms FlagAreas.Yor.absolute_eq
+#print axioms FlagAreas.Yor.conditional_atoms

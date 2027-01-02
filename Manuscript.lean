@@ -49,6 +49,9 @@ open FlagAreas
 -- §4.3, line 907. Conditional transform
 #check conditional_flag_area
 #check TwoPoint.flag_formula
+#check TwoPoint.prescribed
+#check TwoPoint.conditional_transform
+#print TwoPoint.display
 #check JacobiProcess.matrix_time
 
 -- §4.4, line 1029. Joint area limit
@@ -67,3 +70,4 @@ open FlagAreas
 
 -- §5, line 1181. Conditional probabilities on the angular lattice
 #check Yor.formula
+#check Yor.conditional_atoms

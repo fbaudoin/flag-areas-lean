@@ -201,3 +201,5 @@ public import FlagAreas.Variation.Cross
 public import FlagAreas.Polar.Flag
 public import FlagAreas.SkewProduct.Universal
 public import FlagAreas.SkewProduct.WindingLimit
+public import FlagAreas.TwoPoint.Display
+public import FlagAreas.Yor.Manuscript
