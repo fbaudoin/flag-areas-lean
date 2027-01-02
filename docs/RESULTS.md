@@ -660,6 +660,13 @@ shows preservation of the open simplex and gives the Jacobi transition
 kernel at twice the elapsed time after any finite stopping time, on the
 original filtration. The shape vector consists of ones.
 
+**Conditioning on the whole radial path.** [Infinite.lean](../FlagAreas/Gaussian/Infinite.lean)
+extends the conditional increment identity to the sigma algebra of all
+nonnegative radial observations. [Whole.lean](../FlagAreas/Gaussian/Whole.lean)
+applies this to flag areas and Berger windings. For each fixed finite grid
+the increments remain conditionally independent centered Gaussian vectors,
+with the same covariance differences, even given all future masses.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

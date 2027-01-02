@@ -182,3 +182,4 @@ public import FlagAreas.StrongRadial.Input
 public import FlagAreas.StrongRadial.Independence
 public import FlagAreas.StrongRadial.Main
 public import FlagAreas.StrongRadial.Jacobi
+public import FlagAreas.Gaussian.Whole

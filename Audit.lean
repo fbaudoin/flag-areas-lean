@@ -1409,3 +1409,12 @@ import FlagAreas
 #print axioms FlagAreas.StrongRadial.Solution.mode
 #print axioms FlagAreas.StrongRadial.Solution.modes
 #print axioms FlagAreas.StrongRadial.Solution.stopping
+#print axioms FlagAreas.Gaussian.extend_history
+#print axioms FlagAreas.Gaussian.MeshFormula.whole_fourier
+#print axioms FlagAreas.Gaussian.MeshFormula.whole
+#print axioms FlagAreas.Gaussian.Centered.fourier
+#print axioms FlagAreas.Gaussian.Independent.fourier
+#print axioms FlagAreas.Gaussian.ConditionalIncrements.formula
+#print axioms FlagAreas.Gaussian.ConditionalIncrements.whole
+#print axioms FlagAreas.Gaussian.flag_whole
+#print axioms FlagAreas.Gaussian.sphere_whole
