@@ -1480,3 +1480,13 @@ import FlagAreas
 #print axioms FlagAreas.Variation.varies
 #print axioms FlagAreas.Variation.moving_weight
 #print axioms FlagAreas.Variation.flag_definite
+#print axioms FlagAreas.Variation.pi_ac
+#print axioms FlagAreas.Variation.standard_equiv
+#print axioms FlagAreas.Variation.multi_equiv
+#print axioms FlagAreas.Variation.centered_equiv
+#print axioms FlagAreas.Variation.blocks_equiv
+#print axioms FlagAreas.Variation.joint_equiv
+#print axioms FlagAreas.Variation.Equivalent.project
+#print axioms FlagAreas.Variation.conditional_equiv
+#print axioms FlagAreas.Variation.flag_joint
+#print axioms FlagAreas.Variation.increments_equiv

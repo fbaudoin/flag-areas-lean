@@ -12,7 +12,7 @@ lake exe cache get \
   Mathlib.Analysis.RCLike.Extend \
   Mathlib.Analysis.SpecialFunctions.Log.NegMulLog Mathlib.Analysis.SpecialFunctions.Bernstein \
   Mathlib.MeasureTheory.Measure.Portmanteau Mathlib.Probability.ConditionalProbability Mathlib.Probability.Distributions.Beta \
-  Mathlib.Probability.Distributions.Gaussian.CharFun Mathlib.Probability.Kernel.CondDistrib \
+  Mathlib.Probability.Distributions.Gaussian.CharFun Mathlib.Probability.Distributions.Gaussian.Multivariate Mathlib.Probability.Kernel.CondDistrib \
   Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion \
   Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap \
   Mathlib.Probability.BrownianMotion.Basic Mathlib.Probability.Independence.Integration \

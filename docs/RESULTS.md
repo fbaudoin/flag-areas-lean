@@ -464,6 +464,22 @@ nonzero null vector fixes the weights in proportion to its absolute
 coordinates. The radial bracket excludes constancy on a countable family
 of rational intervals. This gives one event for all directions and intervals.
 
+### Null sets of area increments
+
+[Variation.conditional_equiv](../FlagAreas/Variation/Joint.lean) upgrades the
+conditional Gaussian law given all weights. On any fixed strictly increasing
+time grid, the joint conditional law of the area increments is equivalent to
+Lebesgue measure almost surely. This uses the
+[finite-dimensional Gaussian comparison](../FlagAreas/Variation/Lebesgue.lean)
+via the invertible covariance square root.
+
+`Variation.flag_joint` proves that if $F$ is any measurable observation
+of the entire weight path, then the joint law of $F$ and the area increments
+has exactly the same null sets as the product of the law of $F$ and Lebesgue
+measure. The area increments themselves have this property by
+`Variation.increments_equiv`. These results assume $n\ge 2$, a start
+almost surely in the chart and a measurable, almost surely continuous area version.
+
 ## Connection and stochastic areas
 
 **Connection form.** [Bundle](../FlagAreas/Bundle/Vertical.lean) proves

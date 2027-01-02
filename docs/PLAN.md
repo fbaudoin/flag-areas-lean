@@ -1885,6 +1885,14 @@ Completed the strict positivity argument using the [sum over pairs](../FlagAreas
 [nonconstant weights](../FlagAreas/Variation/Motion.lean). The latter holds
 on every open time interval even from arbitrary starts.
 
+## Lebesgue equivalence of the area increments
+
+Proved conditional and unconditional equivalence for finite blocks on a strictly
+increasing grid. [Variation.centered_equiv](../FlagAreas/Variation/Lebesgue.lean)
+identifies a nonsingular centered Gaussian with the linear image of independent
+standard normals. [Variation.joint_equiv](../FlagAreas/Variation/Joint.lean)
+disintegrates null events and allows arbitrary measurable observations of the weights.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

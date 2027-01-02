@@ -59,6 +59,7 @@ All theorem names below are in the `FlagAreas` namespace. The
 | §§3–4 | [Immersion.realize](FlagAreas/Immersion/System.lean) | Horizontal reconstruction on the original filtration for a random start in the chart |
 | §4.2 | [Projective.area_increment](FlagAreas/Projective/Sum.lean) | Sum of the stochastic areas as a lifted determinant phase |
 | §4.2 | [Variation.flag_polar](FlagAreas/Variation/Polar.lean) | Mass and stochastic area brackets on arbitrary vanishing meshes |
+| §4.2 | [Variation.flag_joint](FlagAreas/Variation/Joint.lean) | Lebesgue null sets of area increments jointly with radial observations |
 | §4.2 | [StrongRadial.horizontal](FlagAreas/StrongRadial/Main.lean) | Strong radial solution for prescribed Brownian drivers and random interior masses |
 | §4.2 | [StrongRadial.flag_independent](FlagAreas/StrongRadial/Independence.lean) | Independence of radial history and angular Brownian drivers |
 | §§4–5 | [Gaussian.flag_whole and sphere_whole](FlagAreas/Gaussian/Whole.lean) | Gaussian increments conditional on the entire radial path, including future masses |
