@@ -79,11 +79,17 @@ All theorem names below are in the `FlagAreas` namespace. The
   derivatives of the line projectors. Its [normalized Hausdorff volume](FlagAreas/Riemann/Normalized.lean)
   equals the pushforward of unitary Haar probability. The frame projection is a
   [Riemannian submersion](FlagAreas/Unitary/Submersion.lean) for the
-  [bi-invariant trace metric](FlagAreas/Unitary/Invariant.lean). Use the scopes `FlagAreas.Normal`,
+  [bi-invariant trace metric](FlagAreas/Unitary/Invariant.lean), with
+  [totally geodesic fibers](FlagAreas/Unitary/Fiber.lean) and a
+  [geodesic trace formula](FlagAreas/Unitary/Laplacian.lean). Use the scopes `FlagAreas.Normal`,
   `FlagAreas.Atlas`, `FlagAreas.Riemann`, `Matrix.Norms.Operator` and `Bundle` together.
 * The [Jacobi expansion](FlagAreas/Koornwinder/Expansion.lean) covers
   $\kappa_j=1/2+|u_j|$. The full parameter range of the background theory
   is a separate extension.
+* [Intrinsic unitary Brownian motion](FlagAreas/Unitary/Problem.lean)
+  projects onto both flags and the [Berger sphere](FlagAreas/BergerMetric/Start.lean)
+  at speed $\sqrt{2}$. The [intrinsic heat kernel](FlagAreas/BergerMetric/Strong.lean)
+  uses [normalized Hausdorff volume](FlagAreas/BergerMetric/Normalized.lean).
 * The [global Berger heat density](FlagAreas/GlobalHeat/Law.lean) assumes
   nonzero speed and $n\ge2$. The [strong Markov theorem](FlagAreas/Spherical/Strong.lean)
   also covers zero speed. The [planar winding integral](FlagAreas/Planar/Main.lean)

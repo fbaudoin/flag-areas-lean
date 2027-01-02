@@ -156,3 +156,4 @@ public import FlagAreas.BergerMetric.Submersion
 public import FlagAreas.BergerMetric.Normalized
 public import FlagAreas.BergerMetric.Unique
 public import FlagAreas.BergerMetric.Start
+public import FlagAreas.BergerMetric.Strong

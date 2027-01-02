@@ -1191,3 +1191,10 @@ import FlagAreas
 #print axioms FlagAreas.BergerMetric.Problem.law
 #print axioms FlagAreas.BergerMetric.start
 #print axioms FlagAreas.BergerMetric.row_brownian
+#print axioms FlagAreas.BergerMetric.positive
+#print axioms FlagAreas.BergerMetric.symmetric
+#print axioms FlagAreas.BergerMetric.continuous
+#print axioms FlagAreas.BergerMetric.mass
+#print axioms FlagAreas.BergerMetric.convolution
+#print axioms FlagAreas.BergerMetric.Problem.ambient
+#print axioms FlagAreas.BergerMetric.transition

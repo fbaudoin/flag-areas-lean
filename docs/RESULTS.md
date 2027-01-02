@@ -136,6 +136,10 @@ identity with this unnormalized measure as well.
 
 [BergerMetric.Problem](../FlagAreas/BergerMetric/Problem.lean) defines the martingale problem on the sphere using intrinsic $C^2$ tests and the unique weak Laplacian. It proves equivalence to the ambient problem and uniqueness of the sphere-valued path law for a prescribed initial law. [BergerMetric.Start](../FlagAreas/BergerMetric/Start.lean) constructs such a solution from any initial probability for every nonzero speed, including starts on coordinate hyperplanes. At speed $\sqrt{2}$, the projection of any unitary Brownian motion is a solution.
 
+### Intrinsic heat kernel
+
+[BergerMetric.Kernel](../FlagAreas/BergerMetric/Kernel.lean) transfers strict positivity, symmetry, joint continuity in the two spatial variables, unit mass and convolution to the actual sphere with normalized Hausdorff volume. [BergerMetric.transition](../FlagAreas/BergerMetric/Strong.lean) proves that the density gives the transition law after every finite stopping time, on each event known at that time, for any intrinsic Brownian solution when $n\ge2$ and $b\ne0$.
+
 ## Matrix construction and strong solutions
 
 **Construction.** [Fourth.modification](../FlagAreas/Construction/Modification.lean)
