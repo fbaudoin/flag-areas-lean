@@ -214,3 +214,4 @@ public import FlagAreas.SkewProduct.Independent
 public import FlagAreas.SkewProduct.Arguments
 public import FlagAreas.TwoPoint.Masses
 public import FlagAreas.Yor.Density
+public import FlagAreas.Joint.Reduced

@@ -22,6 +22,10 @@ open FlagAreas
 
 -- §3.2, line 543. Flag Laplacian
 #check Normal.Diffusion.affine_laplacian
+#check Affine.extension_independent
+#check Affine.intrinsic
+#check Affine.small_test
+#print Affine.laplacian
 #check Normal.Diffusion.affine_test
 #check Geometry.unitary_affine_generator
 #check Atlas.problem_iff
@@ -41,12 +45,15 @@ open FlagAreas
 
 -- §4.2, line 794. Horizontal lift
 #check Joint.prescribed_lift
+#check Joint.small_lift
 #check Joint.flag_area
 #check Transport.exists_lift
 #check SkewProduct.lift_area
 
 -- §4.2, line 829. Joint generator
 #check Joint.cylindrical
+#check Joint.small_test
+#print Joint.smallGenerator
 #check Joint.prescribed_generator
 #check Joint.generator_eq
 #check Polar.coupled

@@ -38,11 +38,11 @@ Line links refer to the supplied TeX revision. Lean names omit the common
 | --- | --- | --- |
 | [§3.2 · affine SDE](../paper/EJP2504-019-revised.tex#L479) | [Driver.affine_entries](../FlagAreas/Driver/Entries.lean) | Check the skew-Hermitian basis against the convention in the paper. The entry sums now use one common Brownian family. |
 | [§3.2 · covariations](../paper/EJP2504-019-revised.tex#L505) | [Variation.affine_entries](../FlagAreas/Affine/Manuscript.lean) | The three formulas include equal and distinct columns. Check the factor two built into HasBracket. |
-| [§3.2 · flag Laplacian](../paper/EJP2504-019-revised.tex#L543) | [Normal.Diffusion.affine_laplacian](../FlagAreas/Affine/Manuscript.lean) | The proof treats arbitrary local C² extensions of smooth flag functions. Verify the redundant pivot row convention. |
+| [§3.2 · flag Laplacian](../paper/EJP2504-019-revised.tex#L543) | [Affine.intrinsic](../FlagAreas/Affine/Laplacian.lean), [Affine.small_test](../FlagAreas/Affine/Laplacian.lean) | Check the reduced Wirtinger operator and the local extension argument. |
 | [§3.3 · radial motion](../paper/EJP2504-019-revised.tex#L589) | [Polar.prescribed_radial](../FlagAreas/Polar/Manuscript.lean) | Check the signed increments and [the C² generator](../FlagAreas/Joint/Marginals.lean) for fixed initial masses. |
 | [§4.1 · connection](../paper/EJP2504-019-revised.tex#L684) | [Bundle.connection](../FlagAreas/Joint/Manuscript.lean) | Check the tangent convention U A for skew-Hermitian A. |
-| [§4.2 · horizontal lift](../paper/EJP2504-019-revised.tex#L794) | [Joint.prescribed_lift](../FlagAreas/Joint/Manuscript.lean) | Check the zero initial angles and the positive pivot in the explicit matrix. |
-| [§4.2 · cylindrical generator](../paper/EJP2504-019-revised.tex#L829) | [Joint.cylindrical](../FlagAreas/Joint/Unbounded.lean) | Review the explicit mixed coefficients. For a fixed flag the C² tests need no support restriction. |
+| [§4.2 · horizontal lift](../paper/EJP2504-019-revised.tex#L794) | [Joint.small_lift](../FlagAreas/Joint/Reduced.lean) | Check the zero initial angles and the positive pivot in the explicit matrix. |
+| [§4.2 · cylindrical generator](../paper/EJP2504-019-revised.tex#L829) | [Joint.small_test](../FlagAreas/Joint/Reduced.lean) | Review the explicit mixed coefficients. For a fixed flag the C² tests need no support restriction. |
 | [§4.2 · masses and areas](../paper/EJP2504-019-revised.tex#L872) | [Gaussian.masses_and_areas](../FlagAreas/Joint/Masses.lean) | Compare the conditional covariance on radial history. The full positive-orthant C² test class is proved for fixed initial masses. |
 | [§4.3 · endpoint transform](../paper/EJP2504-019-revised.tex#L907) | [TwoPoint.mass_transform](../FlagAreas/TwoPoint/Masses.lean) | Review the explicit display and the continuous-version interpretation below. |
 | [§4.4 · joint area limit](../paper/EJP2504-019-revised.tex#L1029) | [Area.IsArea.cauchy](../FlagAreas/Area/Prescribed.lean) | Does the limit law have independent coordinates of scale n − 1 under precisely the stated starting assumptions? |
@@ -54,18 +54,22 @@ Line links refer to the supplied TeX revision. Lean names omit the common
 
 - **Affine coordinates.** The proof allows any pivot row r. The manuscript
   uses the last row. Its ratio with itself is one and its variation vanishes.
+  [Omitting the pivot](../FlagAreas/Affine/Omit.lean) gives exactly the
+  remaining rows, in order. With n + 1 columns the reduced chart has n rows.
   The complex Itô sums are proved by testing their real and imaginary parts.
   The negative product of coordinate differences in the pure bracket
   vanishes for equal columns. The mixed bracket vanishes for distinct columns.
 - **Laplacian.** The proof uses local agreement on the chart image in a ball.
   The second derivative along every unitary flow is unchanged by switching
   extensions. The intrinsic Laplacian is twice the stochastic generator.
+  The reduced formula has coefficients 4, −2 and −2. The two pure
+  coefficients vanish for equal columns. Local agreement on the image
+  suffices, even without a globally defined smooth flag function.
 - **Radial motion.** For i < j the upper-triangular increment drives mass j
   with positive sign and mass i with negative sign. The diagonal is zero.
   The drift of coordinate j is 2(1 − nλⱼ) in dimension n.
 - **Connection and lift.** The one-form is evaluated on actual tangent vectors.
-  The reconstructed horizontal lift uses all rows of the affine chart
-  including the pivot one. Its normalization is the square root of one plus
+  The reduced formula states the pivot entry separately. Its normalization is the square root of one plus
   the squared norm off the pivot. The initial winding is zero almost surely.
 - **Mixed derivatives.** In the joint generator, the coefficient for row k,
   column m and angle j is i(wₖⱼ − wₖₘ) for m ≠ j and −i(1 + |wⱼ|²)wₖⱼ
