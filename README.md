@@ -196,7 +196,8 @@ commit you used. For the mathematical results, please also cite the paper,
 
 ## AI disclosure
 
-The Lean formalization was carried out by Astra 6.3 and Claude Opus 5.6 agents.
+The Lean formalization was carried out by Astra 6.3 and Claude Opus 5.6 agents
+under the supervision of Fabrice Baudoin.
 The comparison of the Lean statements with the manuscript in the
 [review record](docs/REVIEW.md) was also made by Claude Opus 5.6.
 
