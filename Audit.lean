@@ -1313,3 +1313,10 @@ import FlagAreas
 #print axioms FlagAreas.JacobiProcess.construct
 #print axioms FlagAreas.JacobiProcess.Motion.law
 #print axioms FlagAreas.JacobiProcess.Motion.marginal
+#print axioms FlagAreas.JacobiProcess.Motion.derivative
+#print axioms FlagAreas.JacobiProcess.Motion.problem
+#print axioms FlagAreas.JacobiProcess.Problem.mode
+#print axioms FlagAreas.JacobiProcess.Problem.motion
+#print axioms FlagAreas.JacobiProcess.problem_iff
+#print axioms FlagAreas.JacobiProcess.Motion.path_law
+#print axioms FlagAreas.JacobiProcess.Motion.strong_transition

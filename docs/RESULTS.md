@@ -575,6 +575,16 @@ For a compact metric state space, [Skeleton](../FlagAreas/Skeleton/Limit.lean) c
 
 For any positive shapes and any starting point in the closed simplex, [JacobiProcess.construct](../FlagAreas/JacobiProcess/Motion.lean) gives continuous paths, an adapted process and exact transitions on every past event. [Fourth](../FlagAreas/JacobiProcess/Fourth.lean) derives a uniform quadratic fourth-moment estimate from the generator inequalities, and [Continuity](../FlagAreas/JacobiProcess/Continuity.lean) applies it to the path law. At each fixed positive time the law is supported in the interior.
 
+**Jacobi martingale problem.** [Problem.lean](../FlagAreas/JacobiProcess/Problem.lean)
+proves that, for continuous adapted paths with a prescribed initial point, the
+polynomial martingale problem is equivalent to the conditional transition law.
+The [forward equation](../FlagAreas/JacobiProcess/Forward.lean) follows by finite
+spectral expansion on each past event. In the reverse direction each eigenmode
+satisfies a scalar differential equation. This yields
+[path law uniqueness](../FlagAreas/JacobiProcess/Law.lean) and the
+[strong Markov rule](../FlagAreas/JacobiProcess/Strong.lean) for arbitrary finite
+stopping times, including unbounded ones.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

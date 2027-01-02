@@ -90,6 +90,9 @@ All theorem names below are in the `FlagAreas` namespace. The
   The [real spectrum](FlagAreas/SimplexJacobi/Resolvent.lean) and [infinitesimal generator](FlagAreas/SimplexJacobi/Infinitesimal.lean)
   use the [complete Hilbert basis](FlagAreas/SimplexJacobi/Hilbert.lean). See also the
   [Dirichlet density](FlagAreas/Reduced/Density.lean) and [independent-coordinate formulas](FlagAreas/Reduced/Heat.lean).
+  The [continuous Jacobi process](FlagAreas/JacobiProcess/Motion.lean) starts anywhere in the closed simplex.
+  Its [polynomial martingale problem](FlagAreas/JacobiProcess/Problem.lean) determines the
+  [path law](FlagAreas/JacobiProcess/Law.lean) and the [transition law at stopping times](FlagAreas/JacobiProcess/Strong.lean).
 * [Intrinsic unitary Brownian motion](FlagAreas/Unitary/Problem.lean)
   projects onto both flags and the [Berger sphere](FlagAreas/BergerMetric/Start.lean)
   at speed $\sqrt{2}$. The [intrinsic heat kernel](FlagAreas/BergerMetric/Strong.lean)

@@ -1726,6 +1726,16 @@ An arbitrary finite set of times can be handled by induction on its maximum. The
 
 On the compact simplex, modes determine finite measures. Their conditional expectations on the raw paths give the two-time law. The backward equations for squared and fourth-power increments then yield a continuous modification. The filtration is unchanged.
 
+## Jacobi martingale problem and stopping times
+
+1. Differentiate finite polynomial expansions on arbitrary past events and
+   recover compensated martingales using compactness.
+2. Solve the scalar eigenmode equations for any solution of the polynomial
+   martingale problem. Use determination of finite measures and induction
+   over ordered observation times to obtain path uniqueness.
+3. Approximate a stopping time from above on countable grids. Pass bounded
+   continuous eigenmode tests to the limit and recover the stopped kernel.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
