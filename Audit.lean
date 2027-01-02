@@ -1088,3 +1088,13 @@ import FlagAreas
 #print axioms FlagAreas.Unitary.velocity_right
 #print axioms FlagAreas.Unitary.left_invariant
 #print axioms FlagAreas.Unitary.right_invariant
+#print axioms FlagAreas.Unitary.analytic_flag
+#print axioms FlagAreas.Unitary.push_flag
+#print axioms FlagAreas.Unitary.projected_pair
+#print axioms FlagAreas.Unitary.kernel
+#print axioms FlagAreas.Unitary.normal_iff
+#print axioms FlagAreas.Unitary.bijective
+#print axioms FlagAreas.Unitary.project_inverseH
+#print axioms FlagAreas.Unitary.unique_lift
+#print axioms FlagAreas.Unitary.lift_inner
+#print axioms FlagAreas.Unitary.submersion

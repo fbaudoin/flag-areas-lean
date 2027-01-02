@@ -92,6 +92,10 @@ identity with this unnormalized measure as well.
 
 [Unitary.Metric](../FlagAreas/Unitary/Metric.lean) constructs the smooth Riemannian metric by pulling back the real Hilbert–Schmidt pairing divided by two along the matrix inclusion. [Unitary.Invariant](../FlagAreas/Unitary/Invariant.lean) proves that both left and right translations preserve the tangent inner product.
 
+### Riemannian submersion to flags
+
+[Unitary.Projection](../FlagAreas/Unitary/Projection.lean) computes the differential of the analytic map from frames to nested flags by differentiating each line projector. [Unitary.Kernel](../FlagAreas/Unitary/Kernel.lean) shows that the kernel consists exactly of diagonal skew-Hermitian directions in the moving frame. [Unitary.submersion](../FlagAreas/Unitary/Submersion.lean) proves surjectivity of the differential and preservation of inner products on the orthogonal complement of the kernel. The linear map `inverseH` gives the unique horizontal lift of each flag tangent vector.
+
 ## Matrix construction and strong solutions
 
 **Construction.** [Fourth.modification](../FlagAreas/Construction/Modification.lean)

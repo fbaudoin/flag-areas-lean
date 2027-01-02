@@ -144,3 +144,4 @@ public import FlagAreas.Riemann.Volume
 public import FlagAreas.Riemann.Normalized
 public import FlagAreas.Unitary.Tangent
 public import FlagAreas.Unitary.Invariant
+public import FlagAreas.Unitary.Submersion

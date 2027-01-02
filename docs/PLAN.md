@@ -1620,11 +1620,15 @@ of normalized volume and requires no choice of density constant.
 
 ## Unitary geometry
 
-The analytic frame charts, group operations and tangent basis are verified. Next identify the smooth trace metric and the differential of the projection to nested flags.
+The analytic frame charts, group operations and tangent basis are verified. The following sections cover the metric and projection.
 
 ## Frame metric
 
 Smoothness and bi-invariance of the unitary metric are proved using the differential of matrix inclusion. The construction leaves the existing matrix topology in place.
+
+## Differential of the flag projection
+
+The Riemannian submersion property is verified in tangent spaces. The remaining fiber geometry concerns geodesics with diagonal initial velocity.
 
 ## Uniqueness for the standalone affine equation
 
