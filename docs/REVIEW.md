@@ -6,8 +6,8 @@ The Lean kernel checks the proofs. It does not check that a statement or a
 definition expresses the intended mathematics. That is the purpose of this page.
 
 **Status.** Every row has been compared by an AI system (Claude Opus 5.6,
-Anthropic) on 2 January 2027. That comparison is not an independent human
-review. **The last column is for a mathematician and is empty in every row.**
+Anthropic) on 2 January 2027, for the Lean statements of commit `b8f3680`. That
+comparison is not an independent human review. **The last column is for a mathematician and is empty in every row.**
 To sign a row, read the printed statement in the [review sheet](STATEMENTS.md),
 then replace the dash by your initials, the date, the Lean commit and one of
 *agree*, *convention* or *gap*.
