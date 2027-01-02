@@ -1647,3 +1647,17 @@ import FlagAreas
 #print axioms FlagAreas.TwoPoint.conditional_transform
 #print axioms FlagAreas.Yor.absolute_eq
 #print axioms FlagAreas.Yor.conditional_atoms
+#print axioms FlagAreas.Driver.affine_entries
+#print axioms FlagAreas.Variation.affine_entries
+#print axioms FlagAreas.Normal.Diffusion.affine_laplacian
+#print axioms FlagAreas.Polar.prescribed_radial
+#print axioms FlagAreas.Bundle.connection
+#print axioms FlagAreas.Joint.prescribed_lift
+#print axioms FlagAreas.Joint.prescribed_generator
+#print axioms FlagAreas.Driver.entry_step
+#print axioms FlagAreas.Driver.entry_probe
+#print axioms FlagAreas.Driver.AffineEquation.entries
+#print axioms FlagAreas.Normal.Smooth.affine_laplacian
+#print axioms FlagAreas.Polar.radial_sum
+#print axioms FlagAreas.Polar.radial_limit
+#print axioms FlagAreas.Joint.displayed_eq

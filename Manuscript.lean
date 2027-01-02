@@ -13,30 +13,37 @@ for the conventions and the scope of the comparison.
 open FlagAreas
 
 -- §3.2, line 479. Affine stochastic equation
+#check Driver.affine_entries
 #check Driver.Solution.affine
 
 -- §3.2, line 505. Quadratic covariations
+#check Variation.affine_entries
 #check Variation.flag
 
 -- §3.2, line 543. Flag Laplacian
+#check Normal.Diffusion.affine_laplacian
 #check Geometry.unitary_affine_generator
 #check Atlas.problem_iff
 
 -- §3.3, line 589. Radial diffusion and Jacobi time change
+#check Polar.prescribed_radial
 #check Polar.radial_equation
 #check JacobiProcess.flag_radial
 
 -- §4.1, line 684. Connection form
+#check Bundle.connection
 #check Bundle.invariant
 #check Bundle.angular
 #check Bundle.kernel
 
 -- §4.2, line 794. Horizontal lift
+#check Joint.prescribed_lift
 #check Joint.flag_area
 #check Transport.exists_lift
 #check SkewProduct.lift_area
 
 -- §4.2, line 829. Joint generator
+#check Joint.prescribed_generator
 #check Joint.generator_eq
 #check Polar.coupled
 #check Variation.flag_cross

@@ -39,19 +39,41 @@ Line links refer to the supplied TeX revision. Lean names omit the common
 
 | Manuscript | Lean starting points | Review question |
 | --- | --- | --- |
-| [§3.2 · affine SDE](../paper/EJP2504-019-revised.tex#L479) | [Driver.Solution.affine](../FlagAreas/Driver/Ratios.lean) | Does expansion in the skew-Hermitian basis recover each matrix entry with the paper’s scaling? |
-| [§3.2 · covariations](../paper/EJP2504-019-revised.tex#L505) | [Variation.flag](../FlagAreas/Variation/Flag.lean) | Do the three increment-product limits match the signs and conjugations for equal and distinct columns? |
-| [§3.2 · flag Laplacian](../paper/EJP2504-019-revised.tex#L543) | [Geometry.unitary_affine_generator](../FlagAreas/Geometry/AffineGenerator.lean), [Atlas.problem_iff](../FlagAreas/Atlas/Tests.lean) | How do local smooth extensions and compactly supported tests give the same operator, including the factor of one half? |
-| [§3.3 · radial motion](../paper/EJP2504-019-revised.tex#L589) | [Polar.radial_equation](../FlagAreas/Polar/Radial.lean), [JacobiProcess.flag_radial](../FlagAreas/JacobiProcess/Speed.lean) | Does antisymmetry of the real drivers give the displayed signs and the Jacobi clock at twice the elapsed time? |
-| [§4.1 · connection](../paper/EJP2504-019-revised.tex#L684) | [Bundle.invariant, angular and kernel](../FlagAreas/Bundle/Connection.lean) | Do the vertical normalization, torus action and horizontal kernel agree with the displayed one-form? |
-| [§4.2 · horizontal lift](../paper/EJP2504-019-revised.tex#L794) | [Joint.flag_area](../FlagAreas/Joint/Tests.lean), [Transport.exists_lift](../FlagAreas/Transport/Main.lean) | Does choosing the positive-pivot initial frame give exactly the paper’s zero initial angles? |
-| [§4.2 · cylindrical generator](../paper/EJP2504-019-revised.tex#L829) | [Joint.generator_eq](../FlagAreas/Joint/Generator.lean), [Polar.coupled](../FlagAreas/Polar/Flag.lean), [Variation.flag_cross](../FlagAreas/Variation/Cross.lean) | Do the real Hessian and complex derivative conventions give the same mixed terms? |
+| [§3.2 · affine SDE](../paper/EJP2504-019-revised.tex#L479) | [Driver.affine_entries](../FlagAreas/Driver/Entries.lean) | Check the skew-Hermitian basis against the convention in the paper. The entry sums now use one common Brownian family. |
+| [§3.2 · covariations](../paper/EJP2504-019-revised.tex#L505) | [Variation.affine_entries](../FlagAreas/Affine/Manuscript.lean) | The three formulas include equal and distinct columns. Check the factor two built into HasBracket. |
+| [§3.2 · flag Laplacian](../paper/EJP2504-019-revised.tex#L543) | [Normal.Diffusion.affine_laplacian](../FlagAreas/Affine/Manuscript.lean) | The proof treats arbitrary local C² extensions of smooth flag functions. Verify the redundant pivot row convention. |
+| [§3.3 · radial motion](../paper/EJP2504-019-revised.tex#L589) | [Polar.prescribed_radial](../FlagAreas/Polar/Manuscript.lean) | The stochastic equation uses the antisymmetric increments directly. The generator statement uses polynomial tests. |
+| [§4.1 · connection](../paper/EJP2504-019-revised.tex#L684) | [Bundle.connection](../FlagAreas/Joint/Manuscript.lean) | Check the tangent convention U A for skew-Hermitian A. |
+| [§4.2 · horizontal lift](../paper/EJP2504-019-revised.tex#L794) | [Joint.prescribed_lift](../FlagAreas/Joint/Manuscript.lean) | Check the zero initial angles and the positive pivot in the explicit matrix. |
+| [§4.2 · cylindrical generator](../paper/EJP2504-019-revised.tex#L829) | [Joint.prescribed_generator](../FlagAreas/Joint/Manuscript.lean) | The formula is proved for compactly supported C² tests. Review the scope of localization. |
 | [§4.2 · masses and areas](../paper/EJP2504-019-revised.tex#L872) | [Geometry.horizontal_squares](../FlagAreas/SquaresProblem.lean), [Variation.flag_polar](../FlagAreas/Variation/Polar.lean), [Gaussian.flag_whole](../FlagAreas/Gaussian/Whole.lean) | Is the full test class covered, and does conditioning on radial history through the horizon give the claimed covariance? |
 | [§4.3 · endpoint transform](../paper/EJP2504-019-revised.tex#L907) | [TwoPoint.conditional_transform](../FlagAreas/TwoPoint/Display.lean) | Review the explicit display and the continuous-version interpretation below. |
 | [§4.4 · joint area limit](../paper/EJP2504-019-revised.tex#L1029) | [polar_flag_sde](../FlagAreas/PolarArea.lean), [TwoPoint.area_limit](../FlagAreas/TwoPoint/Stable.lean) | Does the limit law have independent coordinates of scale n − 1 under precisely the stated starting assumptions? |
 | [§5 · process identities](../paper/EJP2504-019-revised.tex#L1082) | [SkewProduct.universal](../FlagAreas/SkewProduct/Universal.lean) | Check the product-space realization of independent noises. The theorem uses equal initial masses and continuous winding increments. |
 | [§5 · winding limit](../paper/EJP2504-019-revised.tex#L1131) | [Berger.Diffusion.winding_limit](../FlagAreas/SkewProduct/WindingLimit.lean) | Any fixed vector of initial arguments is allowed. Check the speed convention against the Berger metric. |
 | [§5 · conditional winding probabilities](../paper/EJP2504-019-revised.tex#L1181) | [Yor.conditional_atoms](../FlagAreas/Yor/Manuscript.lean) | Check the identification of the zero-tilt Dirichlet measure with uniform simplex probability and of the normalized surface measure with spherical volume. |
+
+## Comparison of §§3–4.2
+
+- **Affine coordinates.** The proof allows any pivot row r. The manuscript
+  uses the last row. Its ratio with itself is one and its variation vanishes.
+  The complex Itô sums are proved by testing their real and imaginary parts.
+  The negative product of coordinate differences in the pure bracket
+  vanishes for equal columns. The mixed bracket vanishes for distinct columns.
+- **Laplacian.** The proof uses local agreement on the chart image in a ball.
+  The second derivative along every unitary flow is unchanged by switching
+  extensions. The intrinsic Laplacian is twice the stochastic generator.
+- **Radial motion.** For i < j the upper-triangular increment drives mass j
+  with positive sign and mass i with negative sign. The diagonal is zero.
+  The drift of coordinate j is 2(1 − nλⱼ) in dimension n.
+- **Connection and lift.** The one-form is evaluated on actual tangent vectors.
+  The reconstructed horizontal lift uses all rows of the affine chart
+  including the pivot one. Its normalization is the square root of one plus
+  the squared norm off the pivot. The initial winding is zero almost surely.
+- **Mixed derivatives.** In the joint generator, the coefficient for row k,
+  column m and angle j is i(wₖⱼ − wₖₘ) for m ≠ j and −i(1 + |wⱼ|²)wₖⱼ
+  for m = j. Its conjugate multiplies the conjugate Wirtinger derivative.
+  The angular covariance is one off the diagonal and |wⱼ|² on the diagonal.
 
 ## Comparison of §§4.3–5
 

@@ -203,3 +203,7 @@ public import FlagAreas.SkewProduct.Universal
 public import FlagAreas.SkewProduct.WindingLimit
 public import FlagAreas.TwoPoint.Display
 public import FlagAreas.Yor.Manuscript
+public import FlagAreas.Driver.Entries
+public import FlagAreas.Affine.Manuscript
+public import FlagAreas.Polar.Manuscript
+public import FlagAreas.Joint.Manuscript
