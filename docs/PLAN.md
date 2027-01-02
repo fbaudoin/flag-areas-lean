@@ -1591,6 +1591,20 @@ checks smoothness in bundle trivializations. [Metric](../FlagAreas/Riemann/Metri
 constructs the Riemannian metric and the associated extended distance and
 expresses the Green formula using the resulting inner products.
 
+**Isometries and volume.** [Action](../FlagAreas/Riemann/Action.lean)
+differentiates the equivariance of each projector under conjugation by
+unitaries. Trace invariance gives equality of tangent pairings and hence
+of path lengths. The inverse action gives the reverse distance bound.
+[Volume](../FlagAreas/Riemann/Volume.lean) averages the action against
+unitary Haar probability to identify every finite invariant measure.
+In the other direction, the quotient law gives the same positive mass to
+every ball of a given positive radius. This property determines the law.
+For two candidate probabilities, integrate the indicator of pairs at
+distance less than the radius with first point in a closed set. Swapping
+the order bounds the mass of that set by the other probability of its
+closed thickening. Let the radius tend to zero. This proves invariance
+even under isometries not presented as unitary actions.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

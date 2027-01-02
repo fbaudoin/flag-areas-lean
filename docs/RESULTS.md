@@ -41,6 +41,12 @@ It agrees with the trace metric in centered coordinates. The scoped
 with the original quotient topology. `Riemann.integration_by_parts`
 uses this metric and the pushforward of normalized Haar measure.
 
+[Riemann.isometry](../FlagAreas/Riemann/Action.lean) proves that the
+unitary action preserves tangent inner products, path lengths and distance.
+[Riemann.volume_iff](../FlagAreas/Riemann/Volume.lean) characterizes the
+quotient volume as the unique probability measure invariant under all
+surjective isometries of this distance.
+
 **Analytic manifold.** [Atlas.analytic](../FlagAreas/Atlas/Manifold.lean)
 makes the space of nested flags a real analytic manifold modeled on the
 real vector space of skew-Hermitian matrices with zero diagonal.

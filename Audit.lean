@@ -1052,3 +1052,13 @@ import FlagAreas
 #print axioms FlagAreas.Riemann.inner_eq
 #print axioms FlagAreas.Riemann.flagRiemannian
 #print axioms FlagAreas.Riemann.integration_by_parts
+#print axioms FlagAreas.Riemann.translate_smooth
+#print axioms FlagAreas.Riemann.invariant
+#print axioms FlagAreas.Riemann.norm_act
+#print axioms FlagAreas.Riemann.lengths
+#print axioms FlagAreas.Riemann.isometry
+#print axioms FlagAreas.Riemann.volume_unique
+#print axioms FlagAreas.Riemann.ball_mass
+#print axioms FlagAreas.Riemann.closed_le
+#print axioms FlagAreas.Riemann.volume_isometry
+#print axioms FlagAreas.Riemann.volume_iff
