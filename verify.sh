@@ -2,7 +2,7 @@
 set -euo pipefail
 
 lake exe cache get \
-  Mathlib.Geometry.Manifold.Algebra.LieGroup \
+  Mathlib.Geometry.Manifold.Algebra.LieGroup Mathlib.Geometry.Manifold.Instances.Sphere \
   Mathlib.MeasureTheory.Measure.Hausdorff Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff \
   Mathlib.Geometry.Manifold.Riemannian.Basic Mathlib.Geometry.Manifold.ContMDiffMFDeriv \
   Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff Mathlib.Geometry.Manifold.ContMDiff.Basic Mathlib.Geometry.Manifold.PartitionOfUnity \

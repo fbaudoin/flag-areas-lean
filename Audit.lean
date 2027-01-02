@@ -1149,3 +1149,14 @@ import FlagAreas
 #print axioms FlagAreas.Hopf.generator_eq
 #print axioms FlagAreas.Hopf.diffusion
 #print axioms FlagAreas.Hopf.brownian
+#print axioms FlagAreas.BergerMetric.dimension
+#print axioms FlagAreas.BergerMetric.real_inner
+#print axioms FlagAreas.BergerMetric.injective
+#print axioms FlagAreas.BergerMetric.tangent_iff
+#print axioms FlagAreas.BergerMetric.scale_inner
+#print axioms FlagAreas.BergerMetric.form_pos
+#print axioms FlagAreas.BergerMetric.form_bounded
+#print axioms FlagAreas.BergerMetric.coordinates_smooth
+#print axioms FlagAreas.BergerMetric.berger
+#print axioms FlagAreas.BergerMetric.smooth
+#print axioms FlagAreas.BergerMetric.inner_eq

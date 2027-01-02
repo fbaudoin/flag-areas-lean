@@ -1650,6 +1650,10 @@ Top-dimensional Hausdorff volumes for the two length metrics agree after normali
 
 The row submersion at speed $\sqrt{2}$, its totally geodesic fibers, and the projection of unitary Brownian motion are proved. Sphere tangents here are vectors orthogonal to the position for the real Euclidean inner product.
 
+## Smooth Berger metrics
+
+The family of nondegenerate Berger metrics on the sphere is constructed using stereographic charts and the derivative of the ambient inclusion. Each speed gives its own metric bundle.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

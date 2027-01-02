@@ -116,6 +116,10 @@ identity with this unnormalized measure as well.
 
 [Hopf.Lift](../FlagAreas/Hopf/Lift.lean) proves that the row projection sends the orthogonal complement of its differential kernel isometrically onto the sphere tangent hyperplane for the Berger metric of speed $\sqrt{2}$. The horizontal lift is obtained by duality from the covariance identity. [Hopf.Fiber](../FlagAreas/Hopf/Fiber.lean) proves that the fixed-row fibers are totally geodesic. [Hopf.Brownian](../FlagAreas/Hopf/Brownian.lean) identifies the projected unitary geodesic generator and shows that any intrinsic unitary Brownian motion projects to the weak metric diffusion of §5.
 
+### Smooth Berger metrics
+
+[BergerMetric.Tangent](../FlagAreas/BergerMetric/Tangent.lean) identifies mathlib's tangent spaces on the real $(2n-1)$-sphere in complex Euclidean space with the real orthogonal hyperplanes used in the diffusion calculations. [BergerMetric.Metric](../FlagAreas/BergerMetric/Metric.lean) constructs a smooth Riemannian metric at every nonzero speed $b$. It scales the Hopf component by $1/b$ before taking the Euclidean inner product. The resulting inner product agrees with the form used for the weak Laplacian.
+
 ## Matrix construction and strong solutions
 
 **Construction.** [Fourth.modification](../FlagAreas/Construction/Modification.lean)
