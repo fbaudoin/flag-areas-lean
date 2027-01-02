@@ -190,3 +190,4 @@ public import FlagAreas.Variation.Flag
 public import FlagAreas.Variation.Polar
 public import FlagAreas.Variation.Motion
 public import FlagAreas.Variation.Joint
+public import FlagAreas.Scaling.Strong

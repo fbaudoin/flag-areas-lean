@@ -1893,6 +1893,19 @@ identifies a nonsingular centered Gaussian with the linear image of independent
 standard normals. [Variation.joint_equiv](../FlagAreas/Variation/Joint.lean)
 disintegrates null events and allows arbitrary measurable observations of the weights.
 
+## Finite-dimensional extension of §§4.4–5
+
+Completed joint convergence for every fixed grid. [Scaling.propagate](../FlagAreas/Scaling/Mode.lean)
+solves the degree-zero Fourier equation multiplied by a bounded observation
+of the past. [Scaling.Model.error_zero](../FlagAreas/Scaling/Deficit.lean)
+controls removal of the weight at each moving endpoint, using dominated
+convergence at time zero and Jacobi moment bounds at later times.
+[Scaling.Model.split](../FlagAreas/Scaling/Factor.lean) factors off one
+increment. [Scaling.Model.grid](../FlagAreas/Scaling/Grid.lean) iterates
+this estimate and applies Lévy's theorem on the finite product.
+The result transfers via [horizontal reconstruction](../FlagAreas/Scaling/Flag.lean)
+and [equality of joint laws](../FlagAreas/Scaling/Strong.lean).
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

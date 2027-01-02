@@ -1090,6 +1090,30 @@ The [vector sums](../FlagAreas/Planar/Joint.lean) converge jointly in
 probability. Every version of the integral has both joint Cauchy limits
 in §5 when all starting coordinates are nonzero and $n\ge2$.
 
+## Finite-dimensional Cauchy limit
+
+[Scaling.flag](../FlagAreas/Scaling/Flag.lean) strengthens the joint limit in §4.4.
+For $n\ge 2$, a global flag diffusion starting almost surely in the chart,
+and any almost surely continuous stochastic area version, take a fixed grid
+$0\le a_0\le \dots\le a_d$. As $t$ tends to infinity the vectors
+
+$$
+\left(\frac{A(ta_{i+1})-A(ta_i)}{t}\right)_{0\le i<d}
+$$
+
+converge jointly in distribution to independent increments. In block $i$
+the coordinates are independent centered Cauchy variables of scale
+$(n-1)(a_{i+1}-a_i)$. A repeated time gives the zero vector.
+[Scaling.target](../FlagAreas/Scaling/Grid.lean) defines the product law.
+This establishes finite-dimensional convergence. It makes no claim of
+tightness in a path topology.
+
+[Scaling.sphere](../FlagAreas/Scaling/Flag.lean) gives the same limit for
+the Berger matrix model at any speed with a deterministic initial frame
+in the chart. [Scaling.strong](../FlagAreas/Scaling/Strong.lean) treats the
+standalone horizontal equations with prescribed drivers and random interior
+initial weights.
+
 ## Lemmas for the joint area limit
 
 | File | Result |

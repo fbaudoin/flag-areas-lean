@@ -66,6 +66,7 @@ All theorem names below are in the `FlagAreas` namespace. The
 | §§4.2–4.4 | [StrongAngle.horizontal](FlagAreas/StrongAngle/Main.lean) | Prescribed-driver mass and angle system with [Gaussian increments](FlagAreas/StrongAngle/Condition.lean), [endpoint transform](FlagAreas/StrongAngle/Endpoint.lean) and [Cauchy limit](FlagAreas/StrongAngle/Flag.lean) |
 | §4.3 | [TwoPoint.past](FlagAreas/TwoPoint/Past.lean) | Area increment transform given the past and final radial weights |
 | §4.4 | [Mixture.delayed_area](FlagAreas/Mixture/Area.lean) | Joint Cauchy limit from any initial law after any positive delay |
+| §§4.4–5 | [Scaling.flag and Scaling.sphere](FlagAreas/Scaling/Flag.lean) | Independent Cauchy limits for increments on every finite grid |
 | §5 | [SkewProduct.representation](FlagAreas/SkewProduct/Representation.lean) | Winding identities for matching positive initial masses |
 | §5 | [Planar.limits](FlagAreas/Planar/Joint.lean) | Joint Euclidean limits with inverse-square clock and logarithmic scaling |
 | §5 | [Yor.formula](FlagAreas/Yor/Atoms.lean) | Conditional probabilities for angle lifts under general polar densities |
