@@ -3,7 +3,7 @@ module
 public import FlagAreas.Driver.Coordinates
 public import FlagAreas.Driver.Estimate
 public import FlagAreas.Algebra.Bracket
-public import FlagAreas.Joint.Reduced
+public import FlagAreas.Joint.Random
 
 /-! Section 3 of EJP2504-019. There are n+1 columns and n non-pivot rows.
 Taking r = Fin.last n gives the row numbering in the manuscript. -/
@@ -69,18 +69,24 @@ theorem covariations (hn : 0 < n) (p : Normal.Diffusion P ℱ X)
   simp only [Fin.succAbove_right_injective.eq_iff,radius_omit] at H
   exact H
 
+/-- Local martingale after subtracting the test value at time zero.
+The uncentered process is a local martingale exactly when that value
+is integrable. This distinction matters for a random initial flag. -/
+def GeneratorTest (P : Measure Ω) (ℱ : Filtration ℝ≥0 m) (H L : ℝ → Ω → ℂ) :=
+  LocalTest P ℱ (Patching.increment H) L ∧ (LocalTest P ℱ H L ↔ Integrable (H 0) P)
+
 /-- Line 543. The generator is Δ/2. Local agreement on the image
 suffices to compute Δ, independently of the extension. -/
 theorem flag_laplacian (hn : 0 < n) (p : Normal.Diffusion P ℱ X)
-    (hi : ∀ᵐ ω ∂P, X 0 ω = W) (hw : W ∈ Normal.interior r) :
+    (hi : ∀ᵐ ω ∂P, X 0 ω ∈ Normal.interior r) :
     (∀ f : Chart n → ℂ, ContDiff ℝ 2 f →
-      LocalTest P ℱ (fun t ω => f (small r (X t ω)))
+      GeneratorTest P ℱ (fun t ω => f (small r (X t ω)))
         (fun t ω => laplacian f (small r (X t ω)) / 2)) ∧
     ∀ Y ∈ Normal.interior r, ∀ f g : Chart n → ℂ,
       ContDiffAt ℝ 2 f (small r Y) → ContDiffAt ℝ 2 g (small r Y) →
       (∀ᶠ z in 𝓝 (small r Y), ∀ Z ∈ Normal.interior r, small r Z = z → f z = g z) →
       laplacian f (small r Y) = laplacian g (small r Y) :=
-  ⟨small_test hn p hi hw,fun _ hy _ _ => extension_independent hy⟩
+  ⟨Affine.random_test hn p hi,fun _ hy _ _ => extension_independent hy⟩
 
 /-- Line 589. Upper-triangular drivers are independent standard Brownian
 motions. The mass generator includes the factor two in Jacobi time. -/
@@ -90,9 +96,9 @@ theorem radial (hn : 0 < n) (p : Normal.Diffusion P ℱ X)
       (X t ω).weights r j = 1 / (1 + radius (small r (X t ω)) j)) ∧
     JacobiProcess.Radial P ℱ (fun t ω => JacobiProcess.massPoint r (X t ω))
       (JacobiProcess.shapes 0) ∧
-    (∀ z, (∀ᵐ ω ∂P, (X 0 ω).weights r = z) → ∀ f : Coord (n+1) → ℂ,
+    (∀ f : Coord (n+1) → ℂ,
       (∀ y, (∀ j, 0 < y j) → ContDiffAt ℝ 2 f y) →
-      LocalTest P ℱ (fun t ω => f (flagWeights X r t ω))
+      GeneratorTest P ℱ (fun t ω => f (flagWeights X r t ω))
         (fun t ω => Polar.massGenerator f (flagWeights X r t ω))) ∧
     ∃ Y : Noise (n+1) Ω, Brownian P ℱ Y (off (n+1)) ∧
       iIndepFun (fun i : Upper (n+1) => path Y i.val) P ∧
@@ -103,6 +109,6 @@ theorem radial (hn : 0 < n) (p : Normal.Diffusion P ℱ X)
             ∫ s in (0:ℝ)..T, 2 * (1 - ((n+1:ℕ):ℝ) * (X s ω).weights r j)) := by
   obtain ⟨h,Y,b,g⟩ := Polar.prescribed_radial hn p hi
   exact ⟨(p.random_nonexit hi).mono (fun _ e t ht => mass_radius (e t ht)),h,
-    fun _ hz => p.mass_test (by omega) hi hz,Y,b,b.upper.1,b.upper.2,g⟩
+    Polar.random_test hn p hi,Y,b,b.upper.1,b.upper.2,g⟩
 
 end FlagAreas.Manuscript

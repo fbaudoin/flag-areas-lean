@@ -59,7 +59,9 @@ theorem realization (hn : 0 < n) (hw : W ∈ Normal.interior r) :
   obtain ⟨A,h⟩ := area_exists hn p (hi.mono fun _ e => e.symm ▸ hw)
   have f := hi.mono fun _ e => congrArg (fun Z : FullFlag (n+1) => Z.weights r) e
   have limit := area_limit hn p h.initial h.integral
+  have g := Gaussian.masses_and_areas (by omega) p h.initial f (h.ito hn) h.continuous
+    (fun t => (h.adapted t).mono ((history (μ : Measure (Sample (n+1)))).le t) le_rfl)
   exact ⟨μ,X,A,hi,h,fun _ k => h.unique k hn,h.partitions hn,
-    (h.radial_area hn f).1,fun _ ht => h.endpoint hn f ht,limit⟩
+    g.1,fun _ ht => h.endpoint hn f ht,limit⟩
 
 end FlagAreas.Manuscript

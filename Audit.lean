@@ -1775,3 +1775,19 @@ import FlagAreas
 #print axioms FlagAreas.Manuscript.normalized_volume
 #print axioms FlagAreas.Manuscript.WithArea.endpoint
 #print axioms FlagAreas.Manuscript.realization
+
+#print axioms FlagAreas.Patching.shift_test
+#print axioms FlagAreas.Patching.restore
+#print axioms FlagAreas.Patching.restore_const
+#print axioms FlagAreas.Patching.LocalChart.increment
+#print axioms FlagAreas.Patching.increment_test
+#print axioms FlagAreas.Gaussian.ChartModel.increment_problem
+#print axioms FlagAreas.Gaussian.joint_increments
+#print axioms FlagAreas.Joint.cylindrical_increment
+#print axioms FlagAreas.Joint.initial_area
+#print axioms FlagAreas.LocalTest.initial_integrable
+#print axioms FlagAreas.Patching.test_iff
+#print axioms FlagAreas.Joint.random_test
+#print axioms FlagAreas.Affine.random_test
+#print axioms FlagAreas.Gaussian.random_test
+#print axioms FlagAreas.Polar.random_test

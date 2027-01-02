@@ -36,14 +36,14 @@ Line links refer to the supplied TeX revision. Lean names omit the common
 | --- | --- | --- |
 | [§3.2 · affine SDE](../paper/EJP2504-019-revised.tex#L479) | [Manuscript.affine_sde](../FlagAreas/Manuscript/Flag.lean#L27) | Check the skew-Hermitian basis against the convention in the paper. The entry sums now use one common Brownian family. |
 | [§3.2 · covariations](../paper/EJP2504-019-revised.tex#L505) | [Manuscript.covariations](../FlagAreas/Manuscript/Flag.lean#L57) | The three formulas include equal and distinct columns. Check the factor two in Manuscript.bracket. |
-| [§3.2 · flag Laplacian](../paper/EJP2504-019-revised.tex#L543) | [Manuscript.flag_laplacian](../FlagAreas/Manuscript/Flag.lean#L74) | Check the reduced Wirtinger operator and the local extension argument. |
-| [§3.3 · radial motion](../paper/EJP2504-019-revised.tex#L589) | [Manuscript.radial](../FlagAreas/Manuscript/Flag.lean#L87) | Check the signed increments and [the C² generator](../FlagAreas/Joint/Marginals.lean) for fixed initial masses. |
+| [§3.2 · flag Laplacian](../paper/EJP2504-019-revised.tex#L543) | [Manuscript.flag_laplacian](../FlagAreas/Manuscript/Flag.lean#L80) | Check the reduced Wirtinger operator and the local extension argument. |
+| [§3.3 · radial motion](../paper/EJP2504-019-revised.tex#L589) | [Manuscript.radial](../FlagAreas/Manuscript/Flag.lean#L93) | Check the signed increments, Jacobi time and drift for random initial masses. |
 | [§4.1 · connection](../paper/EJP2504-019-revised.tex#L684) | [Bundle.connection](../FlagAreas/Joint/Manuscript.lean#L20) | Check the tangent convention U A for skew-Hermitian A. |
 | [§4.2 · horizontal lift](../paper/EJP2504-019-revised.tex#L794) | [Manuscript.WithArea.horizontal_lift](../FlagAreas/Manuscript/Joint.lean#L25) | Check the zero initial angles and the positive pivot in the explicit matrix. |
-| [§4.2 · cylindrical generator](../paper/EJP2504-019-revised.tex#L829) | [Manuscript.WithArea.joint_generator](../FlagAreas/Manuscript/Joint.lean#L38) | Review the explicit mixed coefficients. For a fixed flag the C² tests need no support restriction. |
-| [§4.2 · masses and areas](../paper/EJP2504-019-revised.tex#L872) | [Manuscript.WithArea.radial_area](../FlagAreas/Manuscript/Joint.lean#L50) | Compare the conditional covariance on radial history. The full positive-orthant C² test class is proved for fixed initial masses. |
+| [§4.2 · cylindrical generator](../paper/EJP2504-019-revised.tex#L829) | [Manuscript.WithArea.joint_generator](../FlagAreas/Manuscript/Joint.lean#L38) | Review the explicit mixed coefficients. Check centering for unbounded C² tests at random starts. |
+| [§4.2 · masses and areas](../paper/EJP2504-019-revised.tex#L872) | [Manuscript.WithArea.radial_area](../FlagAreas/Manuscript/Joint.lean#L49) | Compare the conditional covariance on radial history. The positive-orthant tests allow random initial masses. |
 | [§4.3 · endpoint transform](../paper/EJP2504-019-revised.tex#L907) | [Manuscript.conditional_transform](../FlagAreas/Manuscript/Transform.lean#L70) | Review the explicit display and the continuous-version interpretation below. |
-| [§4.4 · joint area limit](../paper/EJP2504-019-revised.tex#L1029) | [Manuscript.area_limit](../FlagAreas/Manuscript/Joint.lean#L82) | Does the limit law have independent coordinates of scale n − 1 under precisely the stated starting assumptions? |
+| [§4.4 · joint area limit](../paper/EJP2504-019-revised.tex#L1029) | [Manuscript.area_limit](../FlagAreas/Manuscript/Joint.lean#L84) | Does the limit law have independent coordinates of scale n − 1 under precisely the stated starting assumptions? |
 | [§5 · process identities](../paper/EJP2504-019-revised.tex#L1082) | [Manuscript.WithArea.process_laws](../FlagAreas/Manuscript/Sphere.lean#L40) | Review the reduction from random initial flags to deterministic rows and the two independence assumptions. |
 | [§5 · winding limit](../paper/EJP2504-019-revised.tex#L1131) | [Manuscript.winding_limit](../FlagAreas/Manuscript/Sphere.lean#L64) | Any fixed vector of initial arguments is allowed. Check the speed convention against the Berger metric. |
 | [§5 · conditional winding probabilities](../paper/EJP2504-019-revised.tex#L1181) | [Yor.lattice](../FlagAreas/Yor/Density.lean#L81) | Check the angular units, periodized density and normalization against the explicit [uniform law](../FlagAreas/Yor/Uniform.lean). |
@@ -83,10 +83,15 @@ Line links refer to the supplied TeX revision. Lean names omit the common
 
 - **Test classes.** [The stopping proof](../FlagAreas/Patching/Unbounded.lean)
   bounds the compensated test up to a sequence of exit times tending to
-  infinity. This permits unbounded C² functions and derivatives. It applies
-  to a fixed starting flag for the cylindrical and affine formulas, and to
-  fixed starting masses for the radial and mass–area formulas. For arbitrary
-  random chart starts the compactly supported joint tests remain valid.
+  infinity. For a random initial flag, [freeze the initial test
+  value](../FlagAreas/Patching/Centered.lean) as an extra coordinate and
+  truncate it locally. Then for each C² test H and generator L, the process
+  H(t) − H(0) − ∫₀ᵗ L(s) ds is a local martingale. The uncentered process
+  H(t) − ∫₀ᵗ L(s) ds is a local martingale exactly when H(0) is integrable.
+  [The four cases](../FlagAreas/Joint/Random.lean) cover affine coordinates,
+  coordinates with areas, masses, and masses with areas. No support
+  restriction is required. At deterministic starts the initial value is
+  integrable automatically.
 - **Conditional Gaussian law.** The kernel given the mass history through T
   is centered. Its covariance is T off the diagonal and the time integral
   of (1 − λⱼ)/λⱼ on the diagonal, as checked by

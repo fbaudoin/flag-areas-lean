@@ -80,16 +80,16 @@ fun {n} {Ω} [MeasurableSpace Ω] P X r p q C E F =>
 
 ## §3.2 · Flag Laplacian
 
-[TeX line 543](../paper/EJP2504-019-revised.tex#L543) · [Manuscript.flag_laplacian](../FlagAreas/Manuscript/Flag.lean#L74)
+[TeX line 543](../paper/EJP2504-019-revised.tex#L543) · [Manuscript.flag_laplacian](../FlagAreas/Manuscript/Flag.lean#L80)
 
 ```lean
 FlagAreas.Manuscript.flag_laplacian.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
   [MeasureTheory.IsProbabilityMeasure P] {ℱ : MeasureTheory.Filtration NNReal m} {r : Fin (n + 1)}
-  {X : ℝ → Ω → Geometry.FullFlag (n + 1)} {W : Geometry.FullFlag (n + 1)} (hn : 0 < n) (p : Normal.Diffusion P ℱ X)
-  (hi : ∀ᵐ (ω : Ω) ∂P, X 0 ω = W) (hw : W ∈ Normal.interior r) :
+  {X : ℝ → Ω → Geometry.FullFlag (n + 1)} (hn : 0 < n) (p : Normal.Diffusion P ℱ X)
+  (hi : ∀ᵐ (ω : Ω) ∂P, X 0 ω ∈ Normal.interior r) :
   (∀ (f : Affine.Chart n → ℂ),
       ContDiff ℝ 2 f →
-        LocalTest P ℱ (fun t ω => f (Affine.small r (X t ω))) fun t ω =>
+        Manuscript.GeneratorTest P ℱ (fun t ω => f (Affine.small r (X t ω))) fun t ω =>
           Affine.laplacian f (Affine.small r (X t ω)) / 2) ∧
     ∀ Y ∈ Normal.interior r,
       ∀ (f g : Affine.Chart n → ℂ),
@@ -110,11 +110,30 @@ fun {n} f w =>
       4 * b * Geometry.Wirtinger.db (Geometry.Wirtinger.firstZ H p) q -
           2 * a * Geometry.Wirtinger.dz (Geometry.Wirtinger.firstZ H p) q -
         2 * (starRingEnd ℂ) a * Geometry.Wirtinger.db (Geometry.Wirtinger.firstB H p) q
+def FlagAreas.Manuscript.GeneratorTest.{u_1} : {Ω : Type u_1} →
+  [m : MeasurableSpace Ω] →
+    MeasureTheory.Measure Ω → MeasureTheory.Filtration NNReal m → (ℝ → Ω → ℂ) → (ℝ → Ω → ℂ) → Prop :=
+fun {Ω} [MeasurableSpace Ω] P ℱ H L =>
+  LocalTest P ℱ (Patching.increment H) L ∧ (LocalTest P ℱ H L ↔ MeasureTheory.Integrable (H 0) P)
+def FlagAreas.Patching.increment.{u_1} : {Ω : Type u_1} → (ℝ → Ω → ℂ) → ℝ → Ω → ℂ :=
+fun {Ω} F t x => F t x - F 0 x
+def FlagAreas.LocalTest.{u_1, u_2} : {Ω : Type u_1} →
+  {E : Type u_2} →
+    [m : MeasurableSpace Ω] →
+      [inst : NormedAddCommGroup E] →
+        [NormedSpace ℝ E] →
+          MeasureTheory.Measure Ω → MeasureTheory.Filtration NNReal m → (ℝ → Ω → E) → (ℝ → Ω → E) → Prop :=
+fun {Ω} {E} [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E] P ℱ F G =>
+  ∃ τ,
+    (∀ᵐ (ω : Ω) ∂P, Filter.Tendsto (fun k => τ k ω) Filter.atTop Filter.atTop) ∧
+      ∃ M,
+        (∀ (k : ℕ), MeasureTheory.Martingale (M k) ℱ P) ∧
+          ∀ᵐ (ω : Ω) ∂P, ∀ (k : ℕ) (t : NNReal), M k t ω = compensated F G (↑(min t (τ k ω))) ω
 ```
 
 ## §3.3 · Radial diffusion and Jacobi time change
 
-[TeX line 589](../paper/EJP2504-019-revised.tex#L589) · [Manuscript.radial](../FlagAreas/Manuscript/Flag.lean#L87)
+[TeX line 589](../paper/EJP2504-019-revised.tex#L589) · [Manuscript.radial](../FlagAreas/Manuscript/Flag.lean#L93)
 
 ```lean
 FlagAreas.Manuscript.radial.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
@@ -125,12 +144,10 @@ FlagAreas.Manuscript.radial.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace
       ∀ (t : ℝ),
         0 ≤ t → ∀ (j : Fin (n + 1)), (X t ω).weights r j = 1 / (1 + Affine.radius (Affine.small r (X t ω)) j)) ∧
     JacobiProcess.Radial P ℱ (fun t ω => JacobiProcess.massPoint r (X t ω)) (JacobiProcess.shapes 0) ∧
-      (∀ (z : Fin (n + 1) → ℝ),
-          (∀ᵐ (ω : Ω) ∂P, (X 0 ω).weights r = z) →
-            ∀ (f : Coord (n + 1) → ℂ),
-              (∀ (y : Coord (n + 1)), (∀ (j : Fin (n + 1)), 0 < y j) → ContDiffAt ℝ 2 f y) →
-                LocalTest P ℱ (fun t ω => f (flagWeights X r t ω)) fun t ω =>
-                  Polar.massGenerator f (flagWeights X r t ω)) ∧
+      (∀ (f : Coord (n + 1) → ℂ),
+          (∀ (y : Coord (n + 1)), (∀ (j : Fin (n + 1)), 0 < y j) → ContDiffAt ℝ 2 f y) →
+            Manuscript.GeneratorTest P ℱ (fun t ω => f (flagWeights X r t ω)) fun t ω =>
+              Polar.massGenerator f (flagWeights X r t ω)) ∧
         ∃ Y,
           Driver.Brownian P ℱ Y (Driver.off (n + 1)) ∧
             ProbabilityTheory.iIndepFun (fun i => Driver.path Y ↑i) P ∧
@@ -232,10 +249,9 @@ constructor:
 ```lean
 FlagAreas.Manuscript.WithArea.joint_generator.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω]
   {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {ℱ : MeasureTheory.Filtration NNReal m}
-  {r : Fin (n + 1)} {X : ℝ → Ω → Geometry.FullFlag (n + 1)} {A : ℝ → Ω → State (n + 1)} {W : Geometry.FullFlag (n + 1)}
-  (h : Manuscript.WithArea P ℱ r X A) (hn : 0 < n) (hi : ∀ᵐ (ω : Ω) ∂P, X 0 ω = W) (F : Joint.SmallSpace n → ℂ)
-  (hf : ContDiff ℝ 2 F) :
-  LocalTest P ℱ (fun t ω => F (Affine.small r (X t ω), (A t ω).ofLp)) fun t ω =>
+  {r : Fin (n + 1)} {X : ℝ → Ω → Geometry.FullFlag (n + 1)} {A : ℝ → Ω → State (n + 1)}
+  (h : Manuscript.WithArea P ℱ r X A) (hn : 0 < n) (F : Joint.SmallSpace n → ℂ) (hf : ContDiff ℝ 2 F) :
+  Manuscript.GeneratorTest P ℱ (fun t ω => F (Affine.small r (X t ω), (A t ω).ofLp)) fun t ω =>
     Joint.smallGenerator F (Affine.small r (X t ω)) (A t ω).ofLp
 def FlagAreas.Joint.smallGenerator : {n : ℕ} → (Joint.SmallSpace n → ℂ) → Affine.Chart n → Coord (n + 1) → ℂ :=
 fun {n} F z a =>
@@ -251,15 +267,18 @@ fun {n} F z a =>
 
 ## §4.2 · Radial process and Gaussian conditional law
 
-[TeX line 872](../paper/EJP2504-019-revised.tex#L872) · [Manuscript.WithArea.radial_area](../FlagAreas/Manuscript/Joint.lean#L50)
+[TeX line 872](../paper/EJP2504-019-revised.tex#L872) · [Manuscript.WithArea.radial_area](../FlagAreas/Manuscript/Joint.lean#L49)
 
 ```lean
 FlagAreas.Manuscript.WithArea.radial_area.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω]
   {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {ℱ : MeasureTheory.Filtration NNReal m}
-  {r : Fin (n + 1)} {X : ℝ → Ω → Geometry.FullFlag (n + 1)} {A : ℝ → Ω → State (n + 1)} {z : Coord (n + 1)}
-  (h : Manuscript.WithArea P ℱ r X A) (hn : 0 < n) (hi : ∀ᵐ (ω : Ω) ∂P, (X 0 ω).weights r = z) :
+  {r : Fin (n + 1)} {X : ℝ → Ω → Geometry.FullFlag (n + 1)} {A : ℝ → Ω → State (n + 1)}
+  (h : Manuscript.WithArea P ℱ r X A) (hn : 0 < n) :
   have Y := flagWeights X r;
-  JointProblem P ℱ Y A ∧
+  (∀ (f : Coord (n + 1) → Coord (n + 1) → ℂ),
+      (∀ z ∈ Gaussian.orthant (n + 1), ContDiffAt ℝ 2 (Function.uncurry f) z) →
+        Manuscript.GeneratorTest P ℱ (fun t ω => f (Y t ω) (A t ω).ofLp) fun t ω =>
+          jointGenerator f (Y t ω) (A t ω).ofLp) ∧
     ∀ (T : NNReal),
       0 < T →
         ∀ᵐ (ω : Ω) ∂P,
@@ -309,7 +328,7 @@ fun {n} u x y t =>
 
 ## §4.4 · Joint area limit
 
-[TeX line 1029](../paper/EJP2504-019-revised.tex#L1029) · [Manuscript.area_limit](../FlagAreas/Manuscript/Joint.lean#L82)
+[TeX line 1029](../paper/EJP2504-019-revised.tex#L1029) · [Manuscript.area_limit](../FlagAreas/Manuscript/Joint.lean#L84)
 
 ```lean
 FlagAreas.Manuscript.area_limit.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}

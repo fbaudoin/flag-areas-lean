@@ -23,6 +23,9 @@ open FlagAreas
 -- §3.2, line 543. Flag Laplacian
 #check Manuscript.flag_laplacian
 #print Affine.laplacian
+#print Manuscript.GeneratorTest
+#print Patching.increment
+#print LocalTest
 
 -- §3.3, line 589. Radial diffusion and Jacobi time change
 #check Manuscript.radial

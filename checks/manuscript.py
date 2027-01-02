@@ -56,7 +56,9 @@ def render(output):
         link = re.search(r"\[" + re.escape(name) + r"\]\(\.\./(FlagAreas/[\w/]+\.lean)#L(\d+)\)", rows[i])
         require(link, f"Missing review link for {name}")
         path, pos = link.groups()
-        decl = Path(path).read_text().splitlines()[int(pos) - 1]
+        source_lines = Path(path).read_text().splitlines()
+        require(1 <= int(pos) <= len(source_lines), f"Invalid line for {name} in {path}")
+        decl = source_lines[int(pos) - 1]
         require(decl.startswith("theorem " + name.split(".", 1)[1] + " ") or
                 decl.startswith("theorem " + name.rsplit(".", 1)[1] + " "),
                 f"Stale Lean link for {name} in {path} at line {pos}")
