@@ -169,3 +169,4 @@ public import FlagAreas.SimplexJacobi.Core
 public import FlagAreas.SimplexJacobi.Infinitesimal
 public import FlagAreas.JacobiProcess.Radial
 public import FlagAreas.Skeleton.Past
+public import FlagAreas.JacobiProcess.Motion

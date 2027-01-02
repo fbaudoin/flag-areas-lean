@@ -1302,3 +1302,14 @@ import FlagAreas
 #print axioms FlagAreas.Skeleton.exists_law
 #print axioms FlagAreas.Skeleton.Law.initial
 #print axioms FlagAreas.Skeleton.Law.on_event
+#print axioms FlagAreas.JacobiProcess.delta_bound
+#print axioms FlagAreas.JacobiProcess.second
+#print axioms FlagAreas.JacobiProcess.fourth
+#print axioms FlagAreas.JacobiProcess.determine
+#print axioms FlagAreas.JacobiProcess.conditional
+#print axioms FlagAreas.JacobiProcess.joint
+#print axioms FlagAreas.JacobiProcess.path_fourth
+#print axioms FlagAreas.JacobiProcess.version
+#print axioms FlagAreas.JacobiProcess.construct
+#print axioms FlagAreas.JacobiProcess.Motion.law
+#print axioms FlagAreas.JacobiProcess.Motion.marginal

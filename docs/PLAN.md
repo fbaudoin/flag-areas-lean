@@ -1722,6 +1722,10 @@ The general heat kernel recovers the shifted radial laws. The eigenvalues differ
 
 An arbitrary finite set of times can be handled by induction on its maximum. The filter of all finite sets simultaneously preserves the eigenfunction identities between every two times. The construction uses the full Borel space of raw paths.
 
+## Jacobi process construction
+
+On the compact simplex, modes determine finite measures. Their conditional expectations on the raw paths give the two-time law. The backward equations for squared and fourth-power increments then yield a continuous modification. The filtration is unchanged.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

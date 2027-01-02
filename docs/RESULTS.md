@@ -573,6 +573,8 @@ The [specialization](../FlagAreas/JacobiProcess/Specialize.lean) identifies the 
 
 For a compact metric state space, [Skeleton](../FlagAreas/Skeleton/Limit.lean) constructs a path law preserving every continuous eigenfunction identity of the transition kernels. It appends one transition at a time on finite grids and takes a compact limit over all grids. [Past](../FlagAreas/Skeleton/Past.lean) extends the identities to arbitrary history events. Path continuity is a separate step.
 
+For any positive shapes and any starting point in the closed simplex, [JacobiProcess.construct](../FlagAreas/JacobiProcess/Motion.lean) gives continuous paths, an adapted process and exact transitions on every past event. [Fourth](../FlagAreas/JacobiProcess/Fourth.lean) derives a uniform quadratic fourth-moment estimate from the generator inequalities, and [Continuity](../FlagAreas/JacobiProcess/Continuity.lean) applies it to the path law. At each fixed positive time the law is supported in the interior.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)
