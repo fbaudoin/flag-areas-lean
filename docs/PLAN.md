@@ -1568,6 +1568,16 @@ elsewhere. Smooth selection by partition of unity for this convex constraint
 gives a global $C^2$ extension. The two formulations of the martingale
 problem therefore use exactly the same tests.
 
+**Manifold differential and gradient.** [Dimension](../FlagAreas/Atlas/Dimension.lean)
+uses real and imaginary skew directions indexed by ordered pairs of
+distinct columns. The expansion formula proves that the coefficient map
+is an isomorphism. [Velocity](../FlagAreas/Atlas/Velocity.lean) differentiates
+the inverse chart at zero and obtains the inclusion of the horizontal
+subspace. Consequently the manifold differential of each test is the
+horizontal differential in its preferred frame. Transporting the gradient
+through the tangent space identification gives its metric dual identity
+and the weak Green formula on tangent spaces.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

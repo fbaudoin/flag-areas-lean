@@ -25,6 +25,13 @@ proves orthonormality and expansion for the trace metric, its invariance
 under conjugation, the column norm and horizontality identities, and
 the algebraic Itô correction $-nU$. The matrix stochastic equations are described below.
 
+**Dimension and tangent metric.** [Atlas.dimension](../FlagAreas/Atlas/Dimension.lean)
+counts $n(n-1)$ real parameters and identifies the trace pairing in the
+chart model with their dot product. [Atlas.differential](../FlagAreas/Atlas/Velocity.lean)
+expresses mathlib’s manifold differential in the preferred frame as the
+horizontal derivative. `Atlas.gradient_dual` and `Atlas.green` give the
+gradient identity and integration by parts on tangent spaces.
+
 **Analytic manifold.** [Atlas.analytic](../FlagAreas/Atlas/Manifold.lean)
 makes the space of nested flags a real analytic manifold modeled on the
 real vector space of skew-Hermitian matrices with zero diagonal.

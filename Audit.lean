@@ -1032,3 +1032,12 @@ import FlagAreas
 #print axioms FlagAreas.Atlas.extrinsic
 #print axioms FlagAreas.Atlas.smooth_iff
 #print axioms FlagAreas.Atlas.problem_iff
+#print axioms FlagAreas.Atlas.dimension
+#print axioms FlagAreas.Atlas.metric_parameters
+#print axioms FlagAreas.Atlas.lift_deriv
+#print axioms FlagAreas.Atlas.centered_curve
+#print axioms FlagAreas.Atlas.in_chart
+#print axioms FlagAreas.Atlas.differential
+#print axioms FlagAreas.Atlas.pairing_pos
+#print axioms FlagAreas.Atlas.gradient_dual
+#print axioms FlagAreas.Atlas.green
