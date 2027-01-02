@@ -83,9 +83,10 @@ All theorem names below are in the `FlagAreas` namespace. The
   [totally geodesic fibers](FlagAreas/Unitary/Fiber.lean) and a
   [geodesic trace formula](FlagAreas/Unitary/Laplacian.lean). Use the scopes `FlagAreas.Normal`,
   `FlagAreas.Atlas`, `FlagAreas.Riemann`, `Matrix.Norms.Operator` and `Bundle` together.
-* The [Jacobi expansion](FlagAreas/Koornwinder/Expansion.lean) covers
-  $\kappa_j=1/2+|u_j|$. The [eigenfunction equation](FlagAreas/SimplexJacobi/Eigen.lean)
-  holds for every $\kappa_j>-1/2$.
+* The [Jacobi series](FlagAreas/SimplexJacobi/Expansion.lean) converges absolutely
+  for every $\kappa_j>-1/2$ at positive times. Its sum is
+  [strictly positive](FlagAreas/SimplexJacobi/Positive.lean) on the closed simplex.
+  The [eigenfunction equation](FlagAreas/SimplexJacobi/Eigen.lean) holds on the boundary too.
 * [Intrinsic unitary Brownian motion](FlagAreas/Unitary/Problem.lean)
   projects onto both flags and the [Berger sphere](FlagAreas/BergerMetric/Start.lean)
   at speed $\sqrt{2}$. The [intrinsic heat kernel](FlagAreas/BergerMetric/Strong.lean)

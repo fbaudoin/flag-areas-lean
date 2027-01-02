@@ -1686,6 +1686,10 @@ Combine the degree filtration with symmetry under the Dirichlet probability. The
 
 The multinomial average of the Dirichlet moment ratios converges to evaluation at the starting point. The coefficient recurrence and this limit identify the spectral multiplier as a product of falling and rising factorials.
 
+## Jacobi series and positivity
+
+For small shapes the first positive eigenvalue may fall below one. Rescaling time by twice the reciprocal of the smaller of one and the sum of the shapes gives the quadratic lower bound needed by the pure-death comparison theorem. The limit is strictly positive even on the boundary.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

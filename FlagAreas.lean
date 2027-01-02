@@ -160,3 +160,4 @@ public import FlagAreas.BergerMetric.Strong
 public import FlagAreas.SimplexJacobi.Polynomial
 public import FlagAreas.SimplexJacobi.Eigen
 public import FlagAreas.SimplexJacobi.Multiplier
+public import FlagAreas.SimplexJacobi.Expansion

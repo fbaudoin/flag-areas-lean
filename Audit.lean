@@ -1229,3 +1229,14 @@ import FlagAreas
 #print axioms FlagAreas.SimplexJacobi.factor_step
 #print axioms FlagAreas.SimplexJacobi.multiplier_eq
 #print axioms FlagAreas.SimplexJacobi.finite_expansion
+#print axioms FlagAreas.SimplexJacobi.kernel_bound
+#print axioms FlagAreas.SimplexJacobi.factor_lower
+#print axioms FlagAreas.SimplexJacobi.blocks
+#print axioms FlagAreas.SimplexJacobi.block_bound
+#print axioms FlagAreas.SimplexJacobi.term_bound
+#print axioms FlagAreas.SimplexJacobi.term_summable
+#print axioms FlagAreas.SimplexJacobi.finite_limit
+#print axioms FlagAreas.SimplexJacobi.finite_nonneg
+#print axioms FlagAreas.SimplexJacobi.transition_pos
+#print axioms FlagAreas.SimplexJacobi.absolute
+#print axioms FlagAreas.SimplexJacobi.transition_series

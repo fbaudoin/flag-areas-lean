@@ -555,6 +555,8 @@ For arbitrary positive shapes, [SimplexJacobi.Operator](../FlagAreas/SimplexJaco
 
 The finite [multinomial kernels](../FlagAreas/SimplexJacobi/Kernel.lean) are nonnegative and converge to the identity on polynomial tests. [Multiplier](../FlagAreas/SimplexJacobi/Multiplier.lean) diagonalizes each kernel by solving the recurrence for its projection on a single eigenfunction. The limit at infinity fixes the normalization.
 
+For all positive shapes, [Block](../FlagAreas/SimplexJacobi/Block.lean) bounds the diagonal degree sums by the finite multinomial kernels. [Series](../FlagAreas/SimplexJacobi/Series.lean) gives a summable bound uniform on the closed simplex for times bounded away from zero. [Positive](../FlagAreas/SimplexJacobi/Positive.lean) proves strict positivity by rescaling the finite pure-death equations, and [Expansion](../FlagAreas/SimplexJacobi/Expansion.lean) sums unconditionally over all multi-indices.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)
