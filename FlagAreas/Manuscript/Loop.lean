@@ -63,7 +63,7 @@ theorem bridge_probability (hn : 0 < n) (hb : 0 < b) (ht : 0 < t)
   exact ⟨BergerMetric.positive (by omega) hb.ne' ht z z,
     Period.loop_probability (by omega) hb.ne' ht (initial_inside hne)⟩
 
-/-- Line 1213. Existence of a bridge returning to the specified point,
+/-- Line 1088. Existence of a bridge returning to the specified point,
 with the Doob laws on every proper initial segment and all atom probabilities. -/
 theorem bridge_exists (hn : 0 < n) (hb : 0 < b) (ht : 0 < t)
     (hne : ∀ i, position z i ≠ 0) :

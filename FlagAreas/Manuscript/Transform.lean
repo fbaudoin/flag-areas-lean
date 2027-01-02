@@ -65,7 +65,7 @@ variable {Ω : Type*} [m : MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {ℱ : Filtration ℝ≥0 m} {r : Fin (n+1)}
     {X : ℝ → Ω → FullFlag (n+1)} {A : ℝ → Ω → State (n+1)}
 
-/-- Line 907. A continuous interior version exists, and every such version
+/-- Line 782. A continuous interior version exists, and every such version
 has the displayed value at every interior endpoint. -/
 theorem conditional_transform (hn : 0 < n) (p : Normal.Diffusion P ℱ X)
     (hx : inside x) (hi : ∀ᵐ ω ∂P, (X 0 ω).weights r = x)

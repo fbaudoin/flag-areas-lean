@@ -12,7 +12,7 @@ namespace FlagAreas.Manuscript
 
 variable {n : ℕ} {x y : Coord (n+1)} {b t : ℝ}
 
-/-- Lines 1121–1127. This includes both directions of the change in speed
+/-- Lines 996–1002. This includes both directions of the change in speed
 relative to √2, at every interior endpoint. -/
 theorem winding_transform (hn : 0 < n) (hb : 0 < b) (ht : 0 < t)
     (hx : inside x) (hy : inside y) (u : State (n+1)) :

@@ -5,7 +5,7 @@ public import FlagAreas.Driver.Estimate
 public import FlagAreas.Algebra.Bracket
 public import FlagAreas.Joint.Random
 
-/-! Section 3 of EJP2504-019. There are n+1 columns and n non-pivot rows.
+/-! Section 3 of the manuscript. There are n+1 columns and n non-pivot rows.
 Taking r = Fin.last n gives the row numbering in the manuscript. -/
 
 open Filter Topology MeasureTheory Set ProbabilityTheory FlagAreas.Geometry FlagAreas.Area
@@ -22,7 +22,7 @@ variable {n : ℕ} {Ω : Type*} [m : MeasurableSpace Ω] {P : Measure Ω}
     {U : ℝ → Ω → Frame (n+1)} {V : Frame (n+1)}
     {X : ℝ → Ω → FullFlag (n+1)} {W : FullFlag (n+1)}
 
-/-- Line 479. One family of independent Brownian paths drives every
+/-- Line 354. One family of independent Brownian paths drives every
 entry of the matrix and every affine coordinate, with the same brackets. -/
 theorem affine_sde (hn : 0 < n) (hv : InChart V r)
     (p : ContinuousFrame P ℱ U) (hp : MatrixProblem direction P ℱ U)
@@ -53,7 +53,7 @@ def bracket (P : Measure Ω) (X : ℝ → Ω → FullFlag (n+1)) (r : Fin (n+1))
 
 open Variation (direct conjugate)
 
-/-- Line 505. All three brackets use the non-pivot coordinates. -/
+/-- Line 380. All three brackets use the non-pivot coordinates. -/
 theorem covariations (hn : 0 < n) (p : Normal.Diffusion P ℱ X)
     (hi : ∀ᵐ ω ∂P, X 0 ω ∈ Normal.interior r)
     (k b : Fin n) (j l : Fin (n+1)) :
@@ -75,7 +75,7 @@ is integrable. This distinction matters for a random initial flag. -/
 def GeneratorTest (P : Measure Ω) (ℱ : Filtration ℝ≥0 m) (H L : ℝ → Ω → ℂ) :=
   LocalTest P ℱ (Patching.increment H) L ∧ (LocalTest P ℱ H L ↔ Integrable (H 0) P)
 
-/-- Line 543. The generator is Δ/2. Local agreement on the image
+/-- Line 418. The generator is Δ/2. Local agreement on the image
 suffices to compute Δ, independently of the extension. -/
 theorem flag_laplacian (hn : 0 < n) (p : Normal.Diffusion P ℱ X)
     (hi : ∀ᵐ ω ∂P, X 0 ω ∈ Normal.interior r) :
@@ -88,7 +88,7 @@ theorem flag_laplacian (hn : 0 < n) (p : Normal.Diffusion P ℱ X)
       laplacian f (small r Y) = laplacian g (small r Y) :=
   ⟨Affine.random_test hn p hi,fun _ hy _ _ => extension_independent hy⟩
 
-/-- Line 589. Upper-triangular drivers are independent standard Brownian
+/-- Line 464. Upper-triangular drivers are independent standard Brownian
 motions. The mass generator includes the factor two in Jacobi time. -/
 theorem radial (hn : 0 < n) (p : Normal.Diffusion P ℱ X)
     (hi : ∀ᵐ ω ∂P, X 0 ω ∈ Normal.interior r) :

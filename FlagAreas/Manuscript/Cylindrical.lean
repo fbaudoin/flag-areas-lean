@@ -77,7 +77,7 @@ theorem WithArea.strong_markov (h : WithArea P ℱ r X A) (hn : 0 < n) :
       e t ht,ew t ht,Affine.lift,max_eq_left ht]
     rfl
 
-/-- Line 829. A continuous strong Markov process, with the cylindrical
+/-- Line 704. A continuous strong Markov process, with the cylindrical
 generator on all C² tests. -/
 theorem WithArea.cylindrical (h : WithArea P ℱ r X A) (hn : 0 < n) :
     let Z := cylinderPath r X A
@@ -91,7 +91,7 @@ theorem WithArea.cylindrical (h : WithArea P ℱ r X A) (hn : 0 < n) :
   filter_upwards [(h.diffusion.random_affine h.initial).paths,h.continuous] with ω hx ha
   exact ((omitRow r).continuous.comp_continuousOn hx).prodMk ha
 
-/-- Line 872. A continuous strong Markov process with the joint generator,
+/-- Line 747. A continuous strong Markov process with the joint generator,
 the explicit transition and the conditional Gaussian law. -/
 theorem WithArea.polar (h : WithArea P ℱ r X A) (hn : 0 < n) :
     let Y := flagWeights X r

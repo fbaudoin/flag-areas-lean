@@ -107,7 +107,7 @@ open Berger (polarTrace polarRead_meas polar_eq polar_law)
 
 variable {z : Sphere (n+1)} {Y : ℝ → Ω → Sphere (n+1)} {η : ℝ → Ω → State (n+1)}
 
-/-- Lines 1202–1211. Both densities for any solution of the intrinsic
+/-- Lines 1077–1086. Both densities for any solution of the intrinsic
 martingale problem, with any continuous choice of arguments. -/
 theorem sphere_densities (hn : 0 < n) (hb : 0 < b) (ht : 0 < t)
     (hne : ∀ i, position z i ≠ 0) (p : SphereBM b hb.ne' P ℱ Y)

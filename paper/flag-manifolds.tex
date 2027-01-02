@@ -1,181 +1,56 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%                                                               %%
-%% This is the sample.tex file for the ejpecp document class.    %%
-%% This file is for ejpecp version 1.0                           %%
-%% Please be sure that you are using the lastest version:        %%
-%% https://www.ctan.org/pkg/ejpecp                               %%
-%%                                                               %%
-%% The ejpecp class works *only* with a pdflatex engine.         %%
-%% You need the ejpecp.cls in your current directory or in any   %%
-%% directory scanned for cls files by your pdflatex engine.      %%
-%%                                                               %%
-%% Manual inclusion of page layout commands is useless.          %%
-%%                                                               %%
-%% Note that any complex file will produce delayed publication!  %%
-%%                                                               %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass{article}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%                                                               %%
-%% Journal selection: ECP or EJP.                                %%
-%%                                                               %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\documentclass[EJP]{ejpecp} % replace ECP by EJP if needed.
-% add preprint option to remove journal information and logos
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%                                                               %%
-%% Please uncomment and adapt to your encoding if needed:        %%
-%%                                                               %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%\usepackage[T1]{fontenc}
-%\usepackage[utf8]{inputenc}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%                                                               %%
-%% Please add here your own packages (be minimalistic please!):  %%
-%% Please avoid using exotic packages and keep things simple.    %%
-%% It is not necessary to include ams* and graphicx packages     %%
-%% since they are automatically included by the ejpecp class.    %%
-%%                                                               %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\usepackage{enumerate}  % uncomment to use this package
+\usepackage[a4paper,margin=3.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage{tikz-cd}
-\providecommand{\orcid}[1]{\href{https://orcid.org/#1}{\textsuperscript{\scriptsize iD}}}
+\usepackage[hypertexnames=false,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Brownian motion and stochastic areas on complex full flag manifolds},
+  pdfauthor={Fabrice Baudoin, Nizar Demni, Teije Kuijper, Jing Wang}
+}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%                                                               %%
-%% Shorttitle (please edit and customize for running heading):   %%
-%% Title (please edit and customize):                            %%
-%%                                                               %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\SHORTTITLE{Brownian motion on flag manifolds}
-
-\TITLE{Brownian motion and stochastic areas on complex full flag manifolds}
-
-%\thanks{F.B research was partially supported by grant 10.46540/4283-00175B from Independent Research Fund Denmark\\ J.W, research was supported in part by NSF Grant DMS-2246817}
-%    \thanks{Current maintainer of class file is
-%      \href{https://vtex.lt}{VTeX, Lithuania}. Please send all queries to
-%      \href{mailto:latex-support@vtex.lt}{\texttt{latex-support@vtex.lt}}.}} % \thanks is optional. Insert line breaks with \\
-%
-%\DEDICATORY{Dedicated to the memory of ...} % Optional
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%                                                               %%
-%% Authors (please edit and customize):                          %%
-%%                                                               %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\AUTHORS{%
-  Fabrice~Baudoin\footnote{Aarhus University, Denmark. Research partially supported by grant 10.46540/4283-00175B from Independent Research Fund Denmark, the Villum Investigator grant Stochastic Analysis in Aarhus and the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (RanGe project, Grant Agreement No. 101199772).
-    \EMAIL{fbaudoin@math.au.dk}}\orcid{0000-0001-5645-1060}
-  \and
-  Nizar~Demni\footnote{NYU Abu Dhabi, Emirates. \EMAIL{nd2889@nyu.edu} }
-    \and
-    Teije~Kuijper\footnote{Aarhus University, Denmark. \EMAIL{t.kuijper@math.au.dk} }\orcid{0009-0000-0111-6740}
-    \and
-    Jing~Wang\footnote{Purdue University, USA. Research was supported in part by NSF Grant DMS-2246817.  \EMAIL{jingwang@purdue.edu}}
-    }%AUTHORS
-%% Type \and between all consecutive authors (not only before the last author).
-%% Note: you may use \BEMAIL to force a line break before e-mail display.
-%% Another note: place \orcid right after \footnote.
-
-%% Here is a compact example with two authors with same affiliation
-%% \AUTHORS{%
-%%  Michael~First\footnote{Some University. \EMAIL{mf,js@uni.edu}
-%%  \and
-%%  John~Second\footnotemark[2]}%AUTHORS
-%% Note: The \footnotemark is the footnote number that you wish to reuse. Here
-%% it is [2] (we took into account the footnote generated by \thanks in title).
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%                                                               %%
-%% Please edit and customize the following items:                %%
-%%                                                               %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\KEYWORDS{Brownian motion; Flag manifolds; Unitary group} % Separate items with ;
-
-\AMSSUBJ{60J60;58J65;60B20} % Edit. Separate items with ;
-%\AMSSUBJSECONDARY{FIXME:} % Optional, separate items with ;
-
-\SUBMITTED{April 14, 2025} % Edit.
-\ACCEPTED{} % Edit.
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%                                                               %%
-%% Please uncomment and edit if you have an arXiv ID:            %%
-%%                                                               %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%\ARXIVID{NNNN.NNNNvn} % Edit.
-%\HALID{hal-NNN} % Edit.
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%                                                               %%
-%% The following items will be set by the Managing Editor.       %%
-%%                                                               %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\VOLUME{0}
-\YEAR{2025}
-\PAPERNUM{0}
-\DOI{10.1214/YY-TN}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%                                                               %%
-%% Please edit and customize the abstract:                       %%
-%%                                                               %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\ABSTRACT{We show that the Brownian motion on the complex full flag manifold can be represented by a matrix-valued diffusion obtained from the unitary Brownian motion. This representation actually leads to an explicit formula for the characteristic function of the  joint distribution of the  stochastic areas on the full flag manifold.  We show that the rescaled stochastic areas converge in distribution to independent and identically distributed Cauchy random variables. Using an identity relating these areas to the windings of Brownian motion on a Berger sphere, we obtain the joint asymptotic law of the windings on the round sphere and on Berger spheres. As a byproduct, our work also unveils a new probabilistic interpretation of the Jacobi operators and polynomials on simplices.}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%                                                               %%
-%% Please add your own macros and environments below:            %%
-%%                                                               %%
-%% If possible, avoid using \def and use instead \newcommand     %%
-%% If possible, avoid defining your own environments, and use    %%
-%% instead the environments already defined by ejpecp:           %%
-%%  assumption, assumptions, claim, condition, conjecture,       %%
-%%  corollary, definition, definitions, example, exercise, fact, %%
-%%  facts, heuristics, hypothesis, hypotheses, lemma, notation,  %%
-%%  notations, problem, proposition, remark, theorem             %%
-%%                                                               %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\newcommand{\ABS}[1]{\left(#1\right)} % example of author macro
-\newcommand{\veps}{\varepsilon} % another example of author macro
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
 
 \newcommand{\cj}{\bar}
 \newcommand{\cw}{\bar{w}}
-\newcommand{\cU}{\bar{U}}
-\newcommand{\R}{\mathbb{R}}
+\newcommand{\email}[1]{E-mail: \href{mailto:#1}{\texttt{#1}}}
+\newcommand{\orcid}[1]{\hspace{0.4em}\href{https://orcid.org/#1}{\textsuperscript{\scriptsize iD}}}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%                                                               %%
-%% No macro definitions below this line please!                  %%
-%%                                                               %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Brownian motion and stochastic areas on complex full flag manifolds}
+
+\author{%
+  Fabrice~Baudoin\footnote{Aarhus University, Denmark. Research partially supported by grant 10.46540/4283-00175B from Independent Research Fund Denmark, the Villum Investigator grant Stochastic Analysis in Aarhus and the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (RanGe project, Grant Agreement No. 101199772). \email{fbaudoin@math.au.dk}}\orcid{0000-0001-5645-1060}
+  \and
+  Nizar~Demni\footnote{NYU Abu Dhabi, Emirates. \email{nd2889@nyu.edu}}
+  \and
+  Teije~Kuijper\footnote{Aarhus University, Denmark. \email{t.kuijper@math.au.dk}}\orcid{0009-0000-0111-6740}
+  \and
+  Jing~Wang\footnote{Purdue University, USA. Research was supported in part by NSF Grant DMS-2246817. \email{jingwang@purdue.edu}}%
+}
+
+\date{}
 
 \begin{document}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%                                                               %%
-%% No need for \maketitle.                                       %%
-%%                                                               %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\maketitle
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%                                                               %%
-%% Please replace what follows by the body of your article       %%
-%% (up to the bibliography):                                     %%
-%%                                                               %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+We show that the Brownian motion on the complex full flag manifold can be represented by a matrix-valued diffusion obtained from the unitary Brownian motion. This representation actually leads to an explicit formula for the characteristic function of the  joint distribution of the  stochastic areas on the full flag manifold.  We show that the rescaled stochastic areas converge in distribution to independent and identically distributed Cauchy random variables. Using an identity relating these areas to the windings of Brownian motion on a Berger sphere, we obtain the joint asymptotic law of the windings on the round sphere and on Berger spheres. As a byproduct, our work also unveils a new probabilistic interpretation of the Jacobi operators and polynomials on simplices.
+
+\medskip
+\noindent\textbf{Keywords:} Brownian motion; Flag manifolds; Unitary group.
+
+\noindent\textbf{MSC2020 subject classifications:} 60J60; 58J65; 60B20.
+\end{abstract}
 
 \tableofcontents
 

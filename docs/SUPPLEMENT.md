@@ -6,7 +6,7 @@ The common realization combines several sections of the paper. The last two grou
 
 ## §4.2 · Signed area, all partitions and uniqueness
 
-[TeX lines 777–792](../paper/EJP2504-019-revised.tex#L777-L792)
+[TeX lines 652–667](../paper/flag-manifolds.tex#L652-L667)
 
 [Manuscript.areaStep_complex](../FlagAreas/Manuscript/Area.lean#L25) · [Manuscript.area_iff](../FlagAreas/Manuscript/Area.lean#L73) · [Manuscript.area_exists](../FlagAreas/Manuscript/Area.lean#L107) · [Manuscript.WithArea.partitions](../FlagAreas/Manuscript/Area.lean#L97) · [Manuscript.WithArea.unique](../FlagAreas/Manuscript/Area.lean#L103)
 
@@ -51,7 +51,7 @@ fun {Ω} {E} [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E] P �
 
 ## §4.2 · Localizing stopping times for the generator tests
 
-[TeX lines 829–842](../paper/EJP2504-019-revised.tex#L829-L842)
+[TeX lines 704–717](../paper/flag-manifolds.tex#L704-L717)
 
 [LocalTest.localizing_of_paths](../FlagAreas/Localizing.lean#L167) · [localizing_mono](../FlagAreas/Localizing.lean#L161) · [Manuscript.WithArea.polar_local](../FlagAreas/Manuscript/Speeds.lean#L213)
 
@@ -75,7 +75,7 @@ FlagAreas.Manuscript.WithArea.polar_local.{u_1} {n : ℕ} {Ω : Type u_1} [m : M
 
 ## §4.3 · Fixed-frequency conditioning and the common realization
 
-[TeX lines 907–921](../paper/EJP2504-019-revised.tex#L907-L921)
+[TeX lines 782–796](../paper/flag-manifolds.tex#L782-L796)
 
 [Manuscript.conditional_transform](../FlagAreas/Manuscript/Transform.lean#L70) · [Manuscript.transform_sign](../FlagAreas/Manuscript/Rotation.lean#L36) · [Manuscript.realization](../FlagAreas/Manuscript.lean#L29)
 
@@ -127,7 +127,7 @@ FlagAreas.Manuscript.realization {n : ℕ} {r : Fin (n + 1)} {W : Geometry.FullF
 
 ## §5 · Common rotation and cancellation for the round metric
 
-[TeX lines 1120–1129](../paper/EJP2504-019-revised.tex#L1120-L1129)
+[TeX lines 995–1004](../paper/flag-manifolds.tex#L995-L1004)
 
 [Manuscript.winding_transform](../FlagAreas/Manuscript/Rotation.lean#L17) · [Manuscript.round_sign](../FlagAreas/Manuscript/Rotation.lean#L58)
 
@@ -146,7 +146,7 @@ FlagAreas.Manuscript.round_sign {n : ℕ} {x y : Coord (n + 1)} {t : ℝ} (hn : 
 
 ## §5 · Independent Brownian motions of arbitrary speeds
 
-[TeX lines 1144–1148](../paper/EJP2504-019-revised.tex#L1144-L1148)
+[TeX lines 1019–1023](../paper/flag-manifolds.tex#L1019-L1023)
 
 [Manuscript.WithArea.unequal_speeds](../FlagAreas/Manuscript/Speeds.lean#L41) · [Manuscript.WithArea.unequal_problem](../FlagAreas/Manuscript/Speeds.lean#L148) · [Manuscript.WithArea.unequal_limit](../FlagAreas/Manuscript/Speeds.lean#L172)
 
@@ -223,7 +223,7 @@ FlagAreas.Manuscript.WithArea.unequal_limit.{u_1} {n : ℕ} {Ω : Type u_1} [m :
 
 ## §5 · Densities with respect to uniform mass law and radians
 
-[TeX lines 1202–1211](../paper/EJP2504-019-revised.tex#L1202-L1211)
+[TeX lines 1077–1086](../paper/flag-manifolds.tex#L1077-L1086)
 
 [Manuscript.normalized_volume](../FlagAreas/Manuscript/Sphere.lean#L83) · [Manuscript.sphere_history](../FlagAreas/Manuscript/History.lean#L138) · [Manuscript.sphere_densities](../FlagAreas/Manuscript/Density.lean#L112) · [Manuscript.winding_characteristic](../FlagAreas/Manuscript/Density.lean#L59) · [Bridge.density_cont](../FlagAreas/Bridge/Density.lean#L84) · [Manuscript.windingLaw_cont](../FlagAreas/Manuscript/Density.lean#L27)
 
@@ -276,7 +276,7 @@ FlagAreas.Manuscript.windingLaw_cont {n : ℕ} {b t : ℝ} {x : Coord (n + 1)} (
 
 ## §5 · Conditioning a return bridge at a fixed point
 
-[TeX lines 1213–1235](../paper/EJP2504-019-revised.tex#L1213-L1235)
+[TeX lines 1088–1110](../paper/flag-manifolds.tex#L1088-L1110)
 
 [Manuscript.bridge_exists](../FlagAreas/Manuscript/Loop.lean#L68) · [Manuscript.bridge_winding](../FlagAreas/Manuscript/Loop.lean#L82) · [Manuscript.bridge_probability](../FlagAreas/Manuscript/Loop.lean#L58)
 

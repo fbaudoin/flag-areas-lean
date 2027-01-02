@@ -125,7 +125,7 @@ theorem WithArea.unique_law (h : WithArea P ℱ r X A) (hn : 0 < n)
   have hpos := h.support hn hx hi ht hy hε
   simp [measureReal_def,hz] at hpos
 
-/-- Line 907. All frequencies use one conditional probability kernel.
+/-- Line 782. All frequencies use one conditional probability kernel.
 At *each* interior endpoint the law is the weak limit under conditioning
 on shrinking balls, and is uniquely determined by weak continuity. -/
 theorem WithArea.endpoint_distribution (h : WithArea P ℱ r X A) (hn : 0 < n)

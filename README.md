@@ -1,7 +1,7 @@
 # Brownian motion and stochastic areas on complex full flag manifolds
 
 Lean 4 project for the paper by Fabrice Baudoin, Nizar Demni, Teije Kuijper and Jing Wang.
-References follow the [revised manuscript EJP2504-019](paper/EJP2504-019-revised.tex).
+References follow the [revised manuscript](paper/flag-manifolds.tex).
 Read the [13 Lean statements in paper order](docs/STATEMENTS.md),
 [25 supporting statements](docs/SUPPLEMENT.md), and
 [comparison notes and remaining work](docs/REMAINING.md). The

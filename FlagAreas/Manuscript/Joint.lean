@@ -20,7 +20,7 @@ variable {n : ℕ} {Ω : Type*} [m : MeasurableSpace Ω] {P : Measure Ω}
     {X : ℝ → Ω → FullFlag (n+1)} {A : ℝ → Ω → State (n+1)}
     {W : FullFlag (n+1)} {z : Coord (n+1)}
 
-/-- Line 794. The displayed matrix is a horizontal Brownian lift.
+/-- Line 669. The displayed matrix is a horizontal Brownian lift.
 Every component of its integrated connection vanishes. -/
 theorem WithArea.horizontal_lift (h : WithArea P ℱ r X A) (hn : 0 < n) :
     ∃ U : ℝ → Ω → Frame (n+1), ContinuousFrame P ℱ U ∧ MatrixProblem horizontalDir P ℱ U ∧
@@ -33,7 +33,7 @@ theorem WithArea.horizontal_lift (h : WithArea P ℱ r X A) (hn : 0 < n) :
   obtain ⟨U,p,q,e⟩ := Joint.small_lift hn h.diffusion h.initial (h.ito hn) h.continuous
   exact ⟨U,p,q,fun _ ht M => Bundle.horizontal_integral p q ht M (1/2),e⟩
 
-/-- Line 829. The joint generator acts on C² functions of the n free
+/-- Line 704. The joint generator acts on C² functions of the n free
 rows and the n+1 angles, with no support restriction. -/
 theorem WithArea.joint_generator (h : WithArea P ℱ r X A) (hn : 0 < n)
     (F : Joint.SmallSpace n → ℂ) (hf : ContDiff ℝ 2 F) :
@@ -44,7 +44,7 @@ theorem WithArea.joint_generator (h : WithArea P ℱ r X A) (hn : 0 < n)
 def sigma (Y : ℝ → Ω → Coord n) (T : ℝ) (ω : Ω) (i j : Fin n) :=
   if i = j then ∫ s in (0:ℝ)..T, (1 - Y s ω i) / Y s ω i else T
 
-/-- Line 872. At each positive time the conditional Gaussian covariance
+/-- Line 747. At each positive time the conditional Gaussian covariance
 has the given entries and is positive definite almost surely. -/
 theorem WithArea.radial_area (h : WithArea P ℱ r X A) (hn : 0 < n) :
     let Y := flagWeights X r
@@ -80,7 +80,7 @@ theorem cauchy (n : ℕ) : IndependentCauchy (limitLaw (n+1)) := by
   rw [cauchy_marginal]
   exact ⟨rfl,fun v => by simp [charFun_cauchy_zero]⟩
 
-/-- Line 1029. The initial flag may be random. -/
+/-- Line 904. The initial flag may be random. -/
 theorem area_limit (hn : 0 < n) (p : Normal.Diffusion P ℱ X)
     (hi : ∀ᵐ ω ∂P, X 0 ω ∈ Normal.interior r) (s : AreaLimit P r X A (1/2)) :
     Tendsto (fun t : ℝ => P.toProbabilityMeasure.map (fun ω => t⁻¹ • A t ω))

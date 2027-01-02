@@ -5,29 +5,29 @@ import Lean
 
 open FlagAreas
 
--- §4.2, lines 777–792. Signed area, all partitions and uniqueness
+-- §4.2, lines 652–667. Signed area, all partitions and uniqueness
 #check Manuscript.areaStep_complex
 #check Manuscript.area_iff
 #check Manuscript.area_exists
 #check Manuscript.WithArea.partitions
 #check Manuscript.WithArea.unique
 
--- §4.2, lines 829–842. Localizing stopping times for the generator tests
+-- §4.2, lines 704–717. Localizing stopping times for the generator tests
 #print LocalMartingale
 #check LocalTest.localizing_of_paths
 #check localizing_mono
 #check Manuscript.WithArea.polar_local
 
--- §4.3, lines 907–921. Fixed-frequency conditioning and the common realization
+-- §4.3, lines 782–796. Fixed-frequency conditioning and the common realization
 #check Manuscript.conditional_transform
 #check Manuscript.transform_sign
 #check Manuscript.realization
 
--- §5, lines 1120–1129. Common rotation and cancellation for the round metric
+-- §5, lines 995–1004. Common rotation and cancellation for the round metric
 #check Manuscript.winding_transform
 #check Manuscript.round_sign
 
--- §5, lines 1144–1148. Independent Brownian motions of arbitrary speeds
+-- §5, lines 1019–1023. Independent Brownian motions of arbitrary speeds
 #check Manuscript.WithArea.unequal_speeds
 #print Manuscript.perturbed
 #print Speeds.Diffusion
@@ -37,7 +37,7 @@ open FlagAreas
 #check Manuscript.WithArea.unequal_problem
 #check Manuscript.WithArea.unequal_limit
 
--- §5, lines 1202–1211. Densities with respect to uniform mass law and radians
+-- §5, lines 1077–1086. Densities with respect to uniform mass law and radians
 #check Manuscript.normalized_volume
 #check Manuscript.sphere_history
 #check Manuscript.sphere_densities
@@ -48,7 +48,7 @@ open FlagAreas
 #check Bridge.density_cont
 #check Manuscript.windingLaw_cont
 
--- §5, lines 1213–1235. Conditioning a return bridge at a fixed point
+-- §5, lines 1088–1110. Conditioning a return bridge at a fixed point
 #check Manuscript.bridge_exists
 #check Manuscript.bridge_winding
 #print Manuscript.angle

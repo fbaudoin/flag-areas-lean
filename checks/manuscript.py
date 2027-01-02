@@ -12,8 +12,8 @@ from pathlib import Path
 import re
 import sys
 
-TEX = Path("paper/EJP2504-019-revised.tex")
-DIGEST = "3e7e7045374c2051daa8890377b820588ae6d1edc8581f76f57d6f5a3965ec07"
+TEX = Path("paper/flag-manifolds.tex")
+DIGEST = "1a22619261e869d7b2e23abc1b73ff218a77a1b32460b6e726373164a0a0f4cb"
 SHEET = Path("docs/STATEMENTS.md")
 
 
@@ -77,8 +77,8 @@ def supplement(output):
     source = Path("checks/Appendix.lean").read_text()
     groups = list(re.finditer(r"^-- (§[\d.]+), lines (\d+)–(\d+)\. (.+)$", source, re.M))
     ranges = [(int(g[2]), int(g[3])) for g in groups]
-    require(ranges == [(777, 792), (829, 842), (907, 921), (1120, 1129),
-                       (1144, 1148), (1202, 1211), (1213, 1235)],
+    require(ranges == [(652, 667), (704, 717), (782, 796), (995, 1004),
+                       (1019, 1023), (1077, 1086), (1088, 1110)],
             "Unexpected supporting passages in checks/Appendix.lean.")
     names = re.findall(r"^#check (.+)$", source, re.M)
     locations = re.compile(r"^SOURCE ([\w.]+) (FlagAreas/[\w/]+\.lean) ([1-9]\d*)\n", re.M)

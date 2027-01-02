@@ -133,7 +133,7 @@ theorem radial_transform (hn : 2 ≤ n) {z : Row n} (hz : OnSphere z)
 
 open BergerMetric (ambientPath position)
 
-/-- Lines 1206–1211. The conditional transform at any frequency, given
+/-- Lines 1081–1086. The conditional transform at any frequency, given
 the whole history of the masses up to the observation time. -/
 theorem sphere_history {Y : ℝ → Ω → Surface.Sphere (n+1)} {z : Surface.Sphere (n+1)}
     {η : ℝ → Ω → State (n+1)} (hn : 0 < n) (hb : 0 < b)

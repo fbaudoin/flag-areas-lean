@@ -7,7 +7,7 @@ See [the comparison notes](REMAINING.md) for hypotheses and conventions.
 
 ## §3.2 · Affine stochastic equation
 
-[TeX line 479](../paper/EJP2504-019-revised.tex#L479) · [Manuscript.affine_sde](../FlagAreas/Manuscript/Flag.lean#L27)
+[TeX line 354](../paper/flag-manifolds.tex#L354) · [Manuscript.affine_sde](../FlagAreas/Manuscript/Flag.lean#L27)
 
 ```lean
 FlagAreas.Manuscript.affine_sde.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
@@ -48,7 +48,7 @@ fun {n} {Ω} {T} r k j U B M N x =>
 
 ## §3.2 · Quadratic covariations
 
-[TeX line 505](../paper/EJP2504-019-revised.tex#L505) · [Manuscript.covariations](../FlagAreas/Manuscript/Flag.lean#L57)
+[TeX line 380](../paper/flag-manifolds.tex#L380) · [Manuscript.covariations](../FlagAreas/Manuscript/Flag.lean#L57)
 
 ```lean
 FlagAreas.Manuscript.covariations.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
@@ -80,7 +80,7 @@ fun {n} {Ω} [MeasurableSpace Ω] P X r p q C E F =>
 
 ## §3.2 · Flag Laplacian
 
-[TeX line 543](../paper/EJP2504-019-revised.tex#L543) · [Manuscript.flag_laplacian](../FlagAreas/Manuscript/Flag.lean#L80)
+[TeX line 418](../paper/flag-manifolds.tex#L418) · [Manuscript.flag_laplacian](../FlagAreas/Manuscript/Flag.lean#L80)
 
 ```lean
 FlagAreas.Manuscript.flag_laplacian.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
@@ -133,7 +133,7 @@ fun {Ω} {E} [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E] P �
 
 ## §3.3 · Radial diffusion and Jacobi time change
 
-[TeX line 589](../paper/EJP2504-019-revised.tex#L589) · [Manuscript.radial](../FlagAreas/Manuscript/Flag.lean#L93)
+[TeX line 464](../paper/flag-manifolds.tex#L464) · [Manuscript.radial](../FlagAreas/Manuscript/Flag.lean#L93)
 
 ```lean
 FlagAreas.Manuscript.radial.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
@@ -174,7 +174,7 @@ fun {n} f x =>
 
 ## §4.1 · Connection form
 
-[TeX line 684](../paper/EJP2504-019-revised.tex#L684) · [Bundle.connection](../FlagAreas/Joint/Manuscript.lean#L20)
+[TeX line 559](../paper/flag-manifolds.tex#L559) · [Bundle.connection](../FlagAreas/Joint/Manuscript.lean#L20)
 
 ```lean
 FlagAreas.Bundle.connection {n : ℕ} (U : ↥(Geometry.Frame n)) :
@@ -189,7 +189,7 @@ FlagAreas.Bundle.connection {n : ℕ} (U : ↥(Geometry.Frame n)) :
 
 ## §4.2 · Horizontal lift
 
-[TeX line 794](../paper/EJP2504-019-revised.tex#L794) · [Manuscript.WithArea.horizontal_lift](../FlagAreas/Manuscript/Joint.lean#L25)
+[TeX line 669](../paper/flag-manifolds.tex#L669) · [Manuscript.WithArea.horizontal_lift](../FlagAreas/Manuscript/Joint.lean#L25)
 
 ```lean
 FlagAreas.Manuscript.WithArea.horizontal_lift.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω]
@@ -244,7 +244,7 @@ constructor:
 
 ## §4.2 · Joint generator
 
-[TeX line 829](../paper/EJP2504-019-revised.tex#L829) · [Manuscript.WithArea.cylindrical](../FlagAreas/Manuscript/Cylindrical.lean#L82)
+[TeX line 704](../paper/flag-manifolds.tex#L704) · [Manuscript.WithArea.cylindrical](../FlagAreas/Manuscript/Cylindrical.lean#L82)
 
 ```lean
 FlagAreas.Manuscript.WithArea.cylindrical.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω]
@@ -285,7 +285,7 @@ fun {Ω} {E} [MeasurableSpace Ω] [MeasurableSpace E] P ℱ Z K =>
 
 ## §4.2 · Radial process and Gaussian conditional law
 
-[TeX line 872](../paper/EJP2504-019-revised.tex#L872) · [Manuscript.WithArea.polar](../FlagAreas/Manuscript/Cylindrical.lean#L96)
+[TeX line 747](../paper/flag-manifolds.tex#L747) · [Manuscript.WithArea.polar](../FlagAreas/Manuscript/Cylindrical.lean#L96)
 
 ```lean
 FlagAreas.Manuscript.WithArea.polar.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
@@ -324,7 +324,7 @@ fun {n} {t} hn ht =>
 
 ## §4.3 · Conditional transform
 
-[TeX line 907](../paper/EJP2504-019-revised.tex#L907) · [Manuscript.WithArea.endpoint_distribution](../FlagAreas/Manuscript/Kernel.lean#L131)
+[TeX line 782](../paper/flag-manifolds.tex#L782) · [Manuscript.WithArea.endpoint_distribution](../FlagAreas/Manuscript/Kernel.lean#L131)
 
 ```lean
 FlagAreas.Manuscript.WithArea.endpoint_distribution.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω]
@@ -365,7 +365,7 @@ fun {n} u x y t =>
 
 ## §4.4 · Joint area limit
 
-[TeX line 1029](../paper/EJP2504-019-revised.tex#L1029) · [Manuscript.area_limit](../FlagAreas/Manuscript/Joint.lean#L84)
+[TeX line 904](../paper/flag-manifolds.tex#L904) · [Manuscript.area_limit](../FlagAreas/Manuscript/Joint.lean#L84)
 
 ```lean
 FlagAreas.Manuscript.area_limit.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
@@ -384,7 +384,7 @@ fun {n} μ =>
 
 ## §5 · Joint process laws
 
-[TeX line 1082](../paper/EJP2504-019-revised.tex#L1082) · [Manuscript.WithArea.process_laws](../FlagAreas/Manuscript/Sphere.lean#L40)
+[TeX line 957](../paper/flag-manifolds.tex#L957) · [Manuscript.WithArea.process_laws](../FlagAreas/Manuscript/Sphere.lean#L40)
 
 ```lean
 FlagAreas.Manuscript.WithArea.process_laws.{u_1, u_2, u_3} {n : ℕ} {Ω : Type u_1} {Γ : Type u_2} {Δ : Type u_3}
@@ -427,7 +427,7 @@ fun {n} {Ω} [MeasurableSpace Ω] P Z η =>
 
 ## §5 · Winding limit
 
-[TeX line 1131](../paper/EJP2504-019-revised.tex#L1131) · [Manuscript.winding_limit](../FlagAreas/Manuscript/Sphere.lean#L64)
+[TeX line 1006](../paper/flag-manifolds.tex#L1006) · [Manuscript.winding_limit](../FlagAreas/Manuscript/Sphere.lean#L64)
 
 ```lean
 FlagAreas.Manuscript.winding_limit.{u_2} {n : ℕ} {Γ : Type u_2} [k : MeasurableSpace Γ] {Q : MeasureTheory.Measure Γ}
@@ -449,7 +449,7 @@ FlagAreas.Manuscript.winding_limit.{u_2} {n : ℕ} {Γ : Type u_2} [k : Measurab
 
 ## §5 · Conditional probabilities on the angular lattice
 
-[TeX line 1181](../paper/EJP2504-019-revised.tex#L1181) · [Yor.lattice](../FlagAreas/Yor/Density.lean#L81)
+[TeX line 1056](../paper/flag-manifolds.tex#L1056) · [Yor.lattice](../FlagAreas/Yor/Density.lean#L81)
 
 ```lean
 FlagAreas.Yor.lattice.{u_1} {n : ℕ} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}

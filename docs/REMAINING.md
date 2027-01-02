@@ -1,6 +1,6 @@
 # Manuscript comparison and remaining work
 
-The [revised manuscript](../paper/EJP2504-019-revised.tex) has thirteen
+The [revised manuscript](../paper/flag-manifolds.tex) has thirteen
 numbered results. Each has a single Lean theorem below. The
 [review sheet](STATEMENTS.md) shows their types and selected definitions
 without requiring a local Lean installation. The
@@ -20,7 +20,7 @@ for the stochastic integral, mass–area problem, transform and limit.
    bridge argument after the final lemma against the
    [supporting statements](SUPPLEMENT.md).
 
-The unequal-speed construction in [lines 1144–1148](../paper/EJP2504-019-revised.tex#L1144-L1148)
+The unequal-speed construction in [lines 1019–1023](../paper/flag-manifolds.tex#L1019-L1023)
 is now proved, including the sphere-valued generator. See
 [Unequal coordinate speeds](#other-passages-to-review) below.
 
@@ -40,19 +40,19 @@ Line links refer to the supplied TeX revision. Lean names omit the common
 
 | Manuscript | Lean theorem | Review question |
 | --- | --- | --- |
-| [§3.2 · affine SDE](../paper/EJP2504-019-revised.tex#L479) | [Manuscript.affine_sde](../FlagAreas/Manuscript/Flag.lean#L27) | Check the skew-Hermitian basis against the convention in the paper. The entry sums now use one common Brownian family. |
-| [§3.2 · covariations](../paper/EJP2504-019-revised.tex#L505) | [Manuscript.covariations](../FlagAreas/Manuscript/Flag.lean#L57) | The three formulas include equal and distinct columns. Check the factor two in Manuscript.bracket. |
-| [§3.2 · flag Laplacian](../paper/EJP2504-019-revised.tex#L543) | [Manuscript.flag_laplacian](../FlagAreas/Manuscript/Flag.lean#L80) | Check the reduced Wirtinger operator and the local extension argument. |
-| [§3.3 · radial motion](../paper/EJP2504-019-revised.tex#L589) | [Manuscript.radial](../FlagAreas/Manuscript/Flag.lean#L93) | Check the signed increments, Jacobi time and drift for random initial masses. |
-| [§4.1 · connection](../paper/EJP2504-019-revised.tex#L684) | [Bundle.connection](../FlagAreas/Joint/Manuscript.lean#L20) | Check the tangent convention U A for skew-Hermitian A. |
-| [§4.2 · horizontal lift](../paper/EJP2504-019-revised.tex#L794) | [Manuscript.WithArea.horizontal_lift](../FlagAreas/Manuscript/Joint.lean#L25) | Check the zero initial angles and the positive pivot in the explicit matrix. |
-| [§4.2 · cylindrical generator](../paper/EJP2504-019-revised.tex#L829) | [Manuscript.WithArea.cylindrical](../FlagAreas/Manuscript/Cylindrical.lean#L82) | Review the explicit mixed coefficients. Check centering for unbounded C² tests at random starts. |
-| [§4.2 · masses and areas](../paper/EJP2504-019-revised.tex#L872) | [Manuscript.WithArea.polar](../FlagAreas/Manuscript/Cylindrical.lean#L96) | Compare the conditional covariance on radial history. The positive-orthant tests allow random initial masses. |
-| [§4.3 · endpoint transform](../paper/EJP2504-019-revised.tex#L907) | [Manuscript.WithArea.endpoint_distribution](../FlagAreas/Manuscript/Kernel.lean#L131) | Review the explicit display and the continuous-version interpretation below. |
-| [§4.4 · joint area limit](../paper/EJP2504-019-revised.tex#L1029) | [Manuscript.area_limit](../FlagAreas/Manuscript/Joint.lean#L84) | Does the limit law have independent coordinates of scale n − 1 under precisely the stated starting assumptions? |
-| [§5 · process identities](../paper/EJP2504-019-revised.tex#L1082) | [Manuscript.WithArea.process_laws](../FlagAreas/Manuscript/Sphere.lean#L40) | Review the reduction from random initial flags to deterministic rows and the two independence assumptions. |
-| [§5 · winding limit](../paper/EJP2504-019-revised.tex#L1131) | [Manuscript.winding_limit](../FlagAreas/Manuscript/Sphere.lean#L64) | Any fixed vector of initial arguments is allowed. Check the speed convention against the Berger metric. |
-| [§5 · conditional winding probabilities](../paper/EJP2504-019-revised.tex#L1181) | [Yor.lattice](../FlagAreas/Yor/Density.lean#L81) | Check the angular units, periodized density and normalization against the explicit [uniform law](../FlagAreas/Yor/Uniform.lean). |
+| [§3.2 · affine SDE](../paper/flag-manifolds.tex#L354) | [Manuscript.affine_sde](../FlagAreas/Manuscript/Flag.lean#L27) | Check the skew-Hermitian basis against the convention in the paper. The entry sums now use one common Brownian family. |
+| [§3.2 · covariations](../paper/flag-manifolds.tex#L380) | [Manuscript.covariations](../FlagAreas/Manuscript/Flag.lean#L57) | The three formulas include equal and distinct columns. Check the factor two in Manuscript.bracket. |
+| [§3.2 · flag Laplacian](../paper/flag-manifolds.tex#L418) | [Manuscript.flag_laplacian](../FlagAreas/Manuscript/Flag.lean#L80) | Check the reduced Wirtinger operator and the local extension argument. |
+| [§3.3 · radial motion](../paper/flag-manifolds.tex#L464) | [Manuscript.radial](../FlagAreas/Manuscript/Flag.lean#L93) | Check the signed increments, Jacobi time and drift for random initial masses. |
+| [§4.1 · connection](../paper/flag-manifolds.tex#L559) | [Bundle.connection](../FlagAreas/Joint/Manuscript.lean#L20) | Check the tangent convention U A for skew-Hermitian A. |
+| [§4.2 · horizontal lift](../paper/flag-manifolds.tex#L669) | [Manuscript.WithArea.horizontal_lift](../FlagAreas/Manuscript/Joint.lean#L25) | Check the zero initial angles and the positive pivot in the explicit matrix. |
+| [§4.2 · cylindrical generator](../paper/flag-manifolds.tex#L704) | [Manuscript.WithArea.cylindrical](../FlagAreas/Manuscript/Cylindrical.lean#L82) | Review the explicit mixed coefficients. Check centering for unbounded C² tests at random starts. |
+| [§4.2 · masses and areas](../paper/flag-manifolds.tex#L747) | [Manuscript.WithArea.polar](../FlagAreas/Manuscript/Cylindrical.lean#L96) | Compare the conditional covariance on radial history. The positive-orthant tests allow random initial masses. |
+| [§4.3 · endpoint transform](../paper/flag-manifolds.tex#L782) | [Manuscript.WithArea.endpoint_distribution](../FlagAreas/Manuscript/Kernel.lean#L131) | Review the explicit display and the continuous-version interpretation below. |
+| [§4.4 · joint area limit](../paper/flag-manifolds.tex#L904) | [Manuscript.area_limit](../FlagAreas/Manuscript/Joint.lean#L84) | Does the limit law have independent coordinates of scale n − 1 under precisely the stated starting assumptions? |
+| [§5 · process identities](../paper/flag-manifolds.tex#L957) | [Manuscript.WithArea.process_laws](../FlagAreas/Manuscript/Sphere.lean#L40) | Review the reduction from random initial flags to deterministic rows and the two independence assumptions. |
+| [§5 · winding limit](../paper/flag-manifolds.tex#L1006) | [Manuscript.winding_limit](../FlagAreas/Manuscript/Sphere.lean#L64) | Any fixed vector of initial arguments is allowed. Check the speed convention against the Berger metric. |
+| [§5 · conditional winding probabilities](../paper/flag-manifolds.tex#L1056) | [Yor.lattice](../FlagAreas/Yor/Density.lean#L81) | Check the angular units, periodized density and normalization against the explicit [uniform law](../FlagAreas/Yor/Uniform.lean). |
 
 ## Comparison of §§3–4.2
 
@@ -197,7 +197,7 @@ give two checks that do not require evaluating a heat kernel numerically.
    ordered double sums. The same factor can be read from the off-diagonal
    entries t of the §4.2 covariance matrix. For example, changing (a, −a)
    to (a, a) multiplies the transform by exp(−2ta²).
-2. In [lines 1120–1129](../paper/EJP2504-019-revised.tex#L1120-L1129)
+2. In [lines 995–1004](../paper/flag-manifolds.tex#L995-L1004)
    the factor taking the area transform to the winding transform is
    exp(−t∑ⱼ uⱼ² + (2 − μ²)t S(u)²/2). At μ = √2 only the independent
    Brownian factor remains. At μ = 1 the sign dependence cancels exactly.
@@ -205,7 +205,7 @@ give two checks that do not require evaluating a heat kernel numerically.
 
 ### After the final lemma
 
-- [Lines 1202–1211](../paper/EJP2504-019-revised.tex#L1202).
+- [Lines 1077–1086](../paper/flag-manifolds.tex#L1077).
   [Manuscript.sphere_densities](../FlagAreas/Manuscript/Density.lean) starts
   with any solution of the intrinsic Berger martingale problem at a fixed
   regular point and any continuous choice of arguments. The radial density
@@ -221,7 +221,7 @@ give two checks that do not require evaluating a heat kernel numerically.
   The Fourier inversion formula gives a continuous version at every interior
   mass vector. The absolute characteristic function is bounded by
   exp(−t min(1, μ²) ∑ⱼ uⱼ² / 2).
-- [Lines 1213–1235](../paper/EJP2504-019-revised.tex#L1213).
+- [Lines 1088–1110](../paper/flag-manifolds.tex#L1088).
   [Manuscript.bridge_exists and bridge_winding](../FlagAreas/Manuscript/Loop.lean)
   construct a return bridge and give the same answer for any measurable
   process with the prescribed Doob laws on all proper initial segments
@@ -234,13 +234,13 @@ give two checks that do not require evaluating a heat kernel numerically.
 
 ### Other passages to review
 
-- [Two remarks after the flag Laplacian](../paper/EJP2504-019-revised.tex#L562-L581).
+- [Two remarks after the flag Laplacian](../paper/flag-manifolds.tex#L437-L456).
   [Projective.column](../FlagAreas/Projective/Column.lean) gives each
   column’s martingale problem. [Projective.dependent](../FlagAreas/Projective/Support.lean)
   rules out independence of distinct columns at each positive time.
   [Projective.isometry](../FlagAreas/Projective/Metric.lean) relates the
   trace metric to half the product Fubini–Study metric.
-- [Unequal coordinate speeds](../paper/EJP2504-019-revised.tex#L1144-L1148).
+- [Unequal coordinate speeds](../paper/flag-manifolds.tex#L1019-L1023).
   The [angular generator](../FlagAreas/Angular.lean) takes a matrix B of
   coefficients of second derivatives. Relative to the area generator use
   B = diag(μⱼ²/2). Relative to the speed √2 construction the difference
@@ -265,7 +265,7 @@ give two checks that do not require evaluating a heat kernel numerically.
   by independent diagonal rotations. [One column at a time](../FlagAreas/Speeds/Law.lean)
   this gives a matrix martingale problem with the listed speeds, which is then
   [transferred](../FlagAreas/Speeds/Transfer.lean) through equality of path laws.
-- [Euclidean windings and Spitzer’s theorem](../paper/EJP2504-019-revised.tex#L1150-L1177).
+- [Euclidean windings and Spitzer’s theorem](../paper/flag-manifolds.tex#L1025-L1052).
   [Brownian.windings](../FlagAreas/Lamperti/Windings.lean) treats the
   random clock for a prescribed complex Brownian motion.
   [Planar.joint and Planar.limits](../FlagAreas/Planar/Joint.lean) connect
@@ -282,6 +282,5 @@ after a fixed positive delay. [Scaling.flag](../FlagAreas/Scaling/Flag.lean)
 extends the Cauchy limit to finite grids. Convergence in a path-space
 topology would be a separate research question.
 
-The TeX source is preserved as supplied. Typesetting it requires pdfLaTeX
-and the [ejpecp class](https://ctan.org/pkg/ejpecp). The Lean build does
-not require TeX.
+The TeX source uses the standard article class and compiles with pdfLaTeX.
+The Lean build does not require TeX.

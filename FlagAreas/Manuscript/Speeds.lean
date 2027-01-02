@@ -8,7 +8,7 @@ public import FlagAreas.Area.Slutsky
 public import FlagAreas.Clock.StrongLaw
 public import FlagAreas.Localizing
 
-/-! Lines 1144–1148 of §5. Independent Brownian motions of arbitrary speeds
+/-! Lines 1019–1023 of §5. Independent Brownian motions of arbitrary speeds
 are added to the stochastic areas. -/
 
 open Filter Topology MeasureTheory Set ProbabilityTheory FlagAreas.Geometry FlagAreas.Area
@@ -29,7 +29,7 @@ def perturbed (c : Coord (n+1)) (A : ℝ → Ω → State (n+1)) (β : Fin (n+1)
     (t : ℝ) (ω : Ω) : State (n+1) :=
   A t ω + WithLp.toLp 2 (fun i => c i * β i t.toNNReal ω)
 
-/-- Lines 1144–1148. The process with squared moduli λⱼ and arguments
+/-- Lines 1019–1023. The process with squared moduli λⱼ and arguments
 θⱼ + cⱼ βⱼ is a diffusion on the sphere for any real speeds. It solves the
 martingale problem and is strong Markov. Its generator differs from the one
 at speed √2 by half the sum of (cⱼ² − 2) ∂²/∂θⱼ².
@@ -167,7 +167,7 @@ theorem WithArea.unequal_problem (h : WithArea P ℱ r X A) (hn : 0 < n) (c : Co
   rw [flagWeights,hω,e]
   rfl
 
-/-- Lines 1144–1148. The joint Cauchy limit holds for arbitrary real speeds.
+/-- Lines 1019–1023. The joint Cauchy limit holds for arbitrary real speeds.
 Independence of the Brownian motions is not needed for this part. -/
 theorem WithArea.unequal_limit (h : WithArea P ℱ r X A) (hn : 0 < n) (c : Coord (n+1))
     (hβ : ∀ i, IsBrownianReal (β i) P) (hm : ∀ i t, Measurable (β i t)) :
