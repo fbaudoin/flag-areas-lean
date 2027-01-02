@@ -179,3 +179,4 @@ public import FlagAreas.Projective.Global
 public import FlagAreas.Projective.Sum
 public import FlagAreas.StrongRadial.Unique
 public import FlagAreas.StrongRadial.Input
+public import FlagAreas.StrongRadial.Independence

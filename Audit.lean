@@ -1383,3 +1383,10 @@ import FlagAreas
 #print axioms FlagAreas.StrongRadial.version
 #print axioms FlagAreas.StrongRadial.factor
 #print axioms FlagAreas.StrongRadial.solution_map
+#print axioms FlagAreas.StrongRadial.splice_law
+#print axioms FlagAreas.StrongRadial.pair_delta
+#print axioms FlagAreas.StrongRadial.split_brownian
+#print axioms FlagAreas.StrongRadial.data_law
+#print axioms FlagAreas.StrongRadial.independent
+#print axioms FlagAreas.StrongRadial.Solution.independent
+#print axioms FlagAreas.StrongRadial.flag_independent

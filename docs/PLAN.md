@@ -1804,6 +1804,15 @@ through the initial masses and the stopped upper-triangle paths. Use
 dyadic times from the left to get simultaneous recovery without access
 to future values.
 
+## Separate the angular and radial drivers
+
+On a product space, splice the upper triangle of the first Brownian
+family with the remaining coordinates of the second. Verify the joint
+increment law on past rectangles and extend it to the product filtration.
+Equality of the laws of initial data and drivers then gives independence
+of the two blocks, including the initial masses on the radial side.
+Compose with the measurable radial solution map.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

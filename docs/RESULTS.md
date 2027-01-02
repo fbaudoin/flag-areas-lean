@@ -638,6 +638,14 @@ masses and the upper triangle of the drivers stopped at time $t$ recovers
 the mass vector at $t$. The equality holds simultaneously for all $t\ge0$
 almost surely.
 
+**Independence of the angular drivers.** [Split.lean](../FlagAreas/StrongRadial/Split.lean)
+combines the radial and angular coordinates of two independent copies
+of the driving Brownian motion. [Independence.lean](../FlagAreas/StrongRadial/Independence.lean)
+proves that the whole mass path is independent of the lower triangle
+and diagonal of the original drivers. `flag_independent` applies this
+to every reconstructed flag system, allowing random initial masses.
+The angles themselves still depend on the masses through their coefficients.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)
