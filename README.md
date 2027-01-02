@@ -3,7 +3,7 @@
 Lean 4 project for the paper by Fabrice Baudoin, Nizar Demni, Teije Kuijper and Jing Wang.
 References follow the [revised manuscript EJP2504-019](paper/EJP2504-019-revised.tex).
 Read the [13 Lean statements in paper order](docs/STATEMENTS.md),
-[16 supporting statements](docs/SUPPLEMENT.md), and
+[19 supporting statements](docs/SUPPLEMENT.md), and
 [comparison notes and remaining work](docs/REMAINING.md).
 
 To use the manuscript theorems directly, import the following module.

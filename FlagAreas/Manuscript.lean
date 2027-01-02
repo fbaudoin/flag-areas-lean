@@ -1,6 +1,7 @@
 module
 
 public import FlagAreas.Manuscript.History
+public import FlagAreas.Manuscript.Rotation
 public import FlagAreas.Manuscript.Cylindrical
 
 /-!

@@ -1868,3 +1868,7 @@ import FlagAreas
 #print axioms FlagAreas.Manuscript.damping_eq
 #print axioms FlagAreas.Manuscript.radial_transform
 #print axioms FlagAreas.Manuscript.sphere_history
+
+#print axioms FlagAreas.Manuscript.transform_sign
+#print axioms FlagAreas.Manuscript.winding_transform
+#print axioms FlagAreas.Manuscript.round_sign

@@ -167,6 +167,23 @@ remains open.
   holds simultaneously for all indices, and at positive density the atom
   probabilities sum to one.
 
+### Consistency checks across §§4.2, 4.3 and 5
+
+The [sign and rotation identities](../FlagAreas/Manuscript/Rotation.lean)
+give two checks that do not require evaluating a heat kernel numerically.
+
+1. For frequencies u and v with equal coordinatewise absolute values,
+   write S(u) for the sum of the coordinates. The §4.3 transforms satisfy
+   F(u) = exp(−t(S(u)² − S(v)²)/2) F(v). Lean proves this by expanding the
+   ordered double sums. The same factor can be read from the off-diagonal
+   entries t of the §4.2 covariance matrix. For example, changing (a, −a)
+   to (a, a) multiplies the transform by exp(−2ta²).
+2. In [lines 1120–1129](../paper/EJP2504-019-revised.tex#L1120-L1129)
+   the factor taking the area transform to the winding transform is
+   exp(−t∑ⱼ uⱼ² + (2 − μ²)t S(u)²/2). At μ = √2 only the independent
+   Brownian factor remains. At μ = 1 the sign dependence cancels exactly.
+   Lean proves this cancellation at every pair of interior mass vectors.
+
 ### After the final lemma
 
 - [Lines 1202–1211](../paper/EJP2504-019-revised.tex#L1202).

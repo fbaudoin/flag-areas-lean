@@ -77,13 +77,13 @@ def supplement(output):
     source = Path("checks/Appendix.lean").read_text()
     groups = list(re.finditer(r"^-- (§[\d.]+), lines (\d+)–(\d+)\. (.+)$", source, re.M))
     ranges = [(int(g[2]), int(g[3])) for g in groups]
-    require(ranges == [(777, 792), (907, 921), (1202, 1211), (1213, 1235)],
+    require(ranges == [(777, 792), (907, 921), (1120, 1129), (1202, 1211), (1213, 1235)],
             "Unexpected supporting passages in checks/Appendix.lean.")
     names = re.findall(r"^#check (.+)$", source, re.M)
     heads = list(re.finditer(r"^FlagAreas\.([\w.]+?)(?=\.\{| )", output, re.M))
-    require(len(names) == len(set(names)) == 16 and
+    require(len(names) == len(set(names)) == 19 and
             names == [h[1] for h in heads] and heads[0].start() == 0,
-            "Expected the 16 supporting results in order.")
+            "Expected the 19 supporting results in order.")
     audit = set(re.findall(r"^#print axioms FlagAreas\.(.+)$", Path("Audit.lean").read_text(), re.M))
     require(set(names) <= audit, f"Missing supporting axiom checks for {set(names) - audit}")
     sheet = ["# Supporting statements", "",
@@ -118,5 +118,5 @@ if __name__ == "__main__":
     else:
         require(sheet.read_text() == result,
                 f"Stale {sheet}. Review the changes, then regenerate with --write.")
-    print("Verified 16 supporting statements and named audit entries." if args.appendix else
+    print("Verified 19 supporting statements and named audit entries." if args.appendix else
           "Verified 13 manuscript anchors, Lean links, printed statements and named audit entries.")

@@ -15,7 +15,12 @@ open FlagAreas
 
 -- §4.3, lines 907–921. Fixed-frequency conditioning and the common realization
 #check Manuscript.conditional_transform
+#check Manuscript.transform_sign
 #check Manuscript.realization
+
+-- §5, lines 1120–1129. Common rotation and cancellation for the round metric
+#check Manuscript.winding_transform
+#check Manuscript.round_sign
 
 -- §5, lines 1202–1211. Densities with respect to uniform mass law and radians
 #check Manuscript.normalized_volume

@@ -56,6 +56,9 @@ FlagAreas.Manuscript.conditional_transform.{u_1} {n : ℕ} {x : Coord (n + 1)} {
         ∀ (y : Coord (n + 1)),
           Dirichlet.inside y →
             f y = ↑(Manuscript.transform u x y t) ∧ 0 < Manuscript.transform u x y t ∧ Manuscript.transform u x y t ≤ 1
+FlagAreas.Manuscript.transform_sign {n : ℕ} {u v : Coord (n + 1)} (h : ∀ (i : Fin (n + 1)), |u i| = |v i|)
+  (x y : Coord (n + 1)) (t : ℝ) :
+  Manuscript.transform u x y t = Real.exp (-(t / 2) * ((∑ i, u i) ^ 2 - (∑ i, v i) ^ 2)) * Manuscript.transform v x y t
 FlagAreas.Manuscript.realization {n : ℕ} {r : Fin (n + 1)} {W : Geometry.FullFlag (n + 1)} (hn : 0 < n)
   (hw : W ∈ Normal.interior r) :
   ∃ μ X A,
@@ -79,6 +82,23 @@ FlagAreas.Manuscript.realization {n : ℕ} {r : Fin (n + 1)} {W : Geometry.FullF
                         ↑(Manuscript.transform u (W.weights r) (Y ω) t)) ∧
                 Filter.Tendsto (fun t => μ.map fun ω => t⁻¹ • A t ω) Filter.atTop (nhds (limitLaw (n + 1))) ∧
                   Manuscript.IndependentCauchy (limitLaw (n + 1))
+~~~
+
+## §5 · Common rotation and cancellation for the round metric
+
+[TeX lines 1120–1129](../paper/EJP2504-019-revised.tex#L1120-L1129)
+
+~~~lean
+FlagAreas.Manuscript.winding_transform {n : ℕ} {x y : Coord (n + 1)} {b t : ℝ} (hn : 0 < n) (hb : 0 < b) (ht : 0 < t)
+  (hx : Dirichlet.inside x) (hy : Dirichlet.inside y) (u : State (n + 1)) :
+  MeasureTheory.charFun ((Manuscript.windingKernel hn hb ht hx) y) u =
+    ↑(Real.exp (-t * ∑ i, u.ofLp i ^ 2 + (2 - b ^ 2) * t / 2 * (∑ i, u.ofLp i) ^ 2)) *
+      ↑(Manuscript.transform u.ofLp x y t)
+FlagAreas.Manuscript.round_sign {n : ℕ} {x y : Coord (n + 1)} {t : ℝ} (hn : 0 < n) (ht : 0 < t)
+  (hx : Dirichlet.inside x) (hy : Dirichlet.inside y) (u v : State (n + 1))
+  (h : ∀ (i : Fin (n + 1)), |u.ofLp i| = |v.ofLp i|) :
+  have K := Manuscript.windingKernel hn ⋯ ht hx;
+  MeasureTheory.charFun (K y) u = MeasureTheory.charFun (K y) v
 ~~~
 
 ## §5 · Densities with respect to uniform mass law and radians
