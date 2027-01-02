@@ -1457,3 +1457,14 @@ import FlagAreas
 #print axioms FlagAreas.Variation.identify
 #print axioms FlagAreas.Variation.flag
 #print axioms FlagAreas.Variation.after
+#print axioms FlagAreas.Variation.trimmed_jet
+#print axioms FlagAreas.Variation.pair_limit
+#print axioms FlagAreas.Variation.mass_local
+#print axioms FlagAreas.Variation.mass_step_jet
+#print axioms FlagAreas.Variation.mass_steps
+#print axioms FlagAreas.Variation.angle_steps
+#print axioms FlagAreas.Variation.steps_limit
+#print axioms FlagAreas.Variation.energies
+#print axioms FlagAreas.Variation.polar
+#print axioms FlagAreas.Variation.RealBracket.replace
+#print axioms FlagAreas.Variation.flag_polar

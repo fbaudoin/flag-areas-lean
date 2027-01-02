@@ -1870,6 +1870,14 @@ probes and identify the resulting densities using the affine generator
 identities. Recover the horizontal lift on the original filtration to
 return to intrinsic flags.
 
+## Polar covariations
+
+Proved the three blocks of the bracket matrix in §4.2 on the original
+flag space. [Variation.pair_limit](../FlagAreas/Variation/Pair.lean) treats
+products of two local increment functions. [Variation.angle_steps](../FlagAreas/Variation/Steps.lean)
+identifies lifted angle increments. [Variation.flag_polar](../FlagAreas/Variation/Polar.lean)
+transfers the limits through horizontal reconstruction.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

@@ -435,6 +435,24 @@ coefficients of the affine generator. The result holds on the original
 flag space for any random start in the chart, or after a positive delay
 for an arbitrary initial law.
 
+### Brackets of weights and stochastic areas
+
+[Variation.flag_polar](../FlagAreas/Variation/Polar.lean) applies to a global
+flag diffusion with its initial law in the chart and any almost surely continuous
+version of the stochastic areas. For each fixed horizon, sums of products of
+increments over any deterministic vanishing mesh converge in probability to
+the time integrals of these rates, with $x$ the vector of weights.
+
+| Pair | Rate |
+| --- | --- |
+| $x_j,x_k$ | $4x_j(\delta_{jk}-x_k)$ |
+| $x_j,A_k$ | $0$ |
+| $A_j,A_k$ | $(1-x_j)/x_j$ if $j=k$, and $1$ otherwise |
+
+The frame theorem `Variation.polar` includes the additional angular rate
+$2B_{jk}$ of the row model. The proof uses a continuous log lift on each
+path to identify every local argument step simultaneously on fine meshes.
+
 ## Connection and stochastic areas
 
 **Connection form.** [Bundle](../FlagAreas/Bundle/Vertical.lean) proves
