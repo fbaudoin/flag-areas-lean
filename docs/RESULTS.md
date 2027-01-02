@@ -563,6 +563,8 @@ In the paper’s coordinates, [Reduced.weight_eq](../FlagAreas/Reduced/Weight.le
 
 The [independent-coordinate generator](../FlagAreas/Reduced/Operator.lean) intertwines with the barycentric generator. [Restriction](../FlagAreas/Reduced/Restriction.lean) shows that the choice of polynomial extension does not affect the answer. [Reduced.Heat](../FlagAreas/Reduced/Heat.lean) gives symmetry, orthonormality, the heat series and the mass and composition identities for the independent coordinates.
 
+The [completeness argument](../FlagAreas/SimplexJacobi/Complete.lean) works for any integrable real function orthogonal to every Jacobi polynomial. It first annihilates all monomial moments and then all event indicators. [Hilbert](../FlagAreas/SimplexJacobi/Hilbert.lean) builds a mathlib `HilbertBasis` and gives the norm-convergent expansion in real Dirichlet $L^2$.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

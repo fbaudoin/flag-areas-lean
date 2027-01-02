@@ -1264,3 +1264,9 @@ import FlagAreas
 #print axioms FlagAreas.Reduced.heat_pos
 #print axioms FlagAreas.Reduced.mass_one
 #print axioms FlagAreas.Reduced.semigroup
+#print axioms FlagAreas.SimplexJacobi.moment_ext
+#print axioms FlagAreas.SimplexJacobi.complete
+#print axioms FlagAreas.SimplexJacobi.vectors_orthonormal
+#print axioms FlagAreas.SimplexJacobi.total
+#print axioms FlagAreas.SimplexJacobi.basis
+#print axioms FlagAreas.SimplexJacobi.expansion

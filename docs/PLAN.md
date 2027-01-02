@@ -1702,6 +1702,10 @@ The change of variables splits off the first coordinate and scales the remaining
 
 Dropping the last coordinate kills the corresponding partial derivatives. In the reverse direction, reconstruct polynomials from the orthogonal family to prove the generator depends only on the restriction to the simplex.
 
+## Hilbert basis
+
+Polynomial reconstruction and the event approximation lemma prove the orthogonal complement of the Jacobi family is zero. This supplies completeness in real Dirichlet $L^2$ for every positive shape vector.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
