@@ -949,3 +949,16 @@ import FlagAreas
 #print axioms FlagAreas.Spherical.stopped_meas
 #print axioms FlagAreas.Spherical.Driver.strong
 #print axioms FlagAreas.Spherical.Driver.strong_transition
+#print axioms FlagAreas.GlobalHeat.local_cont
+#print axioms FlagAreas.GlobalHeat.pair
+#print axioms FlagAreas.GlobalHeat.agree
+#print axioms FlagAreas.GlobalHeat.regular_formula
+#print axioms FlagAreas.GlobalHeat.positive
+#print axioms FlagAreas.GlobalHeat.invariant
+#print axioms FlagAreas.GlobalHeat.symmetric
+#print axioms FlagAreas.GlobalHeat.continuous
+#print axioms FlagAreas.GlobalHeat.measurable
+#print axioms FlagAreas.GlobalHeat.law
+#print axioms FlagAreas.GlobalHeat.strong
+#print axioms FlagAreas.GlobalHeat.mass
+#print axioms FlagAreas.GlobalHeat.convolution

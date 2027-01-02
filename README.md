@@ -656,6 +656,14 @@ remaining return density divided by the full diagonal density.
 `Doob.Dual.move` and `Doob.Dual.observe` propagate a common density for
 forward and reversed observations.
 
+For nonzero Berger speed and complex dimension at least two,
+[GlobalHeat](FlagAreas/GlobalHeat/Law.lean) extends the polar formula across
+all coordinate zeros. The heat kernel relative to normalized sphere volume is
+strictly positive, jointly continuous in its two endpoints at each positive
+time, symmetric and invariant under simultaneous unitary rotations. It gives
+the transition law after any finite stopping time and satisfies pointwise
+convolution on the entire sphere.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

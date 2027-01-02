@@ -1438,6 +1438,20 @@ quotient by the column map, independently of the completion.
 stopping times. `Spherical.Driver.strong_transition` identifies the
 resulting measure via characteristic functions.
 
+## Global Berger heat density
+
+For a fixed pair of sphere points, a Haar rotation puts both in the regular
+chart almost surely. The same rotation works in a neighborhood of the pair.
+The torus cocycle removes the principal argument discontinuity there.
+The rotated densities describe the same frame-driven solution by left
+multiplication. Uniqueness of densities gives equality almost everywhere,
+and continuity with full support upgrades equality to every point of the
+overlap. This yields `GlobalHeat.kernel` on all sphere pairs. The
+`regular_formula` theorem identifies the original Fourier series where
+defined. Theorems `mass`, `convolution` and `strong` use the density
+relative to normalized volume. These results assume nonzero speed, positive
+elapsed time and complex dimension at least two.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

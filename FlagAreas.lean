@@ -127,3 +127,4 @@ public import FlagAreas.Spherical.Entrance
 public import FlagAreas.Spherical.Support
 public import FlagAreas.Spherical.Future
 public import FlagAreas.Spherical.Strong
+public import FlagAreas.GlobalHeat.Law
