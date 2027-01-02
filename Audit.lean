@@ -1010,3 +1010,8 @@ import FlagAreas
 #print axioms FlagAreas.Return.upper
 #print axioms FlagAreas.Return.weak
 #print axioms FlagAreas.Return.sphere
+#print axioms FlagAreas.Return.sector_cont
+#print axioms FlagAreas.Return.sector_limit
+#print axioms FlagAreas.Return.class_sum
+#print axioms FlagAreas.Return.discrete_limit
+#print axioms FlagAreas.Return.variation

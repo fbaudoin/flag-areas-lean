@@ -135,3 +135,4 @@ public import FlagAreas.Planar.Joint
 public import FlagAreas.Return.History
 public import FlagAreas.Return.Tail
 public import FlagAreas.Return.Weak
+public import FlagAreas.Return.Sectors

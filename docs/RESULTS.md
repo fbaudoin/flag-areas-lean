@@ -757,6 +757,12 @@ limit works for any sequence of measurable endpoint sets shrinking to
 the regular start with eventually positive spherical volume, and more
 generally for countably generated filters. Here $n≥2$, $b≠0$ and $T>0$.
 
+[Return.variation](../FlagAreas/Return/Sectors.lean) gives convergence in
+total variation of the winding class on the whole integer lattice. The
+class is obtained by subtracting the principal endpoint displacement
+in turns from the lifted displacement. No countability condition on the
+filter is needed for this result.
+
 ## Euclidean Brownian motion and Spitzer limits
 
 **Exponential clock.** [The clock](../FlagAreas/Clock/Adapted.lean)

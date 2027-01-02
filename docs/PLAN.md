@@ -1537,6 +1537,14 @@ Portmanteau theorem. The conclusion concerns weak convergence on the
 full interval. Exact return at $T$ can have probability zero under every
 approximating law.
 
+**Winding classes under near return.** [Sectors](../FlagAreas/Return/Sectors.lean)
+uses the principal branch near a regular initial point to prove continuity
+of each sector density there. Divide its average by the corresponding heat
+density average to obtain the pointwise limit for every winding vector.
+The coordinatewise minimum of these probabilities and the pinned weights
+is dominated by the summable pinned weights. Its sum tends to one, proving
+convergence in total variation for arbitrary shrinking endpoint sets.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
