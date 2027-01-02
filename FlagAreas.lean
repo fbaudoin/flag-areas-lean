@@ -184,3 +184,4 @@ public import FlagAreas.StrongRadial.Main
 public import FlagAreas.StrongRadial.Jacobi
 public import FlagAreas.Gaussian.Whole
 public import FlagAreas.StrongAngle.Main
+public import FlagAreas.StrongAngle.Condition

@@ -673,6 +673,13 @@ from any time-zero measurable interior mass vector. The angular sums
 converge in probability along every deterministic mesh sequence. The pair
 is pathwise unique and its path law depends only on the initial mass law.
 
+**Joint flag comparison.** [Flag.lean](../FlagAreas/StrongAngle/Flag.lean)
+identifies the joint law of a standalone solution with that of the masses
+and areas of any reconstructed flag system with the same initial masses in
+law. It gives the product Cauchy limit. [Condition.lean](../FlagAreas/StrongAngle/Condition.lean)
+transfers the conditional Gaussian increment laws for both finite and
+infinite radial observation horizons.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

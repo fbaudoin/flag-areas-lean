@@ -1846,6 +1846,14 @@ at dyadic times and extend continuously using past observations. Transfer
 all mesh limits by the common observation law. Uniqueness at dyadic
 times and continuity give indistinguishability.
 
+## Transfer angular limit laws to the strong system
+
+Compare the joint path law with a reconstructed flag system. Push forward
+at the terminal time for the scaled Cauchy limit. For conditional laws,
+represent each covariance by a measurable limit of Riemann sums of the
+stopped mass path. Transfer the resulting conditional Fourier identities
+and identify the independent Gaussian increments.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

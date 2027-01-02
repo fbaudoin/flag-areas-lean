@@ -1431,3 +1431,12 @@ import FlagAreas
 #print axioms FlagAreas.StrongAngle.pathwise
 #print axioms FlagAreas.StrongAngle.angular
 #print axioms FlagAreas.StrongAngle.horizontal
+#print axioms FlagAreas.StrongAngle.Solution.flag
+#print axioms FlagAreas.StrongAngle.Solution.reference
+#print axioms FlagAreas.StrongAngle.Solution.limit
+#print axioms FlagAreas.StrongAngle.condition_law
+#print axioms FlagAreas.StrongAngle.read_eq
+#print axioms FlagAreas.StrongAngle.discount_eq
+#print axioms FlagAreas.StrongAngle.mesh_law
+#print axioms FlagAreas.StrongAngle.Solution.mesh
+#print axioms FlagAreas.StrongAngle.Solution.gaussian
