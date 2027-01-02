@@ -969,3 +969,12 @@ import FlagAreas
 #print axioms FlagAreas.GlobalHeat.geometric
 #print axioms FlagAreas.GlobalHeat.estimate
 #print axioms FlagAreas.GlobalHeat.mixing
+#print axioms FlagAreas.Yor.cell_density
+#print axioms FlagAreas.Yor.image
+#print axioms FlagAreas.Yor.conditional_cell
+#print axioms FlagAreas.Yor.atoms
+#print axioms FlagAreas.Yor.scale
+#print axioms FlagAreas.Yor.convert_law
+#print axioms FlagAreas.Yor.angle_atoms
+#print axioms FlagAreas.Yor.formula
+#print axioms FlagAreas.Yor.coordinates

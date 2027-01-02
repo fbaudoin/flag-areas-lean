@@ -60,11 +60,11 @@ theorem sheet_sum (hn : 2 ≤ n) (hb : b ≠ 0) (ht : 0 < t)
 variable {μ : Measure (Coord n)} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {L : Ω → Lift n}
 
-theorem sheet_law (ref : Reference μ) (hn : 0 < n)
-    (hm : Measurable L) (hl : P.map L = ((law 0 μ).prod volume).withDensity (density b t x))
+theorem cell_law (ref : Reference μ) (hn : 0 < n)
+    {f : Lift n → ENNReal} (hf : Measurable f) (hm : Measurable L) (hl : P.map L = ((law 0 μ).prod volume).withDensity f)
     (k : WindingIndex n) :
     (P.restrict {ω | (L ω).2 ∈ cell k}).map (project ∘ L) =
-      (base μ).withDensity (sheet b t x k) := by
+      (base μ).withDensity (fun p => f (p.1,Period.repr p.2 + grid k)) := by
   have := ref.probability 0 hn
   have h := (MeasurePreserving.id (law 0 μ)).prod (cell_preserving k)
   have he : {ω | (L ω).2 ∈ cell k} = L ⁻¹' (univ ×ˢ cell k) := by ext; simp
@@ -76,15 +76,25 @@ theorem sheet_law (ref : Reference μ) (hn : 0 < n)
     withDensity_apply _ hs']
   have hp : (base μ) = Measure.map project ((law 0 μ).prod (volume.restrict (cell k))) :=
     h.map_eq.symm
+  have hmf : Measurable (fun p : Point n => f (p.1,Period.repr p.2 + grid k)) :=
+    hf.comp (measurable_fst.prodMk (((repr_meas n).comp measurable_snd).add measurable_const))
   rw [hp,Measure.restrict_map (project_meas n) hs',
-    lintegral_map (sheet_meas hn b t x k) (project_meas n)]
+    lintegral_map hmf (project_meas n)]
   apply lintegral_congr_ae
   filter_upwards [ae_restrict_of_ae (Measure.quasiMeasurePreserving_snd.ae
     (ae_restrict_mem (cell_meas k)))] with p hp'
   have hg := repr_index p.2
   rw [(mem_cell _ _).mp hp'] at hg
-  change _ = density b t x (p.1,Period.repr (wrap p.2) + grid k)
+  change _ = f (p.1,Period.repr (wrap p.2) + grid k)
   rw [hg]
+
+theorem sheet_law (ref : Reference μ) (hn : 0 < n)
+    (hm : Measurable L) (hl : P.map L = ((law 0 μ).prod volume).withDensity (density b t x))
+    (k : WindingIndex n) :
+    (P.restrict {ω | (L ω).2 ∈ cell k}).map (project ∘ L) =
+      (base μ).withDensity (sheet b t x k) := by
+  exact cell_law ref hn (turns_meas hn b t measurable_const measurable_fst
+    measurable_snd).ennreal_ofReal hm hl k
 
 theorem project_law (ref : Reference μ) (hn : 2 ≤ n) (hb : b ≠ 0)
     (ht : 0 < t) (hx : inside x) (hm : Measurable L)

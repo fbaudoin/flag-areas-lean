@@ -669,6 +669,12 @@ sphere points and target events. For some $C>0$ and $0<q<1$ the relative
 density error is at most $Cq^k$ at every time $t\ge k+1$. The estimate
 also applies after any finite stopping time.
 
+The [general winding-number lemma](FlagAreas/Yor/Atoms.lean) in §5
+also holds for arbitrary measurable radial and conditional angular densities.
+`Yor.formula` identifies the regular conditional probability of each angle
+lift, simultaneously for all integer shifts and angle representatives at
+almost every sphere point of positive density.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

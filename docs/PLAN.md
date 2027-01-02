@@ -1464,6 +1464,20 @@ $P(A\cap\{Z_{T+t}\in E\})$ by $P(A)\sigma(E)$ is bounded by
 $P(A)\sigma(E)Cq^k$ when $t\ge k+1$. The constants depend on the dimension
 and nonzero Berger speed. No optimal rate is asserted.
 
+## General winding-number disintegration in §5
+
+`Yor.convert_law` converts a radial density $U$ relative to the uniform
+simplex probability and a conditional angular density $V$ relative to
+Lebesgue measure in radians to a joint density in turns. The Jacobian
+is $(2\pi)^n$. The countably many cells in `Pinned.cell_law` give the
+sphere density by summation (`Yor.image`). For any version $p$ of this
+density, `Yor.formula` identifies the conditional atom at
+$\varphi+2\pi k$ as $(2\pi)^n U(\lambda)V(\lambda,\varphi+2\pi k)/p(x)$
+for volume-almost every $x$ with $p(x)>0$. The conditional law is supported
+on the correct fiber by disintegration. Index translation allows every
+choice of representatives on the same full-measure set. The all-ones
+reference phase recovers the manuscript coordinates by `Yor.coordinates`.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
