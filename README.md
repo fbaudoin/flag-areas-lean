@@ -11,7 +11,7 @@ To use the manuscript theorems directly, import the following module.
 import FlagAreas.Manuscript
 
 #check FlagAreas.Manuscript.realization
-#check FlagAreas.Manuscript.conditional_transform
+#check FlagAreas.Manuscript.WithArea.endpoint_distribution
 #check FlagAreas.Manuscript.area_limit
 #check FlagAreas.Manuscript.WithArea.process_laws
 ```
@@ -54,7 +54,9 @@ adapted area process with almost surely continuous trajectories.
    is the difference of the integrated matrices at the interval endpoints.
 4. At every positive time and frequency the conditional characteristic
    function of the area given the radial endpoint has the continuous,
-   strictly positive version in §4.3.
+   strictly positive version in §4.3. The [regular conditional law](FlagAreas/Manuscript/Kernel.lean)
+   is uniquely determined by weak continuity on the interior. Conditioning
+   on shrinking balls converges to it at every interior endpoint.
 5. The joint law of this vector divided by time converges to the product
    of independent centered Cauchy laws of scale $n-1$.
 

@@ -51,7 +51,7 @@ open FlagAreas
 #print Manuscript.sigma
 
 -- §4.3, line 907. Conditional transform
-#check Manuscript.conditional_transform
+#check Manuscript.WithArea.endpoint_distribution
 #print Manuscript.transform
 
 -- §4.4, line 1029. Joint area limit

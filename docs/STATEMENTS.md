@@ -296,26 +296,35 @@ fun {n} {Ω} Y T ω i j => if i = j then ∫ (s : ℝ) in 0..T, (1 - Y s ω i) /
 
 ## §4.3 · Conditional transform
 
-[TeX line 907](../paper/EJP2504-019-revised.tex#L907) · [Manuscript.conditional_transform](../FlagAreas/Manuscript/Transform.lean#L70)
+[TeX line 907](../paper/EJP2504-019-revised.tex#L907) · [Manuscript.WithArea.endpoint_distribution](../FlagAreas/Manuscript/Kernel.lean#L131)
 
 ```lean
-FlagAreas.Manuscript.conditional_transform.{u_1} {n : ℕ} {x : Coord (n + 1)} {t : ℝ} {Ω : Type u_1}
-  [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]
-  {ℱ : MeasureTheory.Filtration NNReal m} {r : Fin (n + 1)} {X : ℝ → Ω → Geometry.FullFlag (n + 1)}
-  {A : ℝ → Ω → State (n + 1)} (hn : 0 < n) (p : Normal.Diffusion P ℱ X) (hx : Dirichlet.inside x)
-  (hi : ∀ᵐ (ω : Ω) ∂P, (X 0 ω).weights r = x) (h : Manuscript.AreaLimit P r X A (1 / 2)) (ht : 0 < t)
-  (u : Coord (n + 1)) :
+FlagAreas.Manuscript.WithArea.endpoint_distribution.{u_1} {n : ℕ} {Ω : Type u_1} [m : MeasurableSpace Ω]
+  {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {ℱ : MeasureTheory.Filtration NNReal m}
+  {r : Fin (n + 1)} {X : ℝ → Ω → Geometry.FullFlag (n + 1)} {A : ℝ → Ω → State (n + 1)} {x : Coord (n + 1)} {t : ℝ}
+  (h : Manuscript.WithArea P ℱ r X A) (hn : 0 < n) (hx : Dirichlet.inside x) (hi : ∀ᵐ (ω : Ω) ∂P, (X 0 ω).weights r = x)
+  (ht : 0 < t) :
   have Y := flagWeights X r t;
-  have version := fun f =>
-    Measurable f ∧
-      ContinuousOn f {y | Dirichlet.inside y} ∧
-        P[fun ω => Endpoint.phase u (A t ω) | Endpoint.given Y] =ᵐ[P] fun ω => f (Y ω);
-  (∃ f, version f) ∧
-    ∀ (f : Coord (n + 1) → ℂ),
-      version f →
-        ∀ (y : Coord (n + 1)),
-          Dirichlet.inside y →
-            f y = ↑(Manuscript.transform u x y t) ∧ 0 < Manuscript.transform u x y t ∧ Manuscript.transform u x y t ≤ 1
+  have K := Manuscript.endpointKernel hn hx ht;
+  have μ := fun y => Manuscript.endpointLaw x y t;
+  ⇑(ProbabilityTheory.condDistrib (A t) Y P) =ᵐ[MeasureTheory.Measure.map Y P] ⇑K ∧
+    ContinuousOn μ {z | Dirichlet.inside z} ∧
+      ∀ (y : Coord (n + 1)),
+        Dirichlet.inside y →
+          K y = ↑(μ y) ∧
+            (∀ (u : State (n + 1)),
+                MeasureTheory.charFun (K y) u = ↑(Manuscript.transform u.ofLp x y t) ∧
+                  0 < Manuscript.transform u.ofLp x y t ∧ Manuscript.transform u.ofLp x y t ≤ 1) ∧
+              (∀ (ε : ℕ → ℝ),
+                  (∀ (j : ℕ), 0 < ε j) →
+                    Filter.Tendsto ε Filter.atTop (nhds 0) →
+                      ∃ ν,
+                        (∀ (j : ℕ), ↑(ν j) = MeasureTheory.Measure.map (A t) P[|Y ⁻¹' Metric.ball y (ε j)]) ∧
+                          Filter.Tendsto ν Filter.atTop (nhds (μ y))) ∧
+                ∀ (ν : Coord (n + 1) → MeasureTheory.ProbabilityMeasure (State (n + 1))),
+                  ContinuousOn ν {z | Dirichlet.inside z} →
+                    (⇑(ProbabilityTheory.condDistrib (A t) Y P) =ᵐ[MeasureTheory.Measure.map Y P] fun z => ↑(ν z)) →
+                      ν y = μ y
 def FlagAreas.Manuscript.transform : {n : ℕ} → Coord (n + 1) → Coord (n + 1) → Coord (n + 1) → ℝ → ℝ :=
 fun {n} u x y t =>
   have q := fun v => Reduced.heat (JacobiProcess.shapes v) (Reduced.drop x) (Reduced.drop y) (2 * t);

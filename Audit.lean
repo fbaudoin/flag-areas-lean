@@ -1791,3 +1791,22 @@ import FlagAreas
 #print axioms FlagAreas.Affine.random_test
 #print axioms FlagAreas.Gaussian.random_test
 #print axioms FlagAreas.Polar.random_test
+
+#print axioms FlagAreas.Manuscript.WithArea.meas
+#print axioms FlagAreas.Manuscript.WithArea.support
+#print axioms FlagAreas.Manuscript.frequency_eq
+#print axioms FlagAreas.Manuscript.frequency_cont
+#print axioms FlagAreas.Manuscript.WithArea.disintegration
+#print axioms FlagAreas.Manuscript.exists_frequency_law
+#print axioms FlagAreas.Manuscript.charFun_endpointLaw
+#print axioms FlagAreas.Manuscript.WithArea.shrinking_balls
+#print axioms FlagAreas.Manuscript.endpointLaw_limit
+#print axioms FlagAreas.Manuscript.endpointLaw_cont
+#print axioms FlagAreas.Manuscript.measurable_family
+#print axioms FlagAreas.Manuscript.endpointKernel_apply
+#print axioms FlagAreas.Manuscript.WithArea.conditional_charFun
+#print axioms FlagAreas.Manuscript.kernel_char_meas
+#print axioms FlagAreas.Manuscript.kernel_eq_map
+#print axioms FlagAreas.Manuscript.WithArea.conditional_law
+#print axioms FlagAreas.Manuscript.WithArea.unique_law
+#print axioms FlagAreas.Manuscript.WithArea.endpoint_distribution

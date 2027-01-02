@@ -1,7 +1,7 @@
 module
 
 public import FlagAreas.Manuscript.Sphere
-public import FlagAreas.Manuscript.Transform
+public import FlagAreas.Manuscript.Kernel
 
 /-!
 # Stochastic areas on the complete flag manifold
@@ -19,23 +19,7 @@ open scoped NNReal Matrix.Norms.Operator FlagAreas.Normal
 
 namespace FlagAreas.Manuscript
 
-variable {n : ℕ} {Ω : Type*} [m : MeasurableSpace Ω] {P : Measure Ω}
-    [IsProbabilityMeasure P] {ℱ : Filtration ℝ≥0 m} {r : Fin (n+1)}
-    {X : ℝ → Ω → FullFlag (n+1)} {A : ℝ → Ω → State (n+1)}
-    {W : FullFlag (n+1)} {x : Coord (n+1)}
-
-/-- The conditional expectation evaluated at the actual endpoint. -/
-theorem WithArea.endpoint (h : WithArea P ℱ r X A) (hn : 0 < n)
-    (hi : ∀ᵐ ω ∂P, (X 0 ω).weights r = x)
-    {t : ℝ} (ht : 0 < t) (u : Coord (n+1)) :
-    let Y := flagWeights X r t
-    P[fun ω => phase u (A t ω) | given Y] =ᵐ[P] fun ω => ↑(transform u x (Y ω) t) := by
-  obtain ⟨ω,e,g⟩ := (hi.and h.initial).exists
-  have hx : inside x := e ▸ And.intro g (Variation.sum_one r (X 0 ω))
-  obtain ⟨⟨f,hf⟩,eq⟩ := conditional_transform hn h.diffusion hx hi h.integral ht u
-  refine hf.2.2.trans ?_
-  filter_upwards [h.diffusion.random_nonexit h.initial] with w hw
-  exact (eq f hf _ ⟨hw t ht.le,Variation.sum_one r (X t w)⟩).1
+variable {n : ℕ} {r : Fin (n+1)} {W : FullFlag (n+1)}
 
 /-- A single realization from every interior flag. The same continuous
 adapted area works for every partition scheme, the joint martingale

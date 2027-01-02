@@ -42,7 +42,7 @@ Line links refer to the supplied TeX revision. Lean names omit the common
 | [§4.2 · horizontal lift](../paper/EJP2504-019-revised.tex#L794) | [Manuscript.WithArea.horizontal_lift](../FlagAreas/Manuscript/Joint.lean#L25) | Check the zero initial angles and the positive pivot in the explicit matrix. |
 | [§4.2 · cylindrical generator](../paper/EJP2504-019-revised.tex#L829) | [Manuscript.WithArea.joint_generator](../FlagAreas/Manuscript/Joint.lean#L38) | Review the explicit mixed coefficients. Check centering for unbounded C² tests at random starts. |
 | [§4.2 · masses and areas](../paper/EJP2504-019-revised.tex#L872) | [Manuscript.WithArea.radial_area](../FlagAreas/Manuscript/Joint.lean#L49) | Compare the conditional covariance on radial history. The positive-orthant tests allow random initial masses. |
-| [§4.3 · endpoint transform](../paper/EJP2504-019-revised.tex#L907) | [Manuscript.conditional_transform](../FlagAreas/Manuscript/Transform.lean#L70) | Review the explicit display and the continuous-version interpretation below. |
+| [§4.3 · endpoint transform](../paper/EJP2504-019-revised.tex#L907) | [Manuscript.WithArea.endpoint_distribution](../FlagAreas/Manuscript/Kernel.lean#L131) | Review the explicit display and the continuous-version interpretation below. |
 | [§4.4 · joint area limit](../paper/EJP2504-019-revised.tex#L1029) | [Manuscript.area_limit](../FlagAreas/Manuscript/Joint.lean#L84) | Does the limit law have independent coordinates of scale n − 1 under precisely the stated starting assumptions? |
 | [§5 · process identities](../paper/EJP2504-019-revised.tex#L1082) | [Manuscript.WithArea.process_laws](../FlagAreas/Manuscript/Sphere.lean#L40) | Review the reduction from random initial flags to deterministic rows and the two independence assumptions. |
 | [§5 · winding limit](../paper/EJP2504-019-revised.tex#L1131) | [Manuscript.winding_limit](../FlagAreas/Manuscript/Sphere.lean#L64) | Any fixed vector of initial arguments is allowed. Check the speed convention against the Berger metric. |
@@ -110,8 +110,17 @@ remains open.
   at 2t, and the exponential with the sum over ordered unequal pairs.
   [The transfer argument](../FlagAreas/TwoPoint/Masses.lean) only fixes
   initial masses. The starting flag may be random. [Uniqueness](../FlagAreas/TwoPoint/Unique.lean)
-  uses positive probability in every relative neighborhood. Only the
-  continuous interior version is determined at every interior endpoint.
+  uses positive probability in every relative neighborhood.
+  [The endpoint law](../FlagAreas/Manuscript/Endpoint.lean) is the same
+  weak limit for every sequence of positive ball radii tending to zero.
+  It varies weakly continuously in both mass vectors and positive time.
+  [The kernel proof](../FlagAreas/Manuscript/Kernel.lean) identifies
+  Mathlib’s regular conditional distribution up to a single null set of
+  endpoints. The characteristic function of its continuous version has
+  the stated value at **every** interior endpoint, for all frequencies.
+  Changing a conditional distribution at a null endpoint need not preserve
+  that continuity. The [fixed-frequency statement](../FlagAreas/Manuscript/Transform.lean)
+  also works with only convergence in probability of the symmetric sums.
 - **§4.4.** [The left-sum theorem](../FlagAreas/Area/Prescribed.lean) assumes
   a chart-interior start almost surely and convergence of uniform left sums
   at every fixed time. It also proves convergence for arbitrary admissible
