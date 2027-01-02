@@ -1948,6 +1948,14 @@ initial frame in the independence statement.
 [Split](../FlagAreas/Transport/Split.lean) then reads the horizontal
 path from the initial frame and flag history.
 
+[Energy](../FlagAreas/Transport/Energy.lean) identifies half the squared
+column distance with one minus the real part of the overlap.
+[Estimate](../FlagAreas/Transport/Estimate.lean) bounds the accumulated
+error between the imaginary part and local argument by an arbitrarily
+small multiple of that energy on fine meshes. The
+[converse](../FlagAreas/Transport/Criterion.lean) compares subsequences
+with the unique lift. It needs no prior matrix equation.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

@@ -367,6 +367,18 @@ all $t\ge0$ almost surely. Here $V$ is the unique horizontal lift of the
 projected flags starting at $U_0$. The entire frame path $V$, including
 its initial value, is independent of the diagonal Brownian paths.
 
+### Two tests for horizontality (§4.2)
+
+[Transport.criterion](../FlagAreas/Transport/Criterion.lean) characterizes
+the horizontal martingale problem for a continuous adapted frame.
+Its projection must solve the global flag problem, the connection sums
+must tend to zero and the column quadratic variations must exist in
+probability. Uniform partitions suffice for these checks. Lean then
+proves that the sum of squared Euclidean increments in each column
+converges to $2(n-1)t$ on every vanishing mesh. The alternative
+`logarithmic_criterion` only requires the projection and vanishing
+sums of local overlap arguments.
+
 ## Generators and stochastic equations
 
 **Affine generator.** [AffineNoise.lean](../FlagAreas/Geometry/AffineNoise.lean)

@@ -53,18 +53,17 @@ theorem local_eq :
   filter_upwards [H.eventually (kernel_local 0),eventually_ne_nhds one_ne_zero] with z hz hn
   exact ⟨hn,by simpa [raw,div_self hn] using hz⟩
 
-theorem fine (V : ℝ → Frame n) (ht : 0 ≤ T) (M : Mesh T)
-    (hp : ContinuousOn V (Icc 0 T)) (j : Fin n) :
+theorem fine_overlap (V : ℝ → Frame n) (ht : 0 ≤ T) (M : Mesh T)
+    (hp : ContinuousOn V (Icc 0 T)) (j : Fin n)
+    {R : ℂ → Prop} (hr : ∀ᶠ z in 𝓝 (1 : ℂ), R z) :
     ∀ᶠ N in atTop, ∀ k, k < M.size N →
-      let A := V (M.time N k)
-      let B := V (M.time N (k+1))
-      overlap A B j ≠ 0 ∧ localAngle j (A,B) = (Complex.log (overlap A B j)).im := by
+      R (overlap (V (M.time N k)) (V (M.time N (k+1))) j) := by
   let K := Icc 0 T
   let f (z : ℝ × ℝ) := overlap (V z.1) (V z.2) j
   have hv : ContinuousOn (fun t => (V t : Mat n)) K := continuous_subtypeVal.comp_continuousOn hp
   have hc : ContinuousOn f (K ×ˢ K) :=
     (overlap_smooth j).continuous.comp_continuousOn (hv.prodMap hv)
-  obtain ⟨ε,hε,h⟩ := Metric.eventually_nhds_iff.mp local_eq
+  obtain ⟨ε,hε,h⟩ := Metric.eventually_nhds_iff.mp hr
   obtain ⟨δ,hd,hu⟩ := Metric.uniformContinuousOn_iff.mp
     ((isCompact_Icc.prod isCompact_Icc).uniformContinuousOn_of_continuous hc) ε hε
   filter_upwards [M.fine ht δ hd] with N hN k hk
@@ -75,5 +74,13 @@ theorem fine (V : ℝ → Frame n) (ht : 0 ≤ T) (M : Mesh T)
     (by simpa [Prod.dist_eq] using hN k hk)
   rw [show f (M.time N k,M.time N k) = 1 from overlap_self _ _] at he
   exact h he
+
+theorem fine (V : ℝ → Frame n) (ht : 0 ≤ T) (M : Mesh T)
+    (hp : ContinuousOn V (Icc 0 T)) (j : Fin n) :
+    ∀ᶠ N in atTop, ∀ k, k < M.size N →
+      let A := V (M.time N k)
+      let B := V (M.time N (k+1))
+      overlap A B j ≠ 0 ∧ localAngle j (A,B) = (Complex.log (overlap A B j)).im := by
+  exact fine_overlap V ht M hp j local_eq
 
 end FlagAreas.Transport

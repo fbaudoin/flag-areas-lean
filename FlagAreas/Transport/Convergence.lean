@@ -34,12 +34,15 @@ theorem simultaneous {Z : Fin n → ℕ → Ω → ℝ}
 
 variable [NeZero n]
 
-theorem subsequence (p : ContinuousFrame P ℱ U) (h : MatrixProblem horizontalDir P ℱ U)
-    (ht : 0 ≤ T) (M : Mesh T) {b : ℕ → ℕ} (hb : Tendsto b atTop atTop) :
+omit [IsProbabilityMeasure P] in
+theorem subsequence_of_angle (p : ContinuousFrame P ℱ U)
+    (ht : 0 ≤ T) (M : Mesh T)
+    (h : ∀ j, TendstoInMeasure P (meshSum (view (localAngle j)) U M) atTop (fun _ => 0))
+    {b : ℕ → ℕ} (hb : Tendsto b atTop atTop) :
     ∃ a : ℕ → ℕ, StrictMono a ∧
       ∀ᵐ ω ∂P, Tendsto (fun k => predict (U 0 ω) (Affine.flags (projection U) ω)
         M (b (a k))) atTop (𝓝 (U T ω)) := by
-  obtain ⟨a,ha,he⟩ := simultaneous (fun j => (angle_zero p h ht M j).comp hb)
+  obtain ⟨a,ha,he⟩ := simultaneous (fun j => (h j).comp hb)
     Finset.univ
   refine ⟨a,ha,?_⟩
   filter_upwards [he,p.paths] with ω hw hp
@@ -60,6 +63,13 @@ theorem subsequence (p : ContinuousFrame P ℱ U) (h : MatrixProblem horizontalD
   rw [mul_one] at L
   apply L.congr'
   exact ((hb.comp ha.tendsto_atTop).eventually (predict_eq ht M ω hp)).mono fun _ e => e.symm
+
+theorem subsequence (p : ContinuousFrame P ℱ U) (h : MatrixProblem horizontalDir P ℱ U)
+    (ht : 0 ≤ T) (M : Mesh T) {b : ℕ → ℕ} (hb : Tendsto b atTop atTop) :
+    ∃ a : ℕ → ℕ, StrictMono a ∧
+      ∀ᵐ ω ∂P, Tendsto (fun k => predict (U 0 ω) (Affine.flags (projection U) ω)
+        M (b (a k))) atTop (𝓝 (U T ω)) := by
+  exact subsequence_of_angle p ht M (angle_zero p h ht M) hb
 
 theorem limit (p : ContinuousFrame P ℱ U) (h : MatrixProblem horizontalDir P ℱ U)
     (ht : 0 ≤ T) (M : Mesh T) :
