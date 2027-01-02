@@ -88,6 +88,10 @@ identity with this unnormalized measure as well.
 
 [Unitary.Group](../FlagAreas/Unitary/Group.lean) gives the unitary frames a real analytic Lie group structure in their matrix topology. [Unitary.Tangent](../FlagAreas/Unitary/Tangent.lean) identifies the inclusion differential with left translation of a skew-Hermitian matrix. The model has real dimension $n^2$, and the half-trace metric is the Euclidean dot product in the paper’s noise basis.
 
+### Bi-invariant metric
+
+[Unitary.Metric](../FlagAreas/Unitary/Metric.lean) constructs the smooth Riemannian metric by pulling back the real Hilbert–Schmidt pairing divided by two along the matrix inclusion. [Unitary.Invariant](../FlagAreas/Unitary/Invariant.lean) proves that both left and right translations preserve the tangent inner product.
+
 ## Matrix construction and strong solutions
 
 **Construction.** [Fourth.modification](../FlagAreas/Construction/Modification.lean)

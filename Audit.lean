@@ -1081,3 +1081,10 @@ import FlagAreas
 #print axioms FlagAreas.Unitary.dimension
 #print axioms FlagAreas.Unitary.pairing_sum
 #print axioms FlagAreas.Unitary.positive
+#print axioms FlagAreas.Unitary.normalMetric
+#print axioms FlagAreas.Unitary.smoothBundle
+#print axioms FlagAreas.Unitary.inner_eq
+#print axioms FlagAreas.Unitary.velocity_left
+#print axioms FlagAreas.Unitary.velocity_right
+#print axioms FlagAreas.Unitary.left_invariant
+#print axioms FlagAreas.Unitary.right_invariant

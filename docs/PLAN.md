@@ -1622,6 +1622,10 @@ of normalized volume and requires no choice of density constant.
 
 The analytic frame charts, group operations and tangent basis are verified. Next identify the smooth trace metric and the differential of the projection to nested flags.
 
+## Frame metric
+
+Smoothness and bi-invariance of the unitary metric are proved using the differential of matrix inclusion. The construction leaves the existing matrix topology in place.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
