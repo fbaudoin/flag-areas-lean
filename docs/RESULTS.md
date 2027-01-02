@@ -327,6 +327,21 @@ gives a continuous modification of the fixed-time area variables of a full
 unitary solution. [Existence](../FlagAreas/Existence.lean) also exposes the frame
 and its matrix martingale problem for either choice of directions.
 
+### Chart-free parallel transport
+
+[Transport.predict](../FlagAreas/Transport/Discrete.lean) starts with the
+initial frame and observes the nested flag at the partition times. At each
+step it rotates each new column so its overlap with the preceding column
+is real and positive whenever that overlap is nonzero. Intermediate choices
+of phases cancel. The [measurable section](../FlagAreas/Transport/Section.lean)
+uses the first nonzero pivot separately in each column.
+
+[Transport.limit](../FlagAreas/Transport/Convergence.lean) proves convergence
+in probability to the horizontal frame for any deterministic vanishing
+mesh, including singular initial flags. Consequently two horizontal
+solutions with the same initial frame and flags at each fixed time are
+indistinguishable. Their filtrations can differ.
+
 ## Generators and stochastic equations
 
 **Affine generator.** [AffineNoise.lean](../FlagAreas/Geometry/AffineNoise.lean)

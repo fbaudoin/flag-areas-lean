@@ -192,3 +192,4 @@ public import FlagAreas.Variation.Motion
 public import FlagAreas.Variation.Joint
 public import FlagAreas.Scaling.Strong
 public import FlagAreas.Unitary.HorizontalGreen
+public import FlagAreas.Transport.Convergence

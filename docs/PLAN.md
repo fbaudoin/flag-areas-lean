@@ -1915,6 +1915,14 @@ intrinsic martingale characterization and path law uniqueness.
 [HorizontalGreen](../FlagAreas/Unitary/HorizontalGreen.lean) includes
 integration by parts, existence and vanishing connection integrals.
 
+## Chart-free transport and pathwise uniqueness
+
+[Transport.angle_zero](../FlagAreas/Transport/Overlap.lean) controls sums
+of logarithmic overlap phases via their two derivatives.
+[Gauge cancellation](../FlagAreas/Transport/Gauge.lean) removes all
+intermediate phases. [Transport.pathwise](../FlagAreas/Transport/Convergence.lean)
+uses the resulting convergence and a countable dense set of times.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
