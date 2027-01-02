@@ -1349,3 +1349,14 @@ import FlagAreas
 #print axioms FlagAreas.JacobiProcess.sphere_stopping
 #print axioms FlagAreas.JacobiProcess.Radial.full_path
 #print axioms FlagAreas.JacobiProcess.flag_sphere
+#print axioms FlagAreas.Projective.curvature
+#print axioms FlagAreas.Projective.hermitian_diag
+#print axioms FlagAreas.Projective.hermitian_lift
+#print axioms FlagAreas.Projective.skew_isotropic
+#print axioms FlagAreas.Projective.orthogonal_skew
+#print axioms FlagAreas.Projective.isotropic
+#print axioms FlagAreas.Projective.sum_curvature
+#print axioms FlagAreas.Projective.lagrangian
+#print axioms FlagAreas.Projective.global_lagrangian
+#print axioms FlagAreas.Projective.line_derivative
+#print axioms FlagAreas.Projective.affine_pair

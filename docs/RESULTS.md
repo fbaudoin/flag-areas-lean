@@ -144,6 +144,16 @@ identity with this unnormalized measure as well.
 
 [SimplexJacobi.Integration](../FlagAreas/SimplexJacobi/Integration.lean) constructs the stick-breaking Dirichlet law for arbitrary positive shapes $a_j=\kappa_j+1/2$. [SimplexJacobi.Family](../FlagAreas/SimplexJacobi/Family.lean) verifies orthonormality and the product normalization constant throughout this range. [SimplexJacobi.Polynomial](../FlagAreas/SimplexJacobi/Polynomial.lean) proves finite reconstruction of polynomials on the closed simplex.
 
+**Area forms and the Lagrangian embedding.**
+[Kahler.lean](../FlagAreas/Projective/Kahler.lean) evaluates the exterior derivative
+on constant chart vector fields and gives $d\alpha_j=2\omega_j$ for the
+Fubini–Study form. [Lagrangian.lean](../FlagAreas/Projective/Lagrangian.lean)
+proves that the sum vanishes on the flag and identifies the symplectic
+orthogonal with the flag tangent space. [Global.lean](../FlagAreas/Projective/Global.lean)
+proves the latter identity at every flag using orthogonal representatives
+of projective tangent vectors. It relates them to the derivatives of the
+line projectors and to the affine Hermitian pairing.
+
 ## Matrix construction and strong solutions
 
 **Construction.** [Fourth.modification](../FlagAreas/Construction/Modification.lean)

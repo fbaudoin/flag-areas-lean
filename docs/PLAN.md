@@ -1768,6 +1768,15 @@ a sphere point to a unitary frame. The result is independent of speed.
 Use the common transition rule to propagate a shared initial distribution
 through any finite observation grid, then extend to the whole process.
 
+## Lagrangian flag embedding
+
+Differentiate the column area forms on constant affine vector fields.
+Pull the full Hermitian pairing back to horizontal matrices and use the
+trace to show that the sum of its imaginary parts vanishes. For the
+converse, test a matrix against the skew matrix obtained by multiplying
+its Hermitian part by $i$. Use the intrinsic horizontal lift for the global
+statement.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
