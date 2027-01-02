@@ -745,6 +745,11 @@ event of the position history through $s$. The endpoint at $T$ is
 conditioned to lie in shrinking sets of positive spherical volume around
 the starting point. The limit is the pinned loop law.
 
+The [terminal oscillation estimate](../FlagAreas/Return/Tail.lean)
+bounds the chance of a displacement larger than a fixed threshold during
+the last short interval, uniformly over the conditioning set at the endpoint.
+Its proof uses time reversal of a weighted segment.
+
 ## Euclidean Brownian motion and Spitzer limits
 
 **Exponential clock.** [The clock](../FlagAreas/Clock/Adapted.lean)

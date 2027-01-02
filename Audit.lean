@@ -997,3 +997,10 @@ import FlagAreas
 #print axioms FlagAreas.Return.history_limit
 #print axioms FlagAreas.Return.eventual_return
 #print axioms FlagAreas.Return.balls
+#print axioms FlagAreas.Return.reversal
+#print axioms FlagAreas.Return.compare
+#print axioms FlagAreas.Return.future
+#print axioms FlagAreas.Return.slow
+#print axioms FlagAreas.Return.small_jump
+#print axioms FlagAreas.Return.quick_bound
+#print axioms FlagAreas.Return.tail

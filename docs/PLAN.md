@@ -1515,6 +1515,17 @@ denominator. Their ratio equals the loop event probability by
 `Doob.history_formula`. This yields setwise convergence on each
 strictly shorter interval, including for ordinary metric balls.
 
+## Uniform control at the terminal endpoint
+
+Weight the ordinary motion on $[0,2t]$ by the heat density of a further
+return in time $t$. The last half then has a reversal-invariant finite
+measure by `Return.reversal`. The weight has positive lower and finite upper
+bounds on the sphere. Reversal compares an event near the terminal point
+to its counterpart near the midpoint. Restarting at the midpoint and using
+compactness of the frame group bounds displacements uniformly over the
+starting frame. The resulting estimate `Return.tail` tends to zero after
+division by the probability of any positive-probability endpoint event.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
