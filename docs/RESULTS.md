@@ -108,6 +108,22 @@ identity with this unnormalized measure as well.
 
 [Unitary.Tests](../FlagAreas/Unitary/Tests.lean) extends intrinsic $C^2$ tests to the matrix space by local charts and a smooth partition of unity. [Unitary.Problem](../FlagAreas/Unitary/Problem.lean) uses the geodesic trace in an orthonormal basis to define the intrinsic martingale problem. It proves equivalence with the matrix problem, existence from each initial frame and uniqueness in path law for a prescribed starting distribution when $n>0$. The trace Laplacian intertwines with the flag Laplacian under projection.
 
+### Intrinsic horizontal Brownian motion
+
+[Unitary.horizontal_split](../FlagAreas/Unitary/Horizontal.lean) gives
+$\Delta_{\mathcal H}=\Delta_{U(n)}-2\sum_i\partial_{\theta_i}^2$.
+The derivative uses actual rotations of one column through angle $\theta_i$.
+The horizontal operator is the geodesic trace in the off-diagonal directions.
+On a lifted intrinsic $C^2$ flag test it gives the pullback of the normal
+flag Laplacian. Its [Green formula](../FlagAreas/Unitary/HorizontalGreen.lean)
+holds for Haar probability and for Riemannian Hausdorff measure.
+
+The intrinsic horizontal problem is equivalent to the horizontal matrix
+problem. It has solutions from any frame in positive dimension and uniqueness
+in path law given the initial distribution. The projection solves the normal
+flag problem, and every weighted endpoint sum of the connection tends to zero
+in probability as the mesh vanishes.
+
 ### Distance and volume of the projection
 
 [Unitary.Contraction](../FlagAreas/Unitary/Contraction.lean) proves the Pythagorean identity for the horizontal and vertical components. Projection decreases path length and is one-Lipschitz for the Riemannian length distances. [Unitary.Volume](../FlagAreas/Unitary/Volume.lean) proves that normalized $n^2$-dimensional Hausdorff measure for the frame length distance is Haar probability. Its image under the projection is normalized $n(n-1)$-dimensional Hausdorff measure on flags. The length metric instances are local to preserve the ambient metric elsewhere.

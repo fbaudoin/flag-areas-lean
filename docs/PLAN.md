@@ -1906,6 +1906,15 @@ this estimate and applies Lévy's theorem on the finite product.
 The result transfers via [horizontal reconstruction](../FlagAreas/Scaling/Flag.lean)
 and [equality of joint laws](../FlagAreas/Scaling/Strong.lean).
 
+## Horizontal Laplacian in §4.1
+
+[Unitary.horizontal_split](../FlagAreas/Unitary/Horizontal.lean) separates
+the true column angle derivatives from the orthonormal geodesic trace.
+The rescaling accounts for the factor two. Proved the lift identity,
+intrinsic martingale characterization and path law uniqueness.
+[HorizontalGreen](../FlagAreas/Unitary/HorizontalGreen.lean) includes
+integration by parts, existence and vanishing connection integrals.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
