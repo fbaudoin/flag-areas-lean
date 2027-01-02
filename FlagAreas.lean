@@ -165,3 +165,4 @@ public import FlagAreas.SimplexJacobi.Continuity
 public import FlagAreas.Reduced.Density
 public import FlagAreas.Reduced.Heat
 public import FlagAreas.SimplexJacobi.Hilbert
+public import FlagAreas.SimplexJacobi.Core

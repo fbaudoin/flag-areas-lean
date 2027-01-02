@@ -1706,6 +1706,10 @@ Dropping the last coordinate kills the corresponding partial derivatives. In the
 
 Polynomial reconstruction and the event approximation lemma prove the orthogonal complement of the Jacobi family is zero. This supplies completeness in real Dirichlet $L^2$ for every positive shape vector.
 
+## Discrete Jacobi spectrum
+
+Use the Hilbert basis to identify the graph tested against polynomials. The graph equals its adjoint and the closure of the finite eigenfunction graph. The inverse diagonal coefficients are uniformly bounded off the listed eigenvalues because the positive rates tend to infinity.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

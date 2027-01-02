@@ -565,6 +565,8 @@ The [independent-coordinate generator](../FlagAreas/Reduced/Operator.lean) inter
 
 The [completeness argument](../FlagAreas/SimplexJacobi/Complete.lean) works for any integrable real function orthogonal to every Jacobi polynomial. It first annihilates all monomial moments and then all event indicators. [Hilbert](../FlagAreas/SimplexJacobi/Hilbert.lean) builds a mathlib `HilbertBasis` and gives the norm-convergent expansion in real Dirichlet $L^2$.
 
+The [closed operator graph](../FlagAreas/SimplexJacobi/Graph.lean) is densely defined and self-adjoint on real Dirichlet $L^2$. [Weak](../FlagAreas/SimplexJacobi/Weak.lean) identifies it by testing the differential expression against polynomials. [Resolvent](../FlagAreas/SimplexJacobi/Resolvent.lean) constructs a bounded inverse away from the listed eigenvalues and proves these exhaust the real spectrum in positive simplex dimension. [Core](../FlagAreas/SimplexJacobi/Core.lean) gives each eigenfunction as a finite degree sum and proves graph density of finite polynomial combinations.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

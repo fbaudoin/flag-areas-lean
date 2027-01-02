@@ -1270,3 +1270,13 @@ import FlagAreas
 #print axioms FlagAreas.SimplexJacobi.total
 #print axioms FlagAreas.SimplexJacobi.basis
 #print axioms FlagAreas.SimplexJacobi.expansion
+#print axioms FlagAreas.SimplexJacobi.graph_closed
+#print axioms FlagAreas.SimplexJacobi.graph_dense
+#print axioms FlagAreas.SimplexJacobi.self_adjoint
+#print axioms FlagAreas.SimplexJacobi.graph_poly
+#print axioms FlagAreas.SimplexJacobi.weak_iff
+#print axioms FlagAreas.SimplexJacobi.resolvent_iff
+#print axioms FlagAreas.SimplexJacobi.spectrum
+#print axioms FlagAreas.SimplexJacobi.eigenspace
+#print axioms FlagAreas.SimplexJacobi.finite_eigen
+#print axioms FlagAreas.SimplexJacobi.closure_core
