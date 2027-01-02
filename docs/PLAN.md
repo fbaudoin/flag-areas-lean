@@ -1,10 +1,15 @@
 # Formalization plan
 
-The joint area limit in §4.4 now has both a theorem for every solution of
-the specified matrix problem and an existence theorem constructing such
-solutions. The construction section below records the route through finite
-walks and compactness. Matrix path uniqueness and the continuous conditional
-formula of §4.3 have also been proved.
+[Theorem guide](RESULTS.md) · [Project overview](../README.md)
+
+The proof of the joint area limit combines a generator calculation, a
+boundary estimate and a construction of the flag process. Sections 1–6
+trace these arguments in dependency order. Later sections develop the
+intrinsic martingale problem, reconstruction, conditional laws, heat kernels
+and loops. For an entry point with all assumptions visible, see
+[`polar_flag_sde`](../FlagAreas/PolarArea.lean) for a prescribed flag and
+[`Immersion.realize_after`](../FlagAreas/Immersion/System.lean) for a
+diffusion with arbitrary initial distribution.
 
 Use $n\ge2$, real time, $u\in\mathbb R^n$ and $x_j=\lambda_j(0)>0$ with
 $\sum_j x_j=1$. Index coordinates by `Fin n` and use `State n` for the
@@ -55,7 +60,7 @@ process $Y$ is assumed.
 
 Start from the joint generator in §4.2 (`skew product`) as a martingale
 problem. Record continuity, interior non-exit and the allowed stopped test
-functions explicitly. The following proposed route bypasses the spectral
+functions explicitly. The following route bypasses the spectral
 expansion for the limit theorem. Both implications are proved under differential expectation equations.
 
 * **Boundary bound.** [Moments.lean](../FlagAreas/Moments.lean) proves this step assuming the differential expectation identity on powers. For a coordinate $j$ set $m_k(t)=\mathbb E[(1-\lambda_j(t))^k]$.
@@ -121,14 +126,14 @@ forces a crossing of level $r$, with probability bounded by
 $(1+2dT-\log x)/r$. Let $r$ grow and take integer horizons.
 Theorem `area_limit_of_closed_paths` applies this result to each coordinate.
 The proof of non-exit itself uses only the regularized one-coordinate tests.
-The area theorem still requires the joint martingale problem.
+The joint martingale hypothesis at this step is supplied by
+[`Joint.flag_area`](../FlagAreas/Joint/Tests.lean).
 
 ## 4. Construct the process (§§2.1, 3 and 4.1–4.2)
 
-Audit the available stochastic calculus before choosing dependencies. Budget
-separate work for matrix Itô calculus, stochastic integration, horizontal
-lifts and non-exit. Mathlib's Brownian motion files alone do not establish
-these steps for a manifold.
+The construction first gives the matrix martingale problem. The
+stochastic integral arguments recover its drivers and identify the
+solutions of the corresponding Itô and Stratonovich equations.
 
 1. **Set-level quotient and chart topology complete.**
    [Flags.lean](../FlagAreas/Geometry/Flags.lean) defines the nested spaces
@@ -155,9 +160,9 @@ these steps for a manifold.
    proves the operator identity in `Laplacian full flag`.
    [Projection.lean](../FlagAreas/Projection.lean) projects both matrix
    problems to the same chart martingale problem on full flags.
-   The remaining geometric steps include verifying
-   the driving stochastic differential equation in `lemma:expression_wt`
-   and identifying the operator intrinsically from the quotient metric.
+   [Driver/Ratios.lean](../FlagAreas/Driver/Ratios.lean) proves the affine
+   driving equation in `lemma:expression_wt`. The weak Laplacian is
+   characterized in [Normal/Unique.lean](../FlagAreas/Normal/Unique.lean).
 3. **Pairwise covariance and operator reduction complete.**
    [Edges.lean](../FlagAreas/Edges.lean) sums over $i<j$. On each pair
    the radial noise has coefficients $\pm2\sqrt{x_ix_j}$ and the angular
@@ -229,8 +234,8 @@ these steps for a manifold.
    removes the cutoff. The same proof covers symmetric sums by allowing
    any fixed linear combination of endpoint evaluations with weights
    summing to one. [Mesh.lean](../FlagAreas/Area/Mesh.lean) allows
-   arbitrary deterministic partitions with vanishing mesh. The explicit identification
-   of the driving noises in step 3 remains open.
+   arbitrary deterministic partitions with vanishing mesh. The driving noises
+   in step 3 are identified by [Polar/Angular.lean](../FlagAreas/Polar/Angular.lean).
 
 10. **Full unitary comparison and fixed-time existence complete.**
     [Unitary.lean](../FlagAreas/Area/Unitary.lean) proves that the
