@@ -1753,6 +1753,14 @@ process at twice the observation times. Pull the path functional through
 this law identity and combine the likelihood formula with conditional
 Gaussianity to evaluate the Fourier transform on radial events.
 
+## Radial projection without a chart
+
+Pull polynomial tests back along row weights. The radial chain rule works
+even when an entry vanishes. Identify the generator on each eigenmode,
+propagate conditional moments in the full filtration, and use the same
+stopping argument at speed two. A prescribed initial row of weights
+suffices for equality of path laws on finite horizons.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

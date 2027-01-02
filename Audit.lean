@@ -1333,3 +1333,12 @@ import FlagAreas
 #print axioms FlagAreas.JacobiProcess.functional
 #print axioms FlagAreas.JacobiProcess.fourier_event
 #print axioms FlagAreas.JacobiProcess.chart_fourier
+#print axioms FlagAreas.JacobiProcess.ModeLaw.strong_transition
+#print axioms FlagAreas.JacobiProcess.poly_joint
+#print axioms FlagAreas.JacobiProcess.pull_op
+#print axioms FlagAreas.JacobiProcess.flag_test
+#print axioms FlagAreas.JacobiProcess.Radial.markov
+#print axioms FlagAreas.JacobiProcess.flag_radial
+#print axioms FlagAreas.JacobiProcess.Radial.path_law
+#print axioms FlagAreas.JacobiProcess.flag_path
+#print axioms FlagAreas.JacobiProcess.flag_stopping

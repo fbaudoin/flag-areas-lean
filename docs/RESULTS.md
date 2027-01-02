@@ -592,6 +592,13 @@ at least one. This includes starts on the face itself. The proof uses
 [polynomial truncations](../FlagAreas/JacobiProcess/Barrier.lean) of $-\log x_i$
 and a [maximal inequality](../FlagAreas/JacobiProcess/NoHit.lean).
 
+**Global flag projection.** [Projection.lean](../FlagAreas/JacobiProcess/Projection.lean)
+intertwines the normal flag generator with twice the Jacobi polynomial generator
+at unit shapes, even on the boundary. [Speed.lean](../FlagAreas/JacobiProcess/Speed.lean)
+gives the law of the weights through every finite horizon given prescribed
+initial weights. The transition rule at arbitrary finite stopping times uses
+the original filtration and allows arbitrary initial distributions.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)
