@@ -567,6 +567,8 @@ The [completeness argument](../FlagAreas/SimplexJacobi/Complete.lean) works for 
 
 The [closed operator graph](../FlagAreas/SimplexJacobi/Graph.lean) is densely defined and self-adjoint on real Dirichlet $L^2$. [Weak](../FlagAreas/SimplexJacobi/Weak.lean) identifies it by testing the differential expression against polynomials. [Resolvent](../FlagAreas/SimplexJacobi/Resolvent.lean) constructs a bounded inverse away from the listed eigenvalues and proves these exhaust the real spectrum in positive simplex dimension. [Core](../FlagAreas/SimplexJacobi/Core.lean) gives each eigenfunction as a finite degree sum and proves graph density of finite polynomial combinations.
 
+The [symmetric contraction semigroup](../FlagAreas/SimplexJacobi/EvolutionL2.lean) is [strongly continuous](../FlagAreas/SimplexJacobi/StrongContinuity.lean). [KernelL2](../FlagAreas/SimplexJacobi/KernelL2.lean) proves its action on any real $L^2$ input agrees almost everywhere with the integral kernel. [Infinitesimal](../FlagAreas/SimplexJacobi/Infinitesimal.lean) proves that the right derivative at zero exists with value $g$ exactly when the pair belongs to the Jacobi graph.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

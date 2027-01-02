@@ -87,6 +87,9 @@ All theorem names below are in the `FlagAreas` namespace. The
   for every $\kappa_j>-1/2$ at positive times. Its sum is
   [strictly positive](FlagAreas/SimplexJacobi/Positive.lean) on the closed simplex.
   The [eigenfunction equation](FlagAreas/SimplexJacobi/Eigen.lean) holds on the boundary too.
+  The [real spectrum](FlagAreas/SimplexJacobi/Resolvent.lean) and [infinitesimal generator](FlagAreas/SimplexJacobi/Infinitesimal.lean)
+  use the [complete Hilbert basis](FlagAreas/SimplexJacobi/Hilbert.lean). See also the
+  [Dirichlet density](FlagAreas/Reduced/Density.lean) and [independent-coordinate formulas](FlagAreas/Reduced/Heat.lean).
 * [Intrinsic unitary Brownian motion](FlagAreas/Unitary/Problem.lean)
   projects onto both flags and the [Berger sphere](FlagAreas/BergerMetric/Start.lean)
   at speed $\sqrt{2}$. The [intrinsic heat kernel](FlagAreas/BergerMetric/Strong.lean)

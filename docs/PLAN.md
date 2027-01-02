@@ -1710,6 +1710,10 @@ Polynomial reconstruction and the event approximation lemma prove the orthogonal
 
 Use the Hilbert basis to identify the graph tested against polynomials. The graph equals its adjoint and the closure of the finite eigenfunction graph. The inverse diagonal coefficients are uniformly bounded off the listed eigenvalues because the positive rates tend to infinity.
 
+## Strong Jacobi semigroup
+
+Use Parseval to evaluate the integral kernel on each square-integrable input. Match pointwise convergence to a subsequence of the Hilbert expansion. Dominated convergence of the difference quotients gives the full infinitesimal generator domain.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

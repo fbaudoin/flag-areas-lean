@@ -1280,3 +1280,10 @@ import FlagAreas
 #print axioms FlagAreas.SimplexJacobi.eigenspace
 #print axioms FlagAreas.SimplexJacobi.finite_eigen
 #print axioms FlagAreas.SimplexJacobi.closure_core
+#print axioms FlagAreas.SimplexJacobi.contraction
+#print axioms FlagAreas.SimplexJacobi.evolution_add
+#print axioms FlagAreas.SimplexJacobi.evolution_symm
+#print axioms FlagAreas.SimplexJacobi.pointwise
+#print axioms FlagAreas.SimplexJacobi.kernel_action
+#print axioms FlagAreas.SimplexJacobi.strong_continuity
+#print axioms FlagAreas.SimplexJacobi.generator_iff
