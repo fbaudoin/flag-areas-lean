@@ -1468,3 +1468,15 @@ import FlagAreas
 #print axioms FlagAreas.Variation.polar
 #print axioms FlagAreas.Variation.RealBracket.replace
 #print axioms FlagAreas.Variation.flag_polar
+#print axioms FlagAreas.Variation.squares
+#print axioms FlagAreas.Variation.edge_nonneg
+#print axioms FlagAreas.Variation.horizontal_nonneg
+#print axioms FlagAreas.Variation.null_edge
+#print axioms FlagAreas.Variation.null_weights
+#print axioms FlagAreas.Variation.null_unique
+#print axioms FlagAreas.Variation.definite
+#print axioms FlagAreas.Variation.sum_one
+#print axioms FlagAreas.Variation.regular
+#print axioms FlagAreas.Variation.varies
+#print axioms FlagAreas.Variation.moving_weight
+#print axioms FlagAreas.Variation.flag_definite

@@ -188,3 +188,4 @@ public import FlagAreas.StrongAngle.Condition
 public import FlagAreas.StrongAngle.Endpoint
 public import FlagAreas.Variation.Flag
 public import FlagAreas.Variation.Polar
+public import FlagAreas.Variation.Motion

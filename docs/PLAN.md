@@ -1878,6 +1878,13 @@ products of two local increment functions. [Variation.angle_steps](../FlagAreas/
 identifies lifted angle increments. [Variation.flag_polar](../FlagAreas/Variation/Polar.lean)
 transfers the limits through horizontal reconstruction.
 
+## Nonsingularity of area covariances
+
+Completed the strict positivity argument using the [sum over pairs](../FlagAreas/Variation/Kernel.lean),
+[deterministic integration](../FlagAreas/Variation/Definite.lean) and
+[nonconstant weights](../FlagAreas/Variation/Motion.lean). The latter holds
+on every open time interval even from arbitrary starts.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

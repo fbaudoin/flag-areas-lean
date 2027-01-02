@@ -453,6 +453,17 @@ The frame theorem `Variation.polar` includes the additional angular rate
 $2B_{jk}$ of the row model. The proof uses a continuous log lift on each
 path to identify every local argument step simultaneously on fine meshes.
 
+### Strict positivity on every time interval
+
+[Variation.flag_definite](../FlagAreas/Variation/Motion.lean) proves that,
+almost surely, every interval of positive length has positive definite
+integrated area covariance, for $n\ge 2$ and an initial law in the chart.
+This also covers $n=2$, when the instantaneous matrix is singular.
+[Variation.null_unique](../FlagAreas/Variation/Kernel.lean) shows that a
+nonzero null vector fixes the weights in proportion to its absolute
+coordinates. The radial bracket excludes constancy on a countable family
+of rational intervals. This gives one event for all directions and intervals.
+
 ## Connection and stochastic areas
 
 **Connection form.** [Bundle](../FlagAreas/Bundle/Vertical.lean) proves
