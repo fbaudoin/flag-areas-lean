@@ -33,7 +33,7 @@ lake exe cache get \
   Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension Mathlib.Analysis.CStarAlgebra.Matrix \
   Mathlib.Analysis.Complex.CoveringMap Mathlib.Topology.Homotopy.Lifting \
   Mathlib.Analysis.Convex.Contractible \
-  Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv Mathlib.Analysis.Matrix.Normed \
+  Mathlib.Analysis.SpecialFunctions.Complex.LogBounds Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv Mathlib.Analysis.Matrix.Normed \
   Mathlib.Analysis.SpecialFunctions.Exponential Mathlib.Analysis.Calculus.Deriv.Prod \
   Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring Mathlib.Tactic.Linarith \
   Mathlib.Algebra.BigOperators.Field \

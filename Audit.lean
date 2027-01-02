@@ -978,3 +978,15 @@ import FlagAreas
 #print axioms FlagAreas.Yor.angle_atoms
 #print axioms FlagAreas.Yor.formula
 #print axioms FlagAreas.Yor.coordinates
+#print axioms FlagAreas.Planar.form_eq
+#print axioms FlagAreas.Planar.compare
+#print axioms FlagAreas.Planar.circular_reflection
+#print axioms FlagAreas.Planar.centered
+#print axioms FlagAreas.Planar.circular_fourth
+#print axioms FlagAreas.Planar.second
+#print axioms FlagAreas.Planar.orthogonal
+#print axioms FlagAreas.Planar.error_limit
+#print axioms FlagAreas.Planar.nonzero
+#print axioms FlagAreas.Planar.winding
+#print axioms FlagAreas.Planar.joint
+#print axioms FlagAreas.Planar.limits

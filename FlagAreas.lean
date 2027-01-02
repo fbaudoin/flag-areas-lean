@@ -130,3 +130,5 @@ public import FlagAreas.Spherical.Strong
 public import FlagAreas.GlobalHeat.Law
 public import FlagAreas.GlobalHeat.Events
 public import FlagAreas.Yor.Atoms
+public import FlagAreas.Planar.Main
+public import FlagAreas.Planar.Joint

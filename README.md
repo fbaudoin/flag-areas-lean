@@ -675,6 +675,15 @@ also holds for arbitrary measurable radial and conditional angular densities.
 lift, simultaneously for all integer shifts and angle representatives at
 almost every sphere point of positive density.
 
+For Euclidean Brownian motion, [Planar.winding](FlagAreas/Planar/Main.lean)
+identifies the lifted argument with the Itô integral in §5. It permits any
+deterministic partitions with vanishing mesh, including repeated times.
+Only the chosen complex coordinate must start away from zero.
+
+The [vector sums](FlagAreas/Planar/Joint.lean) converge jointly in
+probability. Every version of the integral has both joint Cauchy limits
+in §5 when all starting coordinates are nonzero and $n\ge2$.
+
 | File | Result | Remaining input |
 | --- | --- | --- |
 | [Jacobi](FlagAreas/Jacobi.lean) | The singular terms cancel after substituting derivatives of the power product. | Applied in the joint generator calculation. |

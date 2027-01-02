@@ -1478,6 +1478,27 @@ on the correct fiber by disintegration. Index translation allows every
 choice of representatives on the same full-measure set. The all-ones
 reference phase recovers the manuscript coordinates by `Yor.coordinates`.
 
+## Euclidean winding integral in §5
+
+`Planar.nonzero` transfers point avoidance to any individual complex Brownian
+coordinate by equality of continuous path laws. For the one-form
+$\operatorname{Im}(dZ/Z)$, `Planar.form_eq` gives the conjugate expression
+in §5. For sufficiently fine partitions of a nonvanishing path, subtracting
+the left sums from the lifted angle gives a sum of local errors.
+After truncating the inverse radius and large relative increments,
+reflection symmetry makes those errors conditionally centered. Their
+orthogonality and the Gaussian fourth moment give convergence to zero in
+probability. Compactness of each path segment removes the truncation.
+Thus `Planar.winding` applies also in complex dimension one.
+
+## Joint integral limits
+
+`Planar.joint` combines the scalar estimates in Euclidean norm.
+`Planar.limits` needs only convergence in probability of the uniform left
+sums at each time. Uniqueness of the limit in probability lets one replace
+the lifted angles in the inverse-clock and logarithmic limit theorems by
+any such version.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
