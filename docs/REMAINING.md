@@ -48,7 +48,7 @@ Line links refer to the supplied TeX revision. Lean names omit the common
 | [§4.4 · joint area limit](../paper/EJP2504-019-revised.tex#L1029) | [Area.IsArea.cauchy](../FlagAreas/Area/Prescribed.lean) | Does the limit law have independent coordinates of scale n − 1 under precisely the stated starting assumptions? |
 | [§5 · process identities](../paper/EJP2504-019-revised.tex#L1082) | [SkewProduct.argument_laws](../FlagAreas/SkewProduct/Arguments.lean) | Review the reduction from random initial flags to deterministic rows and the two independence assumptions. |
 | [§5 · winding limit](../paper/EJP2504-019-revised.tex#L1131) | [Berger.Arguments.cauchy](../FlagAreas/SkewProduct/Arguments.lean) | Any fixed vector of initial arguments is allowed. Check the speed convention against the Berger metric. |
-| [§5 · conditional winding probabilities](../paper/EJP2504-019-revised.tex#L1181) | [Yor.conditional_atoms](../FlagAreas/Yor/Manuscript.lean) | Check the identification of the zero-tilt Dirichlet measure with uniform simplex probability and of the normalized surface measure with spherical volume. |
+| [§5 · conditional winding probabilities](../paper/EJP2504-019-revised.tex#L1181) | [Yor.lattice](../FlagAreas/Yor/Density.lean) | Check the angular units, periodized density and normalization against the explicit [uniform law](../FlagAreas/Yor/Uniform.lean). |
 
 ## Comparison of §§3–4.2
 
@@ -113,12 +113,17 @@ remains open.
   removes the choice of continuous lift on every coordinate. The
   [limit proof](../FlagAreas/SkewProduct/WindingLimit.lean) adds back any
   deterministic initial vector before division by time. The resulting shift
-  tends to zero. The [last lemma](../FlagAreas/Yor/Manuscript.lean) takes
-  absolute angles in radians and applies to all representatives of the same
-  point with interior masses, including the paper's half-open cube. One
-  exceptional set for normalized spherical volume suffices for all integer
-  indices. The displayed multiplier is (2π)ⁿ and the denominator must be
-  positive.
+  tends to zero.
+- **§5, final lemma.** With n + 1 masses, [uniform probability](../FlagAreas/Yor/Uniform.lean)
+  on the first n coordinates is n! times Lebesgue measure on the open
+  simplex. The last coordinate is one minus their sum. Lean proves this
+  law equals the image of normalized spherical volume under squared moduli.
+  [The lattice formula](../FlagAreas/Yor/Density.lean) uses absolute angles
+  in radians. A representative exists in the half-open cube and every
+  representative gives the same periodized density. The multiplier is
+  (2π) raised to the number of masses. On one full-measure set the formula
+  holds simultaneously for all indices, and at positive density the atom
+  probabilities sum to one.
 
 ## Scope
 

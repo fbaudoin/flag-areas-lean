@@ -1700,3 +1700,12 @@ import FlagAreas
 #print axioms FlagAreas.Berger.Diffusion.arguments
 #print axioms FlagAreas.Berger.Arguments.cauchy
 #print axioms FlagAreas.SkewProduct.argument_laws
+#print axioms FlagAreas.Yor.uniform_weight
+#print axioms FlagAreas.Yor.uniform_eq
+#print axioms FlagAreas.Yor.uniform_probability
+#print axioms FlagAreas.Yor.uniform_masses
+#print axioms FlagAreas.Yor.inside_masses
+#print axioms FlagAreas.Yor.representative
+#print axioms FlagAreas.Yor.periodized_eq
+#print axioms FlagAreas.Yor.density
+#print axioms FlagAreas.Yor.lattice

@@ -94,3 +94,6 @@ open FlagAreas
 -- §5, line 1181. Conditional probabilities on the angular lattice
 #check Yor.formula
 #check Yor.conditional_atoms
+#check Yor.uniform_masses
+#check Yor.density
+#check Yor.lattice
