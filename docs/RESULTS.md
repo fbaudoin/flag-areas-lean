@@ -569,6 +569,8 @@ The [closed operator graph](../FlagAreas/SimplexJacobi/Graph.lean) is densely de
 
 The [symmetric contraction semigroup](../FlagAreas/SimplexJacobi/EvolutionL2.lean) is [strongly continuous](../FlagAreas/SimplexJacobi/StrongContinuity.lean). [KernelL2](../FlagAreas/SimplexJacobi/KernelL2.lean) proves its action on any real $L^2$ input agrees almost everywhere with the integral kernel. [Infinitesimal](../FlagAreas/SimplexJacobi/Infinitesimal.lean) proves that the right derivative at zero exists with value $g$ exactly when the pair belongs to the Jacobi graph.
 
+The [specialization](../FlagAreas/JacobiProcess/Specialize.lean) identifies the earlier radial densities with the general expansion at shapes $1+|u_j|$ and time $2t$. [Moments](../FlagAreas/JacobiProcess/Moments.lean) proves the backward heat equation on polynomial tests starting at time zero. [Radial](../FlagAreas/JacobiProcess/Radial.lean) constructs and identifies the endpoint law even for boundary starts.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

@@ -1287,3 +1287,12 @@ import FlagAreas
 #print axioms FlagAreas.SimplexJacobi.kernel_action
 #print axioms FlagAreas.SimplexJacobi.strong_continuity
 #print axioms FlagAreas.SimplexJacobi.generator_iff
+#print axioms FlagAreas.JacobiProcess.matrix_time
+#print axioms FlagAreas.JacobiProcess.law_shapes
+#print axioms FlagAreas.JacobiProcess.density_shapes
+#print axioms FlagAreas.JacobiProcess.transition_meas
+#print axioms FlagAreas.JacobiProcess.probability
+#print axioms FlagAreas.JacobiProcess.interior
+#print axioms FlagAreas.JacobiProcess.backward
+#print axioms FlagAreas.JacobiProcess.radial_law
+#print axioms FlagAreas.JacobiProcess.identify

@@ -1714,6 +1714,10 @@ Use the Hilbert basis to identify the graph tested against polynomials. The grap
 
 Use Parseval to evaluate the integral kernel on each square-integrable input. Match pointwise convergence to a subsequence of the Hilbert expansion. Dominated convergence of the difference quotients gives the full infinitesimal generator domain.
 
+## Matrix time and Jacobi time
+
+The general heat kernel recovers the shifted radial laws. The eigenvalues differ by a factor of two, and the normalization constants and Dirichlet probabilities agree term by term. The polynomial backward equation yields existence of the matrix-time moment laws on the entire closed simplex.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
