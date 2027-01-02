@@ -1320,3 +1320,9 @@ import FlagAreas
 #print axioms FlagAreas.JacobiProcess.problem_iff
 #print axioms FlagAreas.JacobiProcess.Motion.path_law
 #print axioms FlagAreas.JacobiProcess.Motion.strong_transition
+#print axioms FlagAreas.JacobiProcess.trunc_drift
+#print axioms FlagAreas.JacobiProcess.trunc_zero
+#print axioms FlagAreas.JacobiProcess.no_hit
+#print axioms FlagAreas.JacobiProcess.Motion.no_return
+#print axioms FlagAreas.JacobiProcess.Motion.inside
+#print axioms FlagAreas.JacobiProcess.Motion.entrance

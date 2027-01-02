@@ -585,6 +585,13 @@ satisfies a scalar differential equation. This yields
 [strong Markov rule](../FlagAreas/JacobiProcess/Strong.lean) for arbitrary finite
 stopping times, including unbounded ones.
 
+**Boundary behavior.** [Entrance.lean](../FlagAreas/JacobiProcess/Entrance.lean)
+distinguishes fixed-time interiority for every positive shape vector from
+simultaneous positivity for all positive times in each coordinate of shape
+at least one. This includes starts on the face itself. The proof uses
+[polynomial truncations](../FlagAreas/JacobiProcess/Barrier.lean) of $-\log x_i$
+and a [maximal inequality](../FlagAreas/JacobiProcess/NoHit.lean).
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

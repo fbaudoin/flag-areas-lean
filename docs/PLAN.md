@@ -1736,6 +1736,15 @@ On the compact simplex, modes determine finite measures. Their conditional expec
 3. Approximate a stopping time from above on countable grids. Pass bounded
    continuous eigenmode tests to the limit and recover the stopped kernel.
 
+## Individual Jacobi faces
+
+For shape $u_i\ge 1$ use $B_m(x)=\sum_{k=1}^m (1-x_i)^k/k$.
+The generator is bounded above by the sum of the shapes, uniformly in $m$.
+On $x_i\ge a>0$ the test is at most $1/a$, while at zero it exceeds or
+equals $\log(m+1)$. Localize on the initial event $x_i\ge a$ and apply the
+maximal inequality. Restart at countably many positive times tending to
+zero and use fixed-time absolute continuity to allow arbitrary starts.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

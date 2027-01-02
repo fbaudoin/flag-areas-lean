@@ -171,3 +171,4 @@ public import FlagAreas.JacobiProcess.Radial
 public import FlagAreas.Skeleton.Past
 public import FlagAreas.JacobiProcess.Motion
 public import FlagAreas.JacobiProcess.Strong
+public import FlagAreas.JacobiProcess.Entrance
