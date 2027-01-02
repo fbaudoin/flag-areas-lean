@@ -1369,3 +1369,11 @@ import FlagAreas
 #print axioms FlagAreas.Projective.det_lift
 #print axioms FlagAreas.Projective.area_sum
 #print axioms FlagAreas.Projective.area_increment
+#print axioms FlagAreas.StrongRadial.of_polar
+#print axioms FlagAreas.StrongRadial.Solution.eventually_safe
+#print axioms FlagAreas.StrongRadial.coeff_lip
+#print axioms FlagAreas.StrongRadial.contract
+#print axioms FlagAreas.StrongRadial.local_step
+#print axioms FlagAreas.StrongRadial.improve
+#print axioms FlagAreas.StrongRadial.local_unique
+#print axioms FlagAreas.StrongRadial.pathwise

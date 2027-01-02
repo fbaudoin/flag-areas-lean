@@ -625,6 +625,13 @@ entire processes of flag weights and squared sphere coordinates agree in law
 whenever the initial radial distributions agree, including random and
 singular starts.
 
+**Pathwise uniqueness of the radial equation.** [Equation.lean](../FlagAreas/StrongRadial/Equation.lean)
+extracts a standalone simplex equation from the polar equations.
+[Unique.lean](../FlagAreas/StrongRadial/Unique.lean) proves indistinguishability
+of continuous interior solutions on a common filtered probability space with
+the same initial masses and the same upper-triangle Brownian motions.
+No agreement is required for the lower triangle or diagonal.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

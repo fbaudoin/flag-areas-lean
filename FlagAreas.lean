@@ -177,3 +177,4 @@ public import FlagAreas.JacobiProcess.Speed
 public import FlagAreas.JacobiProcess.Compare
 public import FlagAreas.Projective.Global
 public import FlagAreas.Projective.Sum
+public import FlagAreas.StrongRadial.Unique

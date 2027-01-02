@@ -1786,6 +1786,15 @@ identity use the zero horizontal generator of the determinant and the unit
 norm of its values to get constancy. Apply the reconstruction and uniqueness
 of the continuous lift of an argument.
 
+## Radial pathwise uniqueness
+
+Localize to paths with every mass bounded below by a threshold. Express
+the event using a countable dense grid for adaptedness. Extend the square
+root factors by clipping and estimate differences of the stopped sums
+by the Brownian isometry and drift bounds. The weighted second moments
+contract geometrically. Remove the threshold by compactness of each
+positive path on a finite interval, then use continuity.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
