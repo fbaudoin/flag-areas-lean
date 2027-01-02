@@ -1326,3 +1326,10 @@ import FlagAreas
 #print axioms FlagAreas.JacobiProcess.Motion.no_return
 #print axioms FlagAreas.JacobiProcess.Motion.inside
 #print axioms FlagAreas.JacobiProcess.Motion.entrance
+#print axioms FlagAreas.JacobiProcess.Window.law
+#print axioms FlagAreas.JacobiProcess.tilted_window
+#print axioms FlagAreas.JacobiProcess.Motion.window
+#print axioms FlagAreas.JacobiProcess.tilted_law
+#print axioms FlagAreas.JacobiProcess.functional
+#print axioms FlagAreas.JacobiProcess.fourier_event
+#print axioms FlagAreas.JacobiProcess.chart_fourier

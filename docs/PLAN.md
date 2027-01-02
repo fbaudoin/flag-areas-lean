@@ -1745,6 +1745,14 @@ equals $\log(m+1)$. Localize on the initial event $x_i\ge a$ and apply the
 maximal inequality. Restart at countably many positive times tending to
 zero and use fixed-time absolute continuity to allow arbitrary starts.
 
+## Radial paths under the Fourier tilt
+
+Use equality of conditional monomials to propagate finite event measures
+through a time grid clipped at the tilt horizon. Compare with the Jacobi
+process at twice the observation times. Pull the path functional through
+this law identity and combine the likelihood formula with conditional
+Gaussianity to evaluate the Fourier transform on radial events.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

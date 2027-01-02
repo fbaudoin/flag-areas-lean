@@ -677,6 +677,15 @@ increment transform only through the starting weights.
 Cauchy limit for future increments under conditioning on any event of
 positive probability in the starting filtration.
 
+**Path law under the tilt.** [Tilt.lean](../FlagAreas/JacobiProcess/Tilt.lean)
+identifies the entire radial history through any finite horizon under the
+change of measure with the Jacobi process of shapes $1+|v_j|$ observed at
+time $2t$. [Functional.lean](../FlagAreas/JacobiProcess/Functional.lean) gives
+the corresponding Feynman–Kac identity. In `chart_fourier`, one may restrict
+the area or winding Fourier transform to any measurable event of that
+radial history. The right side is a weighted expectation under the
+independently constructed Jacobi law.
+
 ## Berger and round sphere windings
 
 **Winding extension.** [`angular_limit`](../FlagAreas/Winding.lean) allows
