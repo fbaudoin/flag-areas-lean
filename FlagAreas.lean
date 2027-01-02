@@ -211,3 +211,5 @@ public import FlagAreas.Joint.Masses
 public import FlagAreas.Joint.Unbounded
 public import FlagAreas.Joint.Marginals
 public import FlagAreas.SkewProduct.Independent
+public import FlagAreas.SkewProduct.Arguments
+public import FlagAreas.TwoPoint.Masses

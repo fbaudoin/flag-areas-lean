@@ -65,6 +65,7 @@ open FlagAreas
 #check TwoPoint.flag_formula
 #check TwoPoint.prescribed
 #check TwoPoint.conditional_transform
+#check TwoPoint.mass_transform
 #print TwoPoint.display
 #check JacobiProcess.matrix_time
 
@@ -81,10 +82,13 @@ open FlagAreas
 #check SkewProduct.sphere_nonexit
 #check SkewProduct.universal
 #check SkewProduct.process_laws
+#check SkewProduct.argument_laws
 
 -- §5, line 1131. Winding limit
 #check Berger.sphere_diffusion
 #check Berger.Diffusion.winding_limit
+#check Berger.Diffusion.arguments
+#check Berger.Arguments.cauchy
 #check Scaling.sphere
 
 -- §5, line 1181. Conditional probabilities on the angular lattice

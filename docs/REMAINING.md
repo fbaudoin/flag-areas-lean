@@ -19,13 +19,10 @@ covered 780 modules and found only `propext`, `Classical.choice` and
    a justified change of convention or a concrete missing implication.
    Check the proofs against the linked revision, including the statements
    in prose surrounding the numbered results.
-2. **Check the new §5 proofs.** The [universal representation](../FlagAreas/SkewProduct/Universal.lean)
-   now compares prescribed diffusions on three arbitrary probability spaces.
-   A horizontal lift with the required initial row recovers the continuous
-   area at every time almost surely. Sphere path-law uniqueness transfers
-   nonvanishing from the reference model. The two independent noise inputs
-   are realized by product measures. Review the identification with noises
-   already supplied on an arbitrary common space.
+2. **Check the new §5 proofs.** [The process identities](../FlagAreas/SkewProduct/Arguments.lean)
+   allow supplied independent Brownian paths on the original spaces and
+   any continuous arguments. Check that independence on the path σ-algebra
+   and the generator convention for the sphere agree with the paper.
 3. **Review the formal statements together.** [Manuscript.lean](../Manuscript.lean)
    prints them in paper order. Replace groups of supporting results with
    single theorems where a mathematical implication is still implicit.
@@ -47,10 +44,10 @@ Line links refer to the supplied TeX revision. Lean names omit the common
 | [§4.2 · horizontal lift](../paper/EJP2504-019-revised.tex#L794) | [Joint.prescribed_lift](../FlagAreas/Joint/Manuscript.lean) | Check the zero initial angles and the positive pivot in the explicit matrix. |
 | [§4.2 · cylindrical generator](../paper/EJP2504-019-revised.tex#L829) | [Joint.cylindrical](../FlagAreas/Joint/Unbounded.lean) | Review the explicit mixed coefficients. For a fixed flag the C² tests need no support restriction. |
 | [§4.2 · masses and areas](../paper/EJP2504-019-revised.tex#L872) | [Gaussian.masses_and_areas](../FlagAreas/Joint/Masses.lean) | Compare the conditional covariance on radial history. The full positive-orthant C² test class is proved for fixed initial masses. |
-| [§4.3 · endpoint transform](../paper/EJP2504-019-revised.tex#L907) | [TwoPoint.conditional_transform](../FlagAreas/TwoPoint/Display.lean) | Review the explicit display and the continuous-version interpretation below. |
-| [§4.4 · joint area limit](../paper/EJP2504-019-revised.tex#L1029) | [polar_flag_sde](../FlagAreas/PolarArea.lean), [TwoPoint.area_limit](../FlagAreas/TwoPoint/Stable.lean) | Does the limit law have independent coordinates of scale n − 1 under precisely the stated starting assumptions? |
-| [§5 · process identities](../paper/EJP2504-019-revised.tex#L1082) | [SkewProduct.universal](../FlagAreas/SkewProduct/Universal.lean) | Check the product-space realization of independent noises. The theorem uses equal initial masses and continuous winding increments. |
-| [§5 · winding limit](../paper/EJP2504-019-revised.tex#L1131) | [Berger.Diffusion.winding_limit](../FlagAreas/SkewProduct/WindingLimit.lean) | Any fixed vector of initial arguments is allowed. Check the speed convention against the Berger metric. |
+| [§4.3 · endpoint transform](../paper/EJP2504-019-revised.tex#L907) | [TwoPoint.mass_transform](../FlagAreas/TwoPoint/Masses.lean) | Review the explicit display and the continuous-version interpretation below. |
+| [§4.4 · joint area limit](../paper/EJP2504-019-revised.tex#L1029) | [Area.IsArea.cauchy](../FlagAreas/Area/Prescribed.lean) | Does the limit law have independent coordinates of scale n − 1 under precisely the stated starting assumptions? |
+| [§5 · process identities](../paper/EJP2504-019-revised.tex#L1082) | [SkewProduct.argument_laws](../FlagAreas/SkewProduct/Arguments.lean) | Review the reduction from random initial flags to deterministic rows and the two independence assumptions. |
+| [§5 · winding limit](../paper/EJP2504-019-revised.tex#L1131) | [Berger.Arguments.cauchy](../FlagAreas/SkewProduct/Arguments.lean) | Any fixed vector of initial arguments is allowed. Check the speed convention against the Berger metric. |
 | [§5 · conditional winding probabilities](../paper/EJP2504-019-revised.tex#L1181) | [Yor.conditional_atoms](../FlagAreas/Yor/Manuscript.lean) | Check the identification of the zero-tilt Dirichlet measure with uniform simplex probability and of the normalized surface measure with spherical volume. |
 
 ## Comparison of §§3–4.2
@@ -96,17 +93,24 @@ remains open.
   with the sum constrained to one. The Dirichlet shape is κ + 1/2, hence
   1 + |uᵢ|. The proof expands the gamma normalization, the two Jacobi kernels
   at 2t, and the exponential with the sum over ordered unequal pairs.
-  [The lift argument](../FlagAreas/TwoPoint/Prescribed.lean) gives a version
-  for a prescribed flag process. [Uniqueness](../FlagAreas/TwoPoint/Unique.lean)
+  [The transfer argument](../FlagAreas/TwoPoint/Masses.lean) only fixes
+  initial masses. The starting flag may be random. [Uniqueness](../FlagAreas/TwoPoint/Unique.lean)
   uses positive probability in every relative neighborhood. Only the
   continuous interior version is determined at every interior endpoint.
-- **§4.4.** [TwoPoint.area_limit](../FlagAreas/TwoPoint/Stable.lean) assumes
-  a chart-interior start almost surely, continuous area paths and convergence
-  of the stochastic sums. The starting flag may be random.
+- **§4.4.** [The left-sum theorem](../FlagAreas/Area/Prescribed.lean) assumes
+  a chart-interior start almost surely and convergence of uniform left sums
+  at every fixed time. It also proves convergence for arbitrary admissible
+  partitions, without assuming continuity of the given area version.
+  The same file proves coordinate independence and the marginal laws.
   [limitLaw](../FlagAreas/LimitLaw.lean) is the pushforward of the product
   of centered Cauchy measures by the Euclidean coordinate identification.
   Its joint characteristic function is exp(−(n−1)∑ⱼ|uⱼ|).
-- **§5.** The representation uses continuous winding increments. The
+- **§5.** [The row-law proof](../FlagAreas/SkewProduct/RowLaw.lean) uses a
+  horizontal lift with positive initial pivot. Its row is determined by the
+  masses. This permits random initial flags. The Brownian inputs are
+  independent of the flag path and round sphere path respectively. The
+  area is taken in a continuous version. Subtracting the initial angle
+  removes the choice of continuous lift on every coordinate. The
   [limit proof](../FlagAreas/SkewProduct/WindingLimit.lean) adds back any
   deterministic initial vector before division by time. The resulting shift
   tends to zero. The [last lemma](../FlagAreas/Yor/Manuscript.lean) takes
