@@ -389,6 +389,24 @@ $-i(1+|w_j|^2)w_{kj}$ if $m=j$ and $i(w_{kj}-w_{km})$ otherwise.
 The proof applies to any almost surely continuous area version from a
 random start in the chart.
 
+### Common Brownian drivers for the cylindrical equations (§4.2)
+
+[Polar.coupled](../FlagAreas/Polar/Flag.lean) starts with a global flag
+diffusion, almost surely in the pivot chart at time zero, and an adapted
+continuous version of the stochastic areas. On the given filtration one
+Brownian family drives both equations. For $i\ne j$ put
+$R_{ij}=\sqrt{\lambda_i/\lambda_j}$. The left endpoint sums for
+
+$$
+dw_{kj}=\sum_{i\ne j}(w_{ki}-w_{kj})R_{ij}(d\gamma_{ij}+i\,d\xi_{ij}),
+\qquad d\theta_j=\sum_{i\ne j} R_{ij}\,d\xi_{ij}
+$$
+
+converge in probability at each fixed time on every vanishing mesh.
+The real drivers are antisymmetric and the imaginary drivers are
+symmetric. There is one independent real and one independent imaginary
+Brownian driver per unordered pair.
+
 ## Generators and stochastic equations
 
 **Affine generator.** [AffineNoise.lean](../FlagAreas/Geometry/AffineNoise.lean)

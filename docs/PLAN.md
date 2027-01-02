@@ -1962,6 +1962,13 @@ a local phase increment. [Cross](../FlagAreas/Variation/Cross.lean)
 identifies the resulting directional product using the joint generator,
 then recombines real and imaginary parts and passes to the original flags.
 
+[Affine](../FlagAreas/Polar/Affine.lean) inverts the phase rotation of the
+affine coefficients. [Coupled](../FlagAreas/Polar/Coupled.lean) localizes
+the stochastic integral comparison and recombines complex coordinates.
+[PairSum](../FlagAreas/Polar/PairSum.lean) rewrites both sums using the same
+two increments per unordered pair. [Flag](../FlagAreas/Polar/Flag.lean)
+eliminates the auxiliary frame in favor of observed flags and weights.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

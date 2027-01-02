@@ -198,3 +198,4 @@ public import FlagAreas.Transport.Main
 public import FlagAreas.Transport.Split
 public import FlagAreas.Transport.Criterion
 public import FlagAreas.Variation.Cross
+public import FlagAreas.Polar.Flag

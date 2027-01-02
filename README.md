@@ -54,12 +54,16 @@ All theorem names below are in the `FlagAreas` namespace. The
 | §2.1 | [Normal.exists_unique](FlagAreas/Normal/Unique.lean) | Weak Laplacian for the normal metric with normalized quotient Haar volume |
 | §2.1 | [Projective.global_lagrangian](FlagAreas/Projective/Global.lean) | Lagrangian tangent spaces in the product of projective spaces |
 | §2.2 | [Koornwinder.jacobi_expansion](FlagAreas/Koornwinder/Expansion.lean) | Spectral expansion on the closed simplex for the parameters used in the transforms |
+| §2.2 | [SimplexJacobi.transition_series](FlagAreas/SimplexJacobi/Expansion.lean) | All positive Dirichlet shapes, with the [self-adjoint generator](FlagAreas/SimplexJacobi/Infinitesimal.lean) and [continuous Jacobi process](FlagAreas/JacobiProcess/Problem.lean) |
 | §3 | [Normal.exists_start](FlagAreas/Normal/Start.lean) | Global flag diffusion from an arbitrary initial probability law |
 | §3 | [Variation.flag](FlagAreas/Variation/Flag.lean) | Three complex quadratic covariations as limits of affine increment sums |
+| §3.3 | [JacobiProcess.flag_sphere](FlagAreas/JacobiProcess/Compare.lean) | Equality of radial path laws when initial masses agree in distribution |
 | §§3–4 | [Immersion.realize](FlagAreas/Immersion/System.lean) | Horizontal reconstruction on the original filtration for a random start in the chart |
 | §4.1 | [Transport.exists_lift](FlagAreas/Transport/Main.lean) | Unique global horizontal transport from any compatible frame known at time zero |
 | §4.1 | [Transport.split](FlagAreas/Transport/Split.lean) | Pathwise unitary factorization with independent horizontal and vertical components |
+| §4.2 | [Transport.criterion](FlagAreas/Transport/Criterion.lean) | Characterization of horizontal Brownian frames by projection and connection sums |
 | §4.2 | [Projective.area_increment](FlagAreas/Projective/Sum.lean) | Sum of the stochastic areas as a lifted determinant phase |
+| §4.2 | [Polar.coupled](FlagAreas/Polar/Flag.lean) | Affine and area equations driven by the same Brownian family, with [mixed covariations](FlagAreas/Variation/Cross.lean) |
 | §4.2 | [Variation.flag_polar](FlagAreas/Variation/Polar.lean) | Mass and stochastic area brackets on arbitrary vanishing meshes |
 | §4.2 | [Variation.flag_joint](FlagAreas/Variation/Joint.lean) | Lebesgue null sets of area increments jointly with radial observations |
 | §4.2 | [StrongRadial.horizontal](FlagAreas/StrongRadial/Main.lean) | Strong radial solution for prescribed Brownian drivers and random interior masses |
@@ -70,6 +74,7 @@ All theorem names below are in the `FlagAreas` namespace. The
 | §4.4 | [Mixture.delayed_area](FlagAreas/Mixture/Area.lean) | Joint Cauchy limit from any initial law after any positive delay |
 | §§4.4–5 | [Scaling.flag and Scaling.sphere](FlagAreas/Scaling/Flag.lean) | Independent Cauchy limits for increments on every finite grid |
 | §5 | [SkewProduct.representation](FlagAreas/SkewProduct/Representation.lean) | Winding identities for matching positive initial masses |
+| §5 | [BergerMetric.transition](FlagAreas/BergerMetric/Strong.lean) | Intrinsic Berger heat kernel at stopping times for nonzero speeds |
 | §5 | [Planar.limits](FlagAreas/Planar/Joint.lean) | Joint Euclidean limits with inverse-square clock and logarithmic scaling |
 | §5 | [Yor.formula](FlagAreas/Yor/Atoms.lean) | Conditional probabilities for angle lifts under general polar densities |
 | §5 | [Return.sphere](FlagAreas/Return/Weak.lean) | Weak convergence to the pinned loop in the uniform topology on the full time interval |
