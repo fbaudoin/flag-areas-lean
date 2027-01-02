@@ -750,6 +750,13 @@ bounds the chance of a displacement larger than a fixed threshold during
 the last short interval, uniformly over the conditioning set at the endpoint.
 Its proof uses time reversal of a weighted segment.
 
+[Return.sphere](../FlagAreas/Return/Weak.lean) proves that the conditional
+position laws converge weakly on $C([0,T],ℂ^n)$ with the uniform metric
+to the constructed pinned loop. This includes the return time. The same
+limit works for any sequence of measurable endpoint sets shrinking to
+the regular start with eventually positive spherical volume, and more
+generally for countably generated filters. Here $n≥2$, $b≠0$ and $T>0$.
+
 ## Euclidean Brownian motion and Spitzer limits
 
 **Exponential clock.** [The clock](../FlagAreas/Clock/Adapted.lean)

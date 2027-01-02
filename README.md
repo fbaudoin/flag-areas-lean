@@ -60,6 +60,7 @@ All theorem names below are in the `FlagAreas` namespace. The
 | §5 | [SkewProduct.representation](FlagAreas/SkewProduct/Representation.lean) | Winding identities for matching positive initial masses |
 | §5 | [Planar.limits](FlagAreas/Planar/Joint.lean) | Joint Euclidean limits with inverse-square clock and logarithmic scaling |
 | §5 | [Yor.formula](FlagAreas/Yor/Atoms.lean) | Conditional probabilities for angle lifts under general polar densities |
+| §5 | [Return.sphere](FlagAreas/Return/Weak.lean) | Weak convergence to the pinned loop in the uniform topology on the full time interval |
 | §5 | [Doob.sphere](FlagAreas/Doob/Main.lean) | Pinned Berger loops, bridge law and winding probabilities |
 
 ## Scope and conventions

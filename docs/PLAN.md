@@ -731,9 +731,8 @@ of two conditional laws at a midpoint sampled with that normalized square.
 of indices with difference $k$ and unfolds the result to the lifted semigroup.
 [Glue](../FlagAreas/Pinned/Glue.lean) checks continuity and the winding
 of the joined path using the logarithm lift. [Pinned.sphere](../FlagAreas/Pinned/Main.lean)
-gives the exact loop probability under this construction. Its agreement
-with the near-return limit is at the level of winding probabilities.
-Convergence of the full conditional path measures remains separate.
+gives the exact loop probability under this construction. The [closed interval limit](../FlagAreas/Return/Weak.lean)
+identifies this construction with the weak limit of conditional path laws.
 
 **Exponential clock proved.** [StrongLaw](../FlagAreas/Clock/StrongLaw.lean)
 combines time inversion with the fourth-moment continuity criterion
@@ -1525,6 +1524,18 @@ to its counterpart near the midpoint. Restarting at the midpoint and using
 compactness of the frame group bounds displacements uniformly over the
 starting frame. The resulting estimate `Return.tail` tends to zero after
 division by the probability of any positive-probability endpoint event.
+
+**Closed interval return limit proved.** [Paths](../FlagAreas/Return/Paths.lean)
+puts the position process on the space of continuous paths on $[0,T]$.
+Stopping at $T-δ$ gives setwise convergence for each fixed $0<δ<T$.
+For a closed set of paths, [Weak](../FlagAreas/Return/Weak.lean) bounds
+its conditional probability by that of a closed neighborhood for the
+stopped path plus the terminal oscillation probability. First let $δ$
+decrease to zero, using uniform continuity of each pinned path and the
+uniform tail bound. Then shrink the closed neighborhood and apply the
+Portmanteau theorem. The conclusion concerns weak convergence on the
+full interval. Exact return at $T$ can have probability zero under every
+approximating law.
 
 ## Uniqueness for the standalone affine equation
 

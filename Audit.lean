@@ -1004,3 +1004,9 @@ import FlagAreas
 #print axioms FlagAreas.Return.small_jump
 #print axioms FlagAreas.Return.quick_bound
 #print axioms FlagAreas.Return.tail
+#print axioms FlagAreas.Return.window_limit
+#print axioms FlagAreas.Return.window_close
+#print axioms FlagAreas.Return.conditioned_apply
+#print axioms FlagAreas.Return.upper
+#print axioms FlagAreas.Return.weak
+#print axioms FlagAreas.Return.sphere
