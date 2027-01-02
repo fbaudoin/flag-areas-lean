@@ -646,6 +646,13 @@ and diagonal of the original drivers. `flag_independent` applies this
 to every reconstructed flag system, allowing random initial masses.
 The angles themselves still depend on the masses through their coefficients.
 
+**Strong existence.** [Transfer.lean](../FlagAreas/StrongRadial/Transfer.lean)
+transports a radial solution to any filtered probability space with a
+Brownian family of the same rates and the same initial mass distribution.
+[Main.lean](../FlagAreas/StrongRadial/Main.lean) gives existence and pathwise
+uniqueness for the horizontal rates and any prescribed time-zero measurable
+initial vector almost surely in the open simplex.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

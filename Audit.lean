@@ -1390,3 +1390,12 @@ import FlagAreas
 #print axioms FlagAreas.StrongRadial.independent
 #print axioms FlagAreas.StrongRadial.Solution.independent
 #print axioms FlagAreas.StrongRadial.flag_independent
+#print axioms FlagAreas.StrongRadial.matching
+#print axioms FlagAreas.StrongRadial.regular
+#print axioms FlagAreas.StrongRadial.starts
+#print axioms FlagAreas.StrongRadial.eval_update
+#print axioms FlagAreas.StrongRadial.realize
+#print axioms FlagAreas.StrongRadial.on_space
+#print axioms FlagAreas.StrongRadial.start_spec
+#print axioms FlagAreas.StrongRadial.reference
+#print axioms FlagAreas.StrongRadial.horizontal

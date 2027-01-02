@@ -1813,6 +1813,15 @@ Equality of the laws of initial data and drivers then gives independence
 of the two blocks, including the initial masses on the radial side.
 Compose with the measurable radial solution map.
 
+## Construct a strong radial solution
+
+Complete the vector of square roots of initial masses to a measurable
+unitary frame. Solve the horizontal equation, then rotate its Brownian
+drivers to obtain a reference radial solution. Use the stopped solution
+map to transfer the equation to the prescribed drivers. Recover continuity
+by dyadic extension. Check positivity on every bounded interval by
+countably many tests on a dense set.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

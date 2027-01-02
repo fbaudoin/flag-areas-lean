@@ -52,9 +52,13 @@ All theorem names below are in the `FlagAreas` namespace. The
 | Paper | Lean entry point | Scope |
 | --- | --- | --- |
 | §2.1 | [Normal.exists_unique](FlagAreas/Normal/Unique.lean) | Weak Laplacian for the normal metric with normalized quotient Haar volume |
+| §2.1 | [Projective.global_lagrangian](FlagAreas/Projective/Global.lean) | Lagrangian tangent spaces in the product of projective spaces |
 | §2.2 | [Koornwinder.jacobi_expansion](FlagAreas/Koornwinder/Expansion.lean) | Spectral expansion on the closed simplex for the parameters used in the transforms |
 | §3 | [Normal.exists_start](FlagAreas/Normal/Start.lean) | Global flag diffusion from an arbitrary initial probability law |
 | §§3–4 | [Immersion.realize](FlagAreas/Immersion/System.lean) | Horizontal reconstruction on the original filtration for a random start in the chart |
+| §4.2 | [Projective.area_increment](FlagAreas/Projective/Sum.lean) | Sum of the stochastic areas as a lifted determinant phase |
+| §4.2 | [StrongRadial.horizontal](FlagAreas/StrongRadial/Main.lean) | Strong radial solution for prescribed Brownian drivers and random interior masses |
+| §4.2 | [StrongRadial.flag_independent](FlagAreas/StrongRadial/Independence.lean) | Independence of radial history and angular Brownian drivers |
 | §4.3 | [TwoPoint.past](FlagAreas/TwoPoint/Past.lean) | Area increment transform given the past and final radial weights |
 | §4.4 | [Mixture.delayed_area](FlagAreas/Mixture/Area.lean) | Joint Cauchy limit from any initial law after any positive delay |
 | §5 | [SkewProduct.representation](FlagAreas/SkewProduct/Representation.lean) | Winding identities for matching positive initial masses |
