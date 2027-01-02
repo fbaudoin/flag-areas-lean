@@ -8,6 +8,8 @@ The common realization combines several sections of the paper. The last two grou
 
 [TeX lines 777–792](../paper/EJP2504-019-revised.tex#L777-L792)
 
+[Manuscript.areaStep_complex](../FlagAreas/Manuscript/Area.lean#L25) · [Manuscript.area_iff](../FlagAreas/Manuscript/Area.lean#L73) · [Manuscript.area_exists](../FlagAreas/Manuscript/Area.lean#L107) · [Manuscript.WithArea.partitions](../FlagAreas/Manuscript/Area.lean#L97) · [Manuscript.WithArea.unique](../FlagAreas/Manuscript/Area.lean#L103)
+
 ~~~lean
 FlagAreas.Manuscript.areaStep_complex {n : ℕ} (j : Fin (n + 1)) (z w : Affine.Chart n) :
   ↑(Manuscript.areaStep j z w) =
@@ -37,6 +39,8 @@ FlagAreas.Manuscript.WithArea.unique.{u_1} {n : ℕ} {Ω : Type u_1} [m : Measur
 ## §4.3 · Fixed-frequency conditioning and the common realization
 
 [TeX lines 907–921](../paper/EJP2504-019-revised.tex#L907-L921)
+
+[Manuscript.conditional_transform](../FlagAreas/Manuscript/Transform.lean#L70) · [Manuscript.transform_sign](../FlagAreas/Manuscript/Rotation.lean#L36) · [Manuscript.realization](../FlagAreas/Manuscript.lean#L28)
 
 ~~~lean
 FlagAreas.Manuscript.conditional_transform.{u_1} {n : ℕ} {x : Coord (n + 1)} {t : ℝ} {Ω : Type u_1}
@@ -88,6 +92,8 @@ FlagAreas.Manuscript.realization {n : ℕ} {r : Fin (n + 1)} {W : Geometry.FullF
 
 [TeX lines 1120–1129](../paper/EJP2504-019-revised.tex#L1120-L1129)
 
+[Manuscript.winding_transform](../FlagAreas/Manuscript/Rotation.lean#L17) · [Manuscript.round_sign](../FlagAreas/Manuscript/Rotation.lean#L58)
+
 ~~~lean
 FlagAreas.Manuscript.winding_transform {n : ℕ} {x y : Coord (n + 1)} {b t : ℝ} (hn : 0 < n) (hb : 0 < b) (ht : 0 < t)
   (hx : Dirichlet.inside x) (hy : Dirichlet.inside y) (u : State (n + 1)) :
@@ -104,6 +110,8 @@ FlagAreas.Manuscript.round_sign {n : ℕ} {x y : Coord (n + 1)} {t : ℝ} (hn : 
 ## §5 · Densities with respect to uniform mass law and radians
 
 [TeX lines 1202–1211](../paper/EJP2504-019-revised.tex#L1202-L1211)
+
+[Manuscript.normalized_volume](../FlagAreas/Manuscript/Sphere.lean#L83) · [Manuscript.sphere_history](../FlagAreas/Manuscript/History.lean#L138) · [Manuscript.sphere_densities](../FlagAreas/Manuscript/Density.lean#L112) · [Manuscript.winding_characteristic](../FlagAreas/Manuscript/Density.lean#L59) · [Bridge.density_cont](../FlagAreas/Bridge/Density.lean#L84) · [Manuscript.windingLaw_cont](../FlagAreas/Manuscript/Density.lean#L27)
 
 ~~~lean
 FlagAreas.Manuscript.normalized_volume {n : ℕ} {b : ℝ} (hb : 0 < b) :
@@ -155,6 +163,8 @@ FlagAreas.Manuscript.windingLaw_cont {n : ℕ} {b t : ℝ} {x : Coord (n + 1)} (
 ## §5 · Conditioning a return bridge at a fixed point
 
 [TeX lines 1213–1235](../paper/EJP2504-019-revised.tex#L1213-L1235)
+
+[Manuscript.bridge_exists](../FlagAreas/Manuscript/Loop.lean#L68) · [Manuscript.bridge_winding](../FlagAreas/Manuscript/Loop.lean#L82) · [Manuscript.bridge_probability](../FlagAreas/Manuscript/Loop.lean#L58)
 
 ~~~lean
 FlagAreas.Manuscript.bridge_exists {n : ℕ} {z : ↑(Surface.Sphere (n + 1))} {b t : ℝ} (hn : 0 < n) (hb : 0 < b)

@@ -80,6 +80,11 @@ def supplement(output):
     require(ranges == [(777, 792), (907, 921), (1120, 1129), (1202, 1211), (1213, 1235)],
             "Unexpected supporting passages in checks/Appendix.lean.")
     names = re.findall(r"^#check (.+)$", source, re.M)
+    locations = re.compile(r"^SOURCE ([\w.]+) (FlagAreas/[\w/]+\.lean) ([1-9]\d*)\n", re.M)
+    links = locations.findall(output)
+    require(names == [name for name, _, _ in links],
+            "Supporting source locations are missing or out of order.")
+    output = locations.sub("", output)
     heads = list(re.finditer(r"^FlagAreas\.([\w.]+?)(?=\.\{| )", output, re.M))
     require(len(names) == len(set(names)) == 19 and
             names == [h[1] for h in heads] and heads[0].start() == 0,
@@ -98,9 +103,11 @@ def supplement(output):
         require(count > 0, f"Empty group for {g[4]}")
         stop = start + count
         block_end = heads[stop].start() if stop < len(heads) else len(output)
+        references = " · ".join(f"[{name}](../{path}#L{pos})"
+                                 for name, path, pos in links[start:stop])
         sheet.extend([f"## {g[1]} · {g[4]}", "",
                       f"[TeX lines {g[2]}–{g[3]}](../{TEX}#L{g[2]}-L{g[3]})",
-                      "", "~~~lean", output[heads[start].start():block_end].rstrip(), "~~~", ""])
+                      "", references, "", "~~~lean", output[heads[start].start():block_end].rstrip(), "~~~", ""])
         start = stop
     require(start == len(names), "A supporting statement is outside its group.")
     return "\n".join(sheet)

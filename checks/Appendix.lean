@@ -1,6 +1,5 @@
-module
-
 import FlagAreas.Manuscript
+import Lean
 
 /-! Supporting results for the definition of area, the common model and the final displays. -/
 
@@ -39,3 +38,26 @@ open FlagAreas
 #print Manuscript.angle
 #print Manuscript.bridgeProbability
 #check Manuscript.bridge_probability
+
+-- Resolve all review links in the imported environment. The selection
+-- range begins at the declaration name, after any doc comment.
+open Lean in
+run_elab do
+  let env ← getEnv
+  let review ← IO.FS.readFile "docs/REMAINING.md"
+  for source in ["Manuscript.lean", "checks/Appendix.lean"] do
+    for line in (← IO.FS.readFile source).splitOn "\n" do
+      unless line.startsWith "#check " do continue
+      let short := (line.drop 7).toString
+      let name := ("FlagAreas." ++ short).toName
+      let some i := env.getModuleIdxFor? name | throwError "missing {name}"
+      unless (env.find? name).any (·.isTheorem) do throwError "{name} is not a theorem"
+      let mod := env.header.moduleNames[i.toNat]!
+      let some ranges ← findDeclarationRanges? name | throwError "no source for {name}"
+      let loc := mod.toString.replace "." "/" ++ ".lean"
+      let pos := ranges.selectionRange.pos.line
+      if source == "Manuscript.lean" then
+        let link := s!"[{short}](../{loc}#L{pos})"
+        unless review.contains link do throwError "expected {link} in docs/REMAINING.md"
+      else
+        IO.println s!"SOURCE {short} {loc} {pos}"

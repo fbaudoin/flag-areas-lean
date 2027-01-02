@@ -16,16 +16,22 @@ for the stochastic integral, mass–area problem, transform and limit.
 2. **Check the starting conditions and test classes.** In particular,
    compare fixed starting masses with a fixed starting flag, and the
    choice of continuous conditional version with a formula at one endpoint.
-3. **Review the surrounding prose.** The thirteen numbered results do not
-   exhaust the claims. In particular check the density and bridge argument
-   after the final lemma against the [supporting statements](SUPPLEMENT.md).
+3. **Check the unequal-speed construction in §5.** The general angular
+   limit takes a martingale problem as a hypothesis. Connect the explicit
+   coordinatewise Brownian perturbation to that problem and to the
+   sphere-valued generator in [lines 1144–1148](../paper/EJP2504-019-revised.tex#L1144-L1148).
+4. **Review the surrounding prose.** In particular check the density and
+   bridge argument after the final lemma against the
+   [supporting statements](SUPPLEMENT.md).
 
 The [verification script](../verify.sh) runs the examples, compares the
 printed statements with the review sheet, checks the named results,
 inventories all project declarations and replays the kernel proofs.
 [The source check](../checks/manuscript.py) pins the TeX revision and
-tests the paper and Lean links. These checks cannot decide whether a
-definition captures the paper's intended meaning.
+tests the paper and Lean links. [The Lean check](../checks/Appendix.lean)
+resolves each of the 32 names in the imported environment, verifies it is a
+theorem and locates its source module and line. These checks cannot decide
+whether a definition captures the paper's intended meaning.
 
 ## Statement checklist
 
@@ -212,6 +218,32 @@ give two checks that do not require evaluating a heat kernel numerically.
   `bridge_probability` gives its strict positivity, nonnegativity of the
   atoms and their sum of one. This argument treats a fixed return point
   directly, where an almost-everywhere conditional law alone would not suffice.
+
+### Other passages to review
+
+- [Two remarks after the flag Laplacian](../paper/EJP2504-019-revised.tex#L562-L581).
+  [Projective.column](../FlagAreas/Projective/Column.lean) gives each
+  column’s martingale problem. [Projective.dependent](../FlagAreas/Projective/Support.lean)
+  rules out independence of distinct columns at each positive time.
+  [Projective.isometry](../FlagAreas/Projective/Metric.lean) relates the
+  trace metric to half the product Fubini–Study metric.
+- [Unequal coordinate speeds](../paper/EJP2504-019-revised.tex#L1144-L1148).
+  The [angular generator](../FlagAreas/Angular.lean) takes a matrix B of
+  coefficients of second derivatives. Relative to the area generator use
+  B = diag(μⱼ²/2). Relative to the speed √2 construction the difference
+  is diag((μⱼ² − 2)/2). [angular_limit](../FlagAreas/Winding.lean)
+  proves the limit under the assumed angular martingale problem. The
+  separate step to verify is that the explicitly perturbed process solves
+  it. A common rotation by one scalar Brownian motion has a different
+  covariance matrix.
+- [Euclidean windings and Spitzer’s theorem](../paper/EJP2504-019-revised.tex#L1150-L1177).
+  [Brownian.windings](../FlagAreas/Lamperti/Windings.lean) treats the
+  random clock for a prescribed complex Brownian motion.
+  [Planar.joint and Planar.limits](../FlagAreas/Planar/Joint.lean) connect
+  the vector of stochastic integrals to the limits. Dividing by the clock
+  gives scale n − 1. Multiplying by 2/log t gives scale one.
+  [Brownian.spitzer](../FlagAreas/Lamperti/Spitzer.lean) treats a single
+  coordinate, including the planar case.
 
 ## Scope
 

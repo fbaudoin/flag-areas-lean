@@ -155,7 +155,9 @@ The script builds the project, checks [examples](Tests.lean), prints the
 the order of the numbered statements, the links to the Lean declarations,
 their printed types and their presence in the named audit. It also checks
 the order, printed types and audit entries of the [supporting results](checks/Appendix.lean).
-After reviewing a change, refresh the corresponding sheet with the appropriate command.
+Lean checks all 32 names against its theorem declarations and resolves the source
+locations used for the links. After reviewing a change, refresh the corresponding
+sheet with the appropriate command.
 
 ```sh
 lake env lean Manuscript.lean | python3 checks/manuscript.py --write
