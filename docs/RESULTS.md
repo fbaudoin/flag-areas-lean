@@ -120,6 +120,10 @@ identity with this unnormalized measure as well.
 
 [BergerMetric.Tangent](../FlagAreas/BergerMetric/Tangent.lean) identifies mathlib's tangent spaces on the real $(2n-1)$-sphere in complex Euclidean space with the real orthogonal hyperplanes used in the diffusion calculations. [BergerMetric.Metric](../FlagAreas/BergerMetric/Metric.lean) constructs a smooth Riemannian metric at every nonzero speed $b$. It scales the Hopf component by $1/b$ before taking the Euclidean inner product. The resulting inner product agrees with the form used for the weak Laplacian.
 
+### Manifold differential of the sphere projection
+
+[BergerMetric.Submersion](../FlagAreas/BergerMetric/Submersion.lean) proves that the analytic row map has surjective manifold differential. At speed $\sqrt{2}$ the differential preserves inner products on the orthogonal complement of its kernel, and the fibers are totally geodesic.
+
 ## Matrix construction and strong solutions
 
 **Construction.** [Fourth.modification](../FlagAreas/Construction/Modification.lean)

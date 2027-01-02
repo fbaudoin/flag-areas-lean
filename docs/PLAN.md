@@ -1654,6 +1654,10 @@ The row submersion at speed $\sqrt{2}$, its totally geodesic fibers, and the pro
 
 The family of nondegenerate Berger metrics on the sphere is constructed using stereographic charts and the derivative of the ambient inclusion. Each speed gives its own metric bundle.
 
+## Manifold row projection
+
+The row submersion and fiber statements are now available directly with mathlib's manifold differential and Berger tangent inner product.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

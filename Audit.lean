@@ -1160,3 +1160,9 @@ import FlagAreas
 #print axioms FlagAreas.BergerMetric.berger
 #print axioms FlagAreas.BergerMetric.smooth
 #print axioms FlagAreas.BergerMetric.inner_eq
+#print axioms FlagAreas.BergerMetric.project_smooth
+#print axioms FlagAreas.BergerMetric.push_eq
+#print axioms FlagAreas.BergerMetric.surjective
+#print axioms FlagAreas.BergerMetric.kernel
+#print axioms FlagAreas.BergerMetric.submersion
+#print axioms FlagAreas.BergerMetric.totally_geodesic

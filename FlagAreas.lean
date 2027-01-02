@@ -152,3 +152,4 @@ public import FlagAreas.Unitary.Contraction
 public import FlagAreas.Unitary.Volume
 public import FlagAreas.Hopf.Brownian
 public import FlagAreas.BergerMetric.Metric
+public import FlagAreas.BergerMetric.Submersion
