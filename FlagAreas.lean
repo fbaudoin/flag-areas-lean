@@ -195,3 +195,4 @@ public import FlagAreas.Unitary.HorizontalGreen
 public import FlagAreas.Transport.Convergence
 public import FlagAreas.Transport.Canonical
 public import FlagAreas.Transport.Main
+public import FlagAreas.Transport.Split

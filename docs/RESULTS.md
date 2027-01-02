@@ -358,6 +358,15 @@ deterministic vanishing mesh the transport converges in probability, every
 fixed weighted endpoint sum of the connection tends to zero, and the
 determinant stays equal to the initial determinant.
 
+### Independent vertical Brownian motion
+
+For $n\ge2$, [Transport.split](../FlagAreas/Transport/Split.lean) factors
+any intrinsic unitary Brownian motion on its own probability space as
+$U_t=V_t\operatorname{diag}(\exp(i\sqrt{2}B_{jj}(t)))$ simultaneously for
+all $t\ge0$ almost surely. Here $V$ is the unique horizontal lift of the
+projected flags starting at $U_0$. The entire frame path $V$, including
+its initial value, is independent of the diagonal Brownian paths.
+
 ## Generators and stochastic equations
 
 **Affine generator.** [AffineNoise.lean](../FlagAreas/Geometry/AffineNoise.lean)

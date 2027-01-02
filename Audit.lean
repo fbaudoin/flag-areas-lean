@@ -1581,3 +1581,14 @@ import FlagAreas
 #print axioms FlagAreas.Transport.Lift.converges
 #print axioms FlagAreas.Transport.Lift.connection
 #print axioms FlagAreas.Transport.Lift.determinant
+#print axioms FlagAreas.Transport.select_lift
+#print axioms FlagAreas.Transport.defect_smooth
+#print axioms FlagAreas.Transport.defect_jet
+#print axioms FlagAreas.Transport.angle_vertical
+#print axioms FlagAreas.Transport.factor_fixed
+#print axioms FlagAreas.Transport.factor
+#print axioms FlagAreas.Transport.associate
+#print axioms FlagAreas.Transport.initial
+#print axioms FlagAreas.Transport.projected_independent
+#print axioms FlagAreas.Transport.independent
+#print axioms FlagAreas.Transport.split

@@ -1938,6 +1938,16 @@ torus element in compensated increments on each past event, preserving
 both matrix problems. [Transport.exists_lift](../FlagAreas/Transport/Main.lean)
 therefore covers arbitrary initial frames without independence assumptions.
 
+[Vertical](../FlagAreas/Transport/Vertical.lean) subtracts the imaginary
+part of each overlap from its local argument. Both derivatives of this
+difference vanish along each skew direction at the diagonal.
+[Factor](../FlagAreas/Transport/Factor.lean) compares two limits of the
+same discrete transport. [Initial](../FlagAreas/Transport/Initial.lean)
+uses stationary independent relative increments to retain the random
+initial frame in the independence statement.
+[Split](../FlagAreas/Transport/Split.lean) then reads the horizontal
+path from the initial frame and flag history.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

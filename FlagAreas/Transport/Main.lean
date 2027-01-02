@@ -27,17 +27,23 @@ structure Lift (P : Measure Ω) (ℱ : Filtration ℝ≥0 m) (X : ℝ → Ω →
   start : U 0 =ᵐ[P] W
   over : ∀ᵐ x ∂P, ∀ t, 0 ≤ t → projection U t x = X t x
 
-theorem exists_lift (p : Diffusion P ℱ X) (hw : Measurable[ℱ 0] W)
+theorem select_lift (p : Diffusion P ℱ X) (hw : Measurable[ℱ 0] W)
     (he : ∀ᵐ x ∂P, flag (W x) = X 0 x) :
-    ∃ U, Lift P ℱ X W U := by
+    ∃ a, Lift P ℱ X W (rotate (gauge ∘ W) (run a X)) := by
   obtain ⟨a,c,b,hi,hx⟩ := canonical p
   have hz := gauge_borel.comp hw
-  refine ⟨rotate (gauge ∘ W) (run a X),rotated c hz,
+  refine ⟨a,rotated c hz,
     Unitary.horizontal_iff.mpr (rotate_problem c b (.inr rfl) hz),?_,?_⟩
   · filter_upwards [hi,he] with x hx h
     simp only [rotate,Symmetry.twist,Function.comp_apply,hx,← h,restore]
   filter_upwards [hx] with x h t ht
   exact (Symmetry.flag_phase _ _).trans (h t ht)
+
+theorem exists_lift (p : Diffusion P ℱ X) (hw : Measurable[ℱ 0] W)
+    (he : ∀ᵐ x ∂P, flag (W x) = X 0 x) :
+    ∃ U, Lift P ℱ X W U := by
+  obtain ⟨a,h⟩ := select_lift p hw he
+  exact ⟨_,h⟩
 
 omit [IsProbabilityMeasure P] [NeZero n] in
 theorem Lift.matrix (p : Lift P ℱ X W U) : MatrixProblem horizontalDir P ℱ U :=
