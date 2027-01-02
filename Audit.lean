@@ -1342,3 +1342,10 @@ import FlagAreas
 #print axioms FlagAreas.JacobiProcess.Radial.path_law
 #print axioms FlagAreas.JacobiProcess.flag_path
 #print axioms FlagAreas.JacobiProcess.flag_stopping
+#print axioms FlagAreas.JacobiProcess.Transitions.path_law
+#print axioms FlagAreas.JacobiProcess.square_op
+#print axioms FlagAreas.JacobiProcess.sphere_radial
+#print axioms FlagAreas.JacobiProcess.sphere_path
+#print axioms FlagAreas.JacobiProcess.sphere_stopping
+#print axioms FlagAreas.JacobiProcess.Radial.full_path
+#print axioms FlagAreas.JacobiProcess.flag_sphere

@@ -599,6 +599,13 @@ gives the law of the weights through every finite horizon given prescribed
 initial weights. The transition rule at arbitrary finite stopping times uses
 the original filtration and allows arbitrary initial distributions.
 
+**Comparison with the sphere.** [Sphere.lean](../FlagAreas/JacobiProcess/Sphere.lean)
+gives the same projection and stopped transition formula for every Berger
+speed. [Compare.lean](../FlagAreas/JacobiProcess/Compare.lean) proves that the
+entire processes of flag weights and squared sphere coordinates agree in law
+whenever the initial radial distributions agree, including random and
+singular starts.
+
 ## Endpoint transforms and changes of measure
 
 **Finite-time transforms.** [The endpoint equations](../FlagAreas/Endpoint/Comparison.lean)

@@ -1761,6 +1761,13 @@ propagate conditional moments in the full filtration, and use the same
 stopping argument at speed two. A prescribed initial row of weights
 suffices for equality of path laws on finite horizons.
 
+## Flag and Berger radial comparison
+
+Calculate the Berger generator on polynomials of squared moduli by completing
+a sphere point to a unitary frame. The result is independent of speed.
+Use the common transition rule to propagate a shared initial distribution
+through any finite observation grid, then extend to the whole process.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

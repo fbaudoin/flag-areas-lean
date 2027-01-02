@@ -174,3 +174,4 @@ public import FlagAreas.JacobiProcess.Strong
 public import FlagAreas.JacobiProcess.Entrance
 public import FlagAreas.JacobiProcess.Functional
 public import FlagAreas.JacobiProcess.Speed
+public import FlagAreas.JacobiProcess.Compare

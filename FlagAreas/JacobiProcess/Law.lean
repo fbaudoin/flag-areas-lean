@@ -16,7 +16,6 @@ open FlagAreas.Koornwinder (rest)
 open SimplexJacobi (Shape)
 variable {n : ℕ} {u : Shape (n+1)} {x y : Coord (n+1)} {t s : ℝ}
 
-
 open FlagAreas.Construction
 open scoped NNReal
 open SimplexJacobi (raw raw_cont)
@@ -26,14 +25,26 @@ open Uniqueness
 variable {Γ : Type*} [k : MeasurableSpace Γ] {Q : Measure Γ} [IsProbabilityMeasure Q]
     {𝒢 : Filtration ℝ≥0 k} {Y : ℝ → Γ → Point n} {A : Set Ω} {B : Set Γ}
 
+structure Transitions (P : Measure Ω) (ℱ : Filtration ℝ≥0 m) (X : ℝ → Ω → Point n)
+    (K : ℝ → Kernel (Point n) (Point n)) : Prop where
+  adapted : ∀ a : ℝ≥0, Measurable[ℱ a] (X a)
+  markov : ∀ (s : ℝ≥0) (t : ℝ), (s:ℝ) ≤ t → ∀ A, MeasurableSet[ℱ s] A →
+    (P.restrict A).map (X t) = (((P.restrict A).map (X s)).compProd (K (t-s))).snd
+
+variable {K : ℝ → Kernel (Point n) (Point n)}
+
+omit [IsProbabilityMeasure P] in
+theorem Transitions.meas (p : Transitions P ℱ X K) (ht : 0 ≤ t) : Measurable (X t) :=
+  (p.adapted ⟨t,ht⟩).mono (ℱ.le _) le_rfl
+
 def trajectory (X : ℝ → Ω → Point n) (ω : Ω) (r : ℝ≥0) := X r ω
 
 omit [IsProbabilityMeasure P] in
-theorem trajectory_meas (p : Motion P ℱ X u z) : Measurable (trajectory X) :=
+theorem trajectory_meas (p : Transitions P ℱ X K) : Measurable (trajectory X) :=
   Measurable.of_eval fun t => p.meas t.val_nonneg
 
 omit [IsProbabilityMeasure P] [IsProbabilityMeasure Q] in
-theorem propagate (p : Motion P ℱ X u z) (q : Motion Q 𝒢 Y u z)
+theorem propagate (p : Transitions P ℱ X K) (q : Transitions Q 𝒢 Y K)
     (hs : 0 ≤ s) (ht : s ≤ t) (ha : MeasurableSet[ℱ s.toNNReal] A)
     (hb : MeasurableSet[𝒢 s.toNNReal] B)
     (he : (P.restrict A).map (X s) = (Q.restrict B).map (Y s)) :
@@ -47,7 +58,7 @@ theorem propagate (p : Motion P ℱ X u z) (q : Motion Q 𝒢 Y u z)
 variable {T : Finset ℝ≥0} {f : ℝ≥0 → Set (ℝ≥0 → Point n)}
 
 omit [IsProbabilityMeasure P] in
-theorem path_seen (p : Motion P ℱ X u z) (hf : ∀ t ∈ T, f t ∈ slice (Point n) t) :
+theorem path_seen (p : Transitions P ℱ X K) (hf : ∀ t ∈ T, f t ∈ slice (Point n) t) :
     MeasurableSet[ℱ (T.sup id)] (trajectory X ⁻¹' ⋂ t ∈ T, f t) := by
   simp only [preimage_iInter]
   have hread := p.adapted
@@ -59,9 +70,8 @@ theorem path_seen (p : Motion P ℱ X u z) (hf : ∀ t ∈ T, f t ∈ slice (Poi
   exact (hread t).mono (ℱ.mono (Finset.le_sup (f := id) ht)) le_rfl he
 
 
-
 omit [IsProbabilityMeasure P] [IsProbabilityMeasure Q] in
-theorem cylinder_map (p : Motion P ℱ X u z) (q : Motion Q 𝒢 Y u z)
+theorem cylinder_map (p : Transitions P ℱ X K) (q : Transitions Q 𝒢 Y K)
     (init : P.map (X 0) = Q.map (Y 0))
     (hf : ∀ t ∈ T, f t ∈ slice (Point n) t) :
     (P.restrict (trajectory X ⁻¹' ⋂ t ∈ T, f t)).map (X (T.sup id : ℝ≥0)) =
@@ -85,8 +95,8 @@ theorem cylinder_map (p : Motion P ℱ X u z) (q : Motion Q 𝒢 Y u z)
     exact K
 
 /-- The initial distribution determines the law of the whole Jacobi process. -/
-theorem Motion.path_law (p : Motion P ℱ X u z) (q : Motion Q 𝒢 Y u z)
-    :
+theorem Transitions.path_law (p : Transitions P ℱ X K) (q : Transitions Q 𝒢 Y K)
+    (init : P.map (X 0) = Q.map (Y 0)) :
     P.map (trajectory X) = Q.map (trajectory Y) := by
   refine ext_of_generate_finite _ (generate (Point n))
     (isPiSystem_piiUnionInter _ (slice_pi (Point n)) _) ?_ ?_
@@ -95,7 +105,7 @@ theorem Motion.path_law (p : Motion P ℱ X u z) (q : Motion Q 𝒢 Y u z)
       (MeasurableSpace.measurableSet_generateFrom he)
     rw [Measure.map_apply (trajectory_meas p) hm,Measure.map_apply (trajectory_meas q) hm]
     obtain ⟨T,_,f,hf,rfl⟩ := he
-    have H := congrArg (fun μ : Measure (Point n) => μ univ) (cylinder_map p q ((p.law le_rfl).trans (q.law le_rfl).symm) hf)
+    have H := congrArg (fun μ : Measure (Point n) => μ univ) (cylinder_map p q init hf)
     erw [Measure.map_apply (p.meas (T.sup id).val_nonneg) MeasurableSet.univ,
       Measure.map_apply (q.meas (T.sup id).val_nonneg) MeasurableSet.univ,
       preimage_univ,preimage_univ,Measure.restrict_apply_univ,Measure.restrict_apply_univ] at H
@@ -103,5 +113,13 @@ theorem Motion.path_law (p : Motion P ℱ X u z) (q : Motion Q 𝒢 Y u z)
   · rw [Measure.map_apply (trajectory_meas p) MeasurableSet.univ,
       Measure.map_apply (trajectory_meas q) MeasurableSet.univ,preimage_univ,preimage_univ,
       measure_univ,measure_univ]
+
+omit [IsProbabilityMeasure P] in
+theorem Motion.transitions (p : Motion P ℱ X u z) : Transitions P ℱ X (kernel u z) :=
+  ⟨p.adapted,p.markov⟩
+
+theorem Motion.path_law (p : Motion P ℱ X u z) (q : Motion Q 𝒢 Y u z) :
+    P.map (trajectory X) = Q.map (trajectory Y) :=
+  p.transitions.path_law q.transitions ((p.law le_rfl).trans (q.law le_rfl).symm)
 
 end FlagAreas.JacobiProcess
