@@ -1137,3 +1137,15 @@ import FlagAreas
 #print axioms FlagAreas.Unitary.hausdorff_eq
 #print axioms FlagAreas.Unitary.normalized
 #print axioms FlagAreas.Unitary.projection_volume
+#print axioms FlagAreas.Hopf.symbol_sum
+#print axioms FlagAreas.Hopf.push_dual
+#print axioms FlagAreas.Hopf.dual_inner
+#print axioms FlagAreas.Hopf.lift_eq
+#print axioms FlagAreas.Hopf.tangent
+#print axioms FlagAreas.Hopf.lift_push
+#print axioms FlagAreas.Hopf.submersion
+#print axioms FlagAreas.Hopf.totally_geodesic
+#print axioms FlagAreas.Hopf.differential
+#print axioms FlagAreas.Hopf.generator_eq
+#print axioms FlagAreas.Hopf.diffusion
+#print axioms FlagAreas.Hopf.brownian

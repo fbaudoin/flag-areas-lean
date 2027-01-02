@@ -1646,6 +1646,10 @@ The frame martingale problem now has a formulation by intrinsic tests and orthon
 
 Top-dimensional Hausdorff volumes for the two length metrics agree after normalization and pushforward. The projection is a contraction.
 
+## Berger submersion
+
+The row submersion at speed $\sqrt{2}$, its totally geodesic fibers, and the projection of unitary Brownian motion are proved. Sphere tangents here are vectors orthogonal to the position for the real Euclidean inner product.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends

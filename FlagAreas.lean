@@ -150,3 +150,4 @@ public import FlagAreas.Unitary.Laplacian
 public import FlagAreas.Unitary.Problem
 public import FlagAreas.Unitary.Contraction
 public import FlagAreas.Unitary.Volume
+public import FlagAreas.Hopf.Brownian

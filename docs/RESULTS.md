@@ -112,6 +112,10 @@ identity with this unnormalized measure as well.
 
 [Unitary.Contraction](../FlagAreas/Unitary/Contraction.lean) proves the Pythagorean identity for the horizontal and vertical components. Projection decreases path length and is one-Lipschitz for the Riemannian length distances. [Unitary.Volume](../FlagAreas/Unitary/Volume.lean) proves that normalized $n^2$-dimensional Hausdorff measure for the frame length distance is Haar probability. Its image under the projection is normalized $n(n-1)$-dimensional Hausdorff measure on flags. The length metric instances are local to preserve the ambient metric elsewhere.
 
+### Row projection to the Berger sphere
+
+[Hopf.Lift](../FlagAreas/Hopf/Lift.lean) proves that the row projection sends the orthogonal complement of its differential kernel isometrically onto the sphere tangent hyperplane for the Berger metric of speed $\sqrt{2}$. The horizontal lift is obtained by duality from the covariance identity. [Hopf.Fiber](../FlagAreas/Hopf/Fiber.lean) proves that the fixed-row fibers are totally geodesic. [Hopf.Brownian](../FlagAreas/Hopf/Brownian.lean) identifies the projected unitary geodesic generator and shows that any intrinsic unitary Brownian motion projects to the weak metric diffusion of §5.
+
 ## Matrix construction and strong solutions
 
 **Construction.** [Fourth.modification](../FlagAreas/Construction/Modification.lean)
