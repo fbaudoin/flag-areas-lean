@@ -104,6 +104,10 @@ identity with this unnormalized measure as well.
 
 [Unitary.Projected](../FlagAreas/Unitary/Projected.lean) gives a geodesic through every tangent vector by projecting the exponential of its horizontal lift. The ambient acceleration of the tuple of line projectors is orthogonal to the embedded tangent space for the sum of trace pairings. [Unitary.Laplacian](../FlagAreas/Unitary/Laplacian.lean) proves that the off-diagonal directions give an orthonormal basis at each flag. For every smooth test, `geodesic_trace` identifies the weak Laplacian with the sum of second derivatives along those geodesics.
 
+### Intrinsic Brownian motion on the unitary group
+
+[Unitary.Tests](../FlagAreas/Unitary/Tests.lean) extends intrinsic $C^2$ tests to the matrix space by local charts and a smooth partition of unity. [Unitary.Problem](../FlagAreas/Unitary/Problem.lean) uses the geodesic trace in an orthonormal basis to define the intrinsic martingale problem. It proves equivalence with the matrix problem, existence from each initial frame and uniqueness in path law for a prescribed starting distribution when $n>0$. The trace Laplacian intertwines with the flag Laplacian under projection.
+
 ## Matrix construction and strong solutions
 
 **Construction.** [Fourth.modification](../FlagAreas/Construction/Modification.lean)

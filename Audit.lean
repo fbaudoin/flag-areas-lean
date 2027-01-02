@@ -1116,3 +1116,13 @@ import FlagAreas
 #print axioms FlagAreas.Unitary.axes_orthonormal
 #print axioms FlagAreas.Unitary.axes_span
 #print axioms FlagAreas.Unitary.geodesic_trace
+#print axioms FlagAreas.Unitary.extend
+#print axioms FlagAreas.Unitary.orthonormal
+#print axioms FlagAreas.Unitary.span
+#print axioms FlagAreas.Unitary.initial_velocity
+#print axioms FlagAreas.Unitary.traceLap_matrix
+#print axioms FlagAreas.Unitary.problem_iff
+#print axioms FlagAreas.Unitary.intertwining
+#print axioms FlagAreas.Unitary.Problem.project
+#print axioms FlagAreas.Unitary.brownian
+#print axioms FlagAreas.Unitary.Problem.law

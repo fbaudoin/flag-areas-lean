@@ -1638,6 +1638,10 @@ The matrix exponential solves the geodesic initial value problem for the induced
 
 The projected off-diagonal exponentials are geodesics in the projector embedding. Their initial velocities span the tangent space orthonormally and give the geodesic trace formula for the generator in the global martingale problem.
 
+## Intrinsic frame Brownian motion
+
+The frame martingale problem now has a formulation by intrinsic tests and orthonormal geodesic traces. The extension theorem connects it to the verified matrix construction and uniqueness proof.
+
 ## Uniqueness for the standalone affine equation
 
 **Complete in the chart.** [Section](../FlagAreas/Affine/Section.lean) extends
