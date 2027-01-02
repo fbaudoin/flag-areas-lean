@@ -1,6 +1,6 @@
 # Guide to the formalized results
 
-[Main theorem](../README.md) · [Proof plan](PLAN.md) · [Axiom audit](../Audit.lean)
+[Main theorem](../README.md) · [Axiom audit](../Audit.lean)
 
 For the revised manuscript, start with the [single Lean import](../FlagAreas/Manuscript.lean),
 [13 numbered statements](STATEMENTS.md), [supporting statements](SUPPLEMENT.md)

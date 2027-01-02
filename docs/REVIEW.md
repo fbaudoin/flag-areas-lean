@@ -6,17 +6,17 @@ The Lean kernel checks the proofs. It does not check that a statement or a
 definition expresses the intended mathematics. That is the purpose of this page.
 
 **Status.** Every row has been compared by an AI system (Claude Opus 5.6,
-Anthropic) on 2 January 2027, for the Lean statements of commit `b8f3680`. That
-comparison is not an independent human review. **The last column is for a mathematician and is empty in every row.**
+Anthropic) on 2 January 2027, for the Lean statements of commit `b8f3680`. The
+Lean formalization itself was carried out by Astra 6.3 and Claude Opus 5.6
+agents, so this comparison is neither independent nor a human review.
+**The last column is for a mathematician and is empty in every row.**
 To sign a row, read the printed statement in the [review sheet](STATEMENTS.md),
 then replace the dash by your initials, the date, the Lean commit and one of
 *agree*, *convention* or *gap*.
 
 What the AI comparison covered: the printed types of the thirteen statements,
 the definitions listed below, and the corresponding statements and conventions
-in the TeX. It did not cover the proofs in the paper or the Lean proof scripts,
-except for the files `Localizing`, `Speeds` and `Manuscript/Speeds`,
-which the same system wrote.
+in the TeX. It did not cover the proofs in the paper or the Lean proof scripts.
 
 ## Numbered results
 
@@ -40,7 +40,7 @@ which the same system wrote.
 
 | Manuscript | Result of the AI comparison | Human sign-off |
 | --- | --- | --- |
-| §5 unequal speeds, lines 1019–1023 | Agree. [unequal_speeds](../FlagAreas/Manuscript/Speeds.lean) gives the martingale problem on the sphere, the strong Markov property and the generator. Lean allows all real speeds. The TeX asks for positive ones. Written by the same system that made this comparison, so a second reader matters most here. Both generators were checked numerically for n = 3. | — |
+| §5 unequal speeds, lines 1019–1023 | Agree. [unequal_speeds](../FlagAreas/Manuscript/Speeds.lean) gives the martingale problem on the sphere, the strong Markov property and the generator. Lean allows all real speeds. The TeX asks for positive ones. The Lean proof and this comparison were made in the same session, so a second reader matters most here. Both generators were checked numerically for n = 3. | — |
 
 ## Definitions
 

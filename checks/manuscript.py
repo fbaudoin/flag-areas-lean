@@ -13,7 +13,7 @@ import re
 import sys
 
 TEX = Path("paper/flag-manifolds.tex")
-DIGEST = "1a22619261e869d7b2e23abc1b73ff218a77a1b32460b6e726373164a0a0f4cb"
+DIGEST = "38430583b54c04fcc7a175240b85a654a67e020a0c2aece0818393e84bd5c746"
 SHEET = Path("docs/STATEMENTS.md")
 
 

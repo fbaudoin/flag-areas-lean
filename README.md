@@ -32,7 +32,7 @@ $$
 =\exp\left(-(n-1)\sum_{j=1}^n |u_j|\right).
 $$
 
-[Guide to results](docs/RESULTS.md) · [Proof plan](docs/PLAN.md) · [Lean entry point](FlagAreas.lean) · [Axiom check](Audit.lean)
+[Guide to results](docs/RESULTS.md) · [Lean entry point](FlagAreas.lean) · [Axiom check](Audit.lean)
 
 ## Main theorem
 
@@ -187,3 +187,21 @@ a Lean statement expresses the intended mathematics. The separate script
 [formulas.py](checks/formulas.py) compares the displayed generators and the
 transform of §4.3 with direct numerical computations. See the [review
 checklist](docs/REMAINING.md) for that comparison.
+
+## Citation
+
+To cite the formalization, use [CITATION.cff](CITATION.cff) and include the
+commit you used. For the mathematical results, please also cite the paper,
+[arXiv:2504.09124](https://arxiv.org/abs/2504.09124).
+
+## AI disclosure
+
+The Lean formalization was carried out by Astra 6.3 and Claude Opus 5.6 agents.
+The comparison of the Lean statements with the manuscript in the
+[review record](docs/REVIEW.md) was also made by Claude Opus 5.6.
+
+## License
+
+The Lean formalization and supporting scripts are licensed under the
+[Apache License, Version 2.0](LICENSE). The [manuscript](paper/flag-manifolds.tex)
+is excluded from this software license.

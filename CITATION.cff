@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+type: software
+title: "Brownian motion and stochastic areas on complex full flag manifolds in Lean 4"
+message: >-
+  Please cite this software and include the commit you used.
+  For the mathematical results, please also cite the paper listed below.
+authors:
+  - family-names: Baudoin
+    given-names: Fabrice
+    orcid: "https://orcid.org/0000-0001-5645-1060"
+repository-code: "https://github.com/fbaudoin/flag-areas-lean"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - formal verification
+  - flag manifolds
+  - Brownian motion
+  - stochastic areas
+references:
+  - type: unpublished
+    title: "Brownian motion and stochastic areas on complex full flag manifolds"
+    authors:
+      - family-names: Baudoin
+        given-names: Fabrice
+      - family-names: Demni
+        given-names: Nizar
+      - family-names: Kuijper
+        given-names: Teije
+      - family-names: Wang
+        given-names: Jing
+    year: 2025
+    doi: "10.48550/arXiv.2504.09124"
+    url: "https://arxiv.org/abs/2504.09124"
+    notes: "arXiv preprint"
